@@ -13,7 +13,10 @@ Both end up in `public/data/items.json`, which is the only file the app reads.
 
 You need these on your computer (on Windows, run everything from WSL):
 
-- **Node.js 22 or newer** and **Git**.
+- **Node.js 22 or newer** and **Git**, installed inside WSL (not just on Windows). Check with
+  `which node`: it should print a Linux path such as `/home/you/.nvm/...`, not `/mnt/c/...`.
+  If it doesn't, install Node in WSL with nvm (<https://github.com/nvm-sh/nvm>).
+- The repository cloned into your WSL home folder (`~`), not onto the Windows drive.
 - **Docker Desktop**, with WSL integration turned on (Docker Desktop → Settings → Resources →
   WSL integration). The pipeline runs MySQL in a container, so you don't install MySQL itself.
 - Your **CoA game client**, for extracting its DBC files.
@@ -34,7 +37,7 @@ Do this once, and again whenever the CoA client is patched. Skip it otherwise: t
    Windows path is fine; it is converted for WSL:
 
    ```bash
-   npm run data:dbc -- --client "C:\Games\Conquest of Azeroth"
+   npm run data:dbc -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
    ```
 
    It reads every MPQ archive in the client's own load order (base archives, then locale, then
@@ -199,6 +202,8 @@ items that are missing because of them, biggest first. Typical entries:
 | `has no database build. Run npm run data:build-db first` | Run the build step (or the whole `npm run data:docker`). |
 | `No client data (missing ... in data/dbc)` | Extract the DBC files (Part 1). The extract still runs, without spell text and set bonuses. |
 | `BAD ... wrong client version?` from `data:check-dbc` | The file came from a different client. Re-extract from the CoA client. |
+| `Permission denied` when running any `npm run` command | Check `which node npm` in WSL. If it shows `/mnt/c/...`, WSL is using the Windows installation of Node: install Node inside WSL (see setup) and run `npm install` again from WSL. Also keep the repository in your WSL home folder (`~`), not under `/mnt/c`. |
+| `The path arrived as "C:Games..."` from `data:dbc` | The path wasn't quoted, so the shell removed its backslashes. Put it in double quotes. |
 | `No MPQ archives found` from `data:dbc` | Point `--client` at the folder that contains `Data` (or at `Data` itself). |
 | `Archive could not be opened` from `data:dbc` | Close the game client and any launcher, then try again. |
 | A required file is `not found in any archive` | Check the `Not used` line: a CoA archive with an unusual name may need adding to the load order. Tell a developer the archive names, or extract by hand (above). |

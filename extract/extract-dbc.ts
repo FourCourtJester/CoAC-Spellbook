@@ -2,8 +2,10 @@
  * Extracts the client DBC files the pipeline uses from a CoA client's MPQ archives into data/dbc,
  * taking each from the highest-priority archive (the copy the game itself uses), then checks them.
  *
- *   npm run data:dbc -- --client "/mnt/c/Games/Conquest of Azeroth"
- *   npm run data:dbc -- --client "C:\Games\Conquest of Azeroth"     (converted to /mnt/c/... in WSL)
+ *   npm run data:dbc -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
+ *   npm run data:dbc -- --client "/mnt/c/Conquest of Azeroth/ConquestOfAzerothGame"
+ *
+ * Windows paths are converted to their /mnt/<drive>/ form under WSL.
  *
  * The game must be closed: the client locks its archives while running.
  */
@@ -11,26 +13,29 @@ import { parseArgs } from 'node:util'
 import { checkDbcFolder } from './dbc/check.ts'
 import { extractDbcFromClient } from './dbc/extractFromClient.ts'
 import { DBC_FILES } from './dbc/files.ts'
+import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
 
-const { values: args } = parseArgs({
+const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
     out: { type: 'string', default: 'data/dbc' },
   },
+  // An unquoted path with spaces arrives in pieces; they are rejoined below.
+  allowPositionals: true,
 })
-
-/** Turns "C:\Games\CoA" into "/mnt/c/Games/CoA" when running under WSL or Linux. */
-function toLocalPath(path: string): string {
-  const m = /^([A-Za-z]):[\\/](.*)$/.exec(path)
-  if (!m || process.platform === 'win32') return path
-  return `/mnt/${m[1]!.toLowerCase()}/${m[2]!.replace(/\\/g, '/')}`
-}
 
 async function main() {
   if (!args.client) {
-    throw new Error('Pass the client folder: npm run data:dbc -- --client "/mnt/c/path/to/client"')
+    throw new Error('Pass the client folder: npm run data:dbc -- --client "C:\\path\\to\\client"')
   }
-  const client = toLocalPath(args.client)
+  const given = [args.client, ...positionals].join(' ')
+  if (looksUnquoted(given)) {
+    throw new Error(
+      `The path arrived as "${given}": the shell removed its backslashes. Put the path in quotes:\n` +
+        '  npm run data:dbc -- --client "C:\\Conquest of Azeroth\\ConquestOfAzerothGame"',
+    )
+  }
+  const client = toLocalPath(given)
   console.log(`Reading archives in ${client}`)
   const result = await extractDbcFromClient(
     client,
