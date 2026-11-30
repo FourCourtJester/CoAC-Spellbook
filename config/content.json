@@ -107,6 +107,7 @@
     { "id": 617, "name": "Dalaran Sewers", "type": "arena", "phase": 4 },
     { "id": 618, "name": "The Ring of Valor", "type": "arena", "phase": 4 }
   ],
+  "sourcePhases": {},
   "includeItems": [],
   "excludeItems": []
 }

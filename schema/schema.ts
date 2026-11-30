@@ -219,7 +219,15 @@ export interface ItemDataFile {
   /** Hash of the item content. Changes whenever the data changes; the app uses it as a cache key. */
   dataVersion: string
   /** The world-database archive the data was extracted from. */
-  source: { archive: string; sha256: string; sourceRevision: string }
+  source: {
+    archive: string
+    sha256: string
+    sourceRevision: string
+    /** Commit of the server repository whose SQL updates were applied. */
+    serverCommit?: string
+    /** False when the data was read from the package alone, without the server's SQL updates. */
+    updatesApplied: boolean
+  }
   /** Highest content phase included. */
   phase: number
   maps: MapInfo[]

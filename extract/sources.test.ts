@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { collapseSources, sourcePhase, type RawSource } from './sources.ts'
+import { collapseSources, type RawSource } from './sources.ts'
 
 const drop = (id: number, maps: number[]): RawSource => ({ type: 'drop', id, name: `c${id}`, maps })
 
@@ -18,13 +18,3 @@ describe('collapseSources', () => {
   })
 })
 
-describe('sourcePhase', () => {
-  const phaseOf = (m: number) => (m === 409 ? 2 : 1)
-  it('is the lowest phase among the maps', () => {
-    expect(sourcePhase({ maps: [409, 0] }, phaseOf)).toBe(1)
-    expect(sourcePhase({ maps: [409] }, phaseOf)).toBe(2)
-  })
-  it('is Infinity when the location is unknown', () => {
-    expect(sourcePhase({ maps: [] }, phaseOf)).toBe(Infinity)
-  })
-})

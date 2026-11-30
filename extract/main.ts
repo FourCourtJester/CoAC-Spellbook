@@ -1,21 +1,23 @@
 /**
- * Extracts item data from a CoA world-database archive into public/data.
+ * Extracts item data into public/data.
  *
- *   npm run data:extract -- [--archive data/coa-world-XXXX.zip] [--phase N]
- *                           [--config config/content.json] [--out public/data]
+ *   npm run data:extract -- [--phase N] [--config config/content.json] [--out public/data]
+ *                           [--world data/cache/world] [--package-only]
  *
- * By default it reads data/baseline.json (written by `npm run data:fetch`) to find the archive,
- * and verifies the archive's checksum against it.
+ * By default it reads the table dumps written by `npm run data:build-db`, which include every SQL
+ * update and module the server applies. With --package-only it reads the world package zip
+ * directly instead: no MySQL needed, but the data then lacks those updates.
  */
 import { createHash } from 'node:crypto'
-import { createReadStream, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { SCHEMA_VERSION, type Item, type ItemDataFile } from '../../src/data/schema.ts'
 import { levelPhaseLookup, loadContentConfig, mapPhaseLookup } from './config.ts'
-import { DumpArchive } from './dumpArchive.ts'
+import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { isGear, toItem } from './items.ts'
-import { collapseSources, collectSources, sourcePhase } from './sources.ts'
+import { createPhaseResolver } from './phases.ts'
+import { collapseSources, collectSources } from './sources.ts'
 
 interface Baseline {
   archive: string
@@ -26,12 +28,12 @@ interface Baseline {
 
 const { values: args } = parseArgs({
   options: {
-    archive: { type: 'string' },
-    baseline: { type: 'string', default: 'data/baseline.json' },
+    server: { type: 'string', default: 'data/server' },
+    world: { type: 'string', default: 'data/cache/world' },
+    'package-only': { type: 'boolean', default: false },
     config: { type: 'string', default: 'config/content.json' },
     phase: { type: 'string' },
     out: { type: 'string', default: 'public/data' },
-    'skip-checksum': { type: 'boolean', default: false },
   },
 })
 
@@ -44,26 +46,36 @@ async function sha256File(path: string): Promise<string> {
 }
 
 async function main() {
-  const baseline = JSON.parse(readFileSync(args.baseline!, 'utf8')) as Baseline
-  const archivePath = args.archive ?? join('data', baseline.archive)
+  const pkgDir = join(args.server!, 'data/coa-world')
+  const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as Baseline
   const config = loadContentConfig(args.config!)
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
   const phaseOf = mapPhaseLookup(config)
   const levelPhase = levelPhaseLookup(config)
+  const packageOnly = args['package-only']
 
-  if (!args['skip-checksum']) {
-    log(`Verifying ${archivePath}`)
-    const actual = await sha256File(archivePath)
-    if (actual !== baseline.sha256) {
+  let archive: TableSource
+  let serverCommit: string | undefined
+  if (packageOnly) {
+    const archivePath = join(pkgDir, baseline.archive)
+    log(`Reading ${archivePath} directly (no SQL updates applied)`)
+    if ((await sha256File(archivePath)) !== baseline.sha256) {
+      throw new Error(`${archivePath} does not match its baseline checksum. Re-run npm run data:fetch.`)
+    }
+    archive = await DumpArchive.open(archivePath)
+  } else {
+    const buildInfo = join(args.world!, 'build.json')
+    if (!existsSync(buildInfo)) {
       throw new Error(
-        `Archive checksum ${actual} does not match baseline ${baseline.sha256}. ` +
-          'Re-run npm run data:fetch, or pass --skip-checksum.',
+        `${args.world} has no database build. Run npm run data:build-db first, or pass --package-only.`,
       )
     }
+    serverCommit = (JSON.parse(readFileSync(buildInfo, 'utf8')) as { serverCommit?: string }).serverCommit
+    log(`Reading database build in ${args.world}`)
+    archive = new DumpDirectory(args.world!)
   }
-
-  const archive = await DumpArchive.open(archivePath)
   const rawSources = await collectSources(archive, log)
+  const { sourcePhase } = createPhaseResolver(rawSources, phaseOf, config.sourcePhases)
 
   log(`Reading items (content phase <= ${config.currentPhase})`)
   const include = new Set(config.includeItems)
@@ -89,14 +101,14 @@ async function main() {
 
     const raw = rawSources.get(id) ?? []
     const available = raw.filter((s) => {
-      const phase = sourcePhase(s, phaseOf)
+      const phase = sourcePhase(s)
       if (phase === Infinity) return config.unplacedSources === 'include'
       return phase <= config.currentPhase
     })
 
     if (available.length === 0 && !include.has(id)) {
       if (raw.length === 0) report.noSource++
-      else if (raw.every((s) => s.maps.length === 0)) report.unplacedOnly++
+      else if (raw.every((s) => sourcePhase(s) === Infinity)) report.unplacedOnly++
       else report.laterPhase++
       return
     }
@@ -106,7 +118,7 @@ async function main() {
       ...s,
       maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase),
     }))
-    const phases = available.map((s) => sourcePhase(s, phaseOf)).filter((p) => p !== Infinity)
+    const phases = available.map((s) => sourcePhase(s)).filter((p) => p !== Infinity)
     items.push({
       ...toItem(row),
       sources: collapseSources(open),
@@ -115,7 +127,8 @@ async function main() {
   })
   archive.close()
 
-  const expected = baseline.tables.item_template
+  // The package's row counts and columns only hold before SQL updates are applied.
+  const expected = packageOnly ? baseline.tables.item_template : undefined
   if (expected && expected.content.rows !== rows) {
     throw new Error(`item_template: parsed ${rows} rows, baseline says ${expected.content.rows}`)
   }
@@ -137,6 +150,8 @@ async function main() {
       archive: baseline.archive,
       sha256: baseline.sha256,
       sourceRevision: baseline.sourceRevision,
+      ...(serverCommit && { serverCommit }),
+      updatesApplied: !packageOnly,
     },
     phase: config.currentPhase,
     maps,

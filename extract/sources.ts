@@ -1,5 +1,5 @@
 import type { ItemSource, SourceType } from '../../src/data/schema.ts'
-import type { DumpArchive } from './dumpArchive.ts'
+import type { TableSource } from './dumpArchive.ts'
 
 /**
  * Works out how each item can be obtained, and where.
@@ -23,6 +23,11 @@ export interface RawSource {
   maps: number[]
   chance?: number
   difficulty?: number
+  /**
+   * Items needed to use this source: a quest's required items and the items that start it, or the
+   * container an item comes out of. The source is no earlier than the earliest phase of each.
+   */
+  requires?: number[]
 }
 
 interface LootRow {
@@ -41,7 +46,7 @@ function num(v: unknown): number {
   return typeof v === 'number' ? v : Number(v ?? 0)
 }
 
-async function loadLoot(archive: DumpArchive, table: string): Promise<Map<number, LootRow[]>> {
+async function loadLoot(archive: TableSource, table: string): Promise<Map<number, LootRow[]>> {
   const out = new Map<number, LootRow[]>()
   await archive.readTable(table, (r) => {
     const entry = num(r.Entry)
@@ -57,7 +62,7 @@ async function loadLoot(archive: DumpArchive, table: string): Promise<Map<number
   return out
 }
 
-async function loadSpawnMaps(archive: DumpArchive, table: string): Promise<Map<number, Set<number>>> {
+async function loadSpawnMaps(archive: TableSource, table: string): Promise<Map<number, Set<number>>> {
   const out = new Map<number, Set<number>>()
   await archive.readTable(table, (r) => {
     const id = num(r.id)
@@ -97,7 +102,7 @@ function expandLoot(
 }
 
 export async function collectSources(
-  archive: DumpArchive,
+  archive: TableSource,
   log: (msg: string) => void = () => {},
 ): Promise<Map<number, RawSource[]>> {
   const sources = new Map<number, RawSource[]>()
@@ -219,6 +224,16 @@ export async function collectSources(
   await archive.readTable('gameobject_queststarter', (r) =>
     addQuestMaps(num(r.quest), objectMaps.get(num(r.id))),
   )
+  // Items that start a quest when used (for example a boss's head).
+  const questStarters = new Map<number, number[]>()
+  await archive.readTable('item_template', (r) => {
+    const quest = num(r.startquest)
+    if (quest > 0) {
+      let list = questStarters.get(quest)
+      if (!list) questStarters.set(quest, (list = []))
+      list.push(num(r.entry))
+    }
+  })
   await archive.readTable('quest_template', (q) => {
     const id = num(q.ID)
     const maps = [...(questMaps.get(id) ?? [])].sort((a, b) => a - b)
@@ -226,8 +241,18 @@ export async function collectSources(
     for (let i = 1; i <= 4; i++) rewards.add(num(q[`RewardItem${i}`]))
     for (let i = 1; i <= 6; i++) rewards.add(num(q[`RewardChoiceItemID${i}`]))
     rewards.delete(0)
+    if (rewards.size === 0) return
+    const requires = new Set<number>(questStarters.get(id) ?? [])
+    for (let i = 1; i <= 6; i++) requires.add(num(q[`RequiredItemId${i}`]))
+    requires.delete(0)
     for (const item of rewards) {
-      add(item, { type: 'quest', id, name: String(q.LogTitle ?? ''), maps })
+      add(item, {
+        type: 'quest',
+        id,
+        name: String(q.LogTitle ?? ''),
+        maps,
+        ...(requires.size > 0 && { requires: [...requires] }),
+      })
     }
   })
 
@@ -254,6 +279,7 @@ export async function collectSources(
           name: '',
           maps,
           ...(chance !== undefined && { chance }),
+          requires: [container],
         })
         added++
       }
@@ -262,12 +288,6 @@ export async function collectSources(
   }
 
   return sources
-}
-
-/** Phase in which a source becomes available: the lowest phase among its maps. */
-export function sourcePhase(src: { maps: number[] }, mapPhase: (map: number) => number): number {
-  if (src.maps.length === 0) return Infinity
-  return Math.min(...src.maps.map(mapPhase))
 }
 
 /**
@@ -288,7 +308,7 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
     for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}`, s)
     const deduped = [...unique.values()]
     if (deduped.length <= limit) {
-      for (const s of deduped) out.push({ ...s })
+      for (const { requires: _requires, ...s } of deduped) out.push(s)
     } else {
       const maps = [...new Set(deduped.flatMap((s) => s.maps))].sort((a, b) => a - b)
       out.push({ type, maps, count: deduped.length })

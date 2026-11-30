@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "ec435f6fc1786994",
+  "dataVersion": "bb7a54e987008c7d",
   "phase": 1,
   "source": {
     "archive": "coa-world-20260912.zip",
     "sha256": "06a3a4d331c61cff569391369427308b70c3a5d9cdf790c44f78bbae72d8afe3",
-    "sourceRevision": "8fefb6f0ae253c25014da13eab04ba2e3d0685c0"
+    "sourceRevision": "8fefb6f0ae253c25014da13eab04ba2e3d0685c0",
+    "updatesApplied": false
   },
   "files": {
     "items": "items.json"
   },
   "counts": {
-    "items": 5927
+    "items": 5893
   }
 }

@@ -16,6 +16,11 @@ export interface ContentConfig {
    */
   phases: { phase: number; name: string; levelCap?: number }[]
   maps: MapInfo[]
+  /**
+   * Pins the phase of individual sources, keyed "type:id" (type is drop, object, vendor, quest or
+   * container). Use it for vendors and quests whose location says nothing about their content.
+   */
+  sourcePhases: Record<string, number>
   /** Item IDs always included, regardless of sources. */
   includeItems: number[]
   /** Item IDs never included. */
@@ -31,6 +36,7 @@ export function loadContentConfig(path: string): ContentConfig {
     minQuality: raw.minQuality ?? 0,
     phases: raw.phases ?? [],
     maps: raw.maps ?? [],
+    sourcePhases: raw.sourcePhases ?? {},
     includeItems: raw.includeItems ?? [],
     excludeItems: raw.excludeItems ?? [],
   }
