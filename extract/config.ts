@@ -44,6 +44,8 @@ export interface ContentConfig {
    * the NPCs that open them (for location), and optionally a phase.
    */
   vendorLists: VendorList[]
+  /** reference_loot_template entries to ignore, for shared loot pools that don't drop on the realm. */
+  excludeReferences: number[]
   /** Item IDs always included, regardless of sources. */
   includeItems: number[]
   /** Item IDs never included. */
@@ -64,6 +66,7 @@ export function loadContentConfig(path: string): ContentConfig {
     pvpPhase: raw.pvpPhase,
     crafting: raw.crafting && { ...raw.crafting, skills: withoutComments(raw.crafting.skills) },
     vendorLists: raw.vendorLists ?? [],
+    excludeReferences: raw.excludeReferences ?? [],
     includeItems: raw.includeItems ?? [],
     excludeItems: raw.excludeItems ?? [],
   }

@@ -201,6 +201,8 @@ export interface CollectOptions {
   scriptInstance?: Map<string, string>
   /** Named vendor lists and the NPCs that open them (from config/content.json). */
   vendorLists?: VendorList[]
+  /** reference_loot_template entries to ignore, as if they were empty. */
+  excludeReferences?: number[]
   /** Professions (skill line ID -> name) and highest skill rank for crafted items. */
   crafting?: { skills: Record<string, string>; maxSkillRank: number }
   log?: (msg: string) => void
@@ -221,6 +223,7 @@ export async function collectSources(
 
   log('Loading loot tables')
   const references = await loadLoot(archive, 'reference_loot_template')
+  for (const ref of options.excludeReferences ?? []) references.delete(ref)
   const creatureLoot = await loadLoot(archive, 'creature_loot_template')
   const objectLoot = await loadLoot(archive, 'gameobject_loot_template')
   const itemLoot = await loadLoot(archive, 'item_loot_template')

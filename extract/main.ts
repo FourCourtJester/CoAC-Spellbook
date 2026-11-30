@@ -86,6 +86,7 @@ async function main() {
   const { sources: rawSources, quests } = await collectSources(archive, {
     scriptInstance,
     vendorLists: config.vendorLists,
+    excludeReferences: config.excludeReferences,
     crafting: config.crafting,
     log,
   })
