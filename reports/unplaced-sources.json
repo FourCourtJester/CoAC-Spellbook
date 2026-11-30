@@ -288,22 +288,6 @@
     ]
   },
   {
-    "source": "vendor:9414500",
-    "name": "",
-    "gearItems": 36,
-    "itemLevels": [
-      64,
-      64
-    ],
-    "examples": [
-      "1414503 Aegis of Defense",
-      "1414504 Aegis of Impunity",
-      "1414505 Aegis of Sanctity",
-      "1414506 Draenei Focusing Crystal",
-      "1414507 Holdable Ruby"
-    ]
-  },
-  {
     "source": "vendor:12793",
     "name": "Brave Stonehide",
     "gearItems": 25,
@@ -512,70 +496,6 @@
     ]
   },
   {
-    "source": "drop:14887",
-    "name": "Ysondre",
-    "gearItems": 15,
-    "itemLevels": [
-      72,
-      72
-    ],
-    "examples": [
-      "20578 UNUSEDEmerald Dragonfang",
-      "20579 UNUSEDGreen Dragonskin Cloak",
-      "20580 UNUSEDHammer of Bestial Fury",
-      "20581 UNUSEDStaff of Rampant Growth",
-      "20582 UNUSEDTrance Stone"
-    ]
-  },
-  {
-    "source": "drop:14888",
-    "name": "Lethon",
-    "gearItems": 15,
-    "itemLevels": [
-      72,
-      72
-    ],
-    "examples": [
-      "20579 UNUSEDGreen Dragonskin Cloak",
-      "20580 UNUSEDHammer of Bestial Fury",
-      "20581 UNUSEDStaff of Rampant Growth",
-      "20582 UNUSEDTrance Stone",
-      "20615 UNUSEDDragonspur Wraps"
-    ]
-  },
-  {
-    "source": "drop:14890",
-    "name": "Taerar",
-    "gearItems": 14,
-    "itemLevels": [
-      72,
-      72
-    ],
-    "examples": [
-      "20577 UNUSEDNightmare Blade",
-      "20579 UNUSEDGreen Dragonskin Cloak",
-      "20580 UNUSEDHammer of Bestial Fury",
-      "20581 UNUSEDStaff of Rampant Growth",
-      "20582 UNUSEDTrance Stone"
-    ]
-  },
-  {
-    "source": "drop:14889",
-    "name": "Emeriss",
-    "gearItems": 14,
-    "itemLevels": [
-      72,
-      72
-    ],
-    "examples": [
-      "20579 UNUSEDGreen Dragonskin Cloak",
-      "20580 UNUSEDHammer of Bestial Fury",
-      "20581 UNUSEDStaff of Rampant Growth",
-      "20582 UNUSEDTrance Stone",
-      "20599 UNUSEDPolished Ironwood Crossbow"
-    ]
-  },
-  {
     "source": "vendor:32294",
     "name": "Knight Dameron",
     "gearItems": 14,
@@ -608,70 +528,6 @@
     ]
   },
   {
-    "source": "vendor:9414501",
-    "name": "",
-    "gearItems": 13,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "46568 Lightborne Faceguard",
-      "56580 Thornheart Cover",
-      "98143 Greathelm of Courage",
-      "98390 Faceguard of Bravery",
-      "98719 Headdress of Currents"
-    ]
-  },
-  {
-    "source": "vendor:9414506",
-    "name": "",
-    "gearItems": 13,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "54347 Thornheart Bands",
-      "99082 Cadaverous Cuffs",
-      "99223 Deathbone Wristguards",
-      "99538 Bracers of Currents",
-      "99836 Bloodmail Wristguards"
-    ]
-  },
-  {
-    "source": "vendor:9414503",
-    "name": "",
-    "gearItems": 12,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "46611 Lightborne Shoulderguards",
-      "97954 Thornheart Mantle",
-      "98186 Pauldrons of Courage",
-      "98492 Shoulderpads of Bravery",
-      "98762 Shoulderpads of Currents"
-    ]
-  },
-  {
-    "source": "vendor:9414505",
-    "name": "",
-    "gearItems": 11,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "53163 Lightborne Chestguard",
-      "56731 Thornheart Tunic",
-      "98229 Chestplate of Courage",
-      "98590 Chestguard of Bravery",
-      "98806 Tunic of Currents"
-    ]
-  },
-  {
     "source": "vendor:900008",
     "name": "",
     "gearItems": 11,
@@ -701,230 +557,6 @@
       "18441 Sergeant's Cape",
       "18442 Master Sergeant's Insignia",
       "18443 Master Sergeant's Insignia"
-    ]
-  },
-  {
-    "source": "vendor:9414513",
-    "name": "",
-    "gearItems": 9,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "53310 Lightborne Legguards",
-      "98014 Thornheart Leggings",
-      "98272 Legguards of Courage",
-      "98633 Leggings of Bravery",
-      "98896 Leggings of Currents"
-    ]
-  },
-  {
-    "source": "vendor:9414512",
-    "name": "",
-    "gearItems": 9,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "54154 Thornheart Sash",
-      "99030 Necropile Belt",
-      "99495 Belt of Currents",
-      "191644 Belt of Bravery",
-      "194293 Belt of Courage"
-    ]
-  },
-  {
-    "source": "vendor:9990211",
-    "name": "",
-    "gearItems": 9,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "212655 Signet of Transformation",
-      "223077 Kibble",
-      "232062 Skullcracker Ring",
-      "292376 Band of the Three Voices",
-      "292419 Ring of Tribal Whispers"
-    ]
-  },
-  {
-    "source": "vendor:9990231",
-    "name": "",
-    "gearItems": 9,
-    "itemLevels": [
-      64,
-      65
-    ],
-    "examples": [
-      "212656 Signet of Transformation",
-      "223078 Kibble",
-      "232063 Skullcracker Ring",
-      "292377 Band of the Three Voices",
-      "292420 Ring of Tribal Whispers"
-    ]
-  },
-  {
-    "source": "vendor:9414511",
-    "name": "",
-    "gearItems": 8,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "54111 Lightborne Handguards",
-      "98100 Thornheart Gauntlets",
-      "98939 Gloves of Currents",
-      "99168 Gauntlets of Courage",
-      "99431 Necropile Gloves"
-    ]
-  },
-  {
-    "source": "vendor:9414515",
-    "name": "",
-    "gearItems": 8,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "212655 Signet of Transformation",
-      "223077 Kibble",
-      "232062 Skullcracker Ring",
-      "248466 Tarnished Elven Ring",
-      "260766 Band of Mending"
-    ]
-  },
-  {
-    "source": "vendor:9990204",
-    "name": "",
-    "gearItems": 8,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "217675 Burned Gatherings",
-      "241501 Twitching Shadows",
-      "294230 Mutated Heart Cloak",
-      "294812 Cloak of the Other Side",
-      "294920 Cape of the Last Feast"
-    ]
-  },
-  {
-    "source": "vendor:9990224",
-    "name": "",
-    "gearItems": 8,
-    "itemLevels": [
-      64,
-      65
-    ],
-    "examples": [
-      "217676 Burned Gatherings",
-      "241502 Twitching Shadows",
-      "294231 Mutated Heart Cloak",
-      "294813 Cloak of the Other Side",
-      "294921 Cape of the Last Feast"
-    ]
-  },
-  {
-    "source": "vendor:9990202",
-    "name": "",
-    "gearItems": 8,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "218256 Quicksilver Amulet",
-      "241544 Carrier Wave Pendant",
-      "292709 Amulet of the Inner Dusk",
-      "292764 Gorget of the Broken Veil",
-      "292861 Pendant of Shattered Prayers"
-    ]
-  },
-  {
-    "source": "vendor:9990222",
-    "name": "",
-    "gearItems": 8,
-    "itemLevels": [
-      64,
-      65
-    ],
-    "examples": [
-      "218257 Quicksilver Amulet",
-      "241545 Carrier Wave Pendant",
-      "292710 Amulet of the Inner Dusk",
-      "292765 Gorget of the Broken Veil",
-      "292862 Pendant of Shattered Prayers"
-    ]
-  },
-  {
-    "source": "drop:16059",
-    "name": "Theldren",
-    "gearItems": 8,
-    "itemLevels": [
-      61,
-      64
-    ],
-    "examples": [
-      "260562 Ironweave Mantle",
-      "260563 Ironweave Mantle",
-      "260610 Lefty's Brass Knuckle",
-      "260611 Lefty's Brass Knuckle",
-      "260622 Malgen's Long Bow"
-    ]
-  },
-  {
-    "source": "vendor:9414514",
-    "name": "",
-    "gearItems": 7,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "54220 Thornheart Treads",
-      "98347 Treads of Courage",
-      "98676 Stompers of Bravery",
-      "99581 Boots of Currents",
-      "202460 Lightborne Boots"
-    ]
-  },
-  {
-    "source": "vendor:9990206",
-    "name": "",
-    "gearItems": 7,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "211729 Armbands of Change",
-      "213384 Bracers of Cooled Anger",
-      "231872 Manacles of Pain",
-      "278796 Faithful Servant's Wristwraps",
-      "282126 Bindings of the Broken Promise"
-    ]
-  },
-  {
-    "source": "vendor:9990226",
-    "name": "",
-    "gearItems": 7,
-    "itemLevels": [
-      64,
-      65
-    ],
-    "examples": [
-      "211730 Armbands of Change",
-      "213385 Bracers of Cooled Anger",
-      "231873 Manacles of Pain",
-      "278797 Faithful Servant's Wristwraps",
-      "282127 Bindings of the Broken Promise"
     ]
   },
   {
@@ -1024,7 +656,7 @@
     ]
   },
   {
-    "source": "vendor:9990201",
+    "source": "vendor:9990211",
     "name": "",
     "gearItems": 6,
     "itemLevels": [
@@ -1032,31 +664,31 @@
       61
     ],
     "examples": [
-      "203225 Renouncer's Cowl",
-      "241748 Willowy Crown",
-      "277944 Withered Faith Cowl",
-      "279032 Hood of Remorse",
-      "283110 Helm of Eternal Penance"
+      "292376 Band of the Three Voices",
+      "292419 Ring of Tribal Whispers",
+      "292560 Loop of the Ancient Pact",
+      "292666 Seal of Silent Temptation",
+      "297693 Forgotten Sin Ring"
     ]
   },
   {
-    "source": "vendor:9990221",
+    "source": "vendor:9990231",
     "name": "",
     "gearItems": 6,
     "itemLevels": [
       64,
-      65
+      64
     ],
     "examples": [
-      "203226 Renouncer's Cowl",
-      "241749 Willowy Crown",
-      "277945 Withered Faith Cowl",
-      "279033 Hood of Remorse",
-      "283111 Helm of Eternal Penance"
+      "292377 Band of the Three Voices",
+      "292420 Ring of Tribal Whispers",
+      "292561 Loop of the Ancient Pact",
+      "292667 Seal of Silent Temptation",
+      "297694 Forgotten Sin Ring"
     ]
   },
   {
-    "source": "vendor:9414510",
+    "source": "vendor:9990202",
     "name": "",
     "gearItems": 6,
     "itemLevels": [
@@ -1064,47 +696,31 @@
       61
     ],
     "examples": [
-      "212827 Corla's Baton",
-      "241662 Amber Messenger",
-      "248297 Ogre Toothpick Shooter",
-      "260622 Malgen's Long Bow",
-      "274010 Corla's Obsidian Relic"
+      "292709 Amulet of the Inner Dusk",
+      "292764 Gorget of the Broken Veil",
+      "292861 Pendant of Shattered Prayers",
+      "293563 Chain of Silent Hunger",
+      "298299 Offered Flame Necklace"
     ]
   },
   {
-    "source": "vendor:9990213",
-    "name": "",
-    "gearItems": 6,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "218299 Steelbender's Masterpiece",
-      "232105 Torturer's Mercy",
-      "295414 Deceiver's Sigh",
-      "295635 Glaive of the Bat God",
-      "295758 Edict of the Sinister King"
-    ]
-  },
-  {
-    "source": "vendor:9990233",
+    "source": "vendor:9990222",
     "name": "",
     "gearItems": 6,
     "itemLevels": [
       64,
-      68
+      64
     ],
     "examples": [
-      "218300 Steelbender's Masterpiece",
-      "232106 Torturer's Mercy",
-      "295415 Deceiver's Sigh",
-      "295636 Glaive of the Bat God",
-      "295759 Edict of the Sinister King"
+      "292710 Amulet of the Inner Dusk",
+      "292765 Gorget of the Broken Veil",
+      "292862 Pendant of Shattered Prayers",
+      "293564 Chain of Silent Hunger",
+      "298300 Offered Flame Necklace"
     ]
   },
   {
-    "source": "vendor:9990205",
+    "source": "vendor:9990204",
     "name": "",
     "gearItems": 6,
     "itemLevels": [
@@ -1112,59 +728,27 @@
       61
     ],
     "examples": [
-      "222147 Beauty's Plate",
-      "231829 Inquisition Robes",
-      "278150 Hollow Glow Robe",
-      "279334 Broken Thought Jerkin",
-      "283994 Vest of the Broken Horizon"
+      "294230 Mutated Heart Cloak",
+      "294812 Cloak of the Other Side",
+      "294920 Cape of the Last Feast",
+      "295371 Cloak of the Last Confessor",
+      "297650 Ancient Sigh Cloak"
     ]
   },
   {
-    "source": "vendor:9990225",
+    "source": "vendor:9990224",
     "name": "",
     "gearItems": 6,
     "itemLevels": [
       64,
-      65
+      64
     ],
     "examples": [
-      "222148 Beauty's Plate",
-      "231830 Inquisition Robes",
-      "278151 Hollow Glow Robe",
-      "279335 Broken Thought Jerkin",
-      "283995 Vest of the Broken Horizon"
-    ]
-  },
-  {
-    "source": "vendor:9990203",
-    "name": "",
-    "gearItems": 6,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "240380 Raz's Pauldrons",
-      "241791 Kyrstel Mantle",
-      "278090 Mantle of Caged Light",
-      "279273 Shoulders of the Mad Gleam",
-      "283951 Spaulders of the Whispering Flame"
-    ]
-  },
-  {
-    "source": "vendor:9990223",
-    "name": "",
-    "gearItems": 6,
-    "itemLevels": [
-      64,
-      65
-    ],
-    "examples": [
-      "240381 Raz's Pauldrons",
-      "241792 Kyrstel Mantle",
-      "278091 Mantle of Caged Light",
-      "279274 Shoulders of the Mad Gleam",
-      "283952 Spaulders of the Whispering Flame"
+      "294231 Mutated Heart Cloak",
+      "294813 Cloak of the Other Side",
+      "294921 Cape of the Last Feast",
+      "295372 Cloak of the Last Confessor",
+      "297651 Ancient Sigh Cloak"
     ]
   },
   {
@@ -1181,198 +765,6 @@
       "450623 Lyrath's Pan Flute",
       "450637 An'owyn Fragment",
       "1378457 Owlbeast Talon"
-    ]
-  },
-  {
-    "source": "drop:23682",
-    "name": "Headless Horseman",
-    "gearItems": 6,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "2033808 The Horseman's Helm",
-      "2033957 Hallow Band",
-      "2034073 The Horseman's Signet Ring",
-      "2034074 Witches Band",
-      "2034075 Ring of Ghoulish Delight"
-    ]
-  },
-  {
-    "source": "container:1175636",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175637",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175638",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175639",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175640",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675636",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675637",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675638",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675639",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675640",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:2021814",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
     ]
   },
   {
@@ -1469,54 +861,6 @@
       "51975 Earthbound Shoulders",
       "51983 Stalwart Shoulderguards",
       "51991 Turbulent Signet"
-    ]
-  },
-  {
-    "source": "vendor:9990209",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "215449 Heat Wave Leggings",
-      "219577 Beauty's Chew Toy",
-      "280772 Voodoo Edge Britches",
-      "285160 Legguards of Spiritual Hunger",
-      "291949 Consumed Spirit Legplates"
-    ]
-  },
-  {
-    "source": "vendor:9990229",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      64,
-      65
-    ],
-    "examples": [
-      "215450 Heat Wave Leggings",
-      "219578 Beauty's Chew Toy",
-      "280773 Voodoo Edge Britches",
-      "285161 Legguards of Spiritual Hunger",
-      "291950 Consumed Spirit Legplates"
-    ]
-  },
-  {
-    "source": "vendor:9414509",
-    "name": "",
-    "gearItems": 5,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "223129 Beauty's Favorite Bone",
-      "232148 Shield of the Iron Maiden",
-      "241877 Crepuscular Shield",
-      "248454 Barrier Shield",
-      "260706 Scepter of Interminable Focus"
     ]
   },
   {
@@ -2030,22 +1374,52 @@
     ]
   },
   {
-    "source": "vendor:9416010",
+    "source": "drop:16059",
+    "name": "Theldren",
+    "gearItems": 4,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "260563 Ironweave Mantle",
+      "260611 Lefty's Brass Knuckle",
+      "260623 Malgen's Long Bow",
+      "260719 Shroud of Arcane Mastery"
+    ]
+  },
+  {
+    "source": "vendor:9990201",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "277944 Withered Faith Cowl",
+      "279032 Hood of Remorse",
+      "283110 Helm of Eternal Penance",
+      "287867 Helm of Divine Silence"
+    ]
+  },
+  {
+    "source": "vendor:9990221",
     "name": "",
     "gearItems": 4,
     "itemLevels": [
       64,
-      68
+      64
     ],
     "examples": [
-      "212828 Corla's Baton",
-      "241663 Amber Messenger",
-      "274011 Corla's Obsidian Relic",
-      "275440 Idol of the Tamed Mauler"
+      "277945 Withered Faith Cowl",
+      "279033 Hood of Remorse",
+      "283111 Helm of Eternal Penance",
+      "287868 Helm of Divine Silence"
     ]
   },
   {
-    "source": "vendor:9414504",
+    "source": "vendor:9990203",
     "name": "",
     "gearItems": 4,
     "itemLevels": [
@@ -2053,44 +1427,29 @@
       61
     ],
     "examples": [
-      "217675 Burned Gatherings",
-      "241501 Twitching Shadows",
-      "248406 Redoubt Cloak",
-      "260718 Shroud of Arcane Mastery"
+      "278090 Mantle of Caged Light",
+      "279273 Shoulders of the Mad Gleam",
+      "283951 Spaulders of the Whispering Flame",
+      "289303 Hollow Ore Pauldrons"
     ]
   },
   {
-    "source": "vendor:9990208",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "222845 Beauty's Silken Ribbon",
-      "279483 Dark Veil Girdle",
-      "284200 Slumbering Voice Belt",
-      "290556 Belt of the Earthly Echo"
-    ]
-  },
-  {
-    "source": "vendor:9990228",
+    "source": "vendor:9990223",
     "name": "",
     "gearItems": 4,
     "itemLevels": [
       64,
-      65
+      64
     ],
     "examples": [
-      "222846 Beauty's Silken Ribbon",
-      "279484 Dark Veil Girdle",
-      "284201 Slumbering Voice Belt",
-      "290557 Belt of the Earthly Echo"
+      "278091 Mantle of Caged Light",
+      "279274 Shoulders of the Mad Gleam",
+      "283952 Spaulders of the Whispering Flame",
+      "289304 Hollow Ore Pauldrons"
     ]
   },
   {
-    "source": "vendor:9990207",
+    "source": "vendor:9990205",
     "name": "",
     "gearItems": 4,
     "itemLevels": [
@@ -2098,40 +1457,25 @@
       61
     ],
     "examples": [
-      "241705 Clutches of Dying Light",
-      "282552 Gloves of the Nocturnal Breath",
-      "286460 Gauntlets of the Avid Spawn",
-      "292333 Devourer's Gauntlets"
+      "278150 Hollow Glow Robe",
+      "279334 Broken Thought Jerkin",
+      "283994 Vest of the Broken Horizon",
+      "290012 Breastplate of the Broken Echo"
     ]
   },
   {
-    "source": "vendor:9990227",
+    "source": "vendor:9990225",
     "name": "",
     "gearItems": 4,
     "itemLevels": [
       64,
-      65
+      64
     ],
     "examples": [
-      "241706 Clutches of Dying Light",
-      "282553 Gloves of the Nocturnal Breath",
-      "286461 Gauntlets of the Avid Spawn",
-      "292334 Devourer's Gauntlets"
-    ]
-  },
-  {
-    "source": "vendor:9414508",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "248284 Skullcracking Mace",
-      "248730 Unyielding Maul",
-      "248766 Rod of the Ogre Magi",
-      "248814 Treant's Bane"
+      "278151 Hollow Glow Robe",
+      "279335 Broken Thought Jerkin",
+      "283995 Vest of the Broken Horizon",
+      "290013 Breastplate of the Broken Echo"
     ]
   },
   {
@@ -2162,6 +1506,66 @@
       "281806 Boots of the Rotting Throne",
       "285269 Greaves of the Funeral Judgement",
       "291993 Sabatons of the Lost Dominion"
+    ]
+  },
+  {
+    "source": "vendor:9990206",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "278796 Faithful Servant's Wristwraps",
+      "282126 Bindings of the Broken Promise",
+      "285341 Bracers of Reincarnation",
+      "292245 Vambraces of Innate Hunger"
+    ]
+  },
+  {
+    "source": "vendor:9990226",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "278797 Faithful Servant's Wristwraps",
+      "282127 Bindings of the Broken Promise",
+      "285342 Bracers of Reincarnation",
+      "292246 Vambraces of Innate Hunger"
+    ]
+  },
+  {
+    "source": "vendor:9990213",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "295414 Deceiver's Sigh",
+      "295635 Glaive of the Bat God",
+      "295758 Edict of the Sinister King",
+      "297225 Fang of the Chimeric Embryo"
+    ]
+  },
+  {
+    "source": "vendor:9990233",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "295415 Deceiver's Sigh",
+      "295636 Glaive of the Bat God",
+      "295759 Edict of the Sinister King",
+      "297226 Fang of the Chimeric Embryo"
     ]
   },
   {
@@ -3219,35 +2623,7 @@
     ]
   },
   {
-    "source": "vendor:9416006",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "211730 Armbands of Change",
-      "213385 Bracers of Cooled Anger",
-      "231873 Manacles of Pain"
-    ]
-  },
-  {
-    "source": "vendor:9416015",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "212656 Signet of Transformation",
-      "223078 Kibble",
-      "232063 Skullcracker Ring"
-    ]
-  },
-  {
-    "source": "vendor:9414516",
+    "source": "vendor:9990208",
     "name": "",
     "gearItems": 3,
     "itemLevels": [
@@ -3255,41 +2631,27 @@
       61
     ],
     "examples": [
-      "212714 Grace of the Herald",
-      "241834 Witching Hourglass",
-      "248802 Counterattack Lodestone"
+      "279483 Dark Veil Girdle",
+      "284200 Slumbering Voice Belt",
+      "290556 Belt of the Earthly Echo"
     ]
   },
   {
-    "source": "vendor:9990215",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "212827 Corla's Baton",
-      "241662 Amber Messenger",
-      "295586 Dark Instinct"
-    ]
-  },
-  {
-    "source": "vendor:9990235",
+    "source": "vendor:9990228",
     "name": "",
     "gearItems": 3,
     "itemLevels": [
       64,
-      68
+      64
     ],
     "examples": [
-      "212828 Corla's Baton",
-      "241663 Amber Messenger",
-      "295587 Dark Instinct"
+      "279484 Dark Veil Girdle",
+      "284201 Slumbering Voice Belt",
+      "290557 Belt of the Earthly Echo"
     ]
   },
   {
-    "source": "vendor:9414502",
+    "source": "vendor:9990209",
     "name": "",
     "gearItems": 3,
     "itemLevels": [
@@ -3297,41 +2659,27 @@
       61
     ],
     "examples": [
-      "218256 Quicksilver Amulet",
-      "241544 Carrier Wave Pendant",
-      "260682 Amulet of the Redeemed"
+      "280772 Voodoo Edge Britches",
+      "285160 Legguards of Spiritual Hunger",
+      "291949 Consumed Spirit Legplates"
     ]
   },
   {
-    "source": "vendor:9414507",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "218299 Steelbender's Masterpiece",
-      "232105 Torturer's Mercy",
-      "260610 Lefty's Brass Knuckle"
-    ]
-  },
-  {
-    "source": "vendor:9416009",
+    "source": "vendor:9990229",
     "name": "",
     "gearItems": 3,
     "itemLevels": [
       64,
-      68
+      64
     ],
     "examples": [
-      "223130 Beauty's Favorite Bone",
-      "232149 Shield of the Iron Maiden",
-      "241878 Crepuscular Shield"
+      "280773 Voodoo Edge Britches",
+      "285161 Legguards of Spiritual Hunger",
+      "291950 Consumed Spirit Legplates"
     ]
   },
   {
-    "source": "vendor:9990216",
+    "source": "vendor:9990207",
     "name": "",
     "gearItems": 3,
     "itemLevels": [
@@ -3339,23 +2687,23 @@
       61
     ],
     "examples": [
-      "232148 Shield of the Iron Maiden",
-      "241877 Crepuscular Shield",
-      "295801 Emblem of the Spider Goddess"
+      "282552 Gloves of the Nocturnal Breath",
+      "286460 Gauntlets of the Avid Spawn",
+      "292333 Devourer's Gauntlets"
     ]
   },
   {
-    "source": "vendor:9990236",
+    "source": "vendor:9990227",
     "name": "",
     "gearItems": 3,
     "itemLevels": [
       64,
-      68
+      64
     ],
     "examples": [
-      "232149 Shield of the Iron Maiden",
-      "241878 Crepuscular Shield",
-      "295802 Emblem of the Spider Goddess"
+      "282553 Gloves of the Nocturnal Breath",
+      "286461 Gauntlets of the Avid Spawn",
+      "292334 Devourer's Gauntlets"
     ]
   },
   {
@@ -3398,6 +2746,20 @@
       "354067 Exodar Fragment",
       "521049 Rusty Falchion",
       "650024 Farmstead Carver"
+    ]
+  },
+  {
+    "source": "drop:23682",
+    "name": "Headless Horseman",
+    "gearItems": 3,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "2033808 The Horseman's Helm",
+      "2033957 Hallow Band",
+      "2038175 The Horseman's Blade"
     ]
   },
   {
@@ -3516,19 +2878,6 @@
     "examples": [
       "11876 Plainstalker Tunic",
       "11882 Outrider Leggings"
-    ]
-  },
-  {
-    "source": "drop:10813",
-    "name": "Balnazzar",
-    "gearItems": 2,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "13353 Book of the Dead",
-      "16725 Lightforge Boots"
     ]
   },
   {
@@ -3750,32 +3099,6 @@
     "examples": [
       "21531 Drake Tooth Necklace",
       "21532 Drudge Boots"
-    ]
-  },
-  {
-    "source": "quest:8937",
-    "name": "Just Compensation",
-    "gearItems": 2,
-    "itemLevels": [
-      64,
-      64
-    ],
-    "examples": [
-      "21994 Belt of Heroism",
-      "21998 Gauntlets of Heroism"
-    ]
-  },
-  {
-    "source": "quest:8944",
-    "name": "Just Compensation",
-    "gearItems": 2,
-    "itemLevels": [
-      64,
-      64
-    ],
-    "examples": [
-      "21994 Belt of Heroism",
-      "21998 Gauntlets of Heroism"
     ]
   },
   {
@@ -4013,19 +3336,6 @@
     ]
   },
   {
-    "source": "quest:8949",
-    "name": "Falrin's Vendetta",
-    "gearItems": 2,
-    "itemLevels": [
-      63,
-      63
-    ],
-    "examples": [
-      "22149 Beads of Ogre Mojo",
-      "22150 Beads of Ogre Might"
-    ]
-  },
-  {
     "source": "quest:9120",
     "name": "The Fall of Kel'Thuzad",
     "gearItems": 2,
@@ -4127,188 +3437,6 @@
     "examples": [
       "49715 Forever-Lovely Rose",
       "50741 Vile Fumigator's Mask"
-    ]
-  },
-  {
-    "source": "vendor:9416001",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "203226 Renouncer's Cowl",
-      "241749 Willowy Crown"
-    ]
-  },
-  {
-    "source": "vendor:9990212",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "212714 Grace of the Herald",
-      "241834 Witching Hourglass"
-    ]
-  },
-  {
-    "source": "vendor:9416016",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      68,
-      68
-    ],
-    "examples": [
-      "212715 Grace of the Herald",
-      "241835 Witching Hourglass"
-    ]
-  },
-  {
-    "source": "vendor:9990232",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      68,
-      68
-    ],
-    "examples": [
-      "212715 Grace of the Herald",
-      "241835 Witching Hourglass"
-    ]
-  },
-  {
-    "source": "vendor:9416013",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "215450 Heat Wave Leggings",
-      "219578 Beauty's Chew Toy"
-    ]
-  },
-  {
-    "source": "vendor:9416004",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "217676 Burned Gatherings",
-      "241502 Twitching Shadows"
-    ]
-  },
-  {
-    "source": "vendor:9416002",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "218257 Quicksilver Amulet",
-      "241545 Carrier Wave Pendant"
-    ]
-  },
-  {
-    "source": "vendor:9416007",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      68,
-      68
-    ],
-    "examples": [
-      "218300 Steelbender's Masterpiece",
-      "232106 Torturer's Mercy"
-    ]
-  },
-  {
-    "source": "vendor:9416005",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "222148 Beauty's Plate",
-      "231830 Inquisition Robes"
-    ]
-  },
-  {
-    "source": "vendor:9990217",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "223129 Beauty's Favorite Bone",
-      "295500 Skull of the Former King"
-    ]
-  },
-  {
-    "source": "vendor:9990237",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      64,
-      68
-    ],
-    "examples": [
-      "223130 Beauty's Favorite Bone",
-      "295501 Skull of the Former King"
-    ]
-  },
-  {
-    "source": "vendor:9416003",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      65,
-      65
-    ],
-    "examples": [
-      "240381 Raz's Pauldrons",
-      "241792 Kyrstel Mantle"
-    ]
-  },
-  {
-    "source": "vendor:9990218",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "274010 Corla's Obsidian Relic",
-      "275439 Idol of the Tamed Mauler"
-    ]
-  },
-  {
-    "source": "vendor:9990238",
-    "name": "",
-    "gearItems": 2,
-    "itemLevels": [
-      64,
-      64
-    ],
-    "examples": [
-      "274011 Corla's Obsidian Relic",
-      "275440 Idol of the Tamed Mauler"
     ]
   },
   {
@@ -4550,15 +3678,39 @@
     ]
   },
   {
-    "source": "drop:8443",
-    "name": "Avatar of Hakkar",
+    "source": "crafted:12727",
+    "name": "Blacksmithing",
     "gearItems": 1,
     "itemLevels": [
-      55,
-      55
+      63,
+      63
     ],
     "examples": [
-      "12462 Embrace of the Wind Serpent"
+      "12618 Enchanted Thorium Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:12726",
+    "name": "Blacksmithing",
+    "gearItems": 1,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "12619 Enchanted Thorium Leggings"
+    ]
+  },
+  {
+    "source": "crafted:12725",
+    "name": "Blacksmithing",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "12620 Enchanted Thorium Helm"
     ]
   },
   {
@@ -4607,30 +3759,6 @@
     ],
     "examples": [
       "13262 Ashbringer"
-    ]
-  },
-  {
-    "source": "drop:10268",
-    "name": "Gizrul the Slavener",
-    "gearItems": 1,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "16718 Wildheart Spaulders"
-    ]
-  },
-  {
-    "source": "drop:10439",
-    "name": "Ramstein the Gorger",
-    "gearItems": 1,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "16737 Gauntlets of Valor"
     ]
   },
   {
@@ -4826,6 +3954,18 @@
     ]
   },
   {
+    "source": "crafted:18655",
+    "name": "Engineering",
+    "gearItems": 1,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "18637 Major Recombobulator"
+    ]
+  },
+  {
     "source": "quest:7636",
     "name": "Stave of the Ancients",
     "gearItems": 1,
@@ -4979,18 +4119,6 @@
     ],
     "examples": [
       "20134 Skyfury Helm"
-    ]
-  },
-  {
-    "source": "quest:8447",
-    "name": "Waking Legends",
-    "gearItems": 1,
-    "itemLevels": [
-      72,
-      72
-    ],
-    "examples": [
-      "20600 Malfurion's Signet Ring"
     ]
   },
   {
@@ -5558,27 +4686,75 @@
     ]
   },
   {
-    "source": "vendor:9416012",
+    "source": "vendor:9990217",
     "name": "",
     "gearItems": 1,
     "itemLevels": [
-      65,
-      65
+      61,
+      61
     ],
     "examples": [
-      "222846 Beauty's Silken Ribbon"
+      "295500 Skull of the Former King"
     ]
   },
   {
-    "source": "vendor:9416011",
+    "source": "vendor:9990237",
     "name": "",
     "gearItems": 1,
     "itemLevels": [
-      65,
-      65
+      64,
+      64
     ],
     "examples": [
-      "241706 Clutches of Dying Light"
+      "295501 Skull of the Former King"
+    ]
+  },
+  {
+    "source": "vendor:9990215",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "295586 Dark Instinct"
+    ]
+  },
+  {
+    "source": "vendor:9990235",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "295587 Dark Instinct"
+    ]
+  },
+  {
+    "source": "vendor:9990216",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "295801 Emblem of the Spider Goddess"
+    ]
+  },
+  {
+    "source": "vendor:9990236",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "295802 Emblem of the Spider Goddess"
     ]
   },
   {

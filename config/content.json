@@ -41,14 +41,18 @@
     { "entries": [91000005, 91000008], "name": "Tier 2 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 4 }
   ],
   "sourcePhases": {
-    "$comment": "Open-world bosses that are 'coming soon' on CoA: Azuregos, Setis, the four Emerald Dragons, and Lord Kazzak (live, but drops no loot yet).",
+    "$comment": "Coming soon (90): Azuregos, Setis, the four Emerald Dragons, Lord Kazzak (live, but drops no loot yet). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub. The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj.",
     "drop:6109": 90,
     "drop:14471": 90,
     "drop:14887": 90,
     "drop:14888": 90,
     "drop:14889": 90,
     "drop:14890": 90,
-    "drop:12397": 90
+    "drop:12397": 90,
+    "vendor:14921": 2,
+    "vendor:16786": 4,
+    "vendor:16787": 4,
+    "quest:8745": 4
   },
   "maps": [
     { "id": 0, "name": "Eastern Kingdoms", "type": "world", "phase": 1 },
