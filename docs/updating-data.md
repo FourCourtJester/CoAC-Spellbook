@@ -43,8 +43,10 @@ npm run update
 
 It runs every step below in order, skipping what isn't needed: it re-extracts the DBC files from
 your client, fetches the newest live server data, rebuilds the database **only if the server
-changed** since the last build (that saves 10+ minutes), and extracts the items. Close the game
-first, since the DBC step reads its archives. Options:
+changed** since the last build (that saves 10+ minutes), and extracts the items. Then, **only if
+the item data changed**, it commits `public/data`, `reports` and `config` as "Refresh item data"
+(with the item count and server version in the message) and pushes. Nothing else you have in
+progress is included. Close the game first, since the DBC step reads its archives. Options:
 
 | Option | Effect |
 |---|---|
@@ -53,9 +55,14 @@ first, since the DBC step reads its archives. Options:
 | `--rebuild` | Rebuild the database even if the server hasn't changed. |
 | `--phase N` | Extract for phase N instead of `currentPhase`. |
 | `--local-mysql --defaults-file my.cnf` | Use a local MySQL instead of Docker. |
+| `--no-commit` | Leave the regenerated data uncommitted, to look at it first. |
+| `--no-push` | Commit, but don't push. |
 
-When it finishes, check the app and commit the data as in step 4 and 5 of Part 2. The sections
-below explain each step, for when something goes wrong or you want to run one on its own.
+If the push is rejected because the remote has newer commits, your commit stays safe locally;
+run `git pull --no-rebase` and then `git push`.
+
+The sections below explain each step, for when something goes wrong or you want to run one on
+its own.
 
 ## Part 1: Extract the client DBC files
 
