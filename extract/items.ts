@@ -1,3 +1,4 @@
+import { splitDescription } from '../../src/data/gameText.ts'
 import { RESISTANCES, STAT_KEYS, type Item, type StatKey } from '../../src/data/schema.ts'
 import type { Row } from './dumpArchive.ts'
 
@@ -96,8 +97,9 @@ export function toItem(
   if (num(row.RandomProperty) || num(row.RandomSuffix)) item.randomEnchant = true
   const scaling = num(row.ScalingStatDistribution)
   if (scaling) item.scalingStatDistribution = scaling
-  const description = String(row.description ?? '')
-  if (description) item.description = description
+  const { tag, text } = splitDescription(String(row.description ?? ''))
+  if (tag) item.tag = tag
+  if (text) item.description = text
 
   return item
 }

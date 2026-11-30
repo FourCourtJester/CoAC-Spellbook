@@ -46,6 +46,14 @@ describe('toItem', () => {
   })
 })
 
+describe('toItem descriptions', () => {
+  it('separates the CoA category tag', () => {
+    const item = toItem({ ...crown, description: '@|cFFCC0000Sanguine|r@Drips menacingly.' })
+    expect(item.tag).toEqual({ text: 'Sanguine', color: '#cc0000' })
+    expect(item.description).toBe('Drips menacingly.')
+  })
+})
+
 describe('isGear', () => {
   it('excludes non-equippable items, bags and quivers', () => {
     expect(isGear({ InventoryType: 1 })).toBe(true)

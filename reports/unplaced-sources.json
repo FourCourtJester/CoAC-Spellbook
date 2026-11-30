@@ -817,7 +817,7 @@
   },
   {
     "source": "container:52003",
-    "name": "",
+    "name": "Satchel of Helpful Goods",
     "gearItems": 5,
     "itemLevels": [
       60,
@@ -833,7 +833,7 @@
   },
   {
     "source": "container:52004",
-    "name": "",
+    "name": "Satchel of Helpful Goods",
     "gearItems": 5,
     "itemLevels": [
       64,
@@ -849,7 +849,7 @@
   },
   {
     "source": "container:52005",
-    "name": "",
+    "name": "Satchel of Helpful Goods",
     "gearItems": 5,
     "itemLevels": [
       70,
@@ -2050,7 +2050,7 @@
   },
   {
     "source": "container:20603",
-    "name": "",
+    "name": "Bag of Spoils",
     "gearItems": 3,
     "itemLevels": [
       60,
@@ -2960,7 +2960,7 @@
   },
   {
     "source": "container:20601",
-    "name": "",
+    "name": "Sack of Spoils",
     "gearItems": 2,
     "itemLevels": [
       63,
@@ -3428,7 +3428,7 @@
   },
   {
     "source": "container:54537",
-    "name": "",
+    "name": "Heart-Shaped Box",
     "gearItems": 2,
     "itemLevels": [
       1,
@@ -3679,7 +3679,7 @@
   },
   {
     "source": "crafted:12727",
-    "name": "Blacksmithing",
+    "name": "Plans: Enchanted Thorium Breastplate",
     "gearItems": 1,
     "itemLevels": [
       63,
@@ -3691,7 +3691,7 @@
   },
   {
     "source": "crafted:12726",
-    "name": "Blacksmithing",
+    "name": "Plans: Enchanted Thorium Leggings",
     "gearItems": 1,
     "itemLevels": [
       63,
@@ -3703,7 +3703,7 @@
   },
   {
     "source": "crafted:12725",
-    "name": "Blacksmithing",
+    "name": "Plans: Enchanted Thorium Helm",
     "gearItems": 1,
     "itemLevels": [
       62,
@@ -3955,7 +3955,7 @@
   },
   {
     "source": "crafted:18655",
-    "name": "Engineering",
+    "name": "Schematic: Major Recombobulator",
     "gearItems": 1,
     "itemLevels": [
       55,

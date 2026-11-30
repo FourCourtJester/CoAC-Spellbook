@@ -366,7 +366,9 @@ export async function collectSources(
   // One pass over item_template for items that start quests (for example a boss's head) and,
   // for crafting, recipes and the names of gear they could make.
   const questStarters = new Map<number, number[]>()
-  const recipes: { id: number; target: string; skill: number; rank: number }[] = []
+  const recipes: { id: number; name: string; target: string; skill: number; rank: number }[] = []
+  /** Names of items that hold other items, for container sources. */
+  const containerNames = new Map<number, string>()
   const gearByName = new Map<string, number>()
   const crafting = options.crafting
   await archive.readTable('item_template', (r) => {
@@ -376,13 +378,14 @@ export async function collectSources(
       if (!list) questStarters.set(quest, (list = []))
       list.push(num(r.entry))
     }
-    if (!crafting) return
     const name = String(r.name ?? '')
+    if (itemLoot.has(num(r.entry))) containerNames.set(num(r.entry), name)
+    if (!crafting) return
     if (num(r.class) === ITEM_CLASS_RECIPE) {
       const m = RECIPE_NAME.exec(name)
       const skill = num(r.RequiredSkill)
       if (m && crafting.skills[String(skill)] && num(r.RequiredSkillRank) <= crafting.maxSkillRank) {
-        recipes.push({ id: num(r.entry), target: m[1]!, skill, rank: num(r.RequiredSkillRank) })
+        recipes.push({ id: num(r.entry), name, target: m[1]!, skill, rank: num(r.RequiredSkillRank) })
       }
     } else if (num(r.InventoryType) !== 0) {
       // Several items can share a name (CoA's upgraded copies); the lowest ID is the base item.
@@ -439,7 +442,7 @@ export async function collectSources(
       add(item, {
         type: 'crafted',
         id: recipe.id,
-        name: crafting.skills[String(recipe.skill)]!,
+        name: recipe.name,
         maps: [],
         requires: [recipe.id],
         profession: crafting.skills[String(recipe.skill)]!,
@@ -470,7 +473,7 @@ export async function collectSources(
         add(item, {
           type: 'container',
           id: container,
-          name: '',
+          name: containerNames.get(container) ?? '',
           maps,
           ...(chance !== undefined && { chance }),
           requires: [container],

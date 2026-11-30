@@ -5,7 +5,7 @@
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 /** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
 export const STAT_KEYS = {
@@ -119,7 +119,7 @@ export const INVENTORY_TYPES = {
   11: 'Finger',
   12: 'Trinket',
   13: 'One-Hand',
-  14: 'Shield',
+  14: 'Off Hand',
   15: 'Ranged',
   16: 'Back',
   17: 'Two-Hand',
@@ -131,7 +131,7 @@ export const INVENTORY_TYPES = {
   23: 'Held In Off-hand',
   24: 'Ammo',
   25: 'Thrown',
-  26: 'Ranged (Wand/Gun)',
+  26: 'Ranged',
   27: 'Quiver',
   28: 'Relic',
 } as const satisfies Record<number, string>
@@ -206,6 +206,9 @@ export interface Item {
   randomEnchant?: boolean
   /** Set for items whose stats scale with level (heirlooms). The stats above are then not final. */
   scalingStatDistribution?: number
+  /** CoA's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
+  tag?: { text: string; color?: string }
+  /** Flavour text, without the category tag. May contain |c colour codes. */
   description?: string
   sources: ItemSource[]
   /** Earliest content phase in which the item is obtainable. */
