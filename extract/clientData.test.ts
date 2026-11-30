@@ -36,6 +36,28 @@ describe('formatSpellText', () => {
   })
 })
 
+describe('formatSpellText player scaling', () => {
+  const scaled = (_spellId: number | undefined, token: string) =>
+    ({ m: 100, ppl: 20, PL: 60, s: 100, d: '10 sec' })[token as 'm']
+
+  it('evaluates per-level values, player level and functions', () => {
+    expect(formatSpellText('Reduces damage by ${$abs($ppl1)}.', (_id, t) => (t === 'ppl' ? -20 : undefined))).toBe(
+      'Reduces damage by 20.',
+    )
+    expect(formatSpellText('Restores ${$PL*4.9412} mana.', scaled)).toBe('Restores 296 mana.')
+    expect(formatSpellText('Deals ${$max($m1,150)} damage.', scaled)).toBe('Deals 150 damage.')
+  })
+
+  it('shows scaling with spell and attack power as coefficients', () => {
+    expect(formatSpellText('Deals ${$m1+$ppl1+0.3*$SP} Fire damage.', scaled)).toBe(
+      'Deals 120 (+30% of spell power) Fire damage.',
+    )
+    expect(formatSpellText('Heals ${$m1+$SP*0.5+$AP*0.25} over $d.', scaled)).toBe(
+      'Heals 100 (+50% of spell power, +25% of attack power) over 10 sec.',
+    )
+  })
+})
+
 describe('formatDuration', () => {
   it('uses the client tooltip style', () => {
     expect(formatDuration(15000)).toBe('15 sec')

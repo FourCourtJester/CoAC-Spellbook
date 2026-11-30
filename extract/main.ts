@@ -87,7 +87,9 @@ async function main() {
     log(`Reading database build in ${args.world}`)
     archive = new DumpDirectory(args.world!)
   }
-  const loaded = ClientData.tryLoad(args.dbc!)
+  // Level-scaled spell values are shown at the current phase's level cap.
+  const capPhase = [...config.phases].filter((p) => p.phase <= config.currentPhase && p.levelCap).at(-1)
+  const loaded = ClientData.tryLoad(args.dbc!, { playerLevel: capPhase?.levelCap ?? 60 })
   const client = typeof loaded === 'string' ? undefined : loaded
   if (client) log(`Reading client data from ${args.dbc}`)
   else log(`No client data (${loaded}): no spell text, set bonuses or random enchant rolls; crafting by recipe name`)

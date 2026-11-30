@@ -12,9 +12,14 @@ import { DbcFile } from './dbc.ts'
 
 const SPELL = {
   procChance: 35,
+  procCharges: 36,
+  maxLevel: 37,
+  baseLevel: 38,
+  spellLevel: 39,
+  stackAmount: 49,
+  pointsPerLevel: [77, 78, 79],
   durationIndex: 40,
   radiusIndex: [92, 93, 94],
-  procCharges: 36,
   effect: [71, 72, 73],
   dieSides: [74, 75, 76],
   basePoints: [80, 81, 82],
@@ -80,7 +85,11 @@ export class ClientData {
   private readonly randPropPoints?: DbcFile
   private readonly randPropPointsIndex: Map<number, number> = new Map()
 
-  constructor(dir: string) {
+  /** Level used for level-scaled values in spell text ($PL, $ppl1): the planner's level cap. */
+  playerLevel: number
+
+  constructor(dir: string, options: { playerLevel?: number } = {}) {
+    this.playerLevel = options.playerLevel ?? 60
     const read = (name: string) => DbcFile.read(join(dir, `${name}.dbc`))
     this.spell = read('Spell')
     this.spellIndex = this.spell.index()
@@ -108,11 +117,11 @@ export class ClientData {
   }
 
   /** Loads client data from `dir`, or returns undefined (with the reason) when it isn't there. */
-  static tryLoad(dir: string): ClientData | string {
+  static tryLoad(dir: string, options: { playerLevel?: number } = {}): ClientData | string {
     const needed = ['Spell', 'SpellItemEnchantment', 'ItemRandomProperties', 'ItemSet', 'SkillLineAbility']
     const missing = needed.filter((n) => !existsSync(join(dir, `${n}.dbc`)))
     if (missing.length) return `missing ${missing.map((n) => `${n}.dbc`).join(', ')} in ${dir}`
-    return new ClientData(dir)
+    return new ClientData(dir, options)
   }
 
   hasSpell(id: number): boolean {
@@ -179,6 +188,22 @@ export class ClientData {
         const yards = this.radii.get(this.spell.uint(row, SPELL.radiusIndex[i]!))
         return yards === undefined ? undefined : Math.round(yards * 10) / 10
       }
+      case 'PL':
+      case 'pl':
+        return this.playerLevel
+      case 'ppl': {
+        // Per-level scaling, as the server applies it: points per level times the player's level
+        // clamped to the spell's level range, counted from the spell's own level.
+        const perLevel = this.spell.float(row, SPELL.pointsPerLevel[i]!)
+        const maxLevel = this.spell.uint(row, SPELL.maxLevel)
+        const baseLevel = this.spell.uint(row, SPELL.baseLevel)
+        let level = this.playerLevel
+        if (maxLevel && level > maxLevel) level = maxLevel
+        if (level < baseLevel) level = baseLevel
+        return Math.round(perLevel * (level - this.spell.uint(row, SPELL.spellLevel)) * 100) / 100
+      }
+      case 'u':
+        return this.spell.uint(row, SPELL.stackAmount) || 1
       case 'h':
         return this.spell.uint(row, SPELL.procChance)
       case 'n':
@@ -311,11 +336,22 @@ export function formatDuration(ms: number): string {
 
 type ValueLookup = (spellId: number | undefined, token: string, index: number) => number | string | undefined
 
+/** Variable names in spell text, longest first so "$ppl1" isn't read as "$p". */
+const TOKEN = String.raw`(ppl|SPS|SP|sp|AP|ap|PL|pl|[a-zA-Z])`
+/** Character stats a formula can scale with. Shown as coefficients, since they vary per player. */
+const PLAYER_STATS: Record<string, string> = { SP: 'spell power', sp: 'spell power', SPS: 'spell power', AP: 'attack power', ap: 'attack power' }
+
+const round2 = (n: number) => Math.round(n * 100) / 100
+/** How the client shows a computed value: whole numbers, with one decimal below 10 ("1.5%"). */
+const display = (n: number) => (Math.abs(n) >= 10 ? Math.round(n) : Math.round(n * 10) / 10)
+
 /**
  * Fills in a spell description's variables. Handles $s1 (value), $m1, $M1, $h (proc chance),
- * $n (charges), $t1 (period), $x1, $q1, references to other spells ($12345s1), simple arithmetic
- * (${$m1/10}, $/10;s1), $l singular:plural; and $g male:female;, and $@spelldesc12345. Variables
- * it can't resolve (durations, radii, which need DBCs not extracted) become "?".
+ * $n (charges), $t1 (period), $d (duration), $o1 (periodic total), $a1 (radius), $u (stacks),
+ * $ppl1 (per-level scaling), $PL (player level), references to other spells ($12345s1), arithmetic
+ * with abs/min/max/floor/ceil/round (${$m1/10}, $/10;s1), $l singular:plural;, $g male:female;,
+ * and $@spelldesc12345. Formulas that scale with the player's spell or attack power become
+ * "150 (+30% of spell power)". Variables it can't resolve become "?".
  */
 export function formatSpellText(
   raw: string,
@@ -334,22 +370,44 @@ export function formatSpellText(
     .replace(/\$@spelldesc(\d+)/g, (_, id: string) => otherSpellText(Number(id)))
     // ${expression}: arithmetic over variables.
     .replace(/\$\{([^}]*)\}(\.\d)?/g, (_, expr: string, decimals?: string) => {
-      const substituted = expr.replace(/\$(\d+)?([a-zA-Z])(\d)?/g, (_m, id, token, idx) => {
-        const v = resolve(id, token, idx)
-        return typeof v === 'number' ? String(v) : 'NaN'
+      const stats = new Set<string>()
+      let unknown = false
+      const substituted = expr
+        .replace(/\$(abs|min|max|floor|ceil|round|cond)\(/gi, (_m, fn: string) => `${fn.toLowerCase()}(`)
+        .replace(new RegExp(String.raw`\$(\d+)?${TOKEN}(\d)?`, 'g'), (_m, id, token: string, idx) => {
+          const stat = PLAYER_STATS[token]
+          if (stat) {
+            stats.add(stat)
+            return `{${stat}}`
+          }
+          const v = resolve(id, token, idx)
+          if (typeof v === 'number') return `(${v})`
+          unknown = true
+          return '0'
+        })
+      if (unknown) return '?'
+      // Evaluate with every player stat at zero for the base, then each at one for its coefficient.
+      const at = (stat?: string) =>
+        evaluate(substituted.replace(/\{([^}]+)\}/g, (_m, name: string) => (name === stat ? '1' : '0')))
+      const base = at()
+      if (base === undefined) return '?'
+      lastNumber = base
+      const shown = decimals ? base.toFixed(Number(decimals.slice(1))) : String(display(base))
+      const parts = [...stats].map((stat) => {
+        const withStat = at(stat)
+        const coefficient = withStat === undefined ? undefined : withStat - base
+        return coefficient ? `+${round2(coefficient * 100)}% of ${stat}` : ''
       })
-      const result = evaluate(substituted)
-      if (result === undefined) return '?'
-      lastNumber = result
-      return decimals ? result.toFixed(Number(decimals.slice(1))) : String(Math.round(result * 100) / 100)
+      const scaling = parts.filter(Boolean)
+      return scaling.length ? `${shown} (${scaling.join(', ')})` : shown
     })
     // $/1000;s1 or $*2;12345s1: divide or multiply a variable.
-    .replace(/\$([/*])(\d+);(\d+)?([a-zA-Z])(\d)?/g, (_, op: string, n: string, id, token, idx) => {
+    .replace(new RegExp(String.raw`\$([/*])(\d+);(\d+)?${TOKEN}(\d)?`, 'g'), (_, op: string, n: string, id, token, idx) => {
       const v = resolve(id, token, idx)
       if (typeof v !== 'number') return '?'
       const result = op === '/' ? v / Number(n) : v * Number(n)
       lastNumber = result
-      return String(Math.round(result * 100) / 100)
+      return String(display(result))
     })
 
   // $lsingular:plural; and $gmale:female;
@@ -357,16 +415,28 @@ export function formatSpellText(
   text = text.replace(/\$[gG]([^:;]*):([^;]*);/g, (_, male: string) => male)
 
   // Plain variables, optionally from another spell: $s1, $12345s1, $h, $d.
-  text = text.replace(/\$(\d+)?([a-zA-Z])(\d)?/g, (_, id, token: string, idx) => {
+  text = text.replace(new RegExp(String.raw`\$(\d+)?${TOKEN}(\d)?`, 'g'), (_, id, token: string, idx) => {
+    if (PLAYER_STATS[token]) return PLAYER_STATS[token]!
     const v = resolve(id, token, idx)
-    return v === undefined ? '?' : String(v)
+    return v === undefined ? '?' : String(typeof v === 'number' ? display(v) : v)
   })
   return text.replace(/\s+/g, ' ').trim()
 }
 
-/** Evaluates + - * / and parentheses over numbers. Returns undefined for anything else. */
+/**
+ * Evaluates + - * / and parentheses over numbers, with abs, min, max, floor, ceil and round.
+ * Returns undefined for anything else.
+ */
 function evaluate(expr: string): number | undefined {
-  if (!/^[\d\s+\-*/().]+$/.test(expr)) return undefined
+  if (!/^(?:[\d\s+\-*/().,]|abs|min|max|floor|ceil|round)+$/.test(expr)) return undefined
+  const FUNCTIONS: Record<string, (...a: number[]) => number> = {
+    abs: Math.abs,
+    min: Math.min,
+    max: Math.max,
+    floor: Math.floor,
+    ceil: Math.ceil,
+    round: Math.round,
+  }
   let pos = 0
   const peek = () => expr[pos]
   const skip = () => {
@@ -374,6 +444,19 @@ function evaluate(expr: string): number | undefined {
   }
   const number = (): number => {
     skip()
+    const fn = /^[a-z]+/.exec(expr.slice(pos))?.[0]
+    if (fn) {
+      pos += fn.length
+      skip()
+      pos++ // '('
+      const argsList = [sum()]
+      for (skip(); peek() === ','; skip()) {
+        pos++
+        argsList.push(sum())
+      }
+      pos++ // ')'
+      return FUNCTIONS[fn]!(...argsList)
+    }
     if (peek() === '(') {
       pos++
       const v = sum()
