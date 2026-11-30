@@ -1,0 +1,227 @@
+/**
+ * Shared data schema: the shape of the generated JSON in public/data, plus the game enums both the
+ * extraction scripts and the app need. Enum values come from the server source
+ * (src/server/game/Entities/Item/ItemTemplate.h in the CoA AzerothCore fork).
+ */
+
+/** Bump when the JSON shape changes in a way the app must know about. */
+export const SCHEMA_VERSION = 1
+
+/** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
+export const STAT_KEYS = {
+  0: 'mana',
+  1: 'health',
+  3: 'agility',
+  4: 'strength',
+  5: 'intellect',
+  6: 'spirit',
+  7: 'stamina',
+  12: 'defenseRating',
+  13: 'dodgeRating',
+  14: 'parryRating',
+  15: 'blockRating',
+  16: 'hitMeleeRating',
+  17: 'hitRangedRating',
+  18: 'hitSpellRating',
+  19: 'critMeleeRating',
+  20: 'critRangedRating',
+  21: 'critSpellRating',
+  22: 'hitTakenMeleeRating',
+  23: 'hitTakenRangedRating',
+  24: 'hitTakenSpellRating',
+  25: 'critTakenMeleeRating',
+  26: 'critTakenRangedRating',
+  27: 'critTakenSpellRating',
+  28: 'hasteMeleeRating',
+  29: 'hasteRangedRating',
+  30: 'hasteSpellRating',
+  31: 'hitRating',
+  32: 'critRating',
+  33: 'hitTakenRating',
+  34: 'critTakenRating',
+  35: 'resilienceRating',
+  36: 'hasteRating',
+  37: 'expertiseRating',
+  38: 'attackPower',
+  39: 'rangedAttackPower',
+  40: 'feralAttackPower',
+  41: 'spellHealing',
+  42: 'spellDamage',
+  43: 'manaRegen',
+  44: 'armorPenetrationRating',
+  45: 'spellPower',
+  46: 'healthRegen',
+  47: 'spellPenetration',
+  48: 'blockValue',
+} as const satisfies Record<number, string>
+
+export type StatKey = (typeof STAT_KEYS)[keyof typeof STAT_KEYS]
+
+export const STAT_LABELS: Record<StatKey, string> = {
+  mana: 'Mana',
+  health: 'Health',
+  agility: 'Agility',
+  strength: 'Strength',
+  intellect: 'Intellect',
+  spirit: 'Spirit',
+  stamina: 'Stamina',
+  defenseRating: 'Defense Rating',
+  dodgeRating: 'Dodge Rating',
+  parryRating: 'Parry Rating',
+  blockRating: 'Block Rating',
+  hitMeleeRating: 'Melee Hit Rating',
+  hitRangedRating: 'Ranged Hit Rating',
+  hitSpellRating: 'Spell Hit Rating',
+  critMeleeRating: 'Melee Crit Rating',
+  critRangedRating: 'Ranged Crit Rating',
+  critSpellRating: 'Spell Crit Rating',
+  hitTakenMeleeRating: 'Melee Hit Avoidance Rating',
+  hitTakenRangedRating: 'Ranged Hit Avoidance Rating',
+  hitTakenSpellRating: 'Spell Hit Avoidance Rating',
+  critTakenMeleeRating: 'Melee Crit Avoidance Rating',
+  critTakenRangedRating: 'Ranged Crit Avoidance Rating',
+  critTakenSpellRating: 'Spell Crit Avoidance Rating',
+  hasteMeleeRating: 'Melee Haste Rating',
+  hasteRangedRating: 'Ranged Haste Rating',
+  hasteSpellRating: 'Spell Haste Rating',
+  hitRating: 'Hit Rating',
+  critRating: 'Crit Rating',
+  hitTakenRating: 'Hit Avoidance Rating',
+  critTakenRating: 'Crit Avoidance Rating',
+  resilienceRating: 'Resilience Rating',
+  hasteRating: 'Haste Rating',
+  expertiseRating: 'Expertise Rating',
+  attackPower: 'Attack Power',
+  rangedAttackPower: 'Ranged Attack Power',
+  feralAttackPower: 'Feral Attack Power',
+  spellHealing: 'Healing',
+  spellDamage: 'Spell Damage',
+  manaRegen: 'Mana per 5 sec.',
+  armorPenetrationRating: 'Armor Penetration Rating',
+  spellPower: 'Spell Power',
+  healthRegen: 'Health per 5 sec.',
+  spellPenetration: 'Spell Penetration',
+  blockValue: 'Block Value',
+}
+
+/** item_template.InventoryType values for equippable items. */
+export const INVENTORY_TYPES = {
+  1: 'Head',
+  2: 'Neck',
+  3: 'Shoulder',
+  4: 'Shirt',
+  5: 'Chest',
+  6: 'Waist',
+  7: 'Legs',
+  8: 'Feet',
+  9: 'Wrist',
+  10: 'Hands',
+  11: 'Finger',
+  12: 'Trinket',
+  13: 'One-Hand',
+  14: 'Shield',
+  15: 'Ranged',
+  16: 'Back',
+  17: 'Two-Hand',
+  18: 'Bag',
+  19: 'Tabard',
+  20: 'Robe',
+  21: 'Main Hand',
+  22: 'Off Hand',
+  23: 'Held In Off-hand',
+  24: 'Ammo',
+  25: 'Thrown',
+  26: 'Ranged (Wand/Gun)',
+  27: 'Quiver',
+  28: 'Relic',
+} as const satisfies Record<number, string>
+
+export const QUALITY_NAMES = ['Poor', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Artifact', 'Heirloom'] as const
+
+export const RESISTANCES = ['holy', 'fire', 'nature', 'frost', 'shadow', 'arcane'] as const
+export type Resistance = (typeof RESISTANCES)[number]
+
+/** How an item can be obtained. */
+export type SourceType =
+  /** Creature loot. `id` is the creature template entry. */
+  | 'drop'
+  /** Gameobject loot (chests, nodes). `id` is the gameobject template entry. */
+  | 'object'
+  /** Sold by a vendor. `id` is the creature template entry. */
+  | 'vendor'
+  /** Quest reward. `id` is the quest ID. */
+  | 'quest'
+  /** Found inside another item (bags, boxes, caches). `id` is the container's item ID. */
+  | 'container'
+
+export interface ItemSource {
+  type: SourceType
+  /** Entry of the creature, gameobject, quest, or container item. Omitted when `count` > 1. */
+  id?: number
+  name?: string
+  /** Maps where the source is available. Empty when the location is unknown. */
+  maps: number[]
+  /** Drop chance in percent, when known and the same for every collapsed source. */
+  chance?: number
+  /** Instance difficulty for drops: 0 normal, 1 heroic (or 25-player), 2 and 3 for 10/25 heroic. */
+  difficulty?: number
+  /** When many sources of one type share an item (world drops), they are collapsed into one entry. */
+  count?: number
+}
+
+export interface Item {
+  id: number
+  name: string
+  quality: number
+  itemLevel: number
+  requiredLevel: number
+  inventoryType: number
+  class: number
+  subclass: number
+  /** Bitmask of allowed classes; -1 means all. */
+  allowableClass: number
+  /** Bitmask of allowed races; -1 means all. */
+  allowableRace: number
+  bonding: number
+  /** Maximum number a character can hold (unique-equipped when 1). 0 means no limit. */
+  maxCount: number
+  stats: Partial<Record<StatKey, number>>
+  armor?: number
+  block?: number
+  resistances?: Partial<Record<Resistance, number>>
+  damage?: { min: number; max: number; school: number }[]
+  /** Weapon speed in milliseconds. */
+  delay?: number
+  sockets?: number[]
+  socketBonus?: number
+  itemSet?: number
+  /** Spells the item applies: on equip, on use, chance on hit. */
+  spells?: { id: number; trigger: number }[]
+  /** True when the item rolls a random enchant ("of the Bear"). Its stats then depend on the roll. */
+  randomEnchant?: boolean
+  /** Set for items whose stats scale with level (heirlooms). The stats above are then not final. */
+  scalingStatDistribution?: number
+  description?: string
+  sources: ItemSource[]
+  /** Earliest content phase in which the item is obtainable. */
+  phase: number
+}
+
+export interface MapInfo {
+  id: number
+  name: string
+  type: 'world' | 'dungeon' | 'raid' | 'battleground' | 'arena'
+  phase: number
+}
+
+export interface ItemDataFile {
+  schemaVersion: number
+  /** Hash of the item content. Changes whenever the data changes; the app uses it as a cache key. */
+  dataVersion: string
+  /** The world-database archive the data was extracted from. */
+  source: { archive: string; sha256: string; sourceRevision: string }
+  /** Highest content phase included. */
+  phase: number
+  maps: MapInfo[]
+  items: Item[]
+}

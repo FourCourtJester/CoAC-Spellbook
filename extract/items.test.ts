@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import { isGear, toItem } from './items.ts'
+
+// Crown of Prophecy as it appears in coa-world-20260912 (CoA re-itemized it with hit and spell power).
+const crown = {
+  entry: 10012, name: 'Crown of Prophecy', class: 4, subclass: 1, Quality: 4, InventoryType: 1,
+  ItemLevel: 65, RequiredLevel: 60, AllowableClass: -1520, AllowableRace: -1, bonding: 1, maxcount: 0,
+  stat_type1: 5, stat_value1: 18, stat_type2: 6, stat_value2: 19, stat_type3: 7, stat_value3: 15,
+  stat_type4: 31, stat_value4: 9, stat_type5: 45, stat_value5: 23, stat_type6: 0, stat_value6: 0,
+  armor: 279, fire_res: 11, holy_res: 0, nature_res: 0, frost_res: 0, shadow_res: 0, arcane_res: 0,
+  dmg_min1: 0, dmg_max1: 0, dmg_min2: 0, dmg_max2: 0, delay: 0, itemset: 0, spellid_1: 0,
+  RandomProperty: 0, RandomSuffix: 0, ScalingStatDistribution: 0, description: '',
+}
+
+describe('toItem', () => {
+  it('maps Crown of Prophecy', () => {
+    expect(toItem(crown)).toEqual({
+      id: 10012, name: 'Crown of Prophecy', quality: 4, itemLevel: 65, requiredLevel: 60,
+      inventoryType: 1, class: 4, subclass: 1, allowableClass: -1520, allowableRace: -1,
+      bonding: 1, maxCount: 0,
+      stats: { intellect: 18, spirit: 19, stamina: 15, hitRating: 9, spellPower: 23 },
+      armor: 279, resistances: { fire: 11 },
+    })
+  })
+
+  it('maps weapon damage, sockets and spells', () => {
+    const item = toItem({
+      ...crown, InventoryType: 17, dmg_min1: 100, dmg_max1: 200, dmg_type1: 0, delay: 3600,
+      socketColor_1: 2, socketColor_2: 8, socketBonus: 3312, spellid_1: 7597, spelltrigger_1: 1,
+      RandomSuffix: 5,
+    })
+    expect(item.damage).toEqual([{ min: 100, max: 200, school: 0 }])
+    expect(item.delay).toBe(3600)
+    expect(item.sockets).toEqual([2, 8])
+    expect(item.socketBonus).toBe(3312)
+    expect(item.spells).toEqual([{ id: 7597, trigger: 1 }])
+    expect(item.randomEnchant).toBe(true)
+  })
+
+  it('rejects unknown stat types', () => {
+    expect(() => toItem({ ...crown, stat_type1: 99 })).toThrow(/unknown stat type 99/)
+  })
+})
+
+describe('isGear', () => {
+  it('excludes non-equippable items, bags and quivers', () => {
+    expect(isGear({ InventoryType: 1 })).toBe(true)
+    expect(isGear({ InventoryType: 0 })).toBe(false)
+    expect(isGear({ InventoryType: 18 })).toBe(false)
+    expect(isGear({ InventoryType: 27 })).toBe(false)
+  })
+})
