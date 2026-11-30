@@ -18,6 +18,12 @@
  *   --local-mysql     Use a local MySQL (with --defaults-file) instead of Docker.
  *   --defaults-file   MySQL option file for --local-mysql.
  *   --phase <n>       Passed to the extract step.
+ *   --no-commit       Leave the regenerated data uncommitted.
+ *   --no-push         Commit, but don't push.
+ *
+ * When the item data changed, it commits public/data, reports and config (only those paths, so
+ * other work in progress is untouched) as "Refresh item data" and pushes. When nothing changed it
+ * says so and commits nothing.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -37,6 +43,8 @@ const { values: args, positionals } = parseArgs({
     'local-mysql': { type: 'boolean', default: false },
     'defaults-file': { type: 'string' },
     phase: { type: 'string' },
+    'no-commit': { type: 'boolean', default: false },
+    'no-push': { type: 'boolean', default: false },
   },
   // An unquoted client path with spaces arrives in pieces.
   allowPositionals: true,
@@ -146,10 +154,70 @@ function main() {
   step('4/4  Extract the items')
   runScript('scripts/extract/main.ts', args.phase ? ['--phase', args.phase] : [])
 
-  console.log('\nDone. Check the app with npm run dev, then commit the data:')
-  console.log('  git add public/data reports config')
-  console.log('  git commit -m "Refresh item data"')
-  console.log('  git push')
+  commitData()
+}
+
+/** Paths a data refresh commits. */
+const DATA_PATHS = ['public/data', 'reports', 'config']
+
+function git(gitArgs: string[]): { ok: boolean; out: string } {
+  const result = spawnSync('git', gitArgs, { encoding: 'utf8' })
+  return { ok: result.status === 0, out: `${result.stdout ?? ''}${result.stderr ?? ''}`.trim() }
+}
+
+function commitData() {
+  step('Commit')
+  if (!git(['rev-parse', '--is-inside-work-tree']).ok) {
+    console.log('Not a git checkout: nothing to commit.')
+    return
+  }
+  // Only the item data decides whether there is anything worth committing.
+  const changed = git(['status', '--porcelain', '--', 'public/data']).out
+  if (!changed) {
+    console.log('The item data is unchanged: nothing to commit.')
+    return
+  }
+  const manifest = JSON.parse(readFileSync('public/data/manifest.json', 'utf8')) as {
+    dataVersion: string
+    phase: number
+    counts: { items: number }
+    source: { serverCommit?: string }
+  }
+  const summary =
+    `${manifest.counts.items} items, phase ${manifest.phase}, ` +
+    `server ${manifest.source.serverCommit?.slice(0, 7) ?? 'unknown'}, data version ${manifest.dataVersion}`
+  if (args['no-commit']) {
+    console.log(`The item data changed (${summary}). Not committed (--no-commit).`)
+    return
+  }
+
+  // Stage first so new files are included, then commit only these paths.
+  const add = git(['add', '--', ...DATA_PATHS])
+  if (!add.ok) {
+    console.error(`git add failed:\n${add.out}`)
+    process.exit(1)
+  }
+  const commit = git(['commit', '-m', 'Refresh item data', '-m', summary, '--', ...DATA_PATHS])
+  if (!commit.ok) {
+    console.error(`git commit failed:\n${commit.out}`)
+    process.exit(1)
+  }
+  console.log(`Committed "Refresh item data" (${summary}).`)
+
+  if (args['no-push']) {
+    console.log('Not pushed (--no-push). Push with: git push')
+    return
+  }
+  const hasUpstream = git(['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}']).ok
+  const push = git(hasUpstream ? ['push'] : ['push', '-u', 'origin', 'HEAD'])
+  if (push.ok) {
+    console.log('Pushed.')
+  } else {
+    console.log(`\nThe push was rejected:\n${push.out}\n`)
+    console.log('Your commit is safe locally. The remote has commits you don\'t; bring them in and push again:')
+    console.log('  git pull --no-rebase')
+    console.log('  git push')
+  }
 }
 
 main()
