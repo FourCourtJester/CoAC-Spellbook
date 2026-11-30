@@ -7,6 +7,7 @@ import type { QuestInfo, RawSource } from './sources.ts'
  * - It is raised to the phase of every item it requires (the container an item comes from).
  * - A quest is raised to the phase of its required and starting items and of every prerequisite
  *   quest, so a quest given in a city at the end of a raid chain lands in the raid's phase.
+ * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`).
  * - `overrides` pins specific sources by "type:id", for example "vendor:12785".
  *
  * Infinity means the source cannot be placed: no known location and nothing to infer one from.
@@ -15,8 +16,10 @@ export function createPhaseResolver(
   sources: Map<number, RawSource[]>,
   quests: Map<number, QuestInfo>,
   mapPhase: (map: number) => number,
-  overrides: Record<string, number> = {},
+  options: { overrides?: Record<string, number>; difficultyPhases?: Record<string, number> } = {},
 ) {
+  const overrides = options.overrides ?? {}
+  const difficultyPhases = options.difficultyPhases ?? {}
   const itemMemo = new Map<number, number>()
   const questMemo = new Map<number, number>()
   const resolvingItems = new Set<number>()
@@ -76,7 +79,9 @@ export function createPhaseResolver(
     if (override !== undefined) return override
     if (src.type === 'quest') return questPhase(src.id)
     const requires = src.requires ?? []
-    return raiseByItems(base(src.maps, requires.length > 0), requires)
+    const phase = raiseByItems(base(src.maps, requires.length > 0), requires)
+    const difficultyPhase = src.difficulty ? (difficultyPhases[String(src.difficulty)] ?? 1) : 1
+    return Math.max(phase, difficultyPhase)
   }
 
   return { itemPhase, questPhase, sourcePhase }

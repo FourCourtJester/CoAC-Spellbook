@@ -1,6 +1,5 @@
 {
-  "$comment": "Where npm run data:fetch downloads the world-database package from. Pin ref to a commit SHA for reproducible builds.",
+  "$comment": "Where npm run data:fetch gets the server data. ref \"latest-live\" picks the newest live-YYYY-MM-DD tag (what the live realm runs); a branch, tag or commit SHA also works.",
   "repo": "Conquest-of-AzerothCore/azerothcore-wotlk-coa",
-  "ref": "main",
-  "path": "data/coa-world"
+  "ref": "latest-live"
 }

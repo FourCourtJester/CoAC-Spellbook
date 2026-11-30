@@ -1,5 +1,6 @@
 import type { ItemSource, SourceType } from '../../src/data/schema.ts'
 import type { TableSource } from './dumpArchive.ts'
+import type { VendorList } from './config.ts'
 import { inferCreatureMaps, type SummonEdge } from './placement.ts'
 
 /**
@@ -24,6 +25,8 @@ export interface RawSource {
   maps: number[]
   chance?: number
   difficulty?: number
+  profession?: string
+  skillRank?: number
   /**
    * Items needed to use this source: the container an item comes out of. The source is no earlier
    * than the earliest phase of each. (Quest requirements live in QuestInfo.)
@@ -83,6 +86,9 @@ async function loadSpawns(archive: TableSource, table: string): Promise<Spawns> 
   })
   return { byEntry, byGuid }
 }
+
+const ITEM_CLASS_RECIPE = 9
+const RECIPE_NAME = /^(?:Plans|Pattern|Schematic|Formula|Recipe|Design|Manual|Technique|Book): (.+)$/
 
 const SMART_ACTION_SUMMON_CREATURE = 12
 const SMART_ACTION_CALL_TIMED_ACTIONLIST = 80
@@ -193,6 +199,10 @@ export interface CollectedSources {
 export interface CollectOptions {
   /** Creature script name -> instance script, from scriptInstances(). */
   scriptInstance?: Map<string, string>
+  /** Named vendor lists and the NPCs that open them (from config/content.json). */
+  vendorLists?: VendorList[]
+  /** Professions (skill line ID -> name) and highest skill rank for crafted items. */
+  crafting?: { skills: Record<string, string>; maxSkillRank: number }
   log?: (msg: string) => void
 }
 
@@ -320,12 +330,18 @@ export async function collectSources(
     // A negative item is a reference to another vendor's list.
     return (vendorItems.get(entry) ?? []).flatMap((i) => (i < 0 ? expandVendor(-i, seen) : [i]))
   }
+  const listFor = (entry: number) =>
+    (options.vendorLists ?? []).find((l) => entry >= l.entries[0] && entry <= l.entries[1])
   for (const entry of vendorItems.keys()) {
     // Entries without a creature are vendor lists that scripts open (token exchanges and the
-    // like). They have no location; config/content.json sourcePhases can place them.
-    const maps = mapsOfCreature(entry)
+    // like). config/content.json vendorLists names them and says which NPCs open them.
+    const list = listFor(entry)
+    const maps = list?.npcs
+      ? [...new Set(list.npcs.flatMap(mapsOfCreature))].sort((a, b) => a - b)
+      : mapsOfCreature(entry)
+    const name = list?.name ?? creatureNames.get(entry) ?? ''
     for (const item of new Set(expandVendor(entry))) {
-      add(item, { type: 'vendor', id: entry, name: creatureNames.get(entry) ?? '', maps })
+      add(item, { type: 'vendor', id: entry, name, maps })
     }
   }
 
@@ -344,14 +360,31 @@ export async function collectSources(
   await archive.readTable('gameobject_queststarter', (r) =>
     addQuestMaps(num(r.quest), objectMaps.get(num(r.id))),
   )
-  // Items that start a quest when used (for example a boss's head).
+  // One pass over item_template for items that start quests (for example a boss's head) and,
+  // for crafting, recipes and the names of gear they could make.
   const questStarters = new Map<number, number[]>()
+  const recipes: { id: number; target: string; skill: number; rank: number }[] = []
+  const gearByName = new Map<string, number>()
+  const crafting = options.crafting
   await archive.readTable('item_template', (r) => {
     const quest = num(r.startquest)
     if (quest > 0) {
       let list = questStarters.get(quest)
       if (!list) questStarters.set(quest, (list = []))
       list.push(num(r.entry))
+    }
+    if (!crafting) return
+    const name = String(r.name ?? '')
+    if (num(r.class) === ITEM_CLASS_RECIPE) {
+      const m = RECIPE_NAME.exec(name)
+      const skill = num(r.RequiredSkill)
+      if (m && crafting.skills[String(skill)] && num(r.RequiredSkillRank) <= crafting.maxSkillRank) {
+        recipes.push({ id: num(r.entry), target: m[1]!, skill, rank: num(r.RequiredSkillRank) })
+      }
+    } else if (num(r.InventoryType) !== 0) {
+      // Several items can share a name (CoA's upgraded copies); the lowest ID is the base item.
+      const prev = gearByName.get(name)
+      if (prev === undefined || num(r.entry) < prev) gearByName.set(name, num(r.entry))
     }
   })
   // Prerequisites: quest_template_addon.PrevQuestID (> 0 means it must be completed first), and
@@ -388,6 +421,30 @@ export async function collectSources(
   for (const [id, { name, rewards }] of rewardsByQuest) {
     const maps = quests.get(id)!.maps
     for (const item of rewards) add(item, { type: 'quest', id, name, maps })
+  }
+
+  // --- Crafting ---
+  // Interim: the server data has no spell -> created item link (that is in the client's
+  // Spell.dbc), so recipes are matched to gear by name ("Plans: Lionheart Helm" -> Lionheart
+  // Helm). Crafts taught by trainers rather than recipe items are not covered yet.
+  if (crafting) {
+    log('Resolving crafted items from recipes')
+    let matched = 0
+    for (const recipe of recipes) {
+      const item = gearByName.get(recipe.target)
+      if (item === undefined) continue
+      add(item, {
+        type: 'crafted',
+        id: recipe.id,
+        name: crafting.skills[String(recipe.skill)]!,
+        maps: [],
+        requires: [recipe.id],
+        profession: crafting.skills[String(recipe.skill)]!,
+        skillRank: recipe.rank,
+      })
+      matched++
+    }
+    log(`Matched ${matched} of ${recipes.length} recipes to gear`)
   }
 
   // --- Containers ---

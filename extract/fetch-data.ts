@@ -3,7 +3,7 @@
  * the world package (data/coa-world), the SQL updates (data/sql), the modules' SQL, and the C++
  * scripts (to place bosses that are summoned rather than spawned).
  *
- *   npm run data:fetch [-- --ref <branch|tag|sha>]
+ *   npm run data:fetch [-- --ref <branch|tag|sha|latest-live>]
  *
  * The repository and default ref come from config/data-source.json. It is a shallow, sparse
  * clone, so only those directories are downloaded. Running it again updates the checkout to the
@@ -55,8 +55,28 @@ async function sha256File(path: string): Promise<string> {
   return hash.digest('hex')
 }
 
+/**
+ * Resolves "latest-live" to the newest live-YYYY-MM-DD[.N] tag, which marks what the live realm
+ * runs. Any other ref is used as given.
+ */
+function resolveRef(url: string, requested: string): string {
+  if (requested !== 'latest-live') return requested
+  const out = execFileSync('git', ['ls-remote', '--tags', '--refs', url, 'live-*'], { encoding: 'utf8' })
+  const tags = out
+    .split('\n')
+    .map((line) => line.split('\trefs/tags/')[1])
+    .filter((t): t is string => !!t && /^live-\d{4}-\d{2}-\d{2}(\.\d+)?$/.test(t))
+  if (tags.length === 0) throw new Error(`No live-* tags found in ${url}`)
+  const key = (t: string) => {
+    const [, date, n] = /^live-(\d{4}-\d{2}-\d{2})(?:\.(\d+))?$/.exec(t)!
+    return `${date}.${(n ?? '0').padStart(4, '0')}`
+  }
+  return tags.sort((a, b) => (key(a) < key(b) ? -1 : 1)).at(-1)!
+}
+
 async function main() {
   const url = `https://github.com/${source.repo}.git`
+  const resolvedRef = resolveRef(url, ref)
   if (!existsSync(join(dir, '.git'))) {
     mkdirSync(dir, { recursive: true })
     git('init', '-q')
@@ -67,8 +87,8 @@ async function main() {
     git('sparse-checkout', 'set', '--no-cone', ...SPARSE_PATTERNS)
   }
 
-  console.log(`Fetching ${source.repo}@${ref}`)
-  git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', ref)
+  console.log(`Fetching ${source.repo}@${resolvedRef}`)
+  git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', resolvedRef)
   git('checkout', '-q', '--force', '--detach', 'FETCH_HEAD')
   const commit = git('rev-parse', 'HEAD')
   console.log(`Checked out ${commit}`)

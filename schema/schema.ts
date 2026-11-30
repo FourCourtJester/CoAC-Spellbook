@@ -153,6 +153,8 @@ export type SourceType =
   | 'quest'
   /** Found inside another item (bags, boxes, caches). `id` is the container's item ID. */
   | 'container'
+  /** Crafted from a recipe. `id` is the recipe item's ID. */
+  | 'crafted'
 
 export interface ItemSource {
   type: SourceType
@@ -163,8 +165,11 @@ export interface ItemSource {
   maps: number[]
   /** Drop chance in percent, when known and the same for every collapsed source. */
   chance?: number
-  /** Instance difficulty for drops: 0 normal, 1 heroic (or 25-player), 2 and 3 for 10/25 heroic. */
+  /** Difficulty for drops: 1 Heroic, 2 Mythic, 3 Ascended. Omitted for Normal. */
   difficulty?: number
+  /** For crafted items: the profession and the skill rank the recipe needs. */
+  profession?: string
+  skillRank?: number
   /** When many sources of one type share an item (world drops), they are collapsed into one entry. */
   count?: number
 }

@@ -9,7 +9,7 @@ const base: ContentConfig = {
     { phase: 3, name: 'Outland', levelCap: 70 },
   ],
   maps: [{ id: 409, name: 'Molten Core', type: 'raid', phase: 2 }],
-  sourcePhases: {}, includeItems: [], excludeItems: [],
+  sourcePhases: {}, difficultyPhases: {}, vendorLists: [], includeItems: [], excludeItems: [],
 }
 
 describe('levelPhaseLookup', () => {

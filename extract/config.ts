@@ -1,6 +1,15 @@
 import { readFileSync } from 'node:fs'
 import type { MapInfo } from '../../src/data/schema.ts'
 
+export interface VendorList {
+  /** First and last npc_vendor entry of the range. */
+  entries: [number, number]
+  name: string
+  /** Creature entries of the NPCs that open the lists; their spawns give the location. */
+  npcs?: number[]
+  phase?: number
+}
+
 export interface ContentConfig {
   /** Highest phase to include. */
   currentPhase: number
@@ -21,6 +30,20 @@ export interface ContentConfig {
    * container). Use it for vendors and quests whose location says nothing about their content.
    */
   sourcePhases: Record<string, number>
+  /**
+   * Lowest phase for each difficulty ("1" Heroic, "2" Mythic, "3" Ascended). A drop is available
+   * from the later of its map's phase and its difficulty's phase.
+   */
+  difficultyPhases: Record<string, number>
+  /** Phase of PvP gear (items that need an honor rank). Omit to treat PvP gear like any other. */
+  pvpPhase?: number
+  /** Crafting from recipe items: which professions count, and the highest skill rank available. */
+  crafting?: { skills: Record<string, string>; maxSkillRank: number }
+  /**
+   * Vendor lists that scripts open (npc_vendor entries with no creature of their own), with a name,
+   * the NPCs that open them (for location), and optionally a phase.
+   */
+  vendorLists: VendorList[]
   /** Item IDs always included, regardless of sources. */
   includeItems: number[]
   /** Item IDs never included. */
@@ -36,9 +59,11 @@ export function loadContentConfig(path: string): ContentConfig {
     minQuality: raw.minQuality ?? 0,
     phases: raw.phases ?? [],
     maps: raw.maps ?? [],
-    sourcePhases: Object.fromEntries(
-      Object.entries(raw.sourcePhases ?? {}).filter(([key]) => !key.startsWith('$')),
-    ) as Record<string, number>,
+    sourcePhases: withoutComments(raw.sourcePhases ?? {}),
+    difficultyPhases: withoutComments(raw.difficultyPhases ?? {}),
+    pvpPhase: raw.pvpPhase,
+    crafting: raw.crafting && { ...raw.crafting, skills: withoutComments(raw.crafting.skills) },
+    vendorLists: raw.vendorLists ?? [],
     includeItems: raw.includeItems ?? [],
     excludeItems: raw.excludeItems ?? [],
   }
@@ -51,6 +76,24 @@ export function loadContentConfig(path: string): ContentConfig {
     seen.add(m.id)
   }
   return config
+}
+
+/** Drops "$comment" keys from a JSON object. */
+function withoutComments<T>(obj: Record<string, T>): Record<string, T> {
+  return Object.fromEntries(Object.entries(obj).filter(([key]) => !key.startsWith('$')))
+}
+
+/**
+ * Phase overrides for sources: the explicit sourcePhases, plus every entry of a vendor list
+ * that has a phase.
+ */
+export function sourcePhaseOverrides(config: ContentConfig): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const list of config.vendorLists) {
+    if (list.phase === undefined) continue
+    for (let e = list.entries[0]; e <= list.entries[1]; e++) out[`vendor:${e}`] = list.phase
+  }
+  return { ...out, ...config.sourcePhases }
 }
 
 export function mapPhaseLookup(config: ContentConfig): (map: number) => number {

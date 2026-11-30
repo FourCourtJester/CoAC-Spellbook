@@ -47,12 +47,22 @@ describe('createPhaseResolver', () => {
   })
 
   it('follows containers', () => {
-    const { itemPhase } = createPhaseResolver(sources, quests, mapPhase, { 'vendor:2': 3 })
+    const { itemPhase } = createPhaseResolver(sources, quests, mapPhase, { overrides: { 'vendor:2': 3 } })
     expect(itemPhase(IN_BOX)).toBe(3)
   })
 
   it('applies source overrides', () => {
-    expect(createPhaseResolver(sources, quests, mapPhase, { 'drop:1': 1 }).itemPhase(REWARD)).toBe(1)
+    expect(createPhaseResolver(sources, quests, mapPhase, { overrides: { 'drop:1': 1 } }).itemPhase(REWARD)).toBe(1)
+  })
+
+  it('raises drops to their difficulty phase', () => {
+    const s = new Map<number, RawSource[]>([
+      [1, [{ type: 'drop', id: 1, name: '', maps: [0], difficulty: 2 }]],
+      [2, [{ type: 'drop', id: 1, name: '', maps: [0], difficulty: 1 }]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, new Map(), mapPhase, { difficultyPhases: { '1': 1, '2': 3 } })
+    expect(itemPhase(1)).toBe(3)
+    expect(itemPhase(2)).toBe(1)
   })
 
   it('treats unplaced sources as Infinity and survives cycles', () => {

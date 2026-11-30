@@ -13,7 +13,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } 
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { SCHEMA_VERSION, type Item, type ItemDataFile } from '../../src/data/schema.ts'
-import { levelPhaseLookup, loadContentConfig, mapPhaseLookup } from './config.ts'
+import { levelPhaseLookup, loadContentConfig, mapPhaseLookup, sourcePhaseOverrides } from './config.ts'
 import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { isGear, toItem } from './items.ts'
 import { createPhaseResolver } from './phases.ts'
@@ -83,8 +83,16 @@ async function main() {
   } else {
     log(`${scriptsDir} is missing; scripted bosses can't be placed. Re-run npm run data:fetch.`)
   }
-  const { sources: rawSources, quests } = await collectSources(archive, { scriptInstance, log })
-  const { sourcePhase } = createPhaseResolver(rawSources, quests, phaseOf, config.sourcePhases)
+  const { sources: rawSources, quests } = await collectSources(archive, {
+    scriptInstance,
+    vendorLists: config.vendorLists,
+    crafting: config.crafting,
+    log,
+  })
+  const { sourcePhase } = createPhaseResolver(rawSources, quests, phaseOf, {
+    overrides: sourcePhaseOverrides(config),
+    difficultyPhases: config.difficultyPhases,
+  })
 
   log(`Reading items (content phase <= ${config.currentPhase})`)
   const include = new Set(config.includeItems)
@@ -105,9 +113,12 @@ async function main() {
       return
     }
 
-    const minPhase = levelPhase(Number(row.RequiredLevel))
+    let minPhase = levelPhase(Number(row.RequiredLevel))
+    if (config.pvpPhase !== undefined && Number(row.requiredhonorrank) > 0) {
+      minPhase = Math.max(minPhase, config.pvpPhase)
+    }
     if (minPhase > config.currentPhase && !include.has(id)) {
-      counts.overLevelCap++
+      counts.overLevelCap++ // or PvP
       return
     }
 
@@ -217,7 +228,7 @@ async function main() {
   log(`Wrote ${items.length} items (${(itemsJson.length / 1e6).toFixed(1)} MB), version ${dataVersion}`)
   log(
     `Gear rows: ${counts.gear}. Skipped: ${counts.belowQuality} below quality ${config.minQuality}, ` +
-      `${counts.overLevelCap} over the level cap, ` +
+      `${counts.overLevelCap} over the level cap or PvP, ` +
       `${counts.noSource} with no source, ${counts.unplacedOnly} with only unplaced sources, ` +
       `${counts.laterPhase} from a later phase.`,
   )
