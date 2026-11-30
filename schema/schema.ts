@@ -5,7 +5,7 @@
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 
 /** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
 export const STAT_KEYS = {
@@ -208,11 +208,11 @@ export interface Item {
   /** Spells the item applies: on equip, on use, chance on hit. */
   spells?: { id: number; trigger: number }[]
   /**
-   * Set when the item rolls a random enchant ("of the Bear"). For kind "property" the possible
-   * rolls are in ItemDataFile.randomEnchants[group]; "suffix" rolls scale with item level and
-   * aren't resolved yet.
+   * Set when the item rolls a random enchant ("of the Bear"). The possible rolls are in
+   * ItemDataFile.randomEnchants[group] (kind "property") or randomSuffixes[group] (kind "suffix").
+   * Suffix rolls scale with the item: `factor` is its suffix factor (see data/randomEnchant.ts).
    */
-  randomEnchant?: { kind: 'property' | 'suffix'; group: number }
+  randomEnchant?: { kind: 'property' | 'suffix'; group: number; factor?: number }
   /** Set for items whose stats scale with level (heirlooms). The stats above are then not final. */
   scalingStatDistribution?: number
   /** CoA's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
@@ -247,6 +247,8 @@ export interface RandomEnchantOption {
   /** Chance of this roll, in percent. */
   chance: number
   enchantments: number[]
+  /** Random suffixes only: each enchantment's share of the item's suffix factor, out of 10000. */
+  allocation?: number[]
 }
 
 export interface ItemSetData {
@@ -278,7 +280,9 @@ export interface ItemDataFile {
   spells: Record<number, string>
   /** Socket bonuses and random enchant effects, by enchantment ID. */
   enchantments: Record<number, EnchantmentData>
-  /** Possible rolls for each random enchant group, by group ID. */
+  /** Possible rolls for each random property group, by group ID. */
   randomEnchants: Record<number, RandomEnchantOption[]>
+  /** Possible rolls for each random suffix group, by group ID. */
+  randomSuffixes: Record<number, RandomEnchantOption[]>
   itemSets: Record<number, ItemSetData>
 }

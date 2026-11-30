@@ -12,6 +12,9 @@ const client: ClientLookup = {
     })[id],
   randomPropertyInfo: (id) => (id === 13257 ? { suffix: 'of the Steadfast', enchantments: [790257] } : undefined),
   itemSetInfo: (id) => (id === 1 ? { name: 'The Gladiator', items: [11729], bonuses: [{ pieces: 2, spell: 500 }] } : undefined),
+  randomSuffixInfo: (id) =>
+    id === 5 ? { suffix: 'of the Monkey', enchantments: [2802, 2803], allocation: [5263, 3509] } : undefined,
+  suffixFactor: (itemLevel, quality, slot) => (itemLevel === 60 && quality === 3 && slot === 0 ? 38 : undefined),
 }
 
 function item(overrides: Partial<Item>): Item {
@@ -21,6 +24,17 @@ function item(overrides: Partial<Item>): Item {
     ...overrides,
   }
 }
+
+describe('enrichItems suffixes', () => {
+  it('records the suffix factor and the suffix rolls with their allocations', () => {
+    const items = [item({ quality: 3, randomEnchant: { kind: 'suffix', group: 900 } })]
+    const tables = enrichItems(items, client, new Map([[900, [{ ench: 5, chance: 4 }]]]))
+    expect(items[0]!.randomEnchant).toEqual({ kind: 'suffix', group: 900, factor: 38 })
+    expect(tables.randomSuffixes[900]).toEqual([
+      { suffix: 'of the Monkey', chance: 4, enchantments: [2802, 2803], allocation: [5263, 3509] },
+    ])
+  })
+})
 
 describe('enrichItems', () => {
   it('turns CoA stat spells into stats and keeps other spells', () => {

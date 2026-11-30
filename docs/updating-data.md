@@ -27,6 +27,36 @@ Then, in the repository:
 npm install
 ```
 
+## Quick update: one command
+
+Once the one-time setup is done, a full refresh is one command (start Docker Desktop first):
+
+```bash
+npm run update -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
+```
+
+The client path is saved (in `data/local.json`, which is not committed), so after the first run:
+
+```bash
+npm run update
+```
+
+It runs every step below in order, skipping what isn't needed: it re-extracts the DBC files from
+your client, fetches the newest live server data, rebuilds the database **only if the server
+changed** since the last build (that saves 10+ minutes), and extracts the items. Close the game
+first, since the DBC step reads its archives. Options:
+
+| Option | Effect |
+|---|---|
+| `--client "<path>"` | Use (and remember) this client folder. |
+| `--no-client` | Skip the DBC step, keeping the files already in `data/dbc/`. |
+| `--rebuild` | Rebuild the database even if the server hasn't changed. |
+| `--phase N` | Extract for phase N instead of `currentPhase`. |
+| `--local-mysql --defaults-file my.cnf` | Use a local MySQL instead of Docker. |
+
+When it finishes, check the app and commit the data as in step 4 and 5 of Part 2. The sections
+below explain each step, for when something goes wrong or you want to run one on its own.
+
 ## Part 1: Extract the client DBC files
 
 Do this once, and again whenever the CoA client is patched. Skip it otherwise: the files stay in

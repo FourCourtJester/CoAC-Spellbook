@@ -1,12 +1,13 @@
 import type { EnchantmentData, Item, ItemDataFile, ItemSetData, RandomEnchantOption, StatKey } from '../../src/data/schema.ts'
+import { suffixSlotIndex } from '../../src/data/randomEnchant.ts'
 import type { ClientData } from './clientData.ts'
 
-type Tables = Pick<ItemDataFile, 'spells' | 'enchantments' | 'randomEnchants' | 'itemSets'>
+type Tables = Pick<ItemDataFile, 'spells' | 'enchantments' | 'randomEnchants' | 'randomSuffixes' | 'itemSets'>
 
 /** The parts of ClientData that enrichment uses, so tests can supply a fake. */
 export type ClientLookup = Pick<
   ClientData,
-  'spellStat' | 'spellText' | 'enchantment' | 'randomPropertyInfo' | 'itemSetInfo'
+  'spellStat' | 'spellText' | 'enchantment' | 'randomPropertyInfo' | 'randomSuffixInfo' | 'suffixFactor' | 'itemSetInfo'
 >
 
 /**
@@ -26,6 +27,7 @@ export function enrichItems(
   const enchantIds = new Set<number>()
   const setIds = new Set<number>()
   const groupIds = new Set<number>()
+  const suffixGroupIds = new Set<number>()
 
   for (const item of items) {
     if (item.spells) {
@@ -45,6 +47,23 @@ export function enrichItems(
     if (item.socketBonus) enchantIds.add(item.socketBonus)
     if (item.itemSet) setIds.add(item.itemSet)
     if (item.randomEnchant?.kind === 'property') groupIds.add(item.randomEnchant.group)
+    if (item.randomEnchant?.kind === 'suffix') {
+      const factor = client.suffixFactor(item.itemLevel, item.quality, suffixSlotIndex(item.inventoryType))
+      if (factor) item.randomEnchant.factor = factor
+      suffixGroupIds.add(item.randomEnchant.group)
+    }
+  }
+
+  const randomSuffixes: Record<number, RandomEnchantOption[]> = {}
+  for (const group of suffixGroupIds) {
+    const options: RandomEnchantOption[] = []
+    for (const { ench, chance } of randomGroups.get(group) ?? []) {
+      const info = client.randomSuffixInfo(ench)
+      if (!info) continue
+      info.enchantments.forEach((e) => enchantIds.add(e))
+      options.push({ suffix: info.suffix, chance, enchantments: info.enchantments, allocation: info.allocation })
+    }
+    if (options.length) randomSuffixes[group] = options.sort((a, b) => b.chance - a.chance || a.suffix.localeCompare(b.suffix))
   }
 
   const randomEnchants: Record<number, RandomEnchantOption[]> = {}
@@ -87,5 +106,5 @@ export function enrichItems(
     if (text) spells[id] = text
   }
 
-  return { spells, enchantments, randomEnchants, itemSets }
+  return { spells, enchantments, randomEnchants, randomSuffixes, itemSets }
 }

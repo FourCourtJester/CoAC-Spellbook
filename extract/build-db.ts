@@ -28,30 +28,7 @@ import { join } from 'node:path'
 import { pipeline } from 'node:stream/promises'
 import { parseArgs } from 'node:util'
 import yauzl from 'yauzl'
-
-/** Tables the extractor reads. */
-export const EXTRACT_TABLES = [
-  'item_template',
-  'creature_template',
-  'creature',
-  'creature_loot_template',
-  'reference_loot_template',
-  'gameobject_template',
-  'gameobject',
-  'gameobject_loot_template',
-  'item_loot_template',
-  'npc_vendor',
-  'quest_template',
-  'quest_template_addon',
-  'creature_queststarter',
-  'gameobject_queststarter',
-  'item_set_names',
-  'instance_template',
-  'smart_scripts',
-  'creature_summon_groups',
-  'npc_trainer',
-  'item_enchantment_template',
-]
+import { EXTRACT_TABLES } from './tables.ts'
 
 const { values: args } = parseArgs({
   options: {

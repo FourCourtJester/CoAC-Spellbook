@@ -34,6 +34,9 @@ const ENCHANT_TYPE_RESISTANCE = 4
 const ENCHANT_TYPE_STAT = 5
 
 const RANDOM_PROPERTY = { enchantments: [2, 3, 4, 5, 6], name: 7 } as const
+const RANDOM_SUFFIX = { name: 1, enchantments: [19, 20, 21, 22, 23], allocation: [24, 25, 26, 27, 28] } as const
+/** RandPropPoints.dbc: item level, then five Epic, five Rare and five Uncommon columns. */
+const RAND_PROP_POINTS = { epic: 1, rare: 6, uncommon: 11 } as const
 const ITEM_SET = { name: 1, items: 18, spells: 35, thresholds: 43 } as const
 const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2 } as const
 
@@ -71,6 +74,11 @@ export class ClientData {
   /** Optional: SpellDuration.dbc (duration index -> milliseconds) and SpellRadius.dbc (index -> yards). */
   private readonly durations = new Map<number, number>()
   private readonly radii = new Map<number, number>()
+  /** Optional: ItemRandomSuffix.dbc and RandPropPoints.dbc, for random suffix rolls. */
+  private readonly randomSuffix?: DbcFile
+  private readonly randomSuffixIndex: Map<number, number> = new Map()
+  private readonly randPropPoints?: DbcFile
+  private readonly randPropPointsIndex: Map<number, number> = new Map()
 
   constructor(dir: string) {
     const read = (name: string) => DbcFile.read(join(dir, `${name}.dbc`))
@@ -86,6 +94,12 @@ export class ClientData {
     if (existsSync(join(dir, 'SpellDuration.dbc'))) {
       const d = read('SpellDuration')
       for (let r = 0; r < d.records; r++) this.durations.set(d.uint(r, 0), d.int(r, 1))
+    }
+    if (existsSync(join(dir, 'ItemRandomSuffix.dbc')) && existsSync(join(dir, 'RandPropPoints.dbc'))) {
+      this.randomSuffix = read('ItemRandomSuffix')
+      this.randomSuffixIndex = this.randomSuffix.index()
+      this.randPropPoints = read('RandPropPoints')
+      this.randPropPointsIndex = this.randPropPoints.index()
     }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')
@@ -212,6 +226,40 @@ export class ClientData {
       suffix: this.randomProperty.string(row, RANDOM_PROPERTY.name),
       enchantments: RANDOM_PROPERTY.enchantments.map((f) => this.randomProperty.uint(row, f)).filter(Boolean),
     }
+  }
+
+  /** True when the files for random suffix rolls are present. */
+  hasRandomSuffixes(): boolean {
+    return this.randomSuffix !== undefined
+  }
+
+  /** A random suffix: its name, enchantments, and each enchantment's allocation (out of 10000). */
+  randomSuffixInfo(id: number): { suffix: string; enchantments: number[]; allocation: number[] } | undefined {
+    const dbc = this.randomSuffix
+    const row = this.randomSuffixIndex.get(id)
+    if (!dbc || row === undefined) return undefined
+    const enchantments: number[] = []
+    const allocation: number[] = []
+    RANDOM_SUFFIX.enchantments.forEach((f, k) => {
+      const ench = dbc.uint(row, f)
+      if (!ench) return
+      enchantments.push(ench)
+      allocation.push(dbc.uint(row, RANDOM_SUFFIX.allocation[k]!))
+    })
+    return { suffix: dbc.string(row, RANDOM_SUFFIX.name), enchantments, allocation }
+  }
+
+  /**
+   * The suffix factor for an item: RandPropPoints[item level], column by quality and slot group.
+   * Undefined when the item gets none (see GenerateEnchSuffixFactor in the server).
+   */
+  suffixFactor(itemLevel: number, quality: number, slotIndex: number | undefined): number | undefined {
+    const dbc = this.randPropPoints
+    const row = this.randPropPointsIndex.get(itemLevel)
+    if (!dbc || row === undefined || slotIndex === undefined) return undefined
+    const column = quality === 2 ? RAND_PROP_POINTS.uncommon : quality === 3 ? RAND_PROP_POINTS.rare : quality === 4 ? RAND_PROP_POINTS.epic : undefined
+    if (column === undefined) return undefined
+    return dbc.uint(row, column + slotIndex) || undefined
   }
 
   itemSetInfo(id: number): ItemSetInfo | undefined {

@@ -212,7 +212,7 @@ async function main() {
   items.sort((a, b) => a.id - b.id)
   const tables = client
     ? enrichItems(items, client, randomGroups)
-    : { spells: {}, enchantments: {}, randomEnchants: {}, itemSets: {} }
+    : { spells: {}, enchantments: {}, randomEnchants: {}, randomSuffixes: {}, itemSets: {} }
   if (client) {
     log(
       `Client data: ${Object.keys(tables.spells).length} spell texts, ${Object.keys(tables.itemSets).length} item sets, ` +
