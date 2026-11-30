@@ -203,6 +203,8 @@ export interface CollectOptions {
   vendorLists?: VendorList[]
   /** reference_loot_template entries to ignore, as if they were empty. */
   excludeReferences?: number[]
+  /** Spells that create items, from Spell.dbc (ClientData.craftSpells). */
+  craftSpells?: { spell: number; item: number; skillLine?: number }[]
   /** Professions (skill line ID -> name) and highest skill rank for crafted items. */
   crafting?: { skills: Record<string, string>; maxSkillRank: number }
   log?: (msg: string) => void
@@ -366,7 +368,7 @@ export async function collectSources(
   // One pass over item_template for items that start quests (for example a boss's head) and,
   // for crafting, recipes and the names of gear they could make.
   const questStarters = new Map<number, number[]>()
-  const recipes: { id: number; name: string; target: string; skill: number; rank: number }[] = []
+  const recipes: { id: number; name: string; target?: string; skill: number; rank: number; spells: number[] }[] = []
   /** Names of items that hold other items, for container sources. */
   const containerNames = new Map<number, string>()
   const gearByName = new Map<string, number>()
@@ -382,12 +384,13 @@ export async function collectSources(
     if (itemLoot.has(num(r.entry))) containerNames.set(num(r.entry), name)
     if (!crafting) return
     if (num(r.class) === ITEM_CLASS_RECIPE) {
-      const m = RECIPE_NAME.exec(name)
       const skill = num(r.RequiredSkill)
-      if (m && crafting.skills[String(skill)] && num(r.RequiredSkillRank) <= crafting.maxSkillRank) {
-        recipes.push({ id: num(r.entry), name, target: m[1]!, skill, rank: num(r.RequiredSkillRank) })
+      if (crafting.skills[String(skill)] && num(r.RequiredSkillRank) <= crafting.maxSkillRank) {
+        const spells = [1, 2, 3, 4, 5].map((i) => num(r[`spellid_${i}`])).filter((id) => id > 0)
+        const target = RECIPE_NAME.exec(name)?.[1]
+        recipes.push({ id: num(r.entry), name, target, skill, rank: num(r.RequiredSkillRank), spells })
       }
-    } else if (num(r.InventoryType) !== 0) {
+    } else if (!options.craftSpells && num(r.InventoryType) !== 0) {
       // Several items can share a name (CoA's upgraded copies); the lowest ID is the base item.
       const prev = gearByName.get(name)
       if (prev === undefined || num(r.entry) < prev) gearByName.set(name, num(r.entry))
@@ -430,14 +433,56 @@ export async function collectSources(
   }
 
   // --- Crafting ---
-  // Interim: the server data has no spell -> created item link (that is in the client's
-  // Spell.dbc), so recipes are matched to gear by name ("Plans: Lionheart Helm" -> Lionheart
-  // Helm). Crafts taught by trainers rather than recipe items are not covered yet.
-  if (crafting) {
-    log('Resolving crafted items from recipes')
+  if (crafting && options.craftSpells) {
+    // Exact: Spell.dbc says which spell creates which item. A craft is learnable from a recipe
+    // item that teaches its spell, or from a trainer (npc_trainer).
+    log('Resolving crafted items from Spell.dbc')
+    const recipesBySpell = new Map<number, typeof recipes>()
+    for (const recipe of recipes) {
+      for (const spell of recipe.spells) {
+        let list = recipesBySpell.get(spell)
+        if (!list) recipesBySpell.set(spell, (list = []))
+        list.push(recipe)
+      }
+    }
+    const trained = new Map<number, { skill: number; rank: number }>()
+    if (archive.has('npc_trainer')) {
+      await archive.readTable('npc_trainer', (r) => {
+        trained.set(num(r.SpellID), { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
+      })
+    }
+    let fromRecipes = 0
+    let fromTrainers = 0
+    for (const craft of options.craftSpells) {
+      const skillLine = craft.skillLine
+      if (!skillLine || !crafting.skills[String(skillLine)]) continue
+      const profession = crafting.skills[String(skillLine)]!
+      for (const recipe of recipesBySpell.get(craft.spell) ?? []) {
+        add(craft.item, {
+          type: 'crafted',
+          id: recipe.id,
+          name: recipe.name,
+          maps: [],
+          requires: [recipe.id],
+          profession,
+          skillRank: recipe.rank,
+        })
+        fromRecipes++
+      }
+      const trainer = trained.get(craft.spell)
+      if (trainer && trainer.rank <= crafting.maxSkillRank) {
+        add(craft.item, { type: 'crafted', id: craft.spell, name: 'Trainer', maps: [], profession, skillRank: trainer.rank })
+        fromTrainers++
+      }
+    }
+    log(`Crafted items: ${fromRecipes} from recipes, ${fromTrainers} from trainers`)
+  } else if (crafting) {
+    // Without client data there is no spell -> item link, so recipes are matched to gear by
+    // name ("Plans: Lionheart Helm" -> Lionheart Helm). Trainer crafts are missed.
+    log('Resolving crafted items from recipe names (no client data)')
     let matched = 0
     for (const recipe of recipes) {
-      const item = gearByName.get(recipe.target)
+      const item = recipe.target !== undefined ? gearByName.get(recipe.target) : undefined
       if (item === undefined) continue
       add(item, {
         type: 'crafted',

@@ -94,7 +94,8 @@ export function toItem(
   }
   if (spells.length) item.spells = spells
 
-  if (num(row.RandomProperty) || num(row.RandomSuffix)) item.randomEnchant = true
+  if (num(row.RandomProperty)) item.randomEnchant = { kind: 'property', group: num(row.RandomProperty) }
+  else if (num(row.RandomSuffix)) item.randomEnchant = { kind: 'suffix', group: num(row.RandomSuffix) }
   const scaling = num(row.ScalingStatDistribution)
   if (scaling) item.scalingStatDistribution = scaling
   const { tag, text } = splitDescription(String(row.description ?? ''))

@@ -49,6 +49,8 @@ export const EXTRACT_TABLES = [
   'instance_template',
   'smart_scripts',
   'creature_summon_groups',
+  'npc_trainer',
+  'item_enchantment_template',
 ]
 
 const { values: args } = parseArgs({

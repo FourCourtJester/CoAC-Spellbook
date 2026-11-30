@@ -12,9 +12,11 @@ import { createHash } from 'node:crypto'
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { SCHEMA_VERSION, type Item, type ItemDataFile } from '../../src/data/schema.ts'
+import { SCHEMA_VERSION, STAT_KEYS, type Item, type ItemDataFile } from '../../src/data/schema.ts'
 import { levelPhaseLookup, loadContentConfig, mapPhaseLookup, sourcePhaseOverrides } from './config.ts'
+import { ClientData } from './clientData.ts'
 import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
+import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
@@ -35,6 +37,7 @@ const { values: args } = parseArgs({
     config: { type: 'string', default: 'config/content.json' },
     phase: { type: 'string' },
     out: { type: 'string', default: 'public/data' },
+    dbc: { type: 'string', default: 'data/dbc' },
   },
 })
 
@@ -75,6 +78,11 @@ async function main() {
     log(`Reading database build in ${args.world}`)
     archive = new DumpDirectory(args.world!)
   }
+  const loaded = ClientData.tryLoad(args.dbc!)
+  const client = typeof loaded === 'string' ? undefined : loaded
+  if (client) log(`Reading client data from ${args.dbc}`)
+  else log(`No client data (${loaded}): no spell text, set bonuses or random enchant rolls; crafting by recipe name`)
+
   const scriptsDir = join(args.server!, 'src/server/scripts')
   let scriptInstance = new Map<string, string>()
   if (existsSync(scriptsDir)) {
@@ -84,6 +92,7 @@ async function main() {
     log(`${scriptsDir} is missing; scripted bosses can't be placed. Re-run npm run data:fetch.`)
   }
   const { sources: rawSources, quests } = await collectSources(archive, {
+    craftSpells: client?.craftSpells(),
     scriptInstance,
     vendorLists: config.vendorLists,
     excludeReferences: config.excludeReferences,
@@ -100,6 +109,19 @@ async function main() {
   const exclude = new Set(config.excludeItems)
   const items: Item[] = []
   const unknownStats: string[] = []
+  // PvP gear: needs an honor rank, or carries a stat listed in pvpStats (resilience).
+  const pvpStatTypes = new Set(
+    Object.entries(STAT_KEYS)
+      .filter(([, key]) => config.pvpStats.includes(key))
+      .map(([type]) => Number(type)),
+  )
+  const isPvp = (row: Record<string, unknown>) => {
+    if (Number(row.requiredhonorrank) > 0) return true
+    for (let i = 1; i <= 10; i++) {
+      if (Number(row[`stat_value${i}`]) && pvpStatTypes.has(Number(row[`stat_type${i}`]))) return true
+    }
+    return false
+  }
   /** Sources that could not be placed, with the gear items that have no other source. */
   const unplaced = new Map<string, { name: string; items: { id: number; name: string; itemLevel: number }[] }>()
   const counts = { gear: 0, noSource: 0, unplacedOnly: 0, laterPhase: 0, belowQuality: 0, overLevelCap: 0 }
@@ -115,9 +137,7 @@ async function main() {
     }
 
     let minPhase = levelPhase(Number(row.RequiredLevel))
-    if (config.pvpPhase !== undefined && Number(row.requiredhonorrank) > 0) {
-      minPhase = Math.max(minPhase, config.pvpPhase)
-    }
+    if (config.pvpPhase !== undefined && isPvp(row)) minPhase = Math.max(minPhase, config.pvpPhase)
     if (minPhase > config.currentPhase && !include.has(id)) {
       counts.overLevelCap++ // or PvP
       return
@@ -156,6 +176,16 @@ async function main() {
       phase: Math.max(minPhase === Infinity ? 1 : minPhase, phases.length ? Math.min(...phases) : 1),
     })
   })
+  // Random enchant groups: item_enchantment_template maps a group to its possible rolls.
+  const randomGroups = new Map<number, { ench: number; chance: number }[]>()
+  if (archive.has('item_enchantment_template')) {
+    await archive.readTable('item_enchantment_template', (r) => {
+      const group = Number(r.entry)
+      let list = randomGroups.get(group)
+      if (!list) randomGroups.set(group, (list = []))
+      list.push({ ench: Number(r.ench), chance: Number(r.chance) })
+    })
+  }
   archive.close()
 
   // The package's row counts and columns only hold before SQL updates are applied.
@@ -168,9 +198,18 @@ async function main() {
   }
 
   items.sort((a, b) => a.id - b.id)
+  const tables = client
+    ? enrichItems(items, client, randomGroups)
+    : { spells: {}, enchantments: {}, randomEnchants: {}, itemSets: {} }
+  if (client) {
+    log(
+      `Client data: ${Object.keys(tables.spells).length} spell texts, ${Object.keys(tables.itemSets).length} item sets, ` +
+        `${Object.keys(tables.randomEnchants).length} random enchant groups`,
+    )
+  }
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
-    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items }))
+    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables }))
     .digest('hex')
     .slice(0, 16)
 
@@ -187,6 +226,7 @@ async function main() {
     phase: config.currentPhase,
     maps,
     items,
+    ...tables,
   }
 
   mkdirSync(args.out!, { recursive: true })

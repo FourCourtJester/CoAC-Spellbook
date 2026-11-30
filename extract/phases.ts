@@ -79,7 +79,9 @@ export function createPhaseResolver(
     if (override !== undefined) return override
     if (src.type === 'quest') return questPhase(src.id)
     const requires = src.requires ?? []
-    const phase = raiseByItems(base(src.maps, requires.length > 0), requires)
+    // A craft taught by a trainer has no location and needs nothing: it is always available.
+    const placeable = requires.length > 0 || src.type === 'crafted'
+    const phase = raiseByItems(base(src.maps, placeable), requires)
     const difficultyPhase = src.difficulty ? (difficultyPhases[String(src.difficulty)] ?? 1) : 1
     return Math.max(phase, difficultyPhase)
   }

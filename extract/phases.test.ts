@@ -65,6 +65,11 @@ describe('createPhaseResolver', () => {
     expect(itemPhase(2)).toBe(1)
   })
 
+  it('treats trainer crafts as always available', () => {
+    const s = new Map<number, RawSource[]>([[1, [{ type: 'crafted', id: 10015, name: 'Trainer', maps: [] }]]])
+    expect(createPhaseResolver(s, new Map(), mapPhase).itemPhase(1)).toBe(1)
+  })
+
   it('treats unplaced sources as Infinity and survives cycles', () => {
     const s = new Map<number, RawSource[]>([
       [1, [{ type: 'drop', id: 1, name: '', maps: [] }]],

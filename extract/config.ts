@@ -37,6 +37,8 @@ export interface ContentConfig {
   difficultyPhases: Record<string, number>
   /** Phase of PvP gear (items that need an honor rank). Omit to treat PvP gear like any other. */
   pvpPhase?: number
+  /** Stats that mark an item as PvP gear, for example resilienceRating. */
+  pvpStats: string[]
   /** Crafting from recipe items: which professions count, and the highest skill rank available. */
   crafting?: { skills: Record<string, string>; maxSkillRank: number }
   /**
@@ -64,6 +66,7 @@ export function loadContentConfig(path: string): ContentConfig {
     sourcePhases: withoutComments(raw.sourcePhases ?? {}),
     difficultyPhases: withoutComments(raw.difficultyPhases ?? {}),
     pvpPhase: raw.pvpPhase,
+    pvpStats: raw.pvpStats ?? [],
     crafting: raw.crafting && { ...raw.crafting, skills: withoutComments(raw.crafting.skills) },
     vendorLists: raw.vendorLists ?? [],
     excludeReferences: raw.excludeReferences ?? [],

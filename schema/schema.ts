@@ -5,7 +5,7 @@
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 
 /** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
 export const STAT_KEYS = {
@@ -55,7 +55,10 @@ export const STAT_KEYS = {
   48: 'blockValue',
 } as const satisfies Record<number, string>
 
-export type StatKey = (typeof STAT_KEYS)[keyof typeof STAT_KEYS]
+/** CoA stats that items carry as equip spells rather than item stats. */
+export const SPELL_STAT_KEYS = ['pvePower', 'pvpPower'] as const
+
+export type StatKey = (typeof STAT_KEYS)[keyof typeof STAT_KEYS] | (typeof SPELL_STAT_KEYS)[number]
 
 export const STAT_LABELS: Record<StatKey, string> = {
   mana: 'Mana',
@@ -102,6 +105,8 @@ export const STAT_LABELS: Record<StatKey, string> = {
   healthRegen: 'Health per 5 sec.',
   spellPenetration: 'Spell Penetration',
   blockValue: 'Block Value',
+  pvePower: 'PvE Power',
+  pvpPower: 'PvP Power',
 }
 
 /** item_template.InventoryType values for equippable items. */
@@ -202,8 +207,12 @@ export interface Item {
   itemSet?: number
   /** Spells the item applies: on equip, on use, chance on hit. */
   spells?: { id: number; trigger: number }[]
-  /** True when the item rolls a random enchant ("of the Bear"). Its stats then depend on the roll. */
-  randomEnchant?: boolean
+  /**
+   * Set when the item rolls a random enchant ("of the Bear"). For kind "property" the possible
+   * rolls are in ItemDataFile.randomEnchants[group]; "suffix" rolls scale with item level and
+   * aren't resolved yet.
+   */
+  randomEnchant?: { kind: 'property' | 'suffix'; group: number }
   /** Set for items whose stats scale with level (heirlooms). The stats above are then not final. */
   scalingStatDistribution?: number
   /** CoA's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
@@ -220,6 +229,31 @@ export interface MapInfo {
   name: string
   type: 'world' | 'dungeon' | 'raid' | 'battleground' | 'arena'
   phase: number
+}
+
+/** What an enchantment (socket bonus, random suffix) gives. */
+export interface EnchantmentData {
+  text: string
+  stats?: Partial<Record<StatKey, number>>
+  resistances?: Partial<Record<Resistance, number>>
+  /** Equip spells it applies; their text is in ItemDataFile.spells. */
+  spells?: number[]
+}
+
+/** One possible roll of a random enchant group. */
+export interface RandomEnchantOption {
+  /** Name suffix, for example "of the Bear". */
+  suffix: string
+  /** Chance of this roll, in percent. */
+  chance: number
+  enchantments: number[]
+}
+
+export interface ItemSetData {
+  name: string
+  items: number[]
+  /** Spell granted once `pieces` items of the set are equipped. */
+  bonuses: { pieces: number; spell: number }[]
 }
 
 export interface ItemDataFile {
@@ -240,4 +274,11 @@ export interface ItemDataFile {
   phase: number
   maps: MapInfo[]
   items: Item[]
+  /** Tooltip text of every spell an item, enchantment or set bonus refers to, by spell ID. */
+  spells: Record<number, string>
+  /** Socket bonuses and random enchant effects, by enchantment ID. */
+  enchantments: Record<number, EnchantmentData>
+  /** Possible rolls for each random enchant group, by group ID. */
+  randomEnchants: Record<number, RandomEnchantOption[]>
+  itemSets: Record<number, ItemSetData>
 }

@@ -1,0 +1,70 @@
+import { readFileSync } from 'node:fs'
+
+/**
+ * Reader for the 3.3.5 client's WDBC files (DBFilesClient/*.dbc).
+ *
+ * Layout: a 20-byte header (magic "WDBC", record count, field count, record size, string block
+ * size), then fixed-size records of 4-byte fields, then a block of null-terminated strings that
+ * string fields point into by offset. Field positions for each file come from the server's
+ * src/server/shared/DataStores/DBCStructure.h.
+ */
+export class DbcFile {
+  readonly records: number
+  readonly fields: number
+  readonly recordSize: number
+  private readonly buf: Buffer
+  private readonly stringsStart: number
+  private readonly stringCache = new Map<number, string>()
+
+  constructor(buf: Buffer, name = 'DBC') {
+    if (buf.length < 20 || buf.toString('latin1', 0, 4) !== 'WDBC') throw new Error(`${name} is not a WDBC file`)
+    this.buf = buf
+    this.records = buf.readUInt32LE(4)
+    this.fields = buf.readUInt32LE(8)
+    this.recordSize = buf.readUInt32LE(12)
+    const stringBlockSize = buf.readUInt32LE(16)
+    this.stringsStart = 20 + this.records * this.recordSize
+    if (this.stringsStart + stringBlockSize !== buf.length) {
+      throw new Error(`${name} is truncated or has an unexpected layout`)
+    }
+  }
+
+  static read(path: string): DbcFile {
+    return new DbcFile(readFileSync(path), path)
+  }
+
+  private offset(row: number, field: number): number {
+    if (field >= this.fields) throw new Error(`Field ${field} is out of range (${this.fields} fields)`)
+    return 20 + row * this.recordSize + field * 4
+  }
+
+  uint(row: number, field: number): number {
+    return this.buf.readUInt32LE(this.offset(row, field))
+  }
+
+  int(row: number, field: number): number {
+    return this.buf.readInt32LE(this.offset(row, field))
+  }
+
+  float(row: number, field: number): number {
+    return this.buf.readFloatLE(this.offset(row, field))
+  }
+
+  string(row: number, field: number): string {
+    const at = this.uint(row, field)
+    const cached = this.stringCache.get(at)
+    if (cached !== undefined) return cached
+    const start = this.stringsStart + at
+    const end = this.buf.indexOf(0, start)
+    const value = this.buf.toString('utf8', start, end)
+    this.stringCache.set(at, value)
+    return value
+  }
+
+  /** Maps the ID in field 0 to its row number. */
+  index(): Map<number, number> {
+    const out = new Map<number, number>()
+    for (let row = 0; row < this.records; row++) out.set(this.uint(row, 0), row)
+    return out
+  }
+}

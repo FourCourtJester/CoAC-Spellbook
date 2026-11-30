@@ -1,0 +1,370 @@
+/**
+ * Reads the client DBC files the extractor uses and answers the questions it asks: what a spell's
+ * tooltip says, what an enchantment gives, which random suffixes exist, what an item set does,
+ * and which spells craft which items.
+ *
+ * Field positions come from the server's src/server/shared/DataStores/DBCStructure.h.
+ */
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src/data/schema.ts'
+import { DbcFile } from './dbc.ts'
+
+const SPELL = {
+  procChance: 35,
+  durationIndex: 40,
+  radiusIndex: [92, 93, 94],
+  procCharges: 36,
+  effect: [71, 72, 73],
+  dieSides: [74, 75, 76],
+  basePoints: [80, 81, 82],
+  aura: [95, 96, 97],
+  amplitude: [98, 99, 100],
+  chainTarget: [104, 105, 106],
+  itemType: [107, 108, 109],
+  miscValue: [110, 111, 112],
+  name: 136,
+  description: 170,
+} as const
+const SPELL_EFFECT_CREATE_ITEM = 24
+
+const ENCHANT = { type: [2, 3, 4], amount: [5, 6, 7], arg: [11, 12, 13], name: 14 } as const
+const ENCHANT_TYPE_EQUIP_SPELL = 3
+const ENCHANT_TYPE_RESISTANCE = 4
+const ENCHANT_TYPE_STAT = 5
+
+const RANDOM_PROPERTY = { enchantments: [2, 3, 4, 5, 6], name: 7 } as const
+const ITEM_SET = { name: 1, items: 18, spells: 35, thresholds: 43 } as const
+const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2 } as const
+
+/** CoA stats that items carry as equip spells named like "PvE Power (+38)". */
+const SPELL_STATS: { pattern: RegExp; stat: StatKey }[] = [
+  { pattern: /^PvE Power \(\+(\d+)\)$/, stat: 'pvePower' },
+  { pattern: /^PvP Power \(\+(\d+)\)$/, stat: 'pvpPower' },
+]
+
+export interface EnchantmentInfo {
+  text: string
+  stats: Partial<Record<StatKey, number>>
+  resistances: Partial<Record<Resistance, number>>
+  /** Equip spells the enchantment applies. */
+  spells: number[]
+}
+
+export interface ItemSetInfo {
+  name: string
+  items: number[]
+  bonuses: { pieces: number; spell: number }[]
+}
+
+export class ClientData {
+  private readonly spell: DbcFile
+  private readonly spellIndex: Map<number, number>
+  private readonly enchant: DbcFile
+  private readonly enchantIndex: Map<number, number>
+  private readonly randomProperty: DbcFile
+  private readonly randomPropertyIndex: Map<number, number>
+  private readonly itemSet: DbcFile
+  private readonly itemSetIndex: Map<number, number>
+  private readonly skillLineAbility: DbcFile
+  private readonly textCache = new Map<number, string>()
+  /** Optional: SpellDuration.dbc (duration index -> milliseconds) and SpellRadius.dbc (index -> yards). */
+  private readonly durations = new Map<number, number>()
+  private readonly radii = new Map<number, number>()
+
+  constructor(dir: string) {
+    const read = (name: string) => DbcFile.read(join(dir, `${name}.dbc`))
+    this.spell = read('Spell')
+    this.spellIndex = this.spell.index()
+    this.enchant = read('SpellItemEnchantment')
+    this.enchantIndex = this.enchant.index()
+    this.randomProperty = read('ItemRandomProperties')
+    this.randomPropertyIndex = this.randomProperty.index()
+    this.itemSet = read('ItemSet')
+    this.itemSetIndex = this.itemSet.index()
+    this.skillLineAbility = read('SkillLineAbility')
+    if (existsSync(join(dir, 'SpellDuration.dbc'))) {
+      const d = read('SpellDuration')
+      for (let r = 0; r < d.records; r++) this.durations.set(d.uint(r, 0), d.int(r, 1))
+    }
+    if (existsSync(join(dir, 'SpellRadius.dbc'))) {
+      const d = read('SpellRadius')
+      for (let r = 0; r < d.records; r++) this.radii.set(d.uint(r, 0), d.float(r, 1))
+    }
+  }
+
+  /** Loads client data from `dir`, or returns undefined (with the reason) when it isn't there. */
+  static tryLoad(dir: string): ClientData | string {
+    const needed = ['Spell', 'SpellItemEnchantment', 'ItemRandomProperties', 'ItemSet', 'SkillLineAbility']
+    const missing = needed.filter((n) => !existsSync(join(dir, `${n}.dbc`)))
+    if (missing.length) return `missing ${missing.map((n) => `${n}.dbc`).join(', ')} in ${dir}`
+    return new ClientData(dir)
+  }
+
+  hasSpell(id: number): boolean {
+    return this.spellIndex.has(id)
+  }
+
+  spellName(id: number): string | undefined {
+    const row = this.spellIndex.get(id)
+    return row === undefined ? undefined : this.spell.string(row, SPELL.name)
+  }
+
+  /** A CoA stat an equip spell represents ("PvE Power (+38)"), if any. */
+  spellStat(id: number): { stat: StatKey; value: number } | undefined {
+    const name = this.spellName(id)
+    if (!name) return undefined
+    for (const { pattern, stat } of SPELL_STATS) {
+      const m = pattern.exec(name)
+      if (m) return { stat, value: Number(m[1]) }
+    }
+    return undefined
+  }
+
+  /** The spell's tooltip text with its $-variables filled in where the data allows. */
+  spellText(id: number, depth = 0): string {
+    const cached = this.textCache.get(id)
+    if (cached !== undefined) return cached
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return ''
+    const raw = this.spell.string(row, SPELL.description) || this.spell.string(row, SPELL.name)
+    const text = formatSpellText(raw, (spellId, token, index) => this.spellValue(spellId ?? id, token, index), (spellId) =>
+      depth < 3 ? this.spellText(spellId, depth + 1) : '',
+    )
+    this.textCache.set(id, text)
+    return text
+  }
+
+  private spellValue(id: number, token: string, index: number): number | string | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    const i = Math.min(Math.max(index, 1), 3) - 1
+    const base = this.spell.int(row, SPELL.basePoints[i]!)
+    const dice = this.spell.int(row, SPELL.dieSides[i]!)
+    switch (token) {
+      case 's':
+      case 'm': {
+        const min = Math.abs(base + 1)
+        const max = Math.abs(base + dice)
+        return token === 's' && dice > 1 && max !== min ? `${min} to ${max}` : min
+      }
+      case 'M':
+        return Math.abs(base + Math.max(dice, 1))
+      case 'd': {
+        const ms = this.durations.get(this.spell.uint(row, SPELL.durationIndex))
+        return ms === undefined || ms < 0 ? undefined : formatDuration(ms)
+      }
+      case 'o': {
+        // Total of a periodic effect: value per tick times the number of ticks.
+        const ms = this.durations.get(this.spell.uint(row, SPELL.durationIndex))
+        const period = this.spell.uint(row, SPELL.amplitude[i]!)
+        if (ms === undefined || ms <= 0 || !period) return undefined
+        return Math.abs(base + 1) * Math.floor(ms / period)
+      }
+      case 'a': {
+        const yards = this.radii.get(this.spell.uint(row, SPELL.radiusIndex[i]!))
+        return yards === undefined ? undefined : Math.round(yards * 10) / 10
+      }
+      case 'h':
+        return this.spell.uint(row, SPELL.procChance)
+      case 'n':
+        return this.spell.uint(row, SPELL.procCharges)
+      case 't':
+        return this.spell.uint(row, SPELL.amplitude[i]!) / 1000
+      case 'x':
+        return this.spell.uint(row, SPELL.chainTarget[i]!)
+      case 'q':
+        return this.spell.int(row, SPELL.miscValue[i]!)
+      default:
+        return undefined
+    }
+  }
+
+  enchantment(id: number): EnchantmentInfo | undefined {
+    const row = this.enchantIndex.get(id)
+    if (row === undefined) return undefined
+    const info: EnchantmentInfo = { text: this.enchant.string(row, ENCHANT.name), stats: {}, resistances: {}, spells: [] }
+    for (let i = 0; i < 3; i++) {
+      const type = this.enchant.uint(row, ENCHANT.type[i]!)
+      const amount = this.enchant.int(row, ENCHANT.amount[i]!)
+      const arg = this.enchant.uint(row, ENCHANT.arg[i]!)
+      if (type === ENCHANT_TYPE_STAT) {
+        const key = STAT_KEYS[arg as keyof typeof STAT_KEYS] as StatKey | undefined
+        if (key) info.stats[key] = (info.stats[key] ?? 0) + amount
+      } else if (type === ENCHANT_TYPE_RESISTANCE) {
+        // Resistance schools: 1 holy ... 6 arcane (0 is armor).
+        const school = RESISTANCES[arg - 1]
+        if (school) info.resistances[school] = (info.resistances[school] ?? 0) + amount
+      } else if (type === ENCHANT_TYPE_EQUIP_SPELL && arg) {
+        const stat = this.spellStat(arg)
+        if (stat) info.stats[stat.stat] = (info.stats[stat.stat] ?? 0) + stat.value
+        else info.spells.push(arg)
+      }
+    }
+    return info
+  }
+
+  /** A random property ("of the Bear"): its suffix and the enchantments it applies. */
+  randomPropertyInfo(id: number): { suffix: string; enchantments: number[] } | undefined {
+    const row = this.randomPropertyIndex.get(id)
+    if (row === undefined) return undefined
+    return {
+      suffix: this.randomProperty.string(row, RANDOM_PROPERTY.name),
+      enchantments: RANDOM_PROPERTY.enchantments.map((f) => this.randomProperty.uint(row, f)).filter(Boolean),
+    }
+  }
+
+  itemSetInfo(id: number): ItemSetInfo | undefined {
+    const row = this.itemSetIndex.get(id)
+    if (row === undefined) return undefined
+    const items: number[] = []
+    for (let i = 0; i < 10; i++) {
+      const item = this.itemSet.uint(row, ITEM_SET.items + i)
+      if (item) items.push(item)
+    }
+    const bonuses: ItemSetInfo['bonuses'] = []
+    for (let i = 0; i < 8; i++) {
+      const spell = this.itemSet.uint(row, ITEM_SET.spells + i)
+      const pieces = this.itemSet.uint(row, ITEM_SET.thresholds + i)
+      if (spell && pieces) bonuses.push({ pieces, spell })
+    }
+    bonuses.sort((a, b) => a.pieces - b.pieces)
+    return { name: this.itemSet.string(row, ITEM_SET.name), items, bonuses }
+  }
+
+  /** Every spell that creates an item, with the item and the profession (skill line) it belongs to. */
+  craftSpells(): { spell: number; item: number; skillLine?: number }[] {
+    const skillOf = new Map<number, number>()
+    for (let r = 0; r < this.skillLineAbility.records; r++) {
+      skillOf.set(this.skillLineAbility.uint(r, SKILL_LINE_ABILITY.spell), this.skillLineAbility.uint(r, SKILL_LINE_ABILITY.skillLine))
+    }
+    const out: { spell: number; item: number; skillLine?: number }[] = []
+    for (let row = 0; row < this.spell.records; row++) {
+      for (let i = 0; i < 3; i++) {
+        if (this.spell.uint(row, SPELL.effect[i]!) !== SPELL_EFFECT_CREATE_ITEM) continue
+        const item = this.spell.uint(row, SPELL.itemType[i]!)
+        if (!item) continue
+        const spell = this.spell.uint(row, 0)
+        out.push({ spell, item, skillLine: skillOf.get(spell) })
+      }
+    }
+    return out
+  }
+}
+
+/** "15 sec", "2 min", "1 hour" (the client's tooltip style). */
+export function formatDuration(ms: number): string {
+  const sec = ms / 1000
+  if (sec < 60) return `${Math.round(sec * 10) / 10} sec`
+  if (sec < 3600) return `${Math.round((sec / 60) * 10) / 10} min`
+  const hours = Math.round((sec / 3600) * 10) / 10
+  return `${hours} hour${hours === 1 ? '' : 's'}`
+}
+
+type ValueLookup = (spellId: number | undefined, token: string, index: number) => number | string | undefined
+
+/**
+ * Fills in a spell description's variables. Handles $s1 (value), $m1, $M1, $h (proc chance),
+ * $n (charges), $t1 (period), $x1, $q1, references to other spells ($12345s1), simple arithmetic
+ * (${$m1/10}, $/10;s1), $l singular:plural; and $g male:female;, and $@spelldesc12345. Variables
+ * it can't resolve (durations, radii, which need DBCs not extracted) become "?".
+ */
+export function formatSpellText(
+  raw: string,
+  value: ValueLookup,
+  otherSpellText: (spellId: number) => string = () => '',
+): string {
+  let lastNumber = 2
+  const resolve = (spellId: string | undefined, token: string, index: string | undefined) => {
+    const v = value(spellId ? Number(spellId) : undefined, token, index ? Number(index) : 1)
+    if (typeof v === 'number') lastNumber = v
+    return v
+  }
+
+  let text = raw
+    // $@spelldesc12345: another spell's description.
+    .replace(/\$@spelldesc(\d+)/g, (_, id: string) => otherSpellText(Number(id)))
+    // ${expression}: arithmetic over variables.
+    .replace(/\$\{([^}]*)\}(\.\d)?/g, (_, expr: string, decimals?: string) => {
+      const substituted = expr.replace(/\$(\d+)?([a-zA-Z])(\d)?/g, (_m, id, token, idx) => {
+        const v = resolve(id, token, idx)
+        return typeof v === 'number' ? String(v) : 'NaN'
+      })
+      const result = evaluate(substituted)
+      if (result === undefined) return '?'
+      lastNumber = result
+      return decimals ? result.toFixed(Number(decimals.slice(1))) : String(Math.round(result * 100) / 100)
+    })
+    // $/1000;s1 or $*2;12345s1: divide or multiply a variable.
+    .replace(/\$([/*])(\d+);(\d+)?([a-zA-Z])(\d)?/g, (_, op: string, n: string, id, token, idx) => {
+      const v = resolve(id, token, idx)
+      if (typeof v !== 'number') return '?'
+      const result = op === '/' ? v / Number(n) : v * Number(n)
+      lastNumber = result
+      return String(Math.round(result * 100) / 100)
+    })
+
+  // $lsingular:plural; and $gmale:female;
+  text = text.replace(/\$[lL]([^:;]*):([^;]*);/g, (_, one: string, many: string) => (lastNumber === 1 ? one : many))
+  text = text.replace(/\$[gG]([^:;]*):([^;]*);/g, (_, male: string) => male)
+
+  // Plain variables, optionally from another spell: $s1, $12345s1, $h, $d.
+  text = text.replace(/\$(\d+)?([a-zA-Z])(\d)?/g, (_, id, token: string, idx) => {
+    const v = resolve(id, token, idx)
+    return v === undefined ? '?' : String(v)
+  })
+  return text.replace(/\s+/g, ' ').trim()
+}
+
+/** Evaluates + - * / and parentheses over numbers. Returns undefined for anything else. */
+function evaluate(expr: string): number | undefined {
+  if (!/^[\d\s+\-*/().]+$/.test(expr)) return undefined
+  let pos = 0
+  const peek = () => expr[pos]
+  const skip = () => {
+    while (expr[pos] === ' ') pos++
+  }
+  const number = (): number => {
+    skip()
+    if (peek() === '(') {
+      pos++
+      const v = sum()
+      skip()
+      pos++ // ')'
+      return v
+    }
+    if (peek() === '-') {
+      pos++
+      return -number()
+    }
+    const m = /^\d+(\.\d+)?/.exec(expr.slice(pos))
+    if (!m) throw new Error('bad number')
+    pos += m[0].length
+    return Number(m[0])
+  }
+  const product = (): number => {
+    let v = number()
+    for (skip(); peek() === '*' || peek() === '/'; skip()) {
+      const op = expr[pos++]
+      const rhs = number()
+      v = op === '*' ? v * rhs : v / rhs
+    }
+    return v
+  }
+  const sum = (): number => {
+    let v = product()
+    for (skip(); peek() === '+' || peek() === '-'; skip()) {
+      const op = expr[pos++]
+      const rhs = product()
+      v = op === '+' ? v + rhs : v - rhs
+    }
+    return v
+  }
+  try {
+    const v = sum()
+    skip()
+    return pos === expr.length && Number.isFinite(v) ? v : undefined
+  } catch {
+    return undefined
+  }
+}

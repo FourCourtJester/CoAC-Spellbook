@@ -19,6 +19,7 @@
     "3": 3
   },
   "pvpPhase": 99,
+  "pvpStats": ["resilienceRating"],
   "crafting": {
     "$comment": "Vanilla professions only (no Jewelcrafting or Inscription), up to skill 300.",
     "skills": {

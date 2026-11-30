@@ -34,7 +34,7 @@ describe('toItem', () => {
     expect(item.sockets).toEqual([2, 8])
     expect(item.socketBonus).toBe(3312)
     expect(item.spells).toEqual([{ id: 7597, trigger: 1 }])
-    expect(item.randomEnchant).toBe(true)
+    expect(item.randomEnchant).toEqual({ kind: 'suffix', group: 5 })
   })
 
   it('skips and reports stat types the server does not define', () => {
