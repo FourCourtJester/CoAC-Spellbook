@@ -9,7 +9,7 @@
     { "phase": 2, "name": "Zul'Gurub" },
     { "phase": 3, "name": "Mythic dungeons and Mythic+" },
     { "phase": 4, "name": "Other classic raids (order not announced)" },
-    { "phase": 90, "name": "Unconfirmed: CoA single-boss encounter maps" },
+    { "phase": 90, "name": "Coming soon: world bosses (Emerald Dragons, Azuregos, Kazzak and the single-boss encounter maps)" },
     { "phase": 99, "name": "Not available: PvP (excluded for now), Outland, Northrend" }
   ],
   "difficultyPhases": {
@@ -40,7 +40,16 @@
     { "entries": [91000001, 91000004], "name": "Tier 1 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 4 },
     { "entries": [91000005, 91000008], "name": "Tier 2 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 4 }
   ],
-  "sourcePhases": {},
+  "sourcePhases": {
+    "$comment": "Open-world bosses that are 'coming soon' on CoA: Azuregos, Setis, the four Emerald Dragons, and Lord Kazzak (live, but drops no loot yet).",
+    "drop:6109": 90,
+    "drop:14471": 90,
+    "drop:14887": 90,
+    "drop:14888": 90,
+    "drop:14889": 90,
+    "drop:14890": 90,
+    "drop:12397": 90
+  },
   "maps": [
     { "id": 0, "name": "Eastern Kingdoms", "type": "world", "phase": 1 },
     { "id": 1, "name": "Kalimdor", "type": "world", "phase": 1 },
