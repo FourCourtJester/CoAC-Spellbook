@@ -104,7 +104,10 @@ client's highest patch archive (for example `Data/patch-Z.MPQ`), extract the fil
    | Build | `npm run data:build-db:docker` | Starts MySQL in Docker, imports the world package, applies every SQL update and module in the server's own order, and dumps the tables the extractor needs into `data/cache/world`. |
    | Extract | `npm run data:extract` | Reads those tables plus `data/dbc/`, applies `config/content.json`, and writes `public/data/items.json`. |
 
-   Extract alone takes under a minute, so after changing only `config/content.json` you just rerun:
+   **The first time, and after every server update, run the whole pipeline.** Extract works from
+   the database the first two steps build, so on a fresh checkout it has nothing to read yet.
+   Once that has run, extract alone takes under a minute, so after changing only
+   `config/content.json` or the DBC files you just rerun:
 
    ```bash
    npm run data:extract
@@ -199,7 +202,8 @@ items that are missing because of them, biggest first. Typical entries:
 |---|---|
 | `Cannot connect to the Docker daemon` | Start Docker Desktop and check WSL integration is on. |
 | `checksum ... does not match baseline` | The download was interrupted. Run `npm run data:fetch` again. |
-| `has no database build. Run npm run data:build-db first` | Run the build step (or the whole `npm run data:docker`). |
+| `No server data in data/server` | Fresh checkout: run `npm run data:docker` once. |
+| `has no database build` | Run the build step, `npm run data:build-db:docker`, or the whole `npm run data:docker`. |
 | `No client data (missing ... in data/dbc)` | Extract the DBC files (Part 1). The extract still runs, without spell text and set bonuses. |
 | `BAD ... wrong client version?` from `data:check-dbc` | The file came from a different client. Re-extract from the CoA client. |
 | `Permission denied` when running any `npm run` command | Check `which node npm` in WSL. If it shows `/mnt/c/...`, WSL is using the Windows installation of Node: install Node inside WSL (see setup) and run `npm install` again from WSL. Also keep the repository in your WSL home folder (`~`), not under `/mnt/c`. |

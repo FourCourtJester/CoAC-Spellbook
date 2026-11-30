@@ -51,6 +51,13 @@ async function sha256File(path: string): Promise<string> {
 
 async function main() {
   const pkgDir = join(args.server!, 'data/coa-world')
+  if (!existsSync(join(pkgDir, 'baseline.json'))) {
+    throw new Error(
+      `No server data in ${args.server}. On a fresh checkout, run the whole pipeline once (Docker must be running):\n` +
+        '  npm run data:docker\n' +
+        'After that, npm run data:extract works on its own.',
+    )
+  }
   const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as Baseline
   const config = loadContentConfig(args.config!)
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
@@ -71,7 +78,9 @@ async function main() {
     const buildInfo = join(args.world!, 'build.json')
     if (!existsSync(buildInfo)) {
       throw new Error(
-        `${args.world} has no database build. Run npm run data:build-db first, or pass --package-only.`,
+        `${args.world} has no database build. Run the build step first (Docker must be running):\n` +
+          '  npm run data:build-db:docker\n' +
+          'or the whole pipeline with npm run data:docker.',
       )
     }
     serverCommit = (JSON.parse(readFileSync(buildInfo, 'utf8')) as { serverCommit?: string }).serverCommit
