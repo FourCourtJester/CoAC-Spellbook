@@ -9,6 +9,7 @@
  *
  * The game must be closed: the client locks its archives while running.
  */
+import './dbc/production.ts'
 import { parseArgs } from 'node:util'
 import { checkDbcFolder } from './dbc/check.ts'
 import { extractDbcFromClient } from './dbc/extractFromClient.ts'
@@ -47,6 +48,11 @@ async function main() {
   for (const a of result.archives) console.log(`  ${a}`)
   if (result.unrecognised.length) {
     console.log(`Not used (not part of the client's load order): ${result.unrecognised.join(', ')}`)
+  }
+  if (result.alsoIn.length) {
+    console.log('\nWARNING: archives outside the load order also contain these files. If the CoA client loads')
+    console.log('them after the archives above, their copies would win instead:')
+    for (const { archive, files } of result.alsoIn) console.log(`  ${archive}: ${files.join(', ')}`)
   }
 
   console.log('\nExtracted:')

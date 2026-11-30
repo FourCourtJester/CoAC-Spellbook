@@ -11,6 +11,8 @@ export interface ExtractResult {
   unrecognised: string[]
   /** For each requested file, the archive it came from, or undefined when no archive has it. */
   files: { name: string; archive?: string; bytes?: number }[]
+  /** Archives outside the load order that also contain requested files. */
+  alsoIn: { archive: string; files: string[] }[]
 }
 
 /** The client's Data folder, given either the client folder or the Data folder itself. */
@@ -76,7 +78,24 @@ export async function extractDbcFromClient(clientDir: string, outDir: string, na
         file.close()
       }
     }
-    return { dataDir, ...(locale && { locale }), archives: order, unrecognised, files }
+    // Archives the stock load order skips (multi-letter patch names, subfolders) may still be
+    // loaded by a customised client, so report any that contain the files we took.
+    const alsoIn: ExtractResult['alsoIn'] = []
+    for (const path of unrecognised) {
+      let mpq: MPQ
+      try {
+        mpq = await MPQ.open(`${mountpoint}/${path}`, 'r')
+      } catch {
+        continue
+      }
+      try {
+        const found = names.filter((n) => mpq.hasFile(`DBFilesClient\\${n}.dbc`))
+        if (found.length) alsoIn.push({ archive: path, files: found.map((n) => `${n}.dbc`) })
+      } finally {
+        mpq.close()
+      }
+    }
+    return { dataDir, ...(locale && { locale }), archives: order, unrecognised, files, alsoIn }
   } finally {
     for (const { mpq } of opened) mpq.close()
     FS.unmount(mountpoint)
