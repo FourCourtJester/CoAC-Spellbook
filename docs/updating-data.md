@@ -16,8 +16,7 @@ You need these on your computer (on Windows, run everything from WSL):
 - **Node.js 22 or newer** and **Git**.
 - **Docker Desktop**, with WSL integration turned on (Docker Desktop → Settings → Resources →
   WSL integration). The pipeline runs MySQL in a container, so you don't install MySQL itself.
-- **Ladik's MPQ Editor** (Windows, free), only for extracting client files:
-  <http://www.zezula.net/en/mpq/download.html>
+- Your **CoA game client**, for extracting its DBC files.
 
 Then, in the repository:
 
@@ -30,51 +29,60 @@ npm install
 Do this once, and again whenever the CoA client is patched. Skip it otherwise: the files stay in
 `data/dbc/` between runs.
 
-1. **Close the game.** MPQ Editor can't open archives the client has locked.
-2. Open MPQ Editor and open the CoA patch archive from your client's `Data` folder. CoA's changes
-   live in the patch with the **highest letter or number** (for example `patch-z.MPQ`); stock files
-   are in `common.MPQ`, `expansion.MPQ` and `lichking.MPQ`. Patches override base archives, so
-   always take a file from the highest patch that has it.
-3. In the archive, go to `DBFilesClient\` and extract these files:
-
-   | File | Required | Used for |
-   |---|---|---|
-   | `Spell.dbc` | yes | spell text, crafting |
-   | `SkillLineAbility.dbc` | yes | crafting professions |
-   | `SpellItemEnchantment.dbc` | yes | socket bonuses, random enchants |
-   | `ItemRandomProperties.dbc` | yes | random enchant rolls on crafted gear |
-   | `ItemSet.dbc` | yes | set bonuses |
-   | `ItemRandomSuffix.dbc` | optional | random suffix rolls |
-   | `RandPropPoints.dbc` | optional | random suffix stat values |
-   | `SpellDuration.dbc` | optional | durations in spell text (otherwise shown as "?") |
-   | `SpellRadius.dbc` | optional | radii in spell text |
-   | `ChrClasses.dbc`, `ChrRaces.dbc` | optional | class and race pickers |
-   | `Talent.dbc`, `TalentTab.dbc` | optional | talents |
-   | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions |
-
-   If a file isn't in the highest patch, look in the next one down, then in the base archives.
-4. Put the files in `data/dbc/` in the repository (create the folder if needed). From WSL, your
-   Windows drives are under `/mnt/c/...`, for example:
+1. **Close the game and its launcher.** The client locks its archives while it runs.
+2. Run the extraction, pointing it at your CoA client folder (the one that contains `Data`). A
+   Windows path is fine; it is converted for WSL:
 
    ```bash
-   mkdir -p data/dbc
+   npm run data:dbc -- --client "C:\Games\Conquest of Azeroth"
    ```
 
-   ```bash
-   cp /mnt/c/Users/YOU/Desktop/DBFilesClient/*.dbc data/dbc/
+   It reads every MPQ archive in the client's own load order (base archives, then locale, then
+   Blizzard patches, then custom patches such as CoA's `patch-Z.MPQ`), takes each DBC file from the
+   highest-priority archive that has it (the same copy the game uses), and writes them to
+   `data/dbc/`. It then prints where each file came from and checks them:
+
+   ```
+   Extracted:
+     Spell.dbc                            from patch-Z.MPQ
+     ItemSet.dbc                          from enUS/locale-enUS.MPQ
+     ...
+   All required files are present and valid.
    ```
 
-5. Check them:
+   Every required file should say `ok` at the end. `not found in any archive` for an optional file
+   just means that feature stays limited; for a required file, see Troubleshooting.
 
-   ```bash
-   npm run data:check-dbc
-   ```
+The files it extracts:
 
-   Every required file should say `ok`. `BAD ... wrong client version?` means the file has an
-   unexpected layout: make sure it came from the 3.3.5 CoA client.
+| File | Required | Used for |
+|---|---|---|
+| `Spell.dbc` | yes | spell text, crafting |
+| `SkillLineAbility.dbc` | yes | crafting professions |
+| `SpellItemEnchantment.dbc` | yes | socket bonuses, random enchants |
+| `ItemRandomProperties.dbc` | yes | random enchant rolls on crafted gear |
+| `ItemSet.dbc` | yes | set bonuses |
+| `ItemRandomSuffix.dbc`, `RandPropPoints.dbc` | optional | random suffix rolls and their values |
+| `SpellDuration.dbc`, `SpellRadius.dbc` | optional | durations and radii in spell text (otherwise "?") |
+| `ChrClasses.dbc`, `ChrRaces.dbc` | optional | class and race pickers |
+| `Talent.dbc`, `TalentTab.dbc` | optional | talents |
+| `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions |
+
+To re-check the folder later without extracting again:
+
+```bash
+npm run data:check-dbc
+```
 
 **Never commit these files.** They are the game client's data; `data/dbc/` is in `.gitignore`.
 Only the generated `public/data/items.json` is committed.
+
+### By hand, if the command can't read your client
+
+With Ladik's MPQ Editor (<http://www.zezula.net/en/mpq/download.html>, Windows, free): open the
+client's highest patch archive (for example `Data/patch-Z.MPQ`), extract the files above from
+`DBFilesClient\`, take any it doesn't have from the next archive down, and copy them into
+`data/dbc/`. Then run `npm run data:check-dbc`.
 
 ## Part 2: Rebuild the data
 
@@ -157,8 +165,10 @@ change most:
   (a vendor), `"drop:6109": 90` (a creature's loot), `"quest:8745": 4` (a quest).
 - **`vendorLists`**: vendor lists that NPCs open through a menu (Mark of Triumph, token exchanges),
   with a name, the NPCs that open them, and a phase.
-- **`pvpPhase`** and **`pvpStats`**: PvP gear (honor rank, or any stat in `pvpStats` such as
-  resilience) goes to `pvpPhase`. Set `pvpPhase` to the live phase to include PvP gear.
+- **`pvpPhase`** and **`pvpStats`**: PvP gear waits for `pvpPhase`. Gear that needs an honor rank
+  is always PvP. Gear with a stat in `pvpStats` (resilience) only counts as PvP from vendors,
+  drops and quests: crafted PvP gear is always included. Set `pvpPhase` to the live phase to
+  include all PvP gear.
 - **`excludeReferences`**: shared loot tables to ignore (for example 24003, the stock Outland
   greens).
 - **`includeItems`** and **`excludeItems`**: item IDs to always include or always leave out.
@@ -189,7 +199,9 @@ items that are missing because of them, biggest first. Typical entries:
 | `has no database build. Run npm run data:build-db first` | Run the build step (or the whole `npm run data:docker`). |
 | `No client data (missing ... in data/dbc)` | Extract the DBC files (Part 1). The extract still runs, without spell text and set bonuses. |
 | `BAD ... wrong client version?` from `data:check-dbc` | The file came from a different client. Re-extract from the CoA client. |
-| MPQ Editor won't open the archive | Close the game client and any launcher, then try again. |
+| `No MPQ archives found` from `data:dbc` | Point `--client` at the folder that contains `Data` (or at `Data` itself). |
+| `Archive could not be opened` from `data:dbc` | Close the game client and any launcher, then try again. |
+| A required file is `not found in any archive` | Check the `Not used` line: a CoA archive with an unusual name may need adding to the load order. Tell a developer the archive names, or extract by hand (above). |
 | A new `FAILED` update in the build output | Usually an upstream SQL problem. Check `data/cache/world/failed-updates.json`; if it touches items, loot or vendors, the data may be off until upstream fixes it. |
 
 ## Without Docker

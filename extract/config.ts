@@ -37,7 +37,10 @@ export interface ContentConfig {
   difficultyPhases: Record<string, number>
   /** Phase of PvP gear (items that need an honor rank). Omit to treat PvP gear like any other. */
   pvpPhase?: number
-  /** Stats that mark an item as PvP gear, for example resilienceRating. */
+  /**
+   * Stats that mark an item as PvP gear, for example resilienceRating. Such items wait for
+   * pvpPhase when they come from vendors, drops or quests; crafted ones are always included.
+   */
   pvpStats: string[]
   /** Crafting from recipe items: which professions count, and the highest skill rank available. */
   crafting?: { skills: Record<string, string>; maxSkillRank: number }

@@ -20,7 +20,7 @@ import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
-import { collapseSources, collectSources } from './sources.ts'
+import { collapseSources, collectSources, type RawSource } from './sources.ts'
 
 interface Baseline {
   archive: string
@@ -109,14 +109,14 @@ async function main() {
   const exclude = new Set(config.excludeItems)
   const items: Item[] = []
   const unknownStats: string[] = []
-  // PvP gear: needs an honor rank, or carries a stat listed in pvpStats (resilience).
+  // PvP gear. Honor-rank gear is PvP whatever its source. Gear with a stat listed in pvpStats
+  // (resilience) only counts as PvP from vendors, drops and quests: crafting it is fine.
   const pvpStatTypes = new Set(
     Object.entries(STAT_KEYS)
       .filter(([, key]) => config.pvpStats.includes(key))
       .map(([type]) => Number(type)),
   )
-  const isPvp = (row: Record<string, unknown>) => {
-    if (Number(row.requiredhonorrank) > 0) return true
+  const hasPvpStat = (row: Record<string, unknown>) => {
     for (let i = 1; i <= 10; i++) {
       if (Number(row[`stat_value${i}`]) && pvpStatTypes.has(Number(row[`stat_type${i}`]))) return true
     }
@@ -137,7 +137,10 @@ async function main() {
     }
 
     let minPhase = levelPhase(Number(row.RequiredLevel))
-    if (config.pvpPhase !== undefined && isPvp(row)) minPhase = Math.max(minPhase, config.pvpPhase)
+    if (config.pvpPhase !== undefined && Number(row.requiredhonorrank) > 0) minPhase = Math.max(minPhase, config.pvpPhase)
+    const pvpPhase = config.pvpPhase !== undefined && hasPvpStat(row) ? config.pvpPhase : undefined
+    const phaseOfSource = (s: RawSource) =>
+      pvpPhase !== undefined && s.type !== 'crafted' ? Math.max(sourcePhase(s), pvpPhase) : sourcePhase(s)
     if (minPhase > config.currentPhase && !include.has(id)) {
       counts.overLevelCap++ // or PvP
       return
@@ -145,7 +148,7 @@ async function main() {
 
     const raw = rawSources.get(id) ?? []
     const available = raw.filter((s) => {
-      const phase = sourcePhase(s)
+      const phase = phaseOfSource(s)
       if (phase === Infinity) return config.unplacedSources === 'include'
       return phase <= config.currentPhase
     })
@@ -169,7 +172,7 @@ async function main() {
       ...s,
       maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase),
     }))
-    const phases = available.map((s) => sourcePhase(s)).filter((p) => p !== Infinity)
+    const phases = available.map((s) => phaseOfSource(s)).filter((p) => p !== Infinity)
     items.push({
       ...toItem(row, (item, type) => unknownStats.push(`${item}:${type}`)),
       sources: collapseSources(open),
