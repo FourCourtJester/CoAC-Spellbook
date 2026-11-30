@@ -1,6 +1,7 @@
 /**
  * Fetches the parts of the CoA server repository the data pipeline needs into data/server:
- * the world package (data/coa-world), the SQL updates (data/sql) and the modules' SQL.
+ * the world package (data/coa-world), the SQL updates (data/sql), the modules' SQL, and the C++
+ * scripts (to place bosses that are summoned rather than spawned).
  *
  *   npm run data:fetch [-- --ref <branch|tag|sha>]
  *
@@ -20,7 +21,14 @@ interface DataSource {
 }
 
 /** Paths checked out from the server repository (gitignore-style patterns). */
-const SPARSE_PATTERNS = ['/data/coa-world/', '/data/sql/', '/modules/*/data/sql/']
+const SPARSE_PATTERNS = [
+  '/data/coa-world/',
+  '/data/sql/',
+  '/modules/*/data/sql/',
+  // C++ scripts: used to place scripted bosses that have no spawn row.
+  '/src/server/scripts/',
+  '/modules/*/src/',
+]
 
 const { values: args } = parseArgs({
   options: {

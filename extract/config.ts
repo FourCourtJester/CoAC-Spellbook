@@ -36,7 +36,9 @@ export function loadContentConfig(path: string): ContentConfig {
     minQuality: raw.minQuality ?? 0,
     phases: raw.phases ?? [],
     maps: raw.maps ?? [],
-    sourcePhases: raw.sourcePhases ?? {},
+    sourcePhases: Object.fromEntries(
+      Object.entries(raw.sourcePhases ?? {}).filter(([key]) => !key.startsWith('$')),
+    ) as Record<string, number>,
     includeItems: raw.includeItems ?? [],
     excludeItems: raw.excludeItems ?? [],
   }

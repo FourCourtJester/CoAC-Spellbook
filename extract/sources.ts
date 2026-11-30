@@ -1,5 +1,6 @@
 import type { ItemSource, SourceType } from '../../src/data/schema.ts'
 import type { TableSource } from './dumpArchive.ts'
+import { inferCreatureMaps, type SummonEdge } from './placement.ts'
 
 /**
  * Works out how each item can be obtained, and where.
@@ -24,8 +25,8 @@ export interface RawSource {
   chance?: number
   difficulty?: number
   /**
-   * Items needed to use this source: a quest's required items and the items that start it, or the
-   * container an item comes out of. The source is no earlier than the earliest phase of each.
+   * Items needed to use this source: the container an item comes out of. The source is no earlier
+   * than the earliest phase of each. (Quest requirements live in QuestInfo.)
    */
   requires?: number[]
 }
@@ -62,15 +63,89 @@ async function loadLoot(archive: TableSource, table: string): Promise<Map<number
   return out
 }
 
-async function loadSpawnMaps(archive: TableSource, table: string): Promise<Map<number, Set<number>>> {
-  const out = new Map<number, Set<number>>()
+interface Spawns {
+  /** Template entry -> maps it is spawned on. */
+  byEntry: Map<number, Set<number>>
+  /** Spawn guid -> map. */
+  byGuid: Map<number, number>
+}
+
+async function loadSpawns(archive: TableSource, table: string): Promise<Spawns> {
+  const byEntry = new Map<number, Set<number>>()
+  const byGuid = new Map<number, number>()
   await archive.readTable(table, (r) => {
     const id = num(r.id)
-    let maps = out.get(id)
-    if (!maps) out.set(id, (maps = new Set()))
-    maps.add(num(r.map))
+    const map = num(r.map)
+    let maps = byEntry.get(id)
+    if (!maps) byEntry.set(id, (maps = new Set()))
+    maps.add(map)
+    byGuid.set(num(r.guid), map)
   })
-  return out
+  return { byEntry, byGuid }
+}
+
+const SMART_ACTION_SUMMON_CREATURE = 12
+const SMART_ACTION_CALL_TIMED_ACTIONLIST = 80
+const SMART_SOURCE_CREATURE = 0
+const SMART_SOURCE_GAMEOBJECT = 1
+const SMART_SOURCE_TIMED_ACTIONLIST = 9
+
+/** Summons recorded in creature_summon_groups and smart_scripts, as summoned -> summoner edges. */
+async function loadSummons(archive: TableSource, creatureSpawns: Spawns, objectSpawns: Spawns): Promise<SummonEdge[]> {
+  const edges: SummonEdge[] = []
+  if (archive.has('creature_summon_groups')) {
+    await archive.readTable('creature_summon_groups', (r) => {
+      const entry = num(r.entry)
+      const id = num(r.summonerId)
+      const type = num(r.summonerType)
+      if (type === 0) edges.push({ entry, summoner: { creature: id } })
+      else if (type === 1) edges.push({ entry, summoner: { object: id } })
+      else if (type === 2) edges.push({ entry, summoner: { map: id } })
+    })
+  }
+  if (!archive.has('smart_scripts')) return edges
+
+  type Owner = SummonEdge['summoner']
+  const ownerOf = (sourceType: number, entryOrGuid: number): Owner | undefined => {
+    if (sourceType === SMART_SOURCE_CREATURE) {
+      if (entryOrGuid > 0) return { creature: entryOrGuid }
+      const map = creatureSpawns.byGuid.get(-entryOrGuid)
+      return map !== undefined ? { map } : undefined
+    }
+    if (sourceType === SMART_SOURCE_GAMEOBJECT) {
+      if (entryOrGuid > 0) return { object: entryOrGuid }
+      const map = objectSpawns.byGuid.get(-entryOrGuid)
+      return map !== undefined ? { map } : undefined
+    }
+    return undefined
+  }
+
+  const rows: { sourceType: number; entryOrGuid: number; action: number; param1: number }[] = []
+  await archive.readTable('smart_scripts', (r) => {
+    const action = num(r.action_type)
+    if (action !== SMART_ACTION_SUMMON_CREATURE && action !== SMART_ACTION_CALL_TIMED_ACTIONLIST) return
+    rows.push({ sourceType: num(r.source_type), entryOrGuid: num(r.entryorguid), action, param1: num(r.action_param1) })
+  })
+  // Timed action lists run on behalf of whoever calls them.
+  const listOwners = new Map<number, Owner[]>()
+  for (const row of rows) {
+    if (row.action !== SMART_ACTION_CALL_TIMED_ACTIONLIST) continue
+    const owner = ownerOf(row.sourceType, row.entryOrGuid)
+    if (!owner) continue
+    let list = listOwners.get(row.param1)
+    if (!list) listOwners.set(row.param1, (list = []))
+    list.push(owner)
+  }
+  for (const row of rows) {
+    if (row.action !== SMART_ACTION_SUMMON_CREATURE || row.param1 <= 0) continue
+    const owners =
+      row.sourceType === SMART_SOURCE_TIMED_ACTIONLIST
+        ? // By convention a creature's action lists are numbered entry * 100 + n.
+          (listOwners.get(row.entryOrGuid) ?? [{ creature: Math.floor(row.entryOrGuid / 100) }])
+        : [ownerOf(row.sourceType, row.entryOrGuid)].filter((o): o is Owner => o !== undefined)
+    for (const summoner of owners) edges.push({ entry: row.param1, summoner })
+  }
+  return edges
 }
 
 /** Expands a loot entry into item IDs, following references. Chance is kept only for direct, ungrouped rows. */
@@ -101,11 +176,33 @@ function expandLoot(
   }
 }
 
+/** What it takes to do a quest: where its givers are, items it needs, and quests before it. */
+export interface QuestInfo {
+  maps: number[]
+  /** Required items and items that start the quest. */
+  requires: number[]
+  /** Quests that must be completed first. */
+  prerequisites: number[]
+}
+
+export interface CollectedSources {
+  sources: Map<number, RawSource[]>
+  quests: Map<number, QuestInfo>
+}
+
+export interface CollectOptions {
+  /** Creature script name -> instance script, from scriptInstances(). */
+  scriptInstance?: Map<string, string>
+  log?: (msg: string) => void
+}
+
 export async function collectSources(
   archive: TableSource,
-  log: (msg: string) => void = () => {},
-): Promise<Map<number, RawSource[]>> {
+  options: CollectOptions = {},
+): Promise<CollectedSources> {
+  const log = options.log ?? (() => {})
   const sources = new Map<number, RawSource[]>()
+  const quests = new Map<number, QuestInfo>()
   const add = (item: number, src: RawSource) => {
     let list = sources.get(item)
     if (!list) sources.set(item, (list = []))
@@ -119,8 +216,10 @@ export async function collectSources(
   const itemLoot = await loadLoot(archive, 'item_loot_template')
 
   log('Loading spawns')
-  const creatureMaps = await loadSpawnMaps(archive, 'creature')
-  const objectMaps = await loadSpawnMaps(archive, 'gameobject')
+  const creatureSpawns = await loadSpawns(archive, 'creature')
+  const objectSpawns = await loadSpawns(archive, 'gameobject')
+  const creatureMaps = creatureSpawns.byEntry
+  const objectMaps = objectSpawns.byEntry
 
   // --- Creatures ---
   log('Resolving creature drops')
@@ -135,9 +234,30 @@ export async function collectSources(
       if (heroic > 0) difficultyOf.set(heroic, { base: num(c.entry), difficulty: d })
     }
   }
+
+  // Place creatures that have no spawns (scripted and summoned bosses).
+  const creatureScripts = new Map<number, string>()
+  for (const c of creatures) {
+    const script = String(c.ScriptName ?? '')
+    if (script && !creatureMaps.has(num(c.entry))) creatureScripts.set(num(c.entry), script)
+  }
+  const instanceMap = new Map<string, number>()
+  if (archive.has('instance_template')) {
+    for (const r of await archive.loadTable('instance_template')) instanceMap.set(String(r.script), num(r.map))
+  }
+  const inferredMaps = inferCreatureMaps({
+    creatureMaps,
+    objectMaps,
+    creatureScripts,
+    scriptInstance: options.scriptInstance ?? new Map(),
+    instanceMap,
+    summons: await loadSummons(archive, creatureSpawns, objectSpawns),
+  })
+  log(`Placed ${inferredMaps.size} unspawned creatures by script or summoner`)
+
   const mapsOfCreature = (entry: number): number[] => {
     const base = difficultyOf.get(entry)?.base ?? entry
-    return [...(creatureMaps.get(base) ?? [])].sort((a, b) => a - b)
+    return [...(creatureMaps.get(base) ?? inferredMaps.get(base) ?? [])].sort((a, b) => a - b)
   }
 
   for (const c of creatures) {
@@ -201,9 +321,9 @@ export async function collectSources(
     return (vendorItems.get(entry) ?? []).flatMap((i) => (i < 0 ? expandVendor(-i, seen) : [i]))
   }
   for (const entry of vendorItems.keys()) {
+    // Entries without a creature are vendor lists that scripts open (token exchanges and the
+    // like). They have no location; config/content.json sourcePhases can place them.
     const maps = mapsOfCreature(entry)
-    // Skip pure vendor templates that are never spawned and only referenced.
-    if (maps.length === 0 && !creatureNames.has(entry)) continue
     for (const item of new Set(expandVendor(entry))) {
       add(item, { type: 'vendor', id: entry, name: creatureNames.get(entry) ?? '', maps })
     }
@@ -234,27 +354,41 @@ export async function collectSources(
       list.push(num(r.entry))
     }
   })
+  // Prerequisites: quest_template_addon.PrevQuestID (> 0 means it must be completed first), and
+  // quests offered automatically on completing another (RewardNextQuest).
+  const prerequisites = new Map<number, Set<number>>()
+  const addPrerequisite = (quest: number, prev: number) => {
+    if (prev <= 0 || prev === quest) return
+    let set = prerequisites.get(quest)
+    if (!set) prerequisites.set(quest, (set = new Set()))
+    set.add(prev)
+  }
+  if (archive.has('quest_template_addon')) {
+    await archive.readTable('quest_template_addon', (r) => addPrerequisite(num(r.ID), num(r.PrevQuestID)))
+  }
+  const rewardsByQuest = new Map<number, { name: string; rewards: Set<number> }>()
   await archive.readTable('quest_template', (q) => {
     const id = num(q.ID)
-    const maps = [...(questMaps.get(id) ?? [])].sort((a, b) => a - b)
+    addPrerequisite(num(q.RewardNextQuest), id)
+    const requires = new Set<number>(questStarters.get(id) ?? [])
+    for (let i = 1; i <= 6; i++) requires.add(num(q[`RequiredItemId${i}`]))
+    requires.delete(0)
+    quests.set(id, {
+      maps: [...(questMaps.get(id) ?? [])].sort((a, b) => a - b),
+      requires: [...requires],
+      prerequisites: [],
+    })
     const rewards = new Set<number>()
     for (let i = 1; i <= 4; i++) rewards.add(num(q[`RewardItem${i}`]))
     for (let i = 1; i <= 6; i++) rewards.add(num(q[`RewardChoiceItemID${i}`]))
     rewards.delete(0)
-    if (rewards.size === 0) return
-    const requires = new Set<number>(questStarters.get(id) ?? [])
-    for (let i = 1; i <= 6; i++) requires.add(num(q[`RequiredItemId${i}`]))
-    requires.delete(0)
-    for (const item of rewards) {
-      add(item, {
-        type: 'quest',
-        id,
-        name: String(q.LogTitle ?? ''),
-        maps,
-        ...(requires.size > 0 && { requires: [...requires] }),
-      })
-    }
+    if (rewards.size > 0) rewardsByQuest.set(id, { name: String(q.LogTitle ?? ''), rewards })
   })
+  for (const [id, info] of quests) info.prerequisites = [...(prerequisites.get(id) ?? [])]
+  for (const [id, { name, rewards }] of rewardsByQuest) {
+    const maps = quests.get(id)!.maps
+    for (const item of rewards) add(item, { type: 'quest', id, name, maps })
+  }
 
   // --- Containers ---
   // Items inside containers inherit the maps of every source of the container. Repeat a few times
@@ -287,7 +421,7 @@ export async function collectSources(
     if (added === 0) break
   }
 
-  return sources
+  return { sources, quests }
 }
 
 /**

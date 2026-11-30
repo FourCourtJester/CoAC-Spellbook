@@ -17,6 +17,7 @@ import { levelPhaseLookup, loadContentConfig, mapPhaseLookup } from './config.ts
 import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { isGear, toItem } from './items.ts'
 import { createPhaseResolver } from './phases.ts'
+import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources } from './sources.ts'
 
 interface Baseline {
@@ -74,28 +75,39 @@ async function main() {
     log(`Reading database build in ${args.world}`)
     archive = new DumpDirectory(args.world!)
   }
-  const rawSources = await collectSources(archive, log)
-  const { sourcePhase } = createPhaseResolver(rawSources, phaseOf, config.sourcePhases)
+  const scriptsDir = join(args.server!, 'src/server/scripts')
+  let scriptInstance = new Map<string, string>()
+  if (existsSync(scriptsDir)) {
+    scriptInstance = scriptInstances(args.server!)
+    log(`Read ${scriptInstance.size} creature scripts from the server source`)
+  } else {
+    log(`${scriptsDir} is missing; scripted bosses can't be placed. Re-run npm run data:fetch.`)
+  }
+  const { sources: rawSources, quests } = await collectSources(archive, { scriptInstance, log })
+  const { sourcePhase } = createPhaseResolver(rawSources, quests, phaseOf, config.sourcePhases)
 
   log(`Reading items (content phase <= ${config.currentPhase})`)
   const include = new Set(config.includeItems)
   const exclude = new Set(config.excludeItems)
   const items: Item[] = []
-  const report = { gear: 0, noSource: 0, unplacedOnly: 0, laterPhase: 0, belowQuality: 0, overLevelCap: 0 }
+  const unknownStats: string[] = []
+  /** Sources that could not be placed, with the gear items that have no other source. */
+  const unplaced = new Map<string, { name: string; items: { id: number; name: string; itemLevel: number }[] }>()
+  const counts = { gear: 0, noSource: 0, unplacedOnly: 0, laterPhase: 0, belowQuality: 0, overLevelCap: 0 }
 
   const { rows, columns } = await archive.readTable('item_template', (row) => {
     if (!isGear(row)) return
-    report.gear++
+    counts.gear++
     const id = Number(row.entry)
     if (exclude.has(id)) return
     if (Number(row.Quality) < config.minQuality && !include.has(id)) {
-      report.belowQuality++
+      counts.belowQuality++
       return
     }
 
     const minPhase = levelPhase(Number(row.RequiredLevel))
     if (minPhase > config.currentPhase && !include.has(id)) {
-      report.overLevelCap++
+      counts.overLevelCap++
       return
     }
 
@@ -107,9 +119,16 @@ async function main() {
     })
 
     if (available.length === 0 && !include.has(id)) {
-      if (raw.length === 0) report.noSource++
-      else if (raw.every((s) => sourcePhase(s) === Infinity)) report.unplacedOnly++
-      else report.laterPhase++
+      if (raw.length === 0) counts.noSource++
+      else if (raw.every((s) => sourcePhase(s) === Infinity)) {
+        counts.unplacedOnly++
+        for (const key of new Set(raw.map((s) => `${s.type}:${s.id}`))) {
+          let entry = unplaced.get(key)
+          if (!entry) unplaced.set(key, (entry = { name: raw.find((s) => `${s.type}:${s.id}` === key)!.name, items: [] }))
+          entry.items.push({ id, name: String(row.name), itemLevel: Number(row.ItemLevel) })
+        }
+      }
+      else counts.laterPhase++
       return
     }
 
@@ -120,7 +139,7 @@ async function main() {
     }))
     const phases = available.map((s) => sourcePhase(s)).filter((p) => p !== Infinity)
     items.push({
-      ...toItem(row),
+      ...toItem(row, (item, type) => unknownStats.push(`${item}:${type}`)),
       sources: collapseSources(open),
       phase: Math.max(minPhase === Infinity ? 1 : minPhase, phases.length ? Math.min(...phases) : 1),
     })
@@ -177,12 +196,30 @@ async function main() {
     ) + '\n',
   )
 
+  // Sources the data can't place (vendor lists opened by scripts, unspawned creatures), with the
+  // items that are missing because of them. Pin them in config/content.json sourcePhases.
+  const report = [...unplaced]
+    .map(([source, { name, items }]) => ({
+      source,
+      name,
+      gearItems: items.length,
+      itemLevels: [Math.min(...items.map((i) => i.itemLevel)), Math.max(...items.map((i) => i.itemLevel))],
+      examples: items.slice(0, 5).map((i) => `${i.id} ${i.name}`),
+    }))
+    .sort((a, b) => b.gearItems - a.gearItems)
+  mkdirSync('reports', { recursive: true })
+  writeFileSync('reports/unplaced-sources.json', JSON.stringify(report, null, 2) + '\n')
+  log(`${report.length} sources could not be placed; see reports/unplaced-sources.json`)
+
+  if (unknownStats.length) {
+    log(`Skipped stat types the server does not define (item:type): ${unknownStats.join(', ')}`)
+  }
   log(`Wrote ${items.length} items (${(itemsJson.length / 1e6).toFixed(1)} MB), version ${dataVersion}`)
   log(
-    `Gear rows: ${report.gear}. Skipped: ${report.belowQuality} below quality ${config.minQuality}, ` +
-      `${report.overLevelCap} over the level cap, ` +
-      `${report.noSource} with no source, ${report.unplacedOnly} with only unplaced sources, ` +
-      `${report.laterPhase} from a later phase.`,
+    `Gear rows: ${counts.gear}. Skipped: ${counts.belowQuality} below quality ${config.minQuality}, ` +
+      `${counts.overLevelCap} over the level cap, ` +
+      `${counts.noSource} with no source, ${counts.unplacedOnly} with only unplaced sources, ` +
+      `${counts.laterPhase} from a later phase.`,
   )
 }
 

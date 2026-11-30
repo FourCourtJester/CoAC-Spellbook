@@ -42,9 +42,13 @@ export const EXTRACT_TABLES = [
   'item_loot_template',
   'npc_vendor',
   'quest_template',
+  'quest_template_addon',
   'creature_queststarter',
   'gameobject_queststarter',
   'item_set_names',
+  'instance_template',
+  'smart_scripts',
+  'creature_summon_groups',
 ]
 
 const { values: args } = parseArgs({

@@ -107,7 +107,17 @@
     { "id": 617, "name": "Dalaran Sewers", "type": "arena", "phase": 4 },
     { "id": 618, "name": "The Ring of Valor", "type": "arena", "phase": 4 }
   ],
-  "sourcePhases": {},
+  "sourcePhases": {
+    "$comment": "91000001-91000008: Tier 1 and Tier 2 token exchange lists (Normal, Heroic, Mythic, Ascended) sold by Major Mattingly and Overlord Runthak for Molten Core and Blackwing Lair tokens.",
+    "vendor:91000001": 2,
+    "vendor:91000002": 2,
+    "vendor:91000003": 2,
+    "vendor:91000004": 2,
+    "vendor:91000005": 2,
+    "vendor:91000006": 2,
+    "vendor:91000007": 2,
+    "vendor:91000008": 2
+  },
   "includeItems": [],
   "excludeItems": []
 }

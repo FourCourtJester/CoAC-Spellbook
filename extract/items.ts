@@ -12,15 +12,24 @@ export function isGear(row: Row): boolean {
   return !EXCLUDED_INVENTORY_TYPES.has(num(row.InventoryType))
 }
 
-/** Converts an item_template row to the output shape, without sources or phase. */
-export function toItem(row: Row): Omit<Item, 'sources' | 'phase'> {
+/**
+ * Converts an item_template row to the output shape, without sources or phase. Stat types the
+ * server doesn't define (it ignores them) are skipped and passed to `onUnknownStat`.
+ */
+export function toItem(
+  row: Row,
+  onUnknownStat: (itemId: number, statType: number) => void = () => {},
+): Omit<Item, 'sources' | 'phase'> {
   const stats: Partial<Record<StatKey, number>> = {}
   for (let i = 1; i <= 10; i++) {
     const type = num(row[`stat_type${i}`])
     const value = num(row[`stat_value${i}`])
     if (value === 0) continue
     const key = STAT_KEYS[type as keyof typeof STAT_KEYS] as StatKey | undefined
-    if (!key) throw new Error(`Item ${row.entry}: unknown stat type ${type}`)
+    if (!key) {
+      onUnknownStat(num(row.entry), type)
+      continue
+    }
     stats[key] = (stats[key] ?? 0) + value
   }
 

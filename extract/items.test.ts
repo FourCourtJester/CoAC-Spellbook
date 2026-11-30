@@ -37,8 +37,12 @@ describe('toItem', () => {
     expect(item.randomEnchant).toBe(true)
   })
 
-  it('rejects unknown stat types', () => {
-    expect(() => toItem({ ...crown, stat_type1: 99 })).toThrow(/unknown stat type 99/)
+  it('skips and reports stat types the server does not define', () => {
+    const unknown: [number, number][] = []
+    const item = toItem({ ...crown, stat_type1: 2 }, (id, type) => unknown.push([id, type]))
+    expect(item.stats.intellect).toBeUndefined()
+    expect(item.stats.spirit).toBe(19)
+    expect(unknown).toEqual([[10012, 2]])
   })
 })
 
