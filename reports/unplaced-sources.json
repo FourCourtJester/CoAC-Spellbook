@@ -879,21 +879,6 @@
     ]
   },
   {
-    "source": "quest:5466",
-    "name": "The Lich, Ras Frostwhisper",
-    "gearItems": 4,
-    "itemLevels": [
-      63,
-      63
-    ],
-    "examples": [
-      "13982 Warblade of Caer Darrow",
-      "13984 Darrowspike",
-      "13986 Crown of Caer Darrow",
-      "14002 Darrowshire Strongguard"
-    ]
-  },
-  {
     "source": "drop:11502",
     "name": "Ragnaros",
     "gearItems": 4,
@@ -951,51 +936,6 @@
       "23081 Handwraps of Undead Slaying",
       "23082 Handguards of Undead Slaying",
       "23084 Gloves of Undead Cleansing"
-    ]
-  },
-  {
-    "source": "quest:9759",
-    "name": "Ending Their World",
-    "gearItems": 4,
-    "itemLevels": [
-      20,
-      20
-    ],
-    "examples": [
-      "24351 Mace of the Hand",
-      "24352 Blade of the Hand",
-      "24353 Crossbow of the Hand",
-      "24354 Staff of the Hand"
-    ]
-  },
-  {
-    "source": "quest:10005",
-    "name": "Letting Earthbinder Tavgren Know",
-    "gearItems": 4,
-    "itemLevels": [
-      93,
-      93
-    ],
-    "examples": [
-      "25929 Cenarion Thicket Legplates",
-      "25930 Cenarion Thicket Helm",
-      "25931 Cenarion Thicket Circlet",
-      "25932 Cenarion Thicket Jerkin"
-    ]
-  },
-  {
-    "source": "quest:10006",
-    "name": "Letting Earthbinder Tavgren Know",
-    "gearItems": 4,
-    "itemLevels": [
-      93,
-      93
-    ],
-    "examples": [
-      "25929 Cenarion Thicket Legplates",
-      "25930 Cenarion Thicket Helm",
-      "25931 Cenarion Thicket Circlet",
-      "25932 Cenarion Thicket Jerkin"
     ]
   },
   {
@@ -1116,21 +1056,6 @@
       "29968 Nether Leggings",
       "29969 Sparky's Discarded Helmet",
       "30514 Nether Guards"
-    ]
-  },
-  {
-    "source": "quest:10249",
-    "name": "Back to the Chief!",
-    "gearItems": 4,
-    "itemLevels": [
-      106,
-      108
-    ],
-    "examples": [
-      "30014 X-52 Pilot's Leggings",
-      "30016 X-52 Technician's Helm",
-      "30019 Area 52 Defender's Pants",
-      "30847 X-52 Rocket Helmet"
     ]
   },
   {
@@ -1266,36 +1191,6 @@
       "31688 Spiritcaller's Mask",
       "31689 Mok'Nathal Hero's Pantaloons",
       "31690 Belt of the Soul Saver"
-    ]
-  },
-  {
-    "source": "quest:10446",
-    "name": "The Final Code",
-    "gearItems": 4,
-    "itemLevels": [
-      99,
-      99
-    ],
-    "examples": [
-      "31782 Warpstalker Breastplate",
-      "31783 Bloodfire Leggings",
-      "31784 Ancient Terokkar Hood",
-      "31785 Edge of Inevitability"
-    ]
-  },
-  {
-    "source": "quest:10447",
-    "name": "The Final Code",
-    "gearItems": 4,
-    "itemLevels": [
-      99,
-      99
-    ],
-    "examples": [
-      "31782 Warpstalker Breastplate",
-      "31783 Bloodfire Leggings",
-      "31784 Ancient Terokkar Hood",
-      "31785 Edge of Inevitability"
     ]
   },
   {
@@ -1722,20 +1617,6 @@
       "12061 Blade of Reckoning",
       "12062 Skilled Fighting Blade",
       "12065 Ward of the Elements"
-    ]
-  },
-  {
-    "source": "quest:5384",
-    "name": "Kirtonos the Herald",
-    "gearItems": 3,
-    "itemLevels": [
-      60,
-      61
-    ],
-    "examples": [
-      "13544 Spectral Essence",
-      "15805 Penelope's Rose",
-      "15806 Mirah's Song"
     ]
   },
   {
@@ -2299,20 +2180,6 @@
     ]
   },
   {
-    "source": "quest:9560",
-    "name": "Beasts of the Apocalypse!",
-    "gearItems": 3,
-    "itemLevels": [
-      10,
-      10
-    ],
-    "examples": [
-      "24107 Ravager Chitin Tunic",
-      "24108 Ravager Hide Leggings",
-      "24109 Thick Ravager Belt"
-    ]
-  },
-  {
     "source": "quest:9853",
     "name": "Gurok the Usurper",
     "gearItems": 3,
@@ -2380,48 +2247,6 @@
       "25994 Rune of Force",
       "25995 Star of Sha'naar",
       "25996 Emblem of Perseverance"
-    ]
-  },
-  {
-    "source": "quest:9761",
-    "name": "Clearing the Way",
-    "gearItems": 3,
-    "itemLevels": [
-      20,
-      20
-    ],
-    "examples": [
-      "26009 Flutterer Silk Handwraps",
-      "26023 Ravager Hide Gloves",
-      "26035 Corin's Handguards"
-    ]
-  },
-  {
-    "source": "quest:9700",
-    "name": "I Shoot Magic Into the Darkness",
-    "gearItems": 3,
-    "itemLevels": [
-      14,
-      14
-    ],
-    "examples": [
-      "26010 Vindicator's Soft Sole Slippers",
-      "26024 Vindicator's Leather Moccasins",
-      "26036 Vindicator's Stompers"
-    ]
-  },
-  {
-    "source": "quest:9703",
-    "name": "The Cryo-Core",
-    "gearItems": 3,
-    "itemLevels": [
-      16,
-      16
-    ],
-    "examples": [
-      "26052 Vindicator's Smasher",
-      "27390 Vindicator's Letter Opener",
-      "27641 Vindicator's Walking Stick"
     ]
   },
   {
@@ -3300,45 +3125,6 @@
     "examples": [
       "23206 Mark of the Champion",
       "23207 Mark of the Champion"
-    ]
-  },
-  {
-    "source": "quest:9571",
-    "name": "The Kurken's Hide",
-    "gearItems": 2,
-    "itemLevels": [
-      10,
-      10
-    ],
-    "examples": [
-      "24111 Kurken Hide Jerkin",
-      "24112 Kurkenstoks"
-    ]
-  },
-  {
-    "source": "quest:9762",
-    "name": "The Unwritten Prophecy",
-    "gearItems": 2,
-    "itemLevels": [
-      20,
-      20
-    ],
-    "examples": [
-      "24349 Signet Ring of the Hand",
-      "24350 Signet Ring of the Hand"
-    ]
-  },
-  {
-    "source": "quest:9569",
-    "name": "Containing the Threat",
-    "gearItems": 2,
-    "itemLevels": [
-      17,
-      17
-    ],
-    "examples": [
-      "27402 Huntsman's Crossbow",
-      "27404 Lightspark"
     ]
   },
   {
