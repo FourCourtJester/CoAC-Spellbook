@@ -230,8 +230,15 @@ async function main() {
     if (available.length === 0 && !include.has(id)) {
       if (raw.length === 0) counts.noSource++
       else if (raw.every((s) => sourcePhase(s) === Infinity)) {
+        // Sources the item level cap would shut anyway (Outland quests, Worldforged ranks above
+        // the cap) aren't worth placing: leave them out of the report.
+        const reportable = raw.filter((s) => crafted(s) || capPhase <= config.currentPhase)
+        if (reportable.length === 0) {
+          counts.overLevelCap++
+          return
+        }
         counts.unplacedOnly++
-        for (const key of new Set(raw.map((s) => `${s.type}:${s.id}`))) {
+        for (const key of new Set(reportable.map((s) => `${s.type}:${s.id}`))) {
           let entry = unplaced.get(key)
           if (!entry) unplaced.set(key, (entry = { name: raw.find((s) => `${s.type}:${s.id}` === key)!.name, items: [] }))
           entry.items.push({ id, name: String(row.name), itemLevel: Number(row.ItemLevel) })

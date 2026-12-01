@@ -92,7 +92,7 @@ describe('crafted upgrade kits', () => {
     })
     // The rank is an upgrade of the base, and made as the base is plus one kit per tier.
     const refined = sources.get(11)!
-    expect(refined[0]).toEqual({ type: 'upgrade', id: 10, name: 'Refined upgrade kit', maps: [], requires: [10] })
+    expect(refined[0]).toEqual({ type: 'upgrade', id: 10, name: 'Refined upgrade kit', maps: [], requires: [10, 50] })
     expect(refined[1]).toMatchObject({
       type: 'crafted',
       profession: 'Leatherworking',
@@ -110,5 +110,33 @@ describe('crafted upgrade kits', () => {
     expect(sources.has(14)).toBe(false)
     expect(upgrades.get(10)).toEqual([11])
     expect(upgrades.get(11)).toEqual([12])
+  })
+
+  it('prefers the kit named after a material over one sharing more materials', async () => {
+    const archive = tables({
+      item_template: [
+        gear(10, 'Lionheart Helm'),
+        gear(11, 'Lionheart Helm', '@Refined@'),
+        { entry: 50, name: 'Thorium Bar Upgrade Kit', class: 0, InventoryType: 0 },
+        { entry: 51, name: "Metalsmith's Elementium Upgrade Kit", class: 0, InventoryType: 0 },
+        { entry: 60, name: 'Thorium Bar', class: 7, InventoryType: 0 },
+        { entry: 61, name: 'Arcanite Bar', class: 7, InventoryType: 0 },
+      ],
+      npc_trainer: [
+        { SpellID: 500, ReqSkillLine: 164, ReqSkillRank: 300 },
+        { SpellID: 501, ReqSkillLine: 164, ReqSkillRank: 300 },
+        { SpellID: 502, ReqSkillLine: 164, ReqSkillRank: 300 },
+      ],
+    })
+    const { sources } = await collectSources(archive, {
+      log: () => {},
+      crafting: { skills: { '164': 'Blacksmithing' }, maxSkillRank: 300, maxUpgradeSteps: 2 },
+      craftSpells: [
+        { spell: 500, item: 10, skillLine: 164, reagents: [{ id: 60, count: 80 }, { id: 61, count: 12 }] },
+        { spell: 501, item: 50, skillLine: 164, reagents: [{ id: 62, count: 1 }] },
+        { spell: 502, item: 51, skillLine: 164, reagents: [{ id: 60, count: 1 }, { id: 61, count: 1 }] },
+      ],
+    })
+    expect(sources.get(11)?.[0]?.requires).toEqual([10, 50])
   })
 })
