@@ -43,7 +43,8 @@
     { "entries": [91000005, 91000008], "name": "Tier 2 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 4 }
   ],
   "sourcePhases": {
-    "$comment": "Coming soon (90): Azuregos, Setis, the four Emerald Dragons, Lord Kazzak (live, but drops no loot yet). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub. The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj.",
+    "$comment": "Coming soon (90): Azuregos, Setis, the four Emerald Dragons, Lord Kazzak (live, but drops no loot yet). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub. The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj. Quest 5265 (The Argent Hold) isn't in CoA's level 60 content.",
+    "quest:5265": 99,
     "drop:6109": 90,
     "drop:14471": 90,
     "drop:14887": 90,
