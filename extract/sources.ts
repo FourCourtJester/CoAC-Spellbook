@@ -110,6 +110,8 @@ const INVENTORY_TYPE_BODY = 4
 const ITEM_CLASS_CONTAINER = 1
 const ITEM_CLASS_QUIVER = 11
 const ARCLIGHT_SPANNER = 6219
+/** Profession upgrade kits: "Thorium Bar Upgrade Kit", "Light Leather Upgrade Kit". */
+const UPGRADE_KIT_NAME = /Upgrade Kit$/
 /** "Rune of Ascension": what the Guardian of Time charges for Worldforged upgrades. */
 const RUNE_OF_ASCENSION = 375250
 /** Crafted items the server's upgrade kits refuse: these look-alike families are ambiguous. */
@@ -473,8 +475,11 @@ export async function collectSources(
   const upgradeTier = new Map<number, number>()
   /** Items the server's kits won't upgrade: shirts, bags, quivers, the Arclight Spanner, ambiguous families. */
   const notUpgradable = new Set<number>()
+  /** Profession upgrade kits ("Thorium Bar Upgrade Kit"). */
+  const upgradeKits = new Set<number>()
   await archive.readTable('item_template', (r) => {
     itemClass.set(num(r.entry), num(r.class))
+    if (UPGRADE_KIT_NAME.test(String(r.name ?? ''))) upgradeKits.add(num(r.entry))
     if (num(r.InventoryType) !== 0) {
       const key = [r.name, r.displayid, r.class, r.subclass, r.InventoryType].join('|')
       let list = lookalikes.get(key)
@@ -615,6 +620,15 @@ export async function collectSources(
     if (archive.has('npc_trainer')) {
       await archive.readTable('npc_trainer', (r) => {
         trained.set(num(r.SpellID), { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
+      })
+    }
+    // The newer trainer table, which CoA uses for its own recipes (profession upgrade kits).
+    if (archive.has('trainer_spell')) {
+      await archive.readTable('trainer_spell', (r) => {
+        const spell = num(r.SpellId)
+        const rank = num(r.ReqSkillRank)
+        const known = trained.get(spell)
+        if (!known || rank < known.rank) trained.set(spell, { skill: num(r.ReqSkillLine), rank })
       })
     }
     let fromRecipes = 0
@@ -769,6 +783,28 @@ export async function collectSources(
   // tiers, and are left out when the look is ambiguous (two bases, or two items of one tier).
   if (crafting) {
     const maxSteps = crafting.maxUpgradeSteps ?? 2
+    // The kit for a crafted item, as the server matches them: a kit whose own recipe is of the
+    // same profession and shares a material with the item's recipe. The closest match (most shared
+    // materials) wins.
+    const craftsOf = new Map<number, NonNullable<typeof options.craftSpells>>()
+    for (const craft of options.craftSpells ?? []) {
+      let list = craftsOf.get(craft.item)
+      if (!list) craftsOf.set(craft.item, (list = []))
+      list.push(craft)
+    }
+    const kitCrafts = [...upgradeKits].flatMap((k) => craftsOf.get(k) ?? [])
+    const kitFor = (item: number): number | undefined => {
+      let best: { kit: number; shared: number } | undefined
+      for (const craft of craftsOf.get(item) ?? []) {
+        const materials = new Set((craft.reagents ?? []).map((r) => r.id))
+        for (const k of kitCrafts) {
+          if (k.skillLine !== craft.skillLine) continue
+          const shared = (k.reagents ?? []).filter((r) => materials.has(r.id)).length
+          if (shared > 0 && (!best || shared > best.shared)) best = { kit: k.item, shared }
+        }
+      }
+      return best?.kit
+    }
     let count = 0
     for (const entries of lookalikes.values()) {
       const tiers = entries.filter((e) => upgradeTier.has(e))
@@ -779,7 +815,13 @@ export async function collectSources(
       if (bases.length !== 1) continue
       const chain = tiers.sort((a, b) => upgradeTier.get(a)! - upgradeTier.get(b)!)
       if (new Set(chain.map((e) => upgradeTier.get(e))).size !== chain.length) continue
-      let previous = bases[0]!
+      const base = bases[0]!
+      const kit = kitFor(base)
+      // Each rank is made the way its base is, then raised with kits: it also carries the base's
+      // crafted sources, so it lists as Crafted with the base's profession, its materials, and one
+      // kit per tier.
+      const baseCrafts = (sources.get(base) ?? []).filter((s) => s.type === 'crafted')
+      let previous = base
       for (const entry of chain) {
         const tier = upgradeTier.get(entry)!
         if (tier + 1 > maxSteps) break
@@ -790,6 +832,18 @@ export async function collectSources(
           maps: [],
           requires: [previous],
         })
+        for (const craft of baseCrafts) {
+          if (kit === undefined) {
+            add(entry, { ...craft })
+            continue
+          }
+          const kits = { id: kit, count: tier + 1 }
+          add(entry, {
+            ...craft,
+            reagents: [...(craft.reagents ?? []), kits],
+            requires: [...(craft.requires ?? []), kit],
+          })
+        }
         addUpgrade(previous, entry)
         previous = entry
         count++

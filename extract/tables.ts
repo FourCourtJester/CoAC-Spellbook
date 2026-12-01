@@ -19,6 +19,7 @@ export const EXTRACT_TABLES = [
   'smart_scripts',
   'creature_summon_groups',
   'npc_trainer',
+  'trainer_spell',
   'item_enchantment_template',
   'skinning_loot_template',
   'pickpocketing_loot_template',

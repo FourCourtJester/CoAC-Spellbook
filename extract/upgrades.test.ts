@@ -73,16 +73,37 @@ describe('crafted upgrade kits', () => {
         gear(13, 'Thick Draenic Gloves', '@Masterwork@'),
         // Same name, different look: not part of the chain.
         gear(14, 'Thick Draenic Gloves', '@Refined@', { displayid: 2 }),
+        { entry: 50, name: 'Knothide Leather Upgrade Kit', class: 0, InventoryType: 0 },
+        { entry: 60, name: 'Knothide Leather', class: 7, InventoryType: 0 },
       ],
-      npc_trainer: [{ SpellID: 500, ReqSkillLine: 165, ReqSkillRank: 300 }],
+      npc_trainer: [
+        { SpellID: 500, ReqSkillLine: 165, ReqSkillRank: 300 },
+        { SpellID: 501, ReqSkillLine: 165, ReqSkillRank: 300 },
+      ],
     })
     const { sources, upgrades } = await collectSources(archive, {
       log: () => {},
       crafting: { skills: { '165': 'Leatherworking' }, maxSkillRank: 300, maxUpgradeSteps: 2 },
-      craftSpells: [{ spell: 500, item: 10, skillLine: 165, reagents: [] }],
+      craftSpells: [
+        { spell: 500, item: 10, skillLine: 165, reagents: [{ id: 60, count: 6 }] },
+        // The kit shares Knothide Leather with the gloves: it's their kit.
+        { spell: 501, item: 50, skillLine: 165, reagents: [{ id: 60, count: 2 }] },
+      ],
     })
-    expect(sources.get(11)).toEqual([
-      { type: 'upgrade', id: 10, name: 'Refined upgrade kit', maps: [], requires: [10] },
+    // The rank is an upgrade of the base, and made as the base is plus one kit per tier.
+    const refined = sources.get(11)!
+    expect(refined[0]).toEqual({ type: 'upgrade', id: 10, name: 'Refined upgrade kit', maps: [], requires: [10] })
+    expect(refined[1]).toMatchObject({
+      type: 'crafted',
+      profession: 'Leatherworking',
+      reagents: [
+        { id: 60, count: 6 },
+        { id: 50, count: 1 },
+      ],
+    })
+    expect(sources.get(12)![1]!.reagents).toEqual([
+      { id: 60, count: 6 },
+      { id: 50, count: 2 },
     ])
     expect(sources.get(12)?.[0]).toMatchObject({ id: 11, name: 'Superior upgrade kit' })
     expect(sources.has(13)).toBe(false) // Masterwork is past the limit
