@@ -247,7 +247,9 @@ tier token exchanges (Desecrated tokens) out. Tokens that come from scripts, suc
 have no source in the data either, so their vendors are placed by `vendorLists` instead, which
 overrides this. If a vendor you know is live disappears, pin it with `vendorLists` or
 `"vendor:ENTRY": 1` in `sourcePhases`. Items made by using another item ("Use: The Eye of
-Divinity") likewise need that item to have a source.
+Divinity") likewise need that item to have a source. A quest that asks for an ordinary item (not a
+quest item) with no source anywhere can't be completed either: that keeps out the Naxxramas tier 3
+exchange quests, which ask for Desecrated tokens nothing drops.
 
 After each extract, `reports/blocked-crafts.json` lists the materials with no source and how many
 crafts each holds back. If a material there is actually obtainable in game, it's usually learned or

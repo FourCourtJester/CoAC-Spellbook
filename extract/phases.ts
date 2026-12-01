@@ -12,7 +12,8 @@ import type { QuestInfo, RawSource } from './sources.ts'
  * - A quest can be picked up once its giver's map, the item that starts it and every prerequisite
  *   quest are available, so a quest given in a city at the end of a raid chain lands in the raid's
  *   phase. A quest above a phase's level cap waits for a phase that allows it. It can be completed
- *   (its rewards) once the items it asks for are available too. An item the quest hands out on
+ *   (its rewards) once the items it asks for are available too, and never if it asks for loot
+ *   that nothing gives (as with crafting materials and vendor tokens). An item the quest hands out on
  *   accepting it only waits for the quest to be picked up.
  * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`).
  * - `overrides` pins specific sources by "type:id", for example "vendor:12785".
@@ -129,7 +130,9 @@ export function createPhaseResolver(
         offerPhases.set(quest, offer)
         changed = true
       }
-      const phase = raiseByItems(offer, info.requires)
+      // A quest asking for loot that nothing gives (a token from content that isn't in the data)
+      // can't be completed.
+      const phase = info.loot?.some((i) => !sources.has(i)) ? Infinity : raiseByItems(offer, info.requires)
       if (phase < (questPhases.get(quest) ?? Infinity)) {
         questPhases.set(quest, phase)
         changed = true

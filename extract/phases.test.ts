@@ -176,6 +176,22 @@ describe('createPhaseResolver', () => {
     expect(createPhaseResolver(s, q, mapPhase).itemPhase(12)).toBe(2)
   })
 
+  it('blocks quests asking for loot that nothing gives, but not for quest items', () => {
+    // A tier exchange: a Desecrated token (12) with no source. A quest object (13) with no source
+    // is handed out by a script, so it doesn't block.
+    const q = new Map<number, QuestInfo>([
+      [90, { maps: [0], requires: [12], loot: [12], prerequisites: [] }],
+      [91, { maps: [0], requires: [13], prerequisites: [] }],
+    ])
+    const s = new Map<number, RawSource[]>([
+      [14, [{ type: 'quest', id: 90, name: 'Tier exchange', maps: [0] }]],
+      [15, [{ type: 'quest', id: 91, name: 'Scripted', maps: [0] }]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, q, mapPhase)
+    expect(itemPhase(14)).toBe(Infinity)
+    expect(itemPhase(15)).toBe(1)
+  })
+
   it('keeps quests above the level cap out', () => {
     const q = new Map<number, QuestInfo>([
       [80, { maps: [0], level: 60, requires: [], prerequisites: [] }],

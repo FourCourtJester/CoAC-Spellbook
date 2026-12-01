@@ -205,6 +205,12 @@ export interface QuestInfo {
   starters?: number[]
   /** Items the quest asks for: needed to complete it. */
   requires: number[]
+  /**
+   * The ones among `requires` that are ordinary items (not quest items or consumables): a raid token,
+   * a bar. Scripts and NPCs hand out quest items, so one with no source can still be had; an
+   * ordinary item with no source anywhere can't, and neither can the quest.
+   */
+  loot?: number[]
   /** Quests that must be completed first. */
   prerequisites: number[]
 }
@@ -436,7 +442,10 @@ export async function collectSources(
   const useSpells: { item: number; name: string; spell: number }[] = []
   const deprecated = new Set<number>()
   const crafting = options.crafting
+  /** Item class of every item, to tell quest items (12) and consumables (0) from loot. */
+  const itemClass = new Map<number, number>()
   await archive.readTable('item_template', (r) => {
+    itemClass.set(num(r.entry), num(r.class))
     const quest = num(r.startquest)
     if (quest > 0) {
       let list = questStarters.get(quest)
@@ -507,10 +516,15 @@ export async function collectSources(
     requires.delete(0)
     const starters = questStarters.get(id)
     const level = num(q.QuestLevel)
+    const loot = [...requires].filter((i) => {
+      const c = itemClass.get(i)
+      return c !== undefined && c !== 0 && c !== 12
+    })
     quests.set(id, {
       maps: [...(questMaps.get(id) ?? [])].sort((a, b) => a - b),
       ...(level > 0 && { level }),
       ...(starters?.length && { starters }),
+      ...(loot.length && { loot }),
       requires: [...requires],
       prerequisites: [],
     })
