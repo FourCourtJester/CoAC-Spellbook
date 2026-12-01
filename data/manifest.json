@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "dataVersion": "5847b26eb3dcc247",
+  "dataVersion": "e4498f106af2cab8",
   "phase": 1,
   "source": {
     "archive": "coa-world-20260912.zip",
@@ -13,6 +13,6 @@
     "items": "items.json"
   },
   "counts": {
-    "items": 11244
+    "items": 11286
   }
 }
