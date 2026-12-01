@@ -1697,20 +1697,6 @@
     ]
   },
   {
-    "source": "quest:3962",
-    "name": "It's Dangerous to Go Alone",
-    "gearItems": 3,
-    "itemLevels": [
-      56,
-      56
-    ],
-    "examples": [
-      "11902 Linken's Sword of Mastery",
-      "11904 Spirit of Aquementas",
-      "11905 Linken's Boomerang"
-    ]
-  },
-  {
     "source": "quest:4242",
     "name": "Abandoned Hope",
     "gearItems": 3,
@@ -1736,20 +1722,6 @@
       "12061 Blade of Reckoning",
       "12062 Skilled Fighting Blade",
       "12065 Ward of the Elements"
-    ]
-  },
-  {
-    "source": "quest:5265",
-    "name": "The Argent Hold",
-    "gearItems": 3,
-    "itemLevels": [
-      62,
-      62
-    ],
-    "examples": [
-      "13243 Argent Defender",
-      "13246 Argent Avenger",
-      "13249 Argent Crusader"
     ]
   },
   {
@@ -2464,62 +2436,6 @@
       "28030 Spell-slinger's Protector",
       "28031 Nomad's Woven Cloak",
       "28032 Delicate Green Poncho"
-    ]
-  },
-  {
-    "source": "quest:10136",
-    "name": "Cruel's Intentions",
-    "gearItems": 3,
-    "itemLevels": [
-      88,
-      88
-    ],
-    "examples": [
-      "28040 Vengeance of the Illidari",
-      "28041 Bladefist's Breadth",
-      "28042 Regal Protectorate"
-    ]
-  },
-  {
-    "source": "quest:10149",
-    "name": "Mission: End All, Be All",
-    "gearItems": 3,
-    "itemLevels": [
-      88,
-      88
-    ],
-    "examples": [
-      "28040 Vengeance of the Illidari",
-      "28041 Bladefist's Breadth",
-      "28042 Regal Protectorate"
-    ]
-  },
-  {
-    "source": "quest:10400",
-    "name": "Overlord",
-    "gearItems": 3,
-    "itemLevels": [
-      88,
-      88
-    ],
-    "examples": [
-      "28040 Vengeance of the Illidari",
-      "28041 Bladefist's Breadth",
-      "28042 Regal Protectorate"
-    ]
-  },
-  {
-    "source": "quest:10401",
-    "name": "Mission: End All, Be All",
-    "gearItems": 3,
-    "itemLevels": [
-      88,
-      88
-    ],
-    "examples": [
-      "28040 Vengeance of the Illidari",
-      "28041 Bladefist's Breadth",
-      "28042 Regal Protectorate"
     ]
   },
   {
@@ -3836,18 +3752,6 @@
     ]
   },
   {
-    "source": "crafted:18592",
-    "name": "Plans: Sulfuron Hammer",
-    "gearItems": 1,
-    "itemLevels": [
-      66,
-      66
-    ],
-    "examples": [
-      "17193 Sulfuron Hammer"
-    ]
-  },
-  {
     "source": "quest:7161",
     "name": "Proving Grounds",
     "gearItems": 1,
@@ -4073,18 +3977,6 @@
     ],
     "examples": [
       "18637 Major Recombobulator"
-    ]
-  },
-  {
-    "source": "quest:7810",
-    "name": "Arena Master",
-    "gearItems": 1,
-    "itemLevels": [
-      40,
-      40
-    ],
-    "examples": [
-      "18706 Arena Master"
     ]
   },
   {

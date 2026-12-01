@@ -640,13 +640,6 @@
     ]
   },
   {
-    "material": "22726 Splinter of Atiesh",
-    "crafts": 1,
-    "examples": [
-      "22727 Frame of Atiesh"
-    ]
-  },
-  {
     "material": "39738 Thunderbrew's Hard Ale",
     "crafts": 1,
     "examples": [
@@ -658,230 +651,6 @@
     "crafts": 1,
     "examples": [
       "39737 Secret Strength of the Frenzyheart"
-    ]
-  },
-  {
-    "material": "44261 Two of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44262 Three of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44263 Four of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44264 Five of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44265 Six of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44266 Seven of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44267 Eight of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44260 Ace of Prisms",
-    "crafts": 1,
-    "examples": [
-      "44259 Prisms Deck"
-    ]
-  },
-  {
-    "material": "44278 Two of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44279 Three of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44280 Four of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44281 Five of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44282 Six of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44284 Seven of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44285 Eight of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44277 Ace of Chaos",
-    "crafts": 1,
-    "examples": [
-      "44276 Chaos Deck"
-    ]
-  },
-  {
-    "material": "44269 Two of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44270 Three of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44271 Four of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44272 Five of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44273 Six of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44274 Seven of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44275 Eight of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44268 Ace of Nobles",
-    "crafts": 1,
-    "examples": [
-      "44326 Nobles Deck"
-    ]
-  },
-  {
-    "material": "44287 Two of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
-    ]
-  },
-  {
-    "material": "44288 Three of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
-    ]
-  },
-  {
-    "material": "44289 Four of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
-    ]
-  },
-  {
-    "material": "44290 Five of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
-    ]
-  },
-  {
-    "material": "44291 Six of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
-    ]
-  },
-  {
-    "material": "44292 Seven of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
-    ]
-  },
-  {
-    "material": "44293 Eight of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
-    ]
-  },
-  {
-    "material": "44286 Ace of Undeath",
-    "crafts": 1,
-    "examples": [
-      "44294 Undeath Deck"
     ]
   },
   {
@@ -3076,6 +2845,13 @@
     ]
   },
   {
+    "material": "22726 Splinter of Atiesh",
+    "crafts": 1,
+    "examples": [
+      "22727 Frame of Atiesh"
+    ]
+  },
+  {
     "material": "37156 Three of Rogues",
     "crafts": 1,
     "examples": [
@@ -3276,6 +3052,230 @@
     "crafts": 1,
     "examples": [
       "44148 Mages Deck"
+    ]
+  },
+  {
+    "material": "44261 Two of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44262 Three of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44263 Four of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44264 Five of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44265 Six of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44266 Seven of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44267 Eight of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44260 Ace of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44269 Two of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44270 Three of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44271 Four of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44272 Five of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44273 Six of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44274 Seven of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44275 Eight of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44268 Ace of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44278 Two of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44279 Three of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44280 Four of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44281 Five of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44282 Six of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44284 Seven of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44285 Eight of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44277 Ace of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44287 Two of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44288 Three of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44289 Four of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44290 Five of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44291 Six of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44292 Seven of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44293 Eight of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44286 Ace of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
     ]
   },
   {
