@@ -624,6 +624,22 @@
     ]
   },
   {
+    "source": "quest:10912",
+    "name": "The Hound-Master",
+    "gearItems": 6,
+    "itemLevels": [
+      103,
+      103
+    ],
+    "examples": [
+      "31691 Natasha's Guardian Cord",
+      "31692 Natasha's Ember Necklace",
+      "31693 Natasha's Arcane Filament",
+      "31694 Natasha's Pack Collar",
+      "31695 Natasha's Choker"
+    ]
+  },
+  {
     "source": "vendor:9990211",
     "name": "",
     "gearItems": 6,
@@ -736,6 +752,38 @@
     ]
   },
   {
+    "source": "quest:7782",
+    "name": "The Lord of Blackrock",
+    "gearItems": 5,
+    "itemLevels": [
+      79,
+      81
+    ],
+    "examples": [
+      "10894 Master Dragonslayer's Talisman",
+      "19072 Master Dragonslayer's Lexicon",
+      "19366 Master Dragonslayer's Orb",
+      "19383 Master Dragonslayer's Medallion",
+      "19384 Master Dragonslayer's Ring"
+    ]
+  },
+  {
+    "source": "quest:7784",
+    "name": "The Lord of Blackrock",
+    "gearItems": 5,
+    "itemLevels": [
+      79,
+      81
+    ],
+    "examples": [
+      "10894 Master Dragonslayer's Talisman",
+      "19072 Master Dragonslayer's Lexicon",
+      "19366 Master Dragonslayer's Orb",
+      "19383 Master Dragonslayer's Medallion",
+      "19384 Master Dragonslayer's Ring"
+    ]
+  },
+  {
     "source": "quest:5944",
     "name": "In Dreams",
     "gearItems": 5,
@@ -765,6 +813,22 @@
       "18710 Arena Bracers",
       "18711 Arena Bands",
       "18712 Arena Vambraces"
+    ]
+  },
+  {
+    "source": "quest:10507",
+    "name": "Turning Point",
+    "gearItems": 5,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30372 Socrethar's Girdle",
+      "30373 Netherfused Pauldrons",
+      "30374 Greaves of Spellpower",
+      "30375 Gauntlets of the Vanquisher",
+      "30859 Wand of the Seer"
     ]
   },
   {
@@ -922,6 +986,21 @@
     ]
   },
   {
+    "source": "quest:8791",
+    "name": "The Fall of Ossirian",
+    "gearItems": 4,
+    "itemLevels": [
+      80,
+      80
+    ],
+    "examples": [
+      "21504 Charm of the Shifting Sands",
+      "21505 Choker of the Shifting Sands",
+      "21506 Pendant of the Shifting Sands",
+      "21507 Amulet of the Shifting Sands"
+    ]
+  },
+  {
     "source": "quest:9232",
     "name": "The Only Song I Know...",
     "gearItems": 4,
@@ -1039,6 +1118,36 @@
       "25968 Shalassi Sentry's Epaulets",
       "25969 Rapscallion's Touch",
       "25970 Shalassi Oracle's Sandals"
+    ]
+  },
+  {
+    "source": "quest:9731",
+    "name": "Drain Schematics",
+    "gearItems": 4,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "27730 Watcher's Cloak of Vigilance",
+      "27733 Warden's Ring of Precision",
+      "27734 Expedition Caster's Band",
+      "27735 Pendant of the Marsh"
+    ]
+  },
+  {
+    "source": "quest:10351",
+    "name": "Natural Remedies",
+    "gearItems": 4,
+    "itemLevels": [
+      91,
+      91
+    ],
+    "examples": [
+      "28069 Golden Cenarion Greaves",
+      "28070 Verdant Handwraps",
+      "28074 Studded Green Anklewraps",
+      "28075 Destroyers' Mantle"
     ]
   },
   {
@@ -1207,6 +1316,36 @@
     ]
   },
   {
+    "source": "quest:10626",
+    "name": "Capture the Weapons",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30926 Ashwalker's Footwraps",
+      "30938 Azurestrike Shoulders",
+      "30950 Darkhunter's Cinch",
+      "30966 Singed Vambraces"
+    ]
+  },
+  {
+    "source": "quest:10627",
+    "name": "Capture the Weapons",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30926 Ashwalker's Footwraps",
+      "30938 Azurestrike Shoulders",
+      "30950 Darkhunter's Cinch",
+      "30966 Singed Vambraces"
+    ]
+  },
+  {
     "source": "quest:10808",
     "name": "Thwart the Dark Conclave",
     "gearItems": 4,
@@ -1282,6 +1421,36 @@
     ]
   },
   {
+    "source": "quest:10748",
+    "name": "Maxnar Must Die!",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31508 Coven Britches",
+      "31511 Chest of the Wyrmcult",
+      "31514 Dragonkin Shirt",
+      "31520 Blackwing Helm"
+    ]
+  },
+  {
+    "source": "quest:10830",
+    "name": "Exorcising the Trees",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31523 Treebole's Hoop",
+      "31526 Raven's Wood Exorciser's Band",
+      "31527 Leafbeard Ring",
+      "31528 Ring of the Stonebark"
+    ]
+  },
+  {
     "source": "quest:10607",
     "name": "Whispers of the Raven God",
     "gearItems": 4,
@@ -1339,6 +1508,36 @@
       "31783 Bloodfire Leggings",
       "31784 Ancient Terokkar Hood",
       "31785 Edge of Inevitability"
+    ]
+  },
+  {
+    "source": "quest:10821",
+    "name": "You're Fired!",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31790 Expedition Pendant",
+      "31791 Wildlord's Band",
+      "31792 Evergrove Ranger's Cloak",
+      "31793 Ruuan Weald Wristguards"
+    ]
+  },
+  {
+    "source": "quest:11073",
+    "name": "Terokk's Downfall",
+    "gearItems": 4,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "32829 Windcharger's Lance",
+      "32830 Severin's Cane",
+      "32831 Jeweled Rod",
+      "32832 Scout's Throwing Knives"
     ]
   },
   {
@@ -1656,6 +1855,20 @@
     ]
   },
   {
+    "source": "quest:491",
+    "name": "Wand to Bethor",
+    "gearItems": 3,
+    "itemLevels": [
+      18,
+      18
+    ],
+    "examples": [
+      "3457 Stamped Trousers",
+      "3458 Rugged Mail Gloves",
+      "3581 Serrated Knife"
+    ]
+  },
+  {
     "source": "quest:913",
     "name": "Cry of the Thunderhawk",
     "gearItems": 3,
@@ -1740,6 +1953,20 @@
     ]
   },
   {
+    "source": "quest:3962",
+    "name": "It's Dangerous to Go Alone",
+    "gearItems": 3,
+    "itemLevels": [
+      56,
+      56
+    ],
+    "examples": [
+      "11902 Linken's Sword of Mastery",
+      "11904 Spirit of Aquementas",
+      "11905 Linken's Boomerang"
+    ]
+  },
+  {
     "source": "quest:4242",
     "name": "Abandoned Hope",
     "gearItems": 3,
@@ -1779,20 +2006,6 @@
       "12066 Shaleskin Cape",
       "12082 Wyrmhide Spaulders",
       "12083 Valconian Sash"
-    ]
-  },
-  {
-    "source": "quest:5265",
-    "name": "The Argent Hold",
-    "gearItems": 3,
-    "itemLevels": [
-      62,
-      62
-    ],
-    "examples": [
-      "13243 Argent Defender",
-      "13246 Argent Avenger",
-      "13249 Argent Crusader"
     ]
   },
   {
@@ -1894,6 +2107,20 @@
     ]
   },
   {
+    "source": "quest:5121",
+    "name": "High Chief Winterfall",
+    "gearItems": 3,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "15784 Crystal Breeze Mantle",
+      "15786 Fernpulse Jerkin",
+      "15787 Willow Band Hauberk"
+    ]
+  },
+  {
     "source": "quest:5253",
     "name": "The Crystal of Zin-Malor",
     "gearItems": 3,
@@ -1933,6 +2160,48 @@
       "15799 Heroic Commendation Medal",
       "15800 Intrepid Shortsword",
       "15801 Valiant Shortsword"
+    ]
+  },
+  {
+    "source": "quest:824",
+    "name": "Je'neu of the Earthen Ring",
+    "gearItems": 3,
+    "itemLevels": [
+      27,
+      27
+    ],
+    "examples": [
+      "16659 Deftkin Belt",
+      "16660 Driftmire Shield",
+      "16661 Soft Willow Cape"
+    ]
+  },
+  {
+    "source": "quest:6521",
+    "name": "An Unholy Alliance",
+    "gearItems": 3,
+    "itemLevels": [
+      36,
+      36
+    ],
+    "examples": [
+      "17039 Skullbreaker",
+      "17042 Nail Spitter",
+      "17043 Zealot's Robe"
+    ]
+  },
+  {
+    "source": "quest:14353",
+    "name": "An Unholy Alliance",
+    "gearItems": 3,
+    "itemLevels": [
+      36,
+      36
+    ],
+    "examples": [
+      "17039 Skullbreaker",
+      "17042 Nail Spitter",
+      "17043 Zealot's Robe"
     ]
   },
   {
@@ -1989,6 +2258,20 @@
       "18403 Dragonslayer's Signet",
       "18404 Onyxia Tooth Pendant",
       "18406 Onyxia Blood Talisman"
+    ]
+  },
+  {
+    "source": "quest:8183",
+    "name": "The Heart of Hakkar",
+    "gearItems": 3,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "19948 Zandalarian Hero Badge",
+      "19949 Zandalarian Hero Medallion",
+      "19950 Zandalarian Hero Charm"
     ]
   },
   {
@@ -2213,6 +2496,20 @@
       "21181 Grace of Earth",
       "21182 Band of Earthen Might",
       "21183 Earthpower Vest"
+    ]
+  },
+  {
+    "source": "quest:8802",
+    "name": "The Savior of Kalimdor",
+    "gearItems": 3,
+    "itemLevels": [
+      80,
+      82
+    ],
+    "examples": [
+      "21709 Ring of the Fallen God",
+      "21710 Cloak of the Fallen God",
+      "21712 Amulet of the Fallen God"
     ]
   },
   {
@@ -2482,6 +2779,62 @@
     ]
   },
   {
+    "source": "quest:9564",
+    "name": "Gurf's Dignity",
+    "gearItems": 3,
+    "itemLevels": [
+      11,
+      11
+    ],
+    "examples": [
+      "24438 Fur Covered Robe",
+      "24439 Savage Leggings",
+      "24440 Heavy Chain Leggings"
+    ]
+  },
+  {
+    "source": "quest:9418",
+    "name": "Avruu's Orb",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25487 Wind Dancer's Pendant",
+      "25488 Signet of Aeranas",
+      "25489 Windtalker's Cloak"
+    ]
+  },
+  {
+    "source": "quest:9732",
+    "name": "Return to the Marsh",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25522 Marshstrider's Spaulders",
+      "25523 Windcaller's Gauntlets",
+      "25524 Cenarion Expedition Boots"
+    ]
+  },
+  {
+    "source": "quest:9734",
+    "name": "Return to the Marsh",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25522 Marshstrider's Spaulders",
+      "25523 Windcaller's Gauntlets",
+      "25524 Cenarion Expedition Boots"
+    ]
+  },
+  {
     "source": "quest:9853",
     "name": "Gurok the Usurper",
     "gearItems": 3,
@@ -2493,6 +2846,20 @@
       "25562 Earthen Mark of Razing",
       "25563 Earthen Mark of Power",
       "25564 Earthen Mark of Health"
+    ]
+  },
+  {
+    "source": "quest:9862",
+    "name": "Murkblood Corrupters",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25565 Spaulders of the Ring",
+      "25566 Judicator's Gauntlets",
+      "25567 Cord of the Ring"
     ]
   },
   {
@@ -2689,6 +3056,20 @@
       "29398 Circle of Banishing",
       "29399 Rod of the Void Caller",
       "29400 Abyssal Shroud"
+    ]
+  },
+  {
+    "source": "quest:10413",
+    "name": "The Horrors of Pollution",
+    "gearItems": 3,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30338 Diviner's Cloak",
+      "30339 Protectorate Assassin's Ring",
+      "30340 Starkiller's Bauble"
     ]
   },
   {
@@ -2958,6 +3339,32 @@
     ]
   },
   {
+    "source": "quest:770",
+    "name": "The Demon Scarred Cloak",
+    "gearItems": 2,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "3079 Skorn's Rifle",
+      "4971 Skorn's Hammer"
+    ]
+  },
+  {
+    "source": "quest:1488",
+    "name": "The Corrupter",
+    "gearItems": 2,
+    "itemLevels": [
+      40,
+      40
+    ],
+    "examples": [
+      "6746 Basalt Buckler",
+      "6747 Enforcer Pauldrons"
+    ]
+  },
+  {
     "source": "quest:1380",
     "name": "Khan Hratha",
     "gearItems": 2,
@@ -3010,6 +3417,71 @@
     ]
   },
   {
+    "source": "quest:2948",
+    "name": "Gnome Improvement",
+    "gearItems": 2,
+    "itemLevels": [
+      31,
+      35
+    ],
+    "examples": [
+      "9362 Brilliant Gold Ring",
+      "9538 Talvash's Gold Ring"
+    ]
+  },
+  {
+    "source": "quest:2950",
+    "name": "Nogg's Ring Redo",
+    "gearItems": 2,
+    "itemLevels": [
+      31,
+      35
+    ],
+    "examples": [
+      "9362 Brilliant Gold Ring",
+      "9588 Nogg's Gold Ring"
+    ]
+  },
+  {
+    "source": "quest:648",
+    "name": "Rescue OOX-17/TN!",
+    "gearItems": 2,
+    "itemLevels": [
+      51,
+      51
+    ],
+    "examples": [
+      "9643 Optomatic Deflector",
+      "9644 Thermotastic Egg Timer"
+    ]
+  },
+  {
+    "source": "quest:836",
+    "name": "Rescue OOX-09/HL!",
+    "gearItems": 2,
+    "itemLevels": [
+      49,
+      49
+    ],
+    "examples": [
+      "9645 Gnomish Inventor Boots",
+      "9646 Gnomish Water Sinking Device"
+    ]
+  },
+  {
+    "source": "quest:2767",
+    "name": "Rescue OOX-22/FE!",
+    "gearItems": 2,
+    "itemLevels": [
+      48,
+      48
+    ],
+    "examples": [
+      "9647 Failed Flying Experiment",
+      "9648 Chainlink Towel"
+    ]
+  },
+  {
     "source": "quest:2994",
     "name": "Saving Sharpbeak",
     "gearItems": 2,
@@ -3059,6 +3531,45 @@
     "examples": [
       "9665 Wingcrest Gloves",
       "9666 Stronghorn Girdle"
+    ]
+  },
+  {
+    "source": "quest:3514",
+    "name": "Horde Presence",
+    "gearItems": 2,
+    "itemLevels": [
+      30,
+      31
+    ],
+    "examples": [
+      "10653 Trailblazer Boots",
+      "10654 Jutebraid Gloves"
+    ]
+  },
+  {
+    "source": "quest:3369",
+    "name": "In Nightmares",
+    "gearItems": 2,
+    "itemLevels": [
+      25,
+      26
+    ],
+    "examples": [
+      "10657 Talbar Mantle",
+      "10658 Quagmire Galoshes"
+    ]
+  },
+  {
+    "source": "quest:3370",
+    "name": "In Nightmares",
+    "gearItems": 2,
+    "itemLevels": [
+      25,
+      26
+    ],
+    "examples": [
+      "10657 Talbar Mantle",
+      "10658 Quagmire Galoshes"
     ]
   },
   {
@@ -3127,6 +3638,32 @@
     ]
   },
   {
+    "source": "quest:5385",
+    "name": "The Remains of Trey Lightforge",
+    "gearItems": 2,
+    "itemLevels": [
+      57,
+      57
+    ],
+    "examples": [
+      "15705 Tidecrest Blade",
+      "15706 Hunt Tracker Blade"
+    ]
+  },
+  {
+    "source": "quest:4883",
+    "name": "Guarding Secrets",
+    "gearItems": 2,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "15796 Seaspray Bracers",
+      "15797 Shining Armplates"
+    ]
+  },
+  {
     "source": "quest:4771",
     "name": "Dawn's Gambit",
     "gearItems": 2,
@@ -3166,6 +3703,32 @@
     ]
   },
   {
+    "source": "quest:909",
+    "name": "Baron Aquanis",
+    "gearItems": 2,
+    "itemLevels": [
+      30,
+      30
+    ],
+    "examples": [
+      "16886 Outlaw Sabre",
+      "16887 Witch's Finger"
+    ]
+  },
+  {
+    "source": "quest:6922",
+    "name": "Baron Aquanis",
+    "gearItems": 2,
+    "itemLevels": [
+      30,
+      30
+    ],
+    "examples": [
+      "16886 Outlaw Sabre",
+      "16887 Witch's Finger"
+    ]
+  },
+  {
     "source": "quest:6163",
     "name": "Ramstein",
     "gearItems": 2,
@@ -3189,6 +3752,19 @@
     "examples": [
       "17005 Boorguard Tunic",
       "17006 Cobalt Legguards"
+    ]
+  },
+  {
+    "source": "quest:6565",
+    "name": "Allegiance to the Old Gods",
+    "gearItems": 2,
+    "itemLevels": [
+      25,
+      26
+    ],
+    "examples": [
+      "17694 Band of the Fist",
+      "17695 Chestnut Mantle"
     ]
   },
   {
@@ -3660,6 +4236,58 @@
     ]
   },
   {
+    "source": "quest:10258",
+    "name": "Honor the Fallen",
+    "gearItems": 2,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "29108 Blade of the Unyielding",
+      "29109 Rod of the Unyielding"
+    ]
+  },
+  {
+    "source": "container:31408",
+    "name": "Offering of the Sha'tar",
+    "gearItems": 2,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "31404 Green Trophy Tabard of the Illidari",
+      "31405 Purple Trophy Tabard of the Illidari"
+    ]
+  },
+  {
+    "source": "quest:10881",
+    "name": "The Shadow Tomb",
+    "gearItems": 2,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "31728 Heirloom Signet of Willpower",
+      "31729 Heirloom Signet of Valor"
+    ]
+  },
+  {
+    "source": "quest:5128",
+    "name": "Words of the High Chief",
+    "gearItems": 2,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "34423 Strength of the High Chief",
+      "34424 Power of the High Chief"
+    ]
+  },
+  {
     "source": "quest:11972",
     "name": "Shards of Ahune",
     "gearItems": 2,
@@ -3854,6 +4482,18 @@
     ]
   },
   {
+    "source": "quest:396",
+    "name": "An Audience with the King",
+    "gearItems": 1,
+    "itemLevels": [
+      31,
+      31
+    ],
+    "examples": [
+      "2933 Seal of Wrynn"
+    ]
+  },
+  {
     "source": "quest:611",
     "name": "The Curse of the Tides",
     "gearItems": 1,
@@ -3863,6 +4503,42 @@
     ],
     "examples": [
       "4120 Robe of Crystal Waters"
+    ]
+  },
+  {
+    "source": "quest:618",
+    "name": "Facing Negolash",
+    "gearItems": 1,
+    "itemLevels": [
+      50,
+      50
+    ],
+    "examples": [
+      "4130 Smotts' Compass"
+    ]
+  },
+  {
+    "source": "quest:8554",
+    "name": "Facing Negolash",
+    "gearItems": 1,
+    "itemLevels": [
+      50,
+      50
+    ],
+    "examples": [
+      "4130 Smotts' Compass"
+    ]
+  },
+  {
+    "source": "quest:592",
+    "name": "Saving Yenniku",
+    "gearItems": 1,
+    "itemLevels": [
+      46,
+      46
+    ],
+    "examples": [
+      "4134 Nimboya's Mystical Staff"
     ]
   },
   {
@@ -3902,18 +4578,6 @@
     ]
   },
   {
-    "source": "quest:995",
-    "name": "Escape Through Stealth",
-    "gearItems": 1,
-    "itemLevels": [
-      20,
-      20
-    ],
-    "examples": [
-      "6659 Scarab Trousers"
-    ]
-  },
-  {
     "source": "quest:1136",
     "name": "Frostmaw",
     "gearItems": 1,
@@ -3938,6 +4602,54 @@
     ]
   },
   {
+    "source": "quest:2361",
+    "name": "Restoring the Necklace",
+    "gearItems": 1,
+    "itemLevels": [
+      47,
+      47
+    ],
+    "examples": [
+      "7673 Talvash's Enhancing Necklace"
+    ]
+  },
+  {
+    "source": "quest:2947",
+    "name": "Return of the Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      31,
+      31
+    ],
+    "examples": [
+      "9362 Brilliant Gold Ring"
+    ]
+  },
+  {
+    "source": "quest:2949",
+    "name": "Return of the Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      31,
+      31
+    ],
+    "examples": [
+      "9362 Brilliant Gold Ring"
+    ]
+  },
+  {
+    "source": "quest:3373",
+    "name": "The Essence of Eranikus",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "10455 Chained Essence of Eranikus"
+    ]
+  },
+  {
     "source": "quest:4743",
     "name": "Seal of Ascension",
     "gearItems": 1,
@@ -3947,6 +4659,42 @@
     ],
     "examples": [
       "12344 Seal of Ascension"
+    ]
+  },
+  {
+    "source": "crafted:12727",
+    "name": "Plans: Enchanted Thorium Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "12618 Enchanted Thorium Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:12726",
+    "name": "Plans: Enchanted Thorium Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "12619 Enchanted Thorium Leggings"
+    ]
+  },
+  {
+    "source": "crafted:12725",
+    "name": "Plans: Enchanted Thorium Helm",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "12620 Enchanted Thorium Helm"
     ]
   },
   {
@@ -4010,15 +4758,27 @@
     ]
   },
   {
-    "source": "quest:5051",
-    "name": "Two Halves Become One",
+    "source": "crafted:7493",
+    "name": "Quest: The Journey Has Just Begun",
     "gearItems": 1,
     "itemLevels": [
-      54,
-      54
+      70,
+      70
     ],
     "examples": [
-      "13473 Felstone Good Luck Charm"
+      "15138 Onyxia Scale Cloak"
+    ]
+  },
+  {
+    "source": "crafted:7497",
+    "name": "Quest: The Journey Has Just Begun",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "15138 Onyxia Scale Cloak"
     ]
   },
   {
@@ -4334,6 +5094,114 @@
     ]
   },
   {
+    "source": "quest:7498",
+    "name": "Garona: A Study on Stealth and Treachery",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18465 Engraved Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7499",
+    "name": "Codex of Defense",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18466 Bontiful Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7502",
+    "name": "Harnessing Shadows",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18467 Precise Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7500",
+    "name": "The Arcanist's Cookbook",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18468 Soothing Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7504",
+    "name": "Holy Bologna: What the Light Won't Tell You",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18469 Enhanced Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7506",
+    "name": "The Emerald Dream...",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18470 Enchanted Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7505",
+    "name": "Frost Shock and You",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18471 Polished Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7501",
+    "name": "The Light and How To Swing It",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18472 Brilliant Seal of Eldre'Thalas"
+    ]
+  },
+  {
+    "source": "quest:7503",
+    "name": "The Greatest Race of Hunters",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "18473 Fighter's Seal of Eldre'Thalas"
+    ]
+  },
+  {
     "source": "object:179564",
     "name": "Gordok Tribute",
     "gearItems": 1,
@@ -4355,6 +5223,30 @@
     ],
     "examples": [
       "18637 Major Recombobulator"
+    ]
+  },
+  {
+    "source": "quest:7810",
+    "name": "Arena Master",
+    "gearItems": 1,
+    "itemLevels": [
+      40,
+      40
+    ],
+    "examples": [
+      "18706 Arena Master"
+    ]
+  },
+  {
+    "source": "quest:7908",
+    "name": "Arena Master",
+    "gearItems": 1,
+    "itemLevels": [
+      40,
+      40
+    ],
+    "examples": [
+      "18706 Arena Master"
     ]
   },
   {
@@ -4406,6 +5298,18 @@
     ]
   },
   {
+    "source": "quest:7787",
+    "name": "Rise, Thunderfury!",
+    "gearItems": 1,
+    "itemLevels": [
+      80,
+      80
+    ],
+    "examples": [
+      "19019 Thunderfury, Blessed Blade of the Windseeker"
+    ]
+  },
+  {
     "source": "quest:7838",
     "name": "Arena Grandmaster",
     "gearItems": 1,
@@ -4442,6 +5346,54 @@
     ]
   },
   {
+    "source": "quest:7928",
+    "name": "Darkmoon Warlords Deck",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "19287 Darkmoon Card: Heroism"
+    ]
+  },
+  {
+    "source": "quest:7907",
+    "name": "Darkmoon Beast Deck",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "19288 Darkmoon Card: Blue Dragon"
+    ]
+  },
+  {
+    "source": "quest:7929",
+    "name": "Darkmoon Elementals Deck",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "19289 Darkmoon Card: Maelstrom"
+    ]
+  },
+  {
+    "source": "quest:7927",
+    "name": "Darkmoon Portals Deck",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "19290 Darkmoon Card: Twisting Nether"
+    ]
+  },
+  {
     "source": "quest:8258",
     "name": "The Darkreaver Menace",
     "gearItems": 1,
@@ -4466,6 +5418,18 @@
     ]
   },
   {
+    "source": "quest:8447",
+    "name": "Waking Legends",
+    "gearItems": 1,
+    "itemLevels": [
+      72,
+      72
+    ],
+    "examples": [
+      "20600 Malfurion's Signet Ring"
+    ]
+  },
+  {
     "source": "quest:8271",
     "name": "Hero of the Stormpike",
     "gearItems": 1,
@@ -4487,6 +5451,18 @@
     ],
     "examples": [
       "20648 Cold Forged Hammer"
+    ]
+  },
+  {
+    "source": "quest:8308",
+    "name": "Brann Bronzebeard's Lost Letter",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "20723 Brann's Trusty Pick"
     ]
   },
   {
@@ -5123,6 +6099,18 @@
     ],
     "examples": [
       "51534 Wrathful Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "quest:24919",
+    "name": "The Lightbringer's Redemption",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "52252 Tabard of the Lightbringer"
     ]
   },
   {
