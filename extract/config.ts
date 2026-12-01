@@ -20,10 +20,12 @@ export interface ContentConfig {
   /** Lowest item quality to include (0 Poor, 1 Common, 2 Uncommon, ...). */
   minQuality: number
   /**
-   * Content phases in order. `levelCap` is the highest required level obtainable in that phase;
-   * it carries forward to later phases that omit it.
+   * Content phases in order. `levelCap` is the highest required level obtainable in that phase,
+   * and `itemLevelCap` the highest item level: one number, or caps by quality with a default
+   * (`{ "default": 65, "epic": 61 }`: dungeon blues reach 65, heroic epics 61). Both carry forward
+   * to later phases that omit them, so raise them by hand as the server opens more.
    */
-  phases: { phase: number; name: string; levelCap?: number }[]
+  phases: { phase: number; name: string; levelCap?: number; itemLevelCap?: ItemLevelCap }[]
   maps: MapInfo[]
   /**
    * Pins the phase of individual sources, keyed "type:id" (type is drop, object, vendor, quest or
@@ -127,6 +129,31 @@ export function levelPhaseLookup(config: ContentConfig): (requiredLevel: number)
     for (const p of phases) {
       if (p.levelCap !== undefined) cap = p.levelCap
       if (requiredLevel <= cap) return p.phase
+    }
+    return phases.length ? Infinity : 1
+  }
+}
+
+/** One item level cap, or caps by quality name with a default. */
+export type ItemLevelCap = number | ({ default?: number } & Partial<Record<QualityName, number>>)
+
+const QUALITY_NAMES = ['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'heirloom'] as const
+type QualityName = (typeof QUALITY_NAMES)[number]
+
+function capFor(cap: ItemLevelCap, quality: number): number | undefined {
+  if (typeof cap === 'number') return cap
+  return cap[QUALITY_NAMES[quality] as QualityName] ?? cap.default
+}
+
+/** Earliest phase whose item level cap (for the item's quality) allows its item level; Infinity when none does. */
+export function itemLevelPhaseLookup(config: ContentConfig): (itemLevel: number, quality: number) => number {
+  const phases = [...config.phases].sort((a, b) => a.phase - b.phase)
+  return (itemLevel, quality) => {
+    let cap = Infinity
+    for (const p of phases) {
+      const c = p.itemLevelCap === undefined ? undefined : capFor(p.itemLevelCap, quality)
+      if (c !== undefined) cap = c
+      if (itemLevel <= cap) return p.phase
     }
     return phases.length ? Infinity : 1
   }

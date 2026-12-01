@@ -13,7 +13,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } 
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { SCHEMA_VERSION, STAT_KEYS, type Item, type ItemDataFile } from '../../src/data/schema.ts'
-import { levelPhaseLookup, loadContentConfig, mapPhaseLookup, sourcePhaseOverrides } from './config.ts'
+import { itemLevelPhaseLookup, levelPhaseLookup, loadContentConfig, mapPhaseLookup, sourcePhaseOverrides } from './config.ts'
 import { ClientData } from './clientData.ts'
 import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { enrichItems } from './enrich.ts'
@@ -65,6 +65,7 @@ async function main() {
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
   const phaseOf = mapPhaseLookup(config)
   const levelPhase = levelPhaseLookup(config)
+  const itemLevelPhase = itemLevelPhaseLookup(config)
   const packageOnly = args['package-only']
 
   let archive: TableSource
@@ -157,7 +158,7 @@ async function main() {
       return
     }
 
-    let minPhase = levelPhase(Number(row.RequiredLevel))
+    let minPhase = Math.max(levelPhase(Number(row.RequiredLevel)), itemLevelPhase(Number(row.ItemLevel), Number(row.Quality)))
     if (config.pvpPhase !== undefined && Number(row.requiredhonorrank) > 0) minPhase = Math.max(minPhase, config.pvpPhase)
     const pvpPhase = config.pvpPhase !== undefined && hasPvpStat(row) ? config.pvpPhase : undefined
     const phaseOfSource = (s: RawSource) =>
@@ -368,7 +369,7 @@ async function main() {
   log(`Wrote ${items.length} items (${(itemsJson.length / 1e6).toFixed(1)} MB), version ${dataVersion}`)
   log(
     `Gear rows: ${counts.gear}. Skipped: ${counts.belowQuality} below quality ${config.minQuality}, ` +
-      `${counts.overLevelCap} over the level cap or PvP, ` +
+      `${counts.overLevelCap} over the level or item level cap or PvP, ` +
       `${counts.noSource} with no source, ${counts.unplacedOnly} with only unplaced sources, ` +
       `${counts.laterPhase} from a later phase.`,
   )

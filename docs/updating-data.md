@@ -207,6 +207,10 @@ change most:
 - **`currentPhase`**: the phase the site shows. When Zul'Gurub opens, set it to `2`.
 - **`phases`**: the list of phases, with `levelCap` (highest required level) where it changes. Gear
   above the cap, and quests whose level is above it, wait for a phase that allows them.
+  `itemLevelCap` is the highest item level the server gives out: one number, or caps by quality,
+  `{ "default": 65, "epic": 61 }` in phase 1 (dungeon blues reach 65, heroic epics 61; anything
+  higher is removed from the server's loot). Both carry forward to later phases, so **raise them on
+  a phase when it opens**. To keep a single item above the cap, add its ID to `includeItems`.
 - **`maps`**: the phase of each zone, dungeon and raid. Move a raid's `phase` to open it.
 - **`difficultyPhases`**: when Heroic (`1`), Mythic (`2`) and Ascended (`3`) drops become available.
 - **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 2`

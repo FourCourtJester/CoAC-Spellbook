@@ -5,7 +5,7 @@
   "unplacedSources": "exclude",
   "minQuality": 2,
   "phases": [
-    { "phase": 1, "name": "Live: open world, normal and heroic dungeons (including CoA's custom dungeons), vanilla crafting to 300, Mark of Triumph vendors", "levelCap": 60 },
+    { "phase": 1, "name": "Live: open world, normal and heroic dungeons (including CoA's custom dungeons), vanilla crafting to 300, Mark of Triumph vendors", "levelCap": 60, "itemLevelCap": { "default": 65, "epic": 61 } },
     { "phase": 2, "name": "Zul'Gurub" },
     { "phase": 3, "name": "Mythic dungeons and Mythic+" },
     { "phase": 4, "name": "Other classic raids (order not announced)" },
