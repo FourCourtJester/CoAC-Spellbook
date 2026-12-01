@@ -1,7 +1,7 @@
 /**
  * Random enchants ("of the Bear"). Two kinds:
  *
- * - Random properties: each roll applies fixed enchantments (crafted gear on CoA).
+ * - Random properties: each roll applies fixed enchantments (crafted gear on CoAC).
  * - Random suffixes: each roll's stats scale with the item. The server computes a suffix factor
  *   from RandPropPoints.dbc (item level, quality, slot), and each stat of the roll is
  *   floor(allocation * factor / 10000) (src/server/game/Entities/Item/ItemEnchantmentMgr.cpp,

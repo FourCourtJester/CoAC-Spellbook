@@ -6,7 +6,7 @@ import { DbcFile } from './dbc.ts'
 /** ChrClasses.dbc: ID, and the class token ("BARBARIAN") the specs and colours use. */
 const CLASS = { id: 0, token: 55 } as const
 /**
- * ChrSpecs.dbc (CoA's client): ID, class token, icon, primary stat, power, name, description, and
+ * ChrSpecs.dbc (CoAC's client): ID, class token, icon, primary stat, power, name, description, and
  * the spec's order within its class.
  */
 const SPEC = { id: 0, classToken: 1, icon: 3, primaryStat: 8, power: 18, name: 29, description: 46, order: 63 } as const

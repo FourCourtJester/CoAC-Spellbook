@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-/** Where CoA's server source says which release stage opens each raid and difficulty. */
+/** Where CoAC's server source says which release stage opens each raid and difficulty. */
 export const RELEASE_POLICY = 'src/server/coa/AscensionRaidReleasePolicy.h'
 
 /**

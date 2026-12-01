@@ -1,11 +1,11 @@
 # Updating the item data
 
-How to refresh the planner's data when the CoA server or client changes. There are two inputs:
+How to refresh the planner's data when the CoAC server or client changes. There are two inputs:
 
 | Input | Where it comes from | When to refresh |
 |---|---|---|
-| Server data (items, loot, vendors, quests) | The CoA server repository, fetched automatically | After a server update (a new `live-*` tag) |
-| Client data (spells, enchantments, item sets, crafting) | DBC files you extract from your CoA client | After a client patch |
+| Server data (items, loot, vendors, quests) | The CoAC server repository, fetched automatically | After a server update (a new `live-*` tag) |
+| Client data (spells, enchantments, item sets, crafting) | DBC files you extract from your CoAC client | After a client patch |
 
 Both end up in `public/data/items.json`, which is the only file the app reads.
 
@@ -19,7 +19,7 @@ You need these on your computer (on Windows, run everything from WSL):
 - The repository cloned into your WSL home folder (`~`), not onto the Windows drive.
 - **Docker Desktop**, with WSL integration turned on (Docker Desktop → Settings → Resources →
   WSL integration). The pipeline runs MySQL in a container, so you don't install MySQL itself.
-- Your **CoA game client**, for extracting its DBC files.
+- Your **CoAC game client**, for extracting its DBC files.
 
 Then, in the repository:
 
@@ -67,11 +67,11 @@ its own.
 
 ## Part 1: Extract the client DBC files
 
-Do this once, and again whenever the CoA client is patched. Skip it otherwise: the files stay in
+Do this once, and again whenever the CoAC client is patched. Skip it otherwise: the files stay in
 `data/dbc/` between runs.
 
 1. **Close the game and its launcher.** The client locks its archives while it runs.
-2. Run the extraction, pointing it at your CoA client folder (the one that contains `Data`). A
+2. Run the extraction, pointing it at your CoAC client folder (the one that contains `Data`). A
    Windows path is fine; it is converted for WSL:
 
    ```bash
@@ -79,7 +79,7 @@ Do this once, and again whenever the CoA client is patched. Skip it otherwise: t
    ```
 
    It reads every MPQ archive in the client's own load order (base archives, then locale, then
-   Blizzard patches, then custom patches such as CoA's `patch-Z.MPQ`), takes each DBC file from the
+   Blizzard patches, then custom patches such as CoAC's `patch-Z.MPQ`), takes each DBC file from the
    highest-priority archive that has it (the same copy the game uses), and writes them to
    `data/dbc/`. It then prints where each file came from and checks them:
 
@@ -141,7 +141,7 @@ client's highest patch archive (for example `Data/patch-Z.MPQ`), extract the fil
 
    | Step | Command | What it does |
    |---|---|---|
-   | Fetch | `npm run data:fetch` | Downloads the newest `live-*` tag of the CoA server repository into `data/server` (only the parts needed) and verifies the world database package. |
+   | Fetch | `npm run data:fetch` | Downloads the newest `live-*` tag of the CoAC server repository into `data/server` (only the parts needed) and verifies the world database package. |
    | Build | `npm run data:build-db:docker` | Starts MySQL in Docker, imports the world package, applies every SQL update and module in the server's own order, and dumps the tables the extractor needs into `data/cache/world`. |
    | Extract | `npm run data:extract` | Reads those tables plus `data/dbc/`, applies `config/content.json`, and writes `public/data/items.json`. |
 
@@ -202,7 +202,7 @@ npm run data:fetch -- --ref live-2026-11-28
 ## Part 3: Changing what's included (phases)
 
 Everything about which content counts as live is in `config/content.json`. **Phases are the
-server's release stages** (`Ascension.CallboardCache.ReleaseStage` in CoA's server settings), each
+server's release stages** (`Ascension.CallboardCache.ReleaseStage` in CoAC's server settings), each
 opening the ones before it:
 
 | Phase | Opens |
@@ -219,7 +219,7 @@ opening the ones before it:
 
 90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". Which stage
 opens each raid and world boss map, and Heroic and Mythic difficulty, is **read from the server
-source on every update** (`src/server/coa/AscensionRaidReleasePolicy.h`), so those follow CoA
+source on every update** (`src/server/coa/AscensionRaidReleasePolicy.h`), so those follow CoAC
 without editing the config; the extract step says if the config's values differed. The ones you
 will change:
 
@@ -267,8 +267,8 @@ That writes `public/data` too, so run plain `npm run data:extract` again before 
 A crafted item is available once its recipe (or trainer, quest or item that teaches it) **and every
 material** is. Materials come from drops, vendors, gathering (skinning, pickpocketing, disenchanting,
 mining nodes and herbs), smelting and other crafts. A material with **no source anywhere** makes the
-craft unobtainable: that is what keeps CoA's Sanguine and Bloodforged sets (Essence of Blood, the
-"Bloody ... Essence" raid materials) out until they can be made. Items CoA has marked "Deprecated"
+craft unobtainable: that is what keeps CoAC's Sanguine and Bloodforged sets (Essence of Blood, the
+"Bloody ... Essence" raid materials) out until they can be made. Items CoAC has marked "Deprecated"
 in their names count as unobtainable.
 
 A vendor item is available once the tokens or marks it costs are (from `ItemExtendedCost.dbc`). A
@@ -322,7 +322,7 @@ items that are missing because of them, biggest first. Typical entries:
 The last step of `npm run update` reads `Interface\Icons\<name>.blp` from the client's archives for
 every icon the item data uses (items, materials, tokens, set pieces), decodes it and writes
 `public/icons/<name>.png`. Like the DBC files, each icon comes from the highest-priority archive, so
-CoA's own icons are the ones the game shows. Only icons whose image changed are rewritten, and icons
+CoAC's own icons are the ones the game shows. Only icons whose image changed are rewritten, and icons
 no longer used are deleted, so a refresh only commits real changes. To run the step on its own,
 after `npm run data:extract`:
 
@@ -341,12 +341,12 @@ Icons it can't find are listed at the end; the site shows the game's question ma
 | `No server data in data/server` | Fresh checkout: run `npm run data:docker` once. |
 | `has no database build` | Run the build step, `npm run data:build-db:docker`, or the whole `npm run data:docker`. |
 | `No client data (missing ... in data/dbc)` | Extract the DBC files (Part 1). The extract still runs, without spell text and set bonuses. |
-| `BAD ... wrong client version?` from `data:check-dbc` | The file came from a different client. Re-extract from the CoA client. |
+| `BAD ... wrong client version?` from `data:check-dbc` | The file came from a different client. Re-extract from the CoAC client. |
 | `Permission denied` when running any `npm run` command | Check `which node npm` in WSL. If it shows `/mnt/c/...`, WSL is using the Windows installation of Node: install Node inside WSL (see setup) and run `npm install` again from WSL. Also keep the repository in your WSL home folder (`~`), not under `/mnt/c`. |
 | `The path arrived as "C:Games..."` from `data:dbc` | The path wasn't quoted, so the shell removed its backslashes. Put it in double quotes. |
 | `No MPQ archives found` from `data:dbc` | Point `--client` at the folder that contains `Data` (or at `Data` itself). |
 | `Archive could not be opened` from `data:dbc` | Close the game client and any launcher, then try again. |
-| A required file is `not found in any archive` | Check the `Not used` line: a CoA archive with an unusual name may need adding to the load order. Tell a developer the archive names, or extract by hand (above). |
+| A required file is `not found in any archive` | Check the `Not used` line: a CoAC archive with an unusual name may need adding to the load order. Tell a developer the archive names, or extract by hand (above). |
 | A new `FAILED` update in the build output | Usually an upstream SQL problem. Check `data/cache/world/failed-updates.json`; if it touches items, loot or vendors, the data may be off until upstream fixes it. |
 
 ## Without Docker

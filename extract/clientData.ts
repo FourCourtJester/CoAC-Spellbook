@@ -55,7 +55,7 @@ const FACTION_NAME = 23
 const DISPLAY_ICON = 5
 const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2 } as const
 
-/** CoA stats that items carry as equip spells named like "PvE Power (+38)". */
+/** CoAC stats that items carry as equip spells named like "PvE Power (+38)". */
 const SPELL_STATS: { pattern: RegExp; stat: StatKey }[] = [
   { pattern: /^PvE Power \(\+(\d+)\)$/, stat: 'pvePower' },
   { pattern: /^PvP Power \(\+(\d+)\)$/, stat: 'pvpPower' },
@@ -170,7 +170,7 @@ export class ClientData {
     return row === undefined ? undefined : this.spell.string(row, SPELL.name)
   }
 
-  /** A CoA stat an equip spell represents ("PvE Power (+38)"), if any. */
+  /** A CoAC stat an equip spell represents ("PvE Power (+38)"), if any. */
   spellStat(id: number): { stat: StatKey; value: number } | undefined {
     const name = this.spellName(id)
     if (!name) return undefined

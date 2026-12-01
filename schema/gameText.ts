@@ -1,5 +1,5 @@
 /**
- * Game client text markup: colour codes (|cAARRGGBB text |r) and CoA's category tag, which item
+ * Game client text markup: colour codes (|cAARRGGBB text |r) and CoAC's category tag, which item
  * descriptions start with ("@Worldforged@", "@|cFFCC0000Sanguine|r@Flavour text").
  */
 
@@ -35,7 +35,7 @@ export interface ItemTag {
   color?: string
 }
 
-/** Splits a CoA item description into its category tag and the remaining flavour text. */
+/** Splits a CoAC item description into its category tag and the remaining flavour text. */
 export function splitDescription(description: string): { tag?: ItemTag; text: string } {
   const m = /^@(.+?)@(.*)$/s.exec(description)
   if (!m) return { text: description }

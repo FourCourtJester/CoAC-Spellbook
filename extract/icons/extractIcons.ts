@@ -23,7 +23,7 @@ export const PAPERDOLL_ICONS = [
   'UI-PaperDoll-Slot-MainHand',
   'UI-PaperDoll-Slot-SecondaryHand',
   'UI-PaperDoll-Slot-Ranged',
-  // The back slot: a dedicated picture if CoA's client has one, else a cloak icon shown greyed.
+  // The back slot: a dedicated picture if CoAC's client has one, else a cloak icon shown greyed.
   'UI-PaperDoll-Slot-Back',
   'INV_Misc_Cape_02',
 ]

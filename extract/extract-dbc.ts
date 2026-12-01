@@ -1,5 +1,5 @@
 /**
- * Extracts the client DBC files the pipeline uses from a CoA client's MPQ archives into data/dbc,
+ * Extracts the client DBC files the pipeline uses from a CoAC client's MPQ archives into data/dbc,
  * taking each from the highest-priority archive (the copy the game itself uses), then checks them.
  *
  *   npm run data:dbc -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
@@ -50,7 +50,7 @@ async function main() {
     console.log(`Not used (not part of the client's load order): ${result.unrecognised.join(', ')}`)
   }
   if (result.alsoIn.length) {
-    console.log('\nWARNING: archives outside the load order also contain these files. If the CoA client loads')
+    console.log('\nWARNING: archives outside the load order also contain these files. If the CoAC client loads')
     console.log('them after the archives above, their copies would win instead:')
     for (const { archive, files } of result.alsoIn) console.log(`  ${archive}: ${files.join(', ')}`)
   }

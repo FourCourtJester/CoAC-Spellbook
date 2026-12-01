@@ -1,10 +1,10 @@
 /**
- * Extracts the icons the item data uses from a CoA client's MPQ archives into public/icons, as
+ * Extracts the icons the item data uses from a CoAC client's MPQ archives into public/icons, as
  * PNGs. Run it after the item extraction, which decides which icons are needed.
  *
  *   npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
  *
- * Each icon comes from the highest-priority archive that has it, so CoA's own icons and any it
+ * Each icon comes from the highest-priority archive that has it, so CoAC's own icons and any it
  * replaced are the ones the game shows. The game must be closed.
  */
 import './dbc/production.ts'

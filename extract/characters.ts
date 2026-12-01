@@ -81,7 +81,7 @@ function primary(r: Record<string, unknown>): PrimaryStats {
 }
 
 /**
- * Playable classes and races at `level`. CoA has only its own classes (ascension_custom_class), not
+ * Playable classes and races at `level`. CoAC has only its own classes (ascension_custom_class), not
  * the stock ones. A class is playable when some race can be it (playercreateinfo) and it has base
  * stats at that level (player_class_stats). Classes use the name the game client shows
  * (client_name), which can differ from the server's, and the client's specs, colour and icon.

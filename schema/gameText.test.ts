@@ -17,7 +17,7 @@ describe('parseColorCodes', () => {
 })
 
 describe('splitDescription', () => {
-  it('separates the CoA category tag from flavour text', () => {
+  it('separates the CoAC category tag from flavour text', () => {
     expect(splitDescription('@Worldforged@For cutting down trees!')).toEqual({
       tag: { text: 'Worldforged' },
       text: 'For cutting down trees!',

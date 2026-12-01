@@ -1,7 +1,7 @@
 /**
  * Shared data schema: the shape of the generated JSON in public/data, plus the game enums both the
  * extraction scripts and the app need. Enum values come from the server source
- * (src/server/game/Entities/Item/ItemTemplate.h in the CoA AzerothCore fork).
+ * (src/server/game/Entities/Item/ItemTemplate.h in the CoAC server).
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
@@ -55,7 +55,7 @@ export const STAT_KEYS = {
   48: 'blockValue',
 } as const satisfies Record<number, string>
 
-/** CoA stats that items carry as equip spells rather than item stats. */
+/** CoAC stats that items carry as equip spells rather than item stats. */
 export const SPELL_STAT_KEYS = ['pvePower', 'pvpPower'] as const
 
 export type StatKey = (typeof STAT_KEYS)[keyof typeof STAT_KEYS] | (typeof SPELL_STAT_KEYS)[number]
@@ -243,7 +243,7 @@ export interface Item {
   reputation?: { faction: number; rank: number }
   /** Icon file name from ItemDisplayInfo.dbc ("INV_Helmet_03"), when the client data has it. */
   icon?: string
-  /** CoA's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
+  /** CoAC's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
   tag?: { text: string; color?: string }
   /** Flavour text, without the category tag. May contain |c colour codes. */
   description?: string
@@ -351,7 +351,7 @@ export interface ClassInfo {
   specs?: SpecInfo[]
   /** Power type: 0 mana, 1 rage, 2 focus, 3 energy, 6 runic power. */
   power: number
-  /** CoA custom classes: the standard class whose rules they follow, and their main stat. */
+  /** CoAC custom classes: the standard class whose rules they follow, and their main stat. */
   fallback?: number
   primaryStat?: string
   /** Races that can be this class. */

@@ -508,7 +508,7 @@ export async function collectSources(
       list.push(num(r.entry))
     }
     const name = String(r.name ?? '')
-    // CoA marks retired items "Deprecated" in their names: they can't be obtained or used.
+    // CoAC marks retired items "Deprecated" in their names: they can't be obtained or used.
     if (DEPRECATED.test(name)) {
       deprecated.add(num(r.entry))
       return
@@ -529,7 +529,7 @@ export async function collectSources(
         recipes.push({ id: num(r.entry), name, target, skill, rank: num(r.RequiredSkillRank), spells })
       }
     } else if (!options.craftSpells && num(r.InventoryType) !== 0) {
-      // Several items can share a name (CoA's upgraded copies); the lowest ID is the base item.
+      // Several items can share a name (CoAC's upgraded copies); the lowest ID is the base item.
       const prev = gearByName.get(name)
       if (prev === undefined || num(r.entry) < prev) gearByName.set(name, num(r.entry))
     }
@@ -625,7 +625,7 @@ export async function collectSources(
         trained.set(num(r.SpellID), { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
       })
     }
-    // The newer trainer table, which CoA uses for its own recipes (profession upgrade kits).
+    // The newer trainer table, which CoAC uses for its own recipes (profession upgrade kits).
     if (archive.has('trainer_spell')) {
       await archive.readTable('trainer_spell', (r) => {
         const spell = num(r.SpellId)

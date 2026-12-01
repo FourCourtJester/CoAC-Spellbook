@@ -28,7 +28,7 @@ const stats = (Class: number, Level: number, Strength: number) => ({
 })
 
 describe('readCharacters', () => {
-  it("lists CoA's classes at the level cap, with client names, specs, colours and icons", async () => {
+  it("lists CoAC's classes at the level cap, with client names, specs, colours and icons", async () => {
     const data = await readCharacters(
       tables({
         playercreateinfo: [
@@ -54,7 +54,7 @@ describe('readCharacters', () => {
         icons: {},
       },
     )
-    // The stock Warrior isn't a CoA class.
+    // The stock Warrior isn't a CoAC class.
     expect(data?.classes.map((c) => [c.id, c.name, c.races])).toEqual([[14, 'Felsworn', [1]]])
     expect(data?.classes[0]).toMatchObject({
       token: 'FELSWORN',

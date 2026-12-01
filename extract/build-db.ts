@@ -1,5 +1,5 @@
 /**
- * Builds the CoA world database the way the server does, then dumps the tables the extractor needs.
+ * Builds the CoAC world database the way the server does, then dumps the tables the extractor needs.
  *
  *   npm run data:build-db [-- --database coa_bis_world] [--mysql "mysql"] [--defaults-file my.cnf]
  *

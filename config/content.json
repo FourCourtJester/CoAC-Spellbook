@@ -6,7 +6,7 @@
   "minQuality": 2,
   "phases": [
     { "phase": 0, "name": "Normal dungeons, the open world, vanilla crafting to 300", "levelCap": 60, "itemLevelCap": { "default": 65, "epic": 61 } },
-    { "phase": 1, "name": "Heroic dungeons (including CoA's custom dungeons), Mark of Triumph vendors" },
+    { "phase": 1, "name": "Heroic dungeons (including CoAC's custom dungeons), Mark of Triumph vendors" },
     { "phase": 2, "name": "Mythic dungeons" },
     { "phase": 3, "name": "Zul'Gurub, Setis and Azuregos" },
     { "phase": 4, "name": "Molten Core, Lord Kazzak, the Will of Soggoth, Korrim Snowgrave, Atal'zul" },
@@ -50,7 +50,7 @@
     { "entries": [91000005, 91000008], "name": "Tier 2 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 6 }
   ],
   "sourcePhases": {
-    "$comment": "The open-world spawns of the world bosses follow their encounter's stage: Azuregos (6109) and Setis (14471) with Zul'Gurub (3), Lord Kazzak (12397) with Molten Core (4). The four Emerald Dragons aren't staged by the server yet (90). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub (3). The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas, 8). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj (7). Quest 5265 (The Argent Hold) isn't in CoA's level 60 content.",
+    "$comment": "The open-world spawns of the world bosses follow their encounter's stage: Azuregos (6109) and Setis (14471) with Zul'Gurub (3), Lord Kazzak (12397) with Molten Core (4). The four Emerald Dragons aren't staged by the server yet (90). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub (3). The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas, 8). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj (7). Quest 5265 (The Argent Hold) isn't in CoAC's level 60 content.",
     "quest:5265": 99,
     "drop:6109": 3,
     "drop:14471": 3,
@@ -121,7 +121,7 @@
   ],
   "$extraCraftsComment": "Crafts learned in ways the server data doesn't record (scripted objects), so their products and anything made from them aren't held back. 14891: Smelt Dark Iron, learned by giving gems to the Spectral Chalice in Blackrock Depths.",
   "excludeReferences": [24003],
-  "$excludeReferencesComment": "24003: AzerothCore's stock pool of level 60-61 Outland greens (Laughing Skull, Vindicator and similar), which level 58-60 world mobs reference. Not seen dropping on CoA, so excluded to be safe.",
+  "$excludeReferencesComment": "24003: AzerothCore's stock pool of level 60-61 Outland greens (Laughing Skull, Vindicator and similar), which level 58-60 world mobs reference. Not seen dropping on CoAC, so excluded to be safe.",
   "includeItems": [],
   "excludeItems": []
 }

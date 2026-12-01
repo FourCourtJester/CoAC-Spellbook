@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { isGear, toItem } from './items.ts'
 
-// Crown of Prophecy as it appears in coa-world-20260912 (CoA re-itemized it with hit and spell power).
+// Crown of Prophecy as it appears in coa-world-20260912 (CoAC re-itemized it with hit and spell power).
 const crown = {
   entry: 10012, name: 'Crown of Prophecy', class: 4, subclass: 1, Quality: 4, InventoryType: 1,
   ItemLevel: 65, RequiredLevel: 60, AllowableClass: -1520, AllowableRace: -1, bonding: 1, maxcount: 0,
@@ -47,7 +47,7 @@ describe('toItem', () => {
 })
 
 describe('toItem descriptions', () => {
-  it('separates the CoA category tag', () => {
+  it('separates the CoAC category tag', () => {
     const item = toItem({ ...crown, description: '@|cFFCC0000Sanguine|r@Drips menacingly.' })
     expect(item.tag).toEqual({ text: 'Sanguine', color: '#cc0000' })
     expect(item.description).toBe('Drips menacingly.')

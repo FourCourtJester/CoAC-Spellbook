@@ -14,7 +14,7 @@ function fakeClient(): string {
     join(data, 'enUS', 'locale-enUS.MPQ'),
     buildMpq({ 'DBFilesClient\\Spell.dbc': 'locale spell', 'DBFilesClient\\ItemSet.dbc': 'locale set' }),
   )
-  // CoA's custom patch overrides Spell.dbc but not ItemSet.dbc.
+  // CoAC's custom patch overrides Spell.dbc but not ItemSet.dbc.
   writeFileSync(join(data, 'patch-Z.MPQ'), buildMpq({ 'DBFilesClient\\Spell.dbc': 'coa spell' }))
   // A multi-letter patch the stock load order skips, holding one of the files.
   writeFileSync(join(data, 'patch-ZZZT.MPQ'), buildMpq({ 'DBFilesClient\\ItemSet.dbc': 'other set', 'x.txt': 'x' }))
