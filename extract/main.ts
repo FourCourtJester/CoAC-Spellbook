@@ -13,12 +13,20 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } 
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { SCHEMA_VERSION, STAT_KEYS, type Item, type ItemDataFile } from '../../src/data/schema.ts'
-import { itemLevelPhaseLookup, levelPhaseLookup, loadContentConfig, mapPhaseLookup, sourcePhaseOverrides } from './config.ts'
+import {
+  type ContentConfig,
+  itemLevelPhaseLookup,
+  levelPhaseLookup,
+  loadContentConfig,
+  mapPhaseLookup,
+  sourcePhaseOverrides,
+} from './config.ts'
 import { ClientData } from './clientData.ts'
 import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
+import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
@@ -51,6 +59,39 @@ async function sha256File(path: string): Promise<string> {
   return hash.digest('hex')
 }
 
+/**
+ * Takes the stage of each raid and world boss map, and of Heroic and Mythic difficulty, from the
+ * server source, so the config can't drift from the server. Reports what it changed.
+ */
+function applyReleaseStages(config: ContentConfig, stages: ReleaseStages | undefined) {
+  if (!stages) {
+    log(`${RELEASE_POLICY} isn't in the server checkout: using the map phases in the config. Re-run npm run data:fetch.`)
+    return
+  }
+  const changed: string[] = []
+  for (const map of config.maps) {
+    const stage = stages.maps.get(map.id)
+    if (stage === undefined || stage === map.phase) continue
+    changed.push(`${map.name} ${map.phase} -> ${stage}`)
+    map.phase = stage
+  }
+  for (const [map, stage] of stages.maps) {
+    if (!config.maps.some((m) => m.id === map)) changed.push(`map ${map} (stage ${stage}) isn't listed in the config`)
+  }
+  const setDifficulty = (key: string, stage: number | undefined) => {
+    if (stage === undefined || config.difficultyPhases[key] === stage) return
+    changed.push(`difficulty ${key} ${config.difficultyPhases[key] ?? '-'} -> ${stage}`)
+    config.difficultyPhases[key] = stage
+  }
+  setDifficulty('1', stages.heroic)
+  setDifficulty('2', stages.mythic)
+  setDifficulty('3', stages.mythic)
+  log(
+    `Release stages from the server: ${stages.maps.size} raid and world boss maps` +
+      (changed.length ? `; the config differed: ${changed.join(', ')}` : ', matching the config'),
+  )
+}
+
 async function main() {
   const pkgDir = join(args.server!, 'data/coa-world')
   if (!existsSync(join(pkgDir, 'baseline.json'))) {
@@ -63,6 +104,7 @@ async function main() {
   const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as Baseline
   const config = loadContentConfig(args.config!)
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
+  applyReleaseStages(config, readReleaseStages(args.server!))
   const phaseOf = mapPhaseLookup(config)
   const levelPhase = levelPhaseLookup(config)
   const itemLevelPhase = itemLevelPhaseLookup(config)
@@ -120,6 +162,7 @@ async function main() {
     overrides: sourcePhaseOverrides(config),
     difficultyPhases: config.difficultyPhases,
     levelPhase,
+    firstPhase: Math.min(...config.phases.map((p) => p.phase)),
   })
 
   log(`Reading items (content phase <= ${config.currentPhase})`)

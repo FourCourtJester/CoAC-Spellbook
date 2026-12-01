@@ -201,20 +201,44 @@ npm run data:fetch -- --ref live-2026-11-28
 
 ## Part 3: Changing what's included (phases)
 
-Everything about which content counts as live is in `config/content.json`. The ones you will
-change most:
+Everything about which content counts as live is in `config/content.json`. **Phases are the
+server's release stages** (`Ascension.CallboardCache.ReleaseStage` in CoA's server settings), each
+opening the ones before it:
 
-- **`currentPhase`**: the phase the site shows. When Zul'Gurub opens, set it to `2`.
+| Phase | Opens |
+|---|---|
+| 0 | Normal dungeons, the open world, vanilla crafting |
+| 1 | Heroic dungeons, Mark of Triumph vendors |
+| 2 | Mythic dungeons |
+| 3 | Zul'Gurub, Setis, Azuregos |
+| 4 | Molten Core, Lord Kazzak, the Will of Soggoth, Korrim Snowgrave, Atal'zul |
+| 5 | Onyxia's Lair |
+| 6 | Blackwing Lair |
+| 7 | Ruins and Temple of Ahn'Qiraj |
+| 8 | Naxxramas |
+
+90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". Which stage
+opens each raid and world boss map, and Heroic and Mythic difficulty, is **read from the server
+source on every update** (`src/server/coa/AscensionRaidReleasePolicy.h`), so those follow CoA
+without editing the config; the extract step says if the config's values differed. The ones you
+will change:
+
+- **`currentPhase`**: the live stage. When the server moves to the next stage, raise it by one.
 - **`phases`**: the list of phases, with `levelCap` (highest required level) where it changes. Gear
   above the cap, and quests whose level is above it, wait for a phase that allows them.
   `itemLevelCap` is the highest item level the server gives out: one number, or caps by quality,
-  `{ "default": 65, "epic": 61 }` in phase 1 (dungeon blues reach 65, heroic epics 61; anything
-  higher is removed from the server's loot). Both carry forward to later phases, so **raise them on
-  a phase when it opens**. To keep a single item above the cap, add its ID to `includeItems`.
-- **`maps`**: the phase of each zone, dungeon and raid. Move a raid's `phase` to open it.
-- **`difficultyPhases`**: when Heroic (`1`), Mythic (`2`) and Ascended (`3`) drops become available.
+  `{ "default": 65, "epic": 61 }` from phase 0 (dungeon blues reach 65, heroic epics 61; anything
+  higher is removed from the server's loot). Both carry forward to later phases, so **give a phase
+  its own caps when the server opens it**: without that, Mythic epics stay held to 61. A hint for
+  the epic cap: the server's own table for its random world loot (`Bloodforged.EpicMaxItemLevelByStage`)
+  is 61, 61, 64, 65, then 70 for stages 0 to 4 and up. To keep a single item above a cap, add its ID
+  to `includeItems`.
+- **`maps`**: the phase of each zone, dungeon and raid. Raids and world boss maps take their stage
+  from the server source; set the others here.
+- **`difficultyPhases`**: when Heroic (`1`), Mythic (`2`) and Ascended (`3`) drops become available
+  (also taken from the server source).
 - **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 2`
-  (a vendor), `"drop:6109": 90` (a creature's loot), `"quest:8745": 4` (a quest).
+  (a vendor), `"drop:6109": 3` (a creature's loot), `"quest:8745": 7` (a quest).
 - **`vendorLists`**: vendor lists that NPCs open through a menu (Mark of Triumph, token exchanges),
   with a name, the NPCs that open them, and a phase.
 - **`pvpPhase`** and **`pvpStats`**: PvP gear waits for `pvpPhase`. Gear that needs an honor rank

@@ -27,6 +27,8 @@ const SPARSE_PATTERNS = [
   '/modules/*/data/sql/',
   // C++ scripts: used to place scripted bosses that have no spawn row.
   '/src/server/scripts/',
+  // CoA's own systems: the release stages that open raids and difficulties.
+  '/src/server/coa/',
   '/modules/*/src/',
 ]
 
