@@ -205,7 +205,8 @@ Everything about which content counts as live is in `config/content.json`. The o
 change most:
 
 - **`currentPhase`**: the phase the site shows. When Zul'Gurub opens, set it to `2`.
-- **`phases`**: the list of phases, with `levelCap` (highest required level) where it changes.
+- **`phases`**: the list of phases, with `levelCap` (highest required level) where it changes. Gear
+  above the cap, and quests whose level is above it, wait for a phase that allows them.
 - **`maps`**: the phase of each zone, dungeon and raid. Move a raid's `phase` to open it.
 - **`difficultyPhases`**: when Heroic (`1`), Mythic (`2`) and Ascended (`3`) drops become available.
 - **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 2`

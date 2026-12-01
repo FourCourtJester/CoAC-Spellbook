@@ -176,6 +176,19 @@ describe('createPhaseResolver', () => {
     expect(createPhaseResolver(s, q, mapPhase).itemPhase(12)).toBe(2)
   })
 
+  it('keeps quests above the level cap out', () => {
+    const q = new Map<number, QuestInfo>([
+      [80, { maps: [0], level: 60, requires: [], prerequisites: [] }],
+      [81, { maps: [0], level: 62, requires: [], prerequisites: [] }],
+      [82, { maps: [0], level: 58, requires: [], prerequisites: [81] }],
+    ])
+    const levelPhase = (level: number) => (level <= 60 ? 1 : Infinity)
+    const { questPhase } = createPhaseResolver(new Map(), q, mapPhase, { levelPhase })
+    expect(questPhase(80)).toBe(1)
+    expect(questPhase(81)).toBe(Infinity)
+    expect(questPhase(82)).toBe(Infinity)
+  })
+
   it('waits for the item that starts a quest before offering it', () => {
     const q = new Map<number, QuestInfo>([[41, { maps: [0], starters: [5], requires: [], prerequisites: [] }]])
     const s = new Map<number, RawSource[]>([

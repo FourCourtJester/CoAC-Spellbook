@@ -116,6 +116,7 @@ async function main() {
   const { sourcePhase } = createPhaseResolver(rawSources, quests, phaseOf, {
     overrides: sourcePhaseOverrides(config),
     difficultyPhases: config.difficultyPhases,
+    levelPhase,
   })
 
   log(`Reading items (content phase <= ${config.currentPhase})`)
