@@ -492,7 +492,11 @@ export async function collectSources(
     // The item the quest hands out on accepting it (a waterskin to fill, a salve to use) is a
     // source of that item, not a requirement: some quests take it back at the end.
     const startItem = num(q.StartItem)
-    if (startItem > 0) givenByQuest.push({ item: startItem, quest: id, name: String(q.LogTitle ?? '') })
+    // An item that starts the quest (a boss's head) isn't handed out by it, even when it is also
+    // the quest's StartItem.
+    if (startItem > 0 && !questStarters.get(id)?.includes(startItem)) {
+      givenByQuest.push({ item: startItem, quest: id, name: String(q.LogTitle ?? '') })
+    }
     requires.delete(startItem)
     requires.delete(0)
     const starters = questStarters.get(id)

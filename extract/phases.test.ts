@@ -132,6 +132,22 @@ describe('createPhaseResolver', () => {
     expect(itemPhase(REWARD)).toBe(1)
   })
 
+  it('does not hold a quest back for an item only later quests hand out', () => {
+    // Linken: Aquementas (50) asks for the Silver Totem (TOTEM), which only quests after it hand out.
+    const TOTEM = 7
+    const q = new Map<number, QuestInfo>([
+      [50, { maps: [1], requires: [TOTEM], prerequisites: [] }],
+      [51, { maps: [1], requires: [], prerequisites: [50] }],
+    ])
+    const s = new Map<number, RawSource[]>([
+      [TOTEM, [{ type: 'quest', id: 51, name: 'Later', maps: [1], given: true }]],
+      [8, [{ type: 'quest', id: 51, name: 'Later', maps: [1] }]],
+    ])
+    const { questPhase, itemPhase } = createPhaseResolver(s, q, mapPhase)
+    expect(questPhase(50)).toBe(1)
+    expect(itemPhase(8)).toBe(1)
+  })
+
   it('waits for the item that starts a quest before offering it', () => {
     const q = new Map<number, QuestInfo>([[41, { maps: [0], starters: [5], requires: [], prerequisites: [] }]])
     const s = new Map<number, RawSource[]>([

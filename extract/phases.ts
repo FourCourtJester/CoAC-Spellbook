@@ -58,10 +58,16 @@ export function createPhaseResolver(
     return placeable ? 1 : Infinity
   }
 
+  // Items only known as handed out by quests. Quest data can be loose about these (a chain where
+  // only later quests hand out the item an earlier one asks for), so like items with no source
+  // they don't hold anything back; they do count as obtainable for the checks in sourcePhase.
+  const givenOnly = new Set<number>()
+  for (const [item, list] of sources) if (list.every((s) => s.given)) givenOnly.add(item)
+
   function raiseByItems(phase: number, items: number[]): number {
     for (const item of items) {
       // Items with no known source at all (crafted, scripted) can't tell us anything.
-      if (!sources.has(item)) continue
+      if (!sources.has(item) || givenOnly.has(item)) continue
       phase = Math.max(phase, itemPhase(item))
     }
     return phase
