@@ -96,6 +96,22 @@
     ]
   },
   {
+    "source": "vendor:91000009",
+    "name": "",
+    "gearItems": 136,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "10488 Dreadborne Breastplate",
+      "10489 Dreadborne Legplates",
+      "10490 Dreadborne Helmet",
+      "10491 Dreadborne Pauldrons",
+      "10492 Dreadborne Sabatons"
+    ]
+  },
+  {
     "source": "vendor:91000012",
     "name": "",
     "gearItems": 136,
@@ -253,22 +269,6 @@
       "9119 Lieutenant Commander's Linked Headguard",
       "9120 Knight-Captain's Linked Hauberk",
       "9121 Knight-Captain's Linked Legguards"
-    ]
-  },
-  {
-    "source": "vendor:91000009",
-    "name": "",
-    "gearItems": 72,
-    "itemLevels": [
-      86,
-      86
-    ],
-    "examples": [
-      "10488 Dreadborne Breastplate",
-      "10489 Dreadborne Legplates",
-      "10490 Dreadborne Helmet",
-      "10491 Dreadborne Pauldrons",
-      "10492 Dreadborne Sabatons"
     ]
   },
   {
@@ -608,6 +608,38 @@
     ]
   },
   {
+    "source": "quest:9852",
+    "name": "The Ultimate Bloodsport",
+    "gearItems": 6,
+    "itemLevels": [
+      103,
+      103
+    ],
+    "examples": [
+      "25639 Hemet's Elekk Gun",
+      "25640 Nesingwary Safari Stick",
+      "25643 Harold's Rejuvenating Broach",
+      "25644 Blessed Book of Nagrand",
+      "25645 Totem of the Plains"
+    ]
+  },
+  {
+    "source": "quest:9977",
+    "name": "The Ring of Blood: The Final Challenge",
+    "gearItems": 6,
+    "itemLevels": [
+      103,
+      103
+    ],
+    "examples": [
+      "25759 Mogor's Anointing Club",
+      "25760 Battle Mage's Baton",
+      "25761 Staff of Beasts",
+      "25762 Honed Voidaxe",
+      "25763 Ceremonial Warmaul Blood-blade"
+    ]
+  },
+  {
     "source": "quest:10579",
     "name": "The Cipher of Damnation - The Third Fragment Recovered",
     "gearItems": 6,
@@ -621,6 +653,118 @@
       "30944 Umberhowl's Collar",
       "30951 Ar'tor's Mainstay",
       "30962 Borak's Belt of Bravery"
+    ]
+  },
+  {
+    "source": "quest:10708",
+    "name": "Akama's Promise",
+    "gearItems": 6,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30932 Akama's Sash",
+      "30943 Verdant Gloves",
+      "30984 Spellbreaker's Buckler",
+      "30999 Ashtongue Blade",
+      "31000 Bloodwarder's Rifle"
+    ]
+  },
+  {
+    "source": "quest:11052",
+    "name": "Akama's Promise",
+    "gearItems": 6,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30932 Akama's Sash",
+      "30943 Verdant Gloves",
+      "30984 Spellbreaker's Buckler",
+      "30999 Ashtongue Blade",
+      "31000 Bloodwarder's Rifle"
+    ]
+  },
+  {
+    "source": "quest:10651",
+    "name": "Varedis Must Be Stopped",
+    "gearItems": 6,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30933 Hauberk of Karabor",
+      "30948 Sunfury Legguards",
+      "31002 Summoner's Blade",
+      "31009 Wildcaller",
+      "31010 Slayer's Axe"
+    ]
+  },
+  {
+    "source": "quest:10692",
+    "name": "Varedis Must Be Stopped",
+    "gearItems": 6,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30933 Hauberk of Karabor",
+      "30948 Sunfury Legguards",
+      "31002 Summoner's Blade",
+      "31009 Wildcaller",
+      "31010 Slayer's Axe"
+    ]
+  },
+  {
+    "source": "quest:10742",
+    "name": "Showdown",
+    "gearItems": 6,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "31544 Clefthoof Hide Leggings",
+      "31545 Oilcloth Breeches",
+      "31546 Tourmaline Crown",
+      "31547 Malefactor's Eyepatch",
+      "31548 Blackened Chestplate"
+    ]
+  },
+  {
+    "source": "quest:10806",
+    "name": "Showdown",
+    "gearItems": 6,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "31544 Clefthoof Hide Leggings",
+      "31545 Oilcloth Breeches",
+      "31546 Tourmaline Crown",
+      "31547 Malefactor's Eyepatch",
+      "31548 Blackened Chestplate"
+    ]
+  },
+  {
+    "source": "quest:10912",
+    "name": "The Hound-Master",
+    "gearItems": 6,
+    "itemLevels": [
+      103,
+      103
+    ],
+    "examples": [
+      "31691 Natasha's Guardian Cord",
+      "31692 Natasha's Ember Necklace",
+      "31693 Natasha's Arcane Filament",
+      "31694 Natasha's Pack Collar",
+      "31695 Natasha's Choker"
     ]
   },
   {
@@ -800,6 +944,246 @@
     ]
   },
   {
+    "source": "quest:9447",
+    "name": "Administering the Salve",
+    "gearItems": 5,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25492 Earthcaller's Mace",
+      "25494 Totemic Staff",
+      "25495 Wolfrider's Dagger",
+      "25496 Mag'har Bow",
+      "29212 Balanced Stone Dirk"
+    ]
+  },
+  {
+    "source": "quest:9951",
+    "name": "It's Watching You!",
+    "gearItems": 5,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25542 Lucky Circle of the Fool",
+      "28026 Crazy Cenarion Cloak",
+      "28027 Lunatic's Choker",
+      "28028 Moonstruck Bands",
+      "31723 Madman's Blade"
+    ]
+  },
+  {
+    "source": "quest:9494",
+    "name": "Fel Embers",
+    "gearItems": 5,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "25788 Dauntless Handguards",
+      "25789 Rune-Engraved Belt",
+      "25790 Expedition Scout's Epaulets",
+      "25791 Gloves of Preservation",
+      "25792 Curate's Boots"
+    ]
+  },
+  {
+    "source": "quest:10132",
+    "name": "Colossal Menace",
+    "gearItems": 5,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "28062 Expedition Repeater",
+      "28063 Survivalist's Wand",
+      "28064 Idol of the Wild",
+      "28065 Libram of Wracking",
+      "28066 Totem of Lightning"
+    ]
+  },
+  {
+    "source": "quest:10172",
+    "name": "There Is No Hope",
+    "gearItems": 5,
+    "itemLevels": [
+      103,
+      103
+    ],
+    "examples": [
+      "28168 Insignia of the Mag'hari Hero",
+      "28169 Mag'hari Ritualist's Horns",
+      "28172 Mag'hari Scout's Tunic",
+      "28173 Mag'hari Huntsman's Leggings",
+      "28175 Mag'hari Warlord's Legplates"
+    ]
+  },
+  {
+    "source": "quest:10337",
+    "name": "When the Cows Come Home",
+    "gearItems": 5,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "29804 Wrangler's Boots",
+      "29806 Cowpoke's Riding Gloves",
+      "29807 Engraved Cattleman's Buckle",
+      "30400 Thadell's Bracers",
+      "30523 Hotshot Cattle Prod"
+    ]
+  },
+  {
+    "source": "quest:10123",
+    "name": "Felspark Ravine",
+    "gearItems": 5,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29908 Rage Reaver",
+      "29909 Screaming Dagger",
+      "29910 The Staff of Twin Worlds",
+      "29911 Agamaggan's Quill",
+      "29913 Foe Reaver"
+    ]
+  },
+  {
+    "source": "quest:10142",
+    "name": "The Path of Anguish",
+    "gearItems": 5,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29908 Rage Reaver",
+      "29909 Screaming Dagger",
+      "29910 The Staff of Twin Worlds",
+      "29911 Agamaggan's Quill",
+      "29913 Foe Reaver"
+    ]
+  },
+  {
+    "source": "quest:10144",
+    "name": "Disrupt Their Reinforcements",
+    "gearItems": 5,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29927 Shadowbrim Travel Hat",
+      "29932 Arcane Ringed Tunic",
+      "29935 Fire Scarred Breastplate",
+      "29939 Flayer-Hide Leggings",
+      "29946 Invader's Greathelm"
+    ]
+  },
+  {
+    "source": "quest:10208",
+    "name": "Disrupt Their Reinforcements",
+    "gearItems": 5,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29927 Shadowbrim Travel Hat",
+      "29932 Arcane Ringed Tunic",
+      "29935 Fire Scarred Breastplate",
+      "29939 Flayer-Hide Leggings",
+      "29946 Invader's Greathelm"
+    ]
+  },
+  {
+    "source": "quest:10408",
+    "name": "Nexus-King Salhadaar",
+    "gearItems": 5,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30009 The Burning Crusader",
+      "30010 Fleshling Simulation Staff",
+      "30011 Ameer's Impulse Taser",
+      "30012 Ameer's Judgement",
+      "30013 Twin-Bladed Ripper"
+    ]
+  },
+  {
+    "source": "quest:10409",
+    "name": "Deathblow to the Legion",
+    "gearItems": 5,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30368 Slippers of the High Priestess",
+      "30369 Cleansed Fel Pauldrons",
+      "30370 Gauntlets of the Redeemed Vindicator",
+      "30371 Lightwarden's Girdle",
+      "30860 Kaylaan's Signet"
+    ]
+  },
+  {
+    "source": "quest:10507",
+    "name": "Turning Point",
+    "gearItems": 5,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30372 Socrethar's Girdle",
+      "30373 Netherfused Pauldrons",
+      "30374 Greaves of Spellpower",
+      "30375 Gauntlets of the Vanquisher",
+      "30859 Wand of the Seer"
+    ]
+  },
+  {
+    "source": "quest:10744",
+    "name": "News of Victory",
+    "gearItems": 5,
+    "itemLevels": [
+      106,
+      106
+    ],
+    "examples": [
+      "30924 Gloves of the High Magus",
+      "30973 Band of Anguish",
+      "31025 Idol of the Avenger",
+      "31031 Stormfury Totem",
+      "31033 Libram of Righteous Power"
+    ]
+  },
+  {
+    "source": "quest:10745",
+    "name": "News of Victory",
+    "gearItems": 5,
+    "itemLevels": [
+      106,
+      106
+    ],
+    "examples": [
+      "30924 Gloves of the High Magus",
+      "30973 Band of Anguish",
+      "31025 Idol of the Avenger",
+      "31031 Stormfury Totem",
+      "31033 Libram of Righteous Power"
+    ]
+  },
+  {
     "source": "quest:10541",
     "name": "The Cipher of Damnation - The Second Fragment Recovered",
     "gearItems": 5,
@@ -939,6 +1323,336 @@
     ]
   },
   {
+    "source": "quest:9441",
+    "name": "Envoy to the Mag'har",
+    "gearItems": 4,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25510 Ceremonial Robes",
+      "25511 Thunderforge Leggings",
+      "25512 Tribal Hauberk",
+      "25513 Clefthoof Hide Mask"
+    ]
+  },
+  {
+    "source": "quest:9788",
+    "name": "A Damp, Dark Place",
+    "gearItems": 4,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25514 Ikeyen's Pauldrons",
+      "25515 Mud Encrusted Boots",
+      "25516 Ikeyen's Boots",
+      "27716 Refuge Armor"
+    ]
+  },
+  {
+    "source": "quest:9709",
+    "name": "Stealing Back the Mushrooms",
+    "gearItems": 4,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25525 Zangar Epaulets",
+      "25530 Helm of Natural Purity",
+      "25534 Marsh Survivalist's Belt",
+      "31661 Leesa'oh's Wristbands"
+    ]
+  },
+  {
+    "source": "quest:9783",
+    "name": "An Unnatural Drought",
+    "gearItems": 4,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "25597 Vindicator's Cinch",
+      "25598 Fen Strider's Bracer",
+      "25599 Explorer's Bands",
+      "31659 Researcher's Mantle"
+    ]
+  },
+  {
+    "source": "quest:9772",
+    "name": "Jyoba's Report",
+    "gearItems": 4,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "25600 Bog Walker's Bands",
+      "25601 Murk-Darkened Bracers",
+      "25602 Bog Walker's Belt",
+      "31768 Deep Mire Cloak"
+    ]
+  },
+  {
+    "source": "quest:9803",
+    "name": "Messenger to the Feralfen",
+    "gearItems": 4,
+    "itemLevels": [
+      96,
+      102
+    ],
+    "examples": [
+      "25613 Feralfen Mystic's Handwraps",
+      "25614 Feralfen Beastmaster's Hauberk",
+      "25615 Feralfen Champion's Boots",
+      "31660 Feralfen Skulker's Belt"
+    ]
+  },
+  {
+    "source": "quest:9589",
+    "name": "The Blood is Life",
+    "gearItems": 4,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "25701 Breastplate of Retribution",
+      "25702 Scaled Legs of Ruination",
+      "25710 Moonkin Headdress",
+      "25711 Deadly Borer Leggings"
+    ]
+  },
+  {
+    "source": "quest:9590",
+    "name": "The Blood is Life",
+    "gearItems": 4,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "25701 Breastplate of Retribution",
+      "25702 Scaled Legs of Ruination",
+      "25710 Moonkin Headdress",
+      "25711 Deadly Borer Leggings"
+    ]
+  },
+  {
+    "source": "quest:9572",
+    "name": "Weaken the Ramparts",
+    "gearItems": 4,
+    "itemLevels": [
+      85,
+      85
+    ],
+    "examples": [
+      "25715 Jade Warrior Pauldrons",
+      "25716 Handguards of Precision",
+      "25717 Sure-Step Boots",
+      "25718 Mantle of Magical Might"
+    ]
+  },
+  {
+    "source": "quest:9575",
+    "name": "Weaken the Ramparts",
+    "gearItems": 4,
+    "itemLevels": [
+      85,
+      85
+    ],
+    "examples": [
+      "25715 Jade Warrior Pauldrons",
+      "25716 Handguards of Precision",
+      "25717 Sure-Step Boots",
+      "25718 Mantle of Magical Might"
+    ]
+  },
+  {
+    "source": "quest:9492",
+    "name": "Turning the Tide",
+    "gearItems": 4,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "25803 Medallion of the Valiant Guardian",
+      "25804 Naliko's Revenge",
+      "25805 Mantle of Vivification",
+      "25806 Nethekurse's Rod of Torment"
+    ]
+  },
+  {
+    "source": "quest:9495",
+    "name": "The Will of the Warchief",
+    "gearItems": 4,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "25808 Rod of Dire Shadows",
+      "25809 Maimfist's Choker",
+      "25810 Vicar's Cloak",
+      "25811 Conqueror's Band"
+    ]
+  },
+  {
+    "source": "quest:10011",
+    "name": "Forge Camp: Annihilated",
+    "gearItems": 4,
+    "itemLevels": [
+      103,
+      103
+    ],
+    "examples": [
+      "25819 Breastplate of the Warbringer",
+      "25820 Metallic Headband of Simm'onz",
+      "25821 Leggings of Unending Assault",
+      "25822 Watcher's Tunic"
+    ]
+  },
+  {
+    "source": "quest:9902",
+    "name": "The Terror of Marshlight Lake",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25922 Fearless Girdle",
+      "25923 Fierce Mantle",
+      "25924 Swamprunner's Boots",
+      "25925 Terrorcloth Mantle"
+    ]
+  },
+  {
+    "source": "quest:9904",
+    "name": "Pursuing Terrorclaw",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25922 Fearless Girdle",
+      "25923 Fierce Mantle",
+      "25924 Swamprunner's Boots",
+      "25925 Terrorcloth Mantle"
+    ]
+  },
+  {
+    "source": "quest:10112",
+    "name": "A Personal Favor",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25926 Nexus-Stalker's Band",
+      "25927 Consortium Cloak of the Quick",
+      "25928 Ethereal Healing Pendant",
+      "31724 Arakkoa Divining Rod"
+    ]
+  },
+  {
+    "source": "quest:10005",
+    "name": "Letting Earthbinder Tavgren Know",
+    "gearItems": 4,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25929 Cenarion Thicket Legplates",
+      "25930 Cenarion Thicket Helm",
+      "25931 Cenarion Thicket Circlet",
+      "25932 Cenarion Thicket Jerkin"
+    ]
+  },
+  {
+    "source": "quest:10006",
+    "name": "Letting Earthbinder Tavgren Know",
+    "gearItems": 4,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25929 Cenarion Thicket Legplates",
+      "25930 Cenarion Thicket Helm",
+      "25931 Cenarion Thicket Circlet",
+      "25932 Cenarion Thicket Jerkin"
+    ]
+  },
+  {
+    "source": "quest:10031",
+    "name": "Helping the Lost Find Their Way",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25948 Girdle of the Penitent",
+      "25949 Gloves of the Afterlife",
+      "25951 Fleet Refugee's Boots",
+      "31725 Cilice of Suffering"
+    ]
+  },
+  {
+    "source": "quest:9943",
+    "name": "Return to Thander",
+    "gearItems": 4,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25958 Eagle Engraved Bracers",
+      "25959 Feathered Armbands",
+      "25960 Talonstalker Bracers",
+      "25961 Feathered Wrist Cuffs"
+    ]
+  },
+  {
+    "source": "quest:9947",
+    "name": "Return to Rokag",
+    "gearItems": 4,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25958 Eagle Engraved Bracers",
+      "25959 Feathered Armbands",
+      "25960 Talonstalker Bracers",
+      "25961 Feathered Wrist Cuffs"
+    ]
+  },
+  {
+    "source": "quest:10861",
+    "name": "Veil Lithic: Preemptive Strike",
+    "gearItems": 4,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25958 Eagle Engraved Bracers",
+      "25959 Feathered Armbands",
+      "25960 Talonstalker Bracers",
+      "25961 Feathered Wrist Cuffs"
+    ]
+  },
+  {
     "source": "quest:9980",
     "name": "Rescue Deirom!",
     "gearItems": 4,
@@ -966,6 +1680,201 @@
       "25968 Shalassi Sentry's Epaulets",
       "25969 Rapscallion's Touch",
       "25970 Shalassi Oracle's Sandals"
+    ]
+  },
+  {
+    "source": "quest:10022",
+    "name": "The Elusive Ironjaw",
+    "gearItems": 4,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25974 Helm of Lupine Cunning",
+      "25975 Wolf Hunter's Guise",
+      "25976 Helm of Lupine Grace",
+      "25977 Helm of Lupine Ferocity"
+    ]
+  },
+  {
+    "source": "quest:10791",
+    "name": "Welcoming the Wolf Spirit",
+    "gearItems": 4,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25974 Helm of Lupine Cunning",
+      "25975 Wolf Hunter's Guise",
+      "25976 Helm of Lupine Grace",
+      "25977 Helm of Lupine Ferocity"
+    ]
+  },
+  {
+    "source": "quest:10096",
+    "name": "Saving the Sporeloks",
+    "gearItems": 4,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "27715 Circle's Stalwart Helmet",
+      "27717 Expedition Forager Leggings",
+      "31657 Chemise of Rebirth",
+      "31658 Scout's Hood"
+    ]
+  },
+  {
+    "source": "quest:9817",
+    "name": "Leader of the Bloodscale",
+    "gearItems": 4,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "27721 Expedition Footgear",
+      "27722 Gloves of Marshmanship",
+      "27723 Belt of the Moonkin",
+      "27724 Wild Shoulderpads"
+    ]
+  },
+  {
+    "source": "quest:9730",
+    "name": "Leader of the Darkcrest",
+    "gearItems": 4,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "27725 Expedition Mantle",
+      "27726 Hearty Cenarion Cincture",
+      "27727 Swift Cenarion Footwear",
+      "27728 Cushy Cenarion Walkers"
+    ]
+  },
+  {
+    "source": "quest:9731",
+    "name": "Drain Schematics",
+    "gearItems": 4,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "27730 Watcher's Cloak of Vigilance",
+      "27733 Warden's Ring of Precision",
+      "27734 Expedition Caster's Band",
+      "27735 Pendant of the Marsh"
+    ]
+  },
+  {
+    "source": "quest:9726",
+    "name": "Now That We're Friends...",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "27749 Staff of the Wild",
+      "27750 Hammer of the Sporelings",
+      "27751 Survivalist's Pike",
+      "27752 Zangarmarsh Claymore"
+    ]
+  },
+  {
+    "source": "quest:10351",
+    "name": "Natural Remedies",
+    "gearItems": 4,
+    "itemLevels": [
+      91,
+      91
+    ],
+    "examples": [
+      "28069 Golden Cenarion Greaves",
+      "28070 Verdant Handwraps",
+      "28074 Studded Green Anklewraps",
+      "28075 Destroyers' Mantle"
+    ]
+  },
+  {
+    "source": "quest:10253",
+    "name": "Levixus the Soul Caller",
+    "gearItems": 4,
+    "itemLevels": [
+      97,
+      97
+    ],
+    "examples": [
+      "29312 Cover of Righteous Fury",
+      "29313 Earthbreaker's Greaves",
+      "29314 Leggings of the Third Coin",
+      "29315 Gloves of Penitence"
+    ]
+  },
+  {
+    "source": "quest:10285",
+    "name": "Return to Andormu",
+    "gearItems": 4,
+    "itemLevels": [
+      103,
+      103
+    ],
+    "examples": [
+      "29316 Warchief's Mantle",
+      "29317 Tempest's Touch",
+      "29318 Southshore Sneakers",
+      "29319 Tarren Mill Defender's Cinch"
+    ]
+  },
+  {
+    "source": "quest:10218",
+    "name": "Someone Else's Hard Work Pays Off",
+    "gearItems": 4,
+    "itemLevels": [
+      97,
+      97
+    ],
+    "examples": [
+      "29325 Flesh Beast's Metal Greaves",
+      "29326 Consortium Mantle of Phasing",
+      "29327 Cryo-mitts",
+      "29328 Consortium Prince's Wrap"
+    ]
+  },
+  {
+    "source": "quest:10164",
+    "name": "Everything Will Be Alright",
+    "gearItems": 4,
+    "itemLevels": [
+      100,
+      100
+    ],
+    "examples": [
+      "29337 The Exarch's Protector",
+      "29339 Auchenai Tracker's Hauberk",
+      "29340 Auchenai Monk's Tunic",
+      "29341 Auchenai Anchorite's Robe"
+    ]
+  },
+  {
+    "source": "quest:10165",
+    "name": "Undercutting the Competition",
+    "gearItems": 4,
+    "itemLevels": [
+      97,
+      97
+    ],
+    "examples": [
+      "29342 Consortium Plated Legguards",
+      "29343 Haramad's Leggings of the Third Coin",
+      "29344 Haramad's Linked Chain Pantaloons",
+      "29345 Haramad's Leg Wraps"
     ]
   },
   {
@@ -1029,6 +1938,171 @@
     ]
   },
   {
+    "source": "quest:10332",
+    "name": "Master Smith Rhonsus",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "29787 Master Smith's Hammer",
+      "29788 Finely Wrought Scale Leggings",
+      "29789 Andrethan's Masterwork",
+      "29791 Reinforced Heaume"
+    ]
+  },
+  {
+    "source": "quest:10223",
+    "name": "Down With Daellis",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "29792 Dawnstrike's Cloak",
+      "29793 Signet of the Violet Tower",
+      "29794 Strength of the Violet Tower",
+      "30399 Nightstalker's Wristguards"
+    ]
+  },
+  {
+    "source": "quest:10274",
+    "name": "Securing the Celestial Ridge",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "29808 Shimmering Azure Boots",
+      "29810 Dragon Crested Epaulets",
+      "29811 Goldenlink Bracers",
+      "29812 Blued Steel Gauntlets"
+    ]
+  },
+  {
+    "source": "quest:10162",
+    "name": "Mission: The Abyssal Shelf",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29926 Whispering Tunic",
+      "29933 Arcane Ringed Greaves",
+      "29936 Skyfire Greaves",
+      "29940 Veteran's Skullcap"
+    ]
+  },
+  {
+    "source": "quest:10163",
+    "name": "Mission: The Abyssal Shelf",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29926 Whispering Tunic",
+      "29933 Arcane Ringed Greaves",
+      "29936 Skyfire Greaves",
+      "29940 Veteran's Skullcap"
+    ]
+  },
+  {
+    "source": "quest:10078",
+    "name": "Laying Waste to the Unwanted",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29928 Wanderer's Stitched Trousers",
+      "29930 Nature-Stitched Kilt",
+      "29934 Helm of Affinity",
+      "29941 Scale Brand Breastplate"
+    ]
+  },
+  {
+    "source": "quest:10087",
+    "name": "Burn It Up... For the Horde!",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29928 Wanderer's Stitched Trousers",
+      "29930 Nature-Stitched Kilt",
+      "29934 Helm of Affinity",
+      "29941 Scale Brand Breastplate"
+    ]
+  },
+  {
+    "source": "quest:10129",
+    "name": "Mission: Gateways Murketh and Shaadraz",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29929 Raging Spirit Harness",
+      "29937 Helm of Infinite Visions",
+      "29942 Battle Scarred Leggings",
+      "29944 Protectorate Breastplate"
+    ]
+  },
+  {
+    "source": "quest:10146",
+    "name": "Mission: The Murketh and Shaadraz Gateways",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29929 Raging Spirit Harness",
+      "29937 Helm of Infinite Visions",
+      "29942 Battle Scarred Leggings",
+      "29944 Protectorate Breastplate"
+    ]
+  },
+  {
+    "source": "quest:10055",
+    "name": "Waste Not, Want Not",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29931 Phantasmal Headdress",
+      "29938 Battle Seeker Chestguard",
+      "29943 Legionnaire's Studded Helm",
+      "29945 Magistrate's Greaves"
+    ]
+  },
+  {
+    "source": "quest:10086",
+    "name": "I Work... For the Horde!",
+    "gearItems": 4,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "29931 Phantasmal Headdress",
+      "29938 Battle Seeker Chestguard",
+      "29943 Legionnaire's Studded Helm",
+      "29945 Magistrate's Greaves"
+    ]
+  },
+  {
     "source": "quest:10185",
     "name": "A Fate Worse Than Death",
     "gearItems": 4,
@@ -1056,6 +2130,51 @@
       "29968 Nether Leggings",
       "29969 Sparky's Discarded Helmet",
       "30514 Nether Guards"
+    ]
+  },
+  {
+    "source": "quest:10199",
+    "name": "That Little Extra Kick",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "29999 After Hours Pauldrons",
+      "30000 Mixologist's Gloves",
+      "30001 Doc's Belt",
+      "30002 Boot's Boots"
+    ]
+  },
+  {
+    "source": "quest:10318",
+    "name": "Dealing with the Overmaster",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30003 Gloves of the Nether-Stalker",
+      "30004 Landing Boots",
+      "30005 Overmaster's Shoulders",
+      "30006 Wind Trader's Band"
+    ]
+  },
+  {
+    "source": "quest:10249",
+    "name": "Back to the Chief!",
+    "gearItems": 4,
+    "itemLevels": [
+      106,
+      108
+    ],
+    "examples": [
+      "30014 X-52 Pilot's Leggings",
+      "30016 X-52 Technician's Helm",
+      "30019 Area 52 Defender's Pants",
+      "30847 X-52 Rocket Helmet"
     ]
   },
   {
@@ -1089,6 +2208,201 @@
     ]
   },
   {
+    "source": "quest:10435",
+    "name": "Retrieving the Goods",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      111
+    ],
+    "examples": [
+      "30284 Audi's Embroidered Boots",
+      "30285 B.O.O.M. Operative's Belt",
+      "30286 Otherworldly Pauldrons",
+      "30402 Field Agent's Bracers"
+    ]
+  },
+  {
+    "source": "quest:10440",
+    "name": "Success!",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30290 Leggings of Concentrated Power",
+      "30291 Nexus-Guard's Pauldrons",
+      "30293 Heavenly Inspiration",
+      "30520 Gold-Trimmed Cuffs"
+    ]
+  },
+  {
+    "source": "quest:10439",
+    "name": "Dimensius the All-Devouring",
+    "gearItems": 4,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30297 Circlet of the Starcaller",
+      "30298 Void Slayer's Tunic",
+      "30299 Starcaller's Plated Legguards",
+      "30300 Dabiri's Enigma"
+    ]
+  },
+  {
+    "source": "quest:10353",
+    "name": "Arconus the Insatiable",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30328 Protectorate Assassin's Tunic",
+      "30329 Flesh Handler's Headpiece",
+      "30330 Starcaller's Plated Belt",
+      "30517 Netherfarer's Leggings"
+    ]
+  },
+  {
+    "source": "quest:10425",
+    "name": "Escape from the Staging Grounds",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30331 Diviner's Cinch",
+      "30332 Ferocious Bands",
+      "30333 Spaulders of the Protectorate",
+      "30334 Starcaller's Plated Stompers"
+    ]
+  },
+  {
+    "source": "quest:10406",
+    "name": "Delivering the Message",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30335 Druidic Force Boots",
+      "30336 Surger's Hand Wraps",
+      "30337 Protectorate Headplate",
+      "30518 Warpthread Vest"
+    ]
+  },
+  {
+    "source": "quest:10345",
+    "name": "The Flesh Lies...",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30341 Flesh Handler's Gauntlets",
+      "30342 Protectorate Waistband",
+      "30352 Demolisher's Bracers",
+      "30519 Boots of the Nexus Warden"
+    ]
+  },
+  {
+    "source": "quest:10313",
+    "name": "Measuring Warp Energies",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "30362 Energized Helm",
+      "30363 Warp-Shielded Hauberk",
+      "30364 Resonating Axe",
+      "30521 Warpweaver's Gloves"
+    ]
+  },
+  {
+    "source": "quest:10381",
+    "name": "Aldor No More",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30379 Vindicator's Light Vest",
+      "30380 Girdle of the Lost Vindicator",
+      "30381 Kaylaan's Spaulders",
+      "30382 Aldor Ceremonial Wraps"
+    ]
+  },
+  {
+    "source": "quest:10198",
+    "name": "Information Gathering",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "30383 Belt of the Sage",
+      "30384 Brightdawn Bracers",
+      "30386 Bloodguard's Greaves",
+      "30397 Spymaster's Crossbow"
+    ]
+  },
+  {
+    "source": "quest:10341",
+    "name": "Kick Them While They're Down",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30394 Sunfury Blade",
+      "30395 Warp-Master's Maul",
+      "30396 Jeweled Halberd",
+      "30522 Conjurer's Staff"
+    ]
+  },
+  {
+    "source": "quest:10816",
+    "name": "Reclaiming Holy Grounds",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30922 Ata'mal Crown",
+      "30940 Aged Leather Bindings",
+      "30958 Blackened Chain Greaves",
+      "30961 Ash-Covered Helm"
+    ]
+  },
+  {
+    "source": "quest:10817",
+    "name": "The Great Retribution",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30922 Ata'mal Crown",
+      "30940 Aged Leather Bindings",
+      "30958 Blackened Chain Greaves",
+      "30961 Ash-Covered Helm"
+    ]
+  },
+  {
     "source": "quest:10523",
     "name": "The Cipher of Damnation - The First Fragment Recovered",
     "gearItems": 4,
@@ -1101,6 +2415,231 @@
       "30945 Grom'tor's Friend's Cousin's Tunic",
       "30956 Oronok's Old Bracers",
       "30981 Grom'tor's Pendant of Conquest"
+    ]
+  },
+  {
+    "source": "quest:10626",
+    "name": "Capture the Weapons",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30926 Ashwalker's Footwraps",
+      "30938 Azurestrike Shoulders",
+      "30950 Darkhunter's Cinch",
+      "30966 Singed Vambraces"
+    ]
+  },
+  {
+    "source": "quest:10627",
+    "name": "Capture the Weapons",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30926 Ashwalker's Footwraps",
+      "30938 Azurestrike Shoulders",
+      "30950 Darkhunter's Cinch",
+      "30966 Singed Vambraces"
+    ]
+  },
+  {
+    "source": "quest:10451",
+    "name": "Escape from Coilskar Cistern",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30927 Earthmender's Bracer of Shattering",
+      "30937 Earthmender's Fists of Undoing",
+      "30952 Earthmender's Crimson Spaulders",
+      "30968 Earthmender's Plated Boots"
+    ]
+  },
+  {
+    "source": "quest:10808",
+    "name": "Thwart the Dark Conclave",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30928 Sketh'lon Survivor's Tunic",
+      "30941 Ash Tempered Legguards",
+      "30955 Crown of Cinders",
+      "30960 Runed Sketh'lon Legplates"
+    ]
+  },
+  {
+    "source": "quest:10564",
+    "name": "Blast the Infernals!",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30929 Soothsayer's Kilt",
+      "30946 Mooncrest Headdress",
+      "30947 Crimson Mail Hauberk",
+      "30986 Bloodforged Guard"
+    ]
+  },
+  {
+    "source": "quest:10598",
+    "name": "Blast the Infernals!",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30929 Soothsayer's Kilt",
+      "30946 Mooncrest Headdress",
+      "30947 Crimson Mail Hauberk",
+      "30986 Bloodforged Guard"
+    ]
+  },
+  {
+    "source": "quest:10481",
+    "name": "Enraged Spirits of Air",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30930 Grips of the Void",
+      "30942 Manimal's Cinch",
+      "30953 Boots of the Skybreaker",
+      "30964 Skybreaker's Pauldrons"
+    ]
+  },
+  {
+    "source": "quest:10769",
+    "name": "Dissension Amongst the Ranks...",
+    "gearItems": 4,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "31075 Evoker's Mark of the Redemption",
+      "31076 Spellsword's Mark of the Redemption",
+      "31077 Slayer's Mark of the Redemption",
+      "31078 Protector's Mark of the Redemption"
+    ]
+  },
+  {
+    "source": "quest:10776",
+    "name": "Dissension Amongst the Ranks...",
+    "gearItems": 4,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "31075 Evoker's Mark of the Redemption",
+      "31076 Spellsword's Mark of the Redemption",
+      "31077 Slayer's Mark of the Redemption",
+      "31078 Protector's Mark of the Redemption"
+    ]
+  },
+  {
+    "source": "quest:10647",
+    "name": "Wanted: Uvuros, Scourge of Shadowmoon",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "31111 Uvuros Hide Gloves",
+      "31112 Uvuros Hide Boots",
+      "31114 Uvuros Hide Cinch",
+      "31115 Uvuros Plated Spaulders"
+    ]
+  },
+  {
+    "source": "quest:10648",
+    "name": "Wanted: Uvuros, Scourge of Shadowmoon",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "31111 Uvuros Hide Gloves",
+      "31112 Uvuros Hide Boots",
+      "31114 Uvuros Hide Cinch",
+      "31115 Uvuros Plated Spaulders"
+    ]
+  },
+  {
+    "source": "quest:10701",
+    "name": "Breaking Down Netherock",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31312 Sinister Area 52 Boots",
+      "31313 Nether-Rocket Gloves",
+      "31314 Rocket-Chief Pauldrons",
+      "31315 Goblin Girdle"
+    ]
+  },
+  {
+    "source": "quest:10457",
+    "name": "Protecting Our Own",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31418 Sylvanaar Gloves",
+      "31419 Living Grove Shoulderpads",
+      "31420 Protector's Boots",
+      "31421 Sentinel Armbands"
+    ]
+  },
+  {
+    "source": "quest:10504",
+    "name": "The Bladespire Ogres",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31425 Ogre Vanquisher's Belt",
+      "31426 Agile Mountain Bracers",
+      "31427 Sylvanaar Defender's Pauldrons",
+      "31428 Commander Skyshadow's Gloves"
+    ]
+  },
+  {
+    "source": "quest:10510",
+    "name": "Into the Draenethyst Mine",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31429 Spelunker's Mantle",
+      "31430 Miner's Gloves",
+      "31431 All-Weather Armguards",
+      "31432 Explorer's Boots"
     ]
   },
   {
@@ -1134,6 +2673,21 @@
     ]
   },
   {
+    "source": "quest:10594",
+    "name": "Gauging the Resonant Frequency",
+    "gearItems": 4,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "31442 Metro's Slimming Legs",
+      "31443 Nickwinkle's Harness Experiment",
+      "31444 Party Hat Mistake",
+      "31445 Last Year's \"In\" Belt"
+    ]
+  },
+  {
     "source": "quest:10657",
     "name": "Ride the Lightning",
     "gearItems": 4,
@@ -1164,6 +2718,126 @@
     ]
   },
   {
+    "source": "quest:10544",
+    "name": "A Curse Upon Both of Your Clans!",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31470 Witch Doctor's Beads",
+      "31471 T'chali's Kilt",
+      "31472 Hexxer's Belt",
+      "31473 Ogre Defiler's Handguards"
+    ]
+  },
+  {
+    "source": "quest:10505",
+    "name": "The Bloodmaul Ogres",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31477 Red Hands of the Thunderlord",
+      "31478 Tor'chunk's Foot Covers",
+      "31479 Rugged Mountain Bracers",
+      "31480 Ogre Beater's Belt"
+    ]
+  },
+  {
+    "source": "quest:10488",
+    "name": "Protecting Our Own",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31481 Thunderlord Armbands",
+      "31482 Dire Wolf Handler Gloves",
+      "31483 Gor'drek's Pauldrons",
+      "31484 Wolf Chaps"
+    ]
+  },
+  {
+    "source": "quest:10489",
+    "name": "Felling an Ancient Tree",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31485 Dark Deed Leggings",
+      "31486 Bear-Strength Harness",
+      "31487 Wild Horned Helm",
+      "31488 Boots of the Ancient-Killer"
+    ]
+  },
+  {
+    "source": "quest:10748",
+    "name": "Maxnar Must Die!",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31508 Coven Britches",
+      "31511 Chest of the Wyrmcult",
+      "31514 Dragonkin Shirt",
+      "31520 Blackwing Helm"
+    ]
+  },
+  {
+    "source": "quest:10747",
+    "name": "Whelps of the Wyrmcult",
+    "gearItems": 4,
+    "itemLevels": [
+      105,
+      108
+    ],
+    "examples": [
+      "31509 Wyrmcultist's Hood",
+      "31513 Blackwhelp Belt",
+      "31515 Whelpscale Gauntlets",
+      "31519 Inkling's Leggings"
+    ]
+  },
+  {
+    "source": "quest:10713",
+    "name": "...and a Time for Action",
+    "gearItems": 4,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "31510 Hewing Gloves",
+      "31512 Tree Warden's Belt",
+      "31516 Bracers of the Weald",
+      "31521 Expedition Defender's Shoulders"
+    ]
+  },
+  {
+    "source": "quest:10830",
+    "name": "Exorcising the Trees",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31523 Treebole's Hoop",
+      "31526 Raven's Wood Exorciser's Band",
+      "31527 Leafbeard Ring",
+      "31528 Ring of the Stonebark"
+    ]
+  },
+  {
     "source": "quest:10607",
     "name": "Whispers of the Raven God",
     "gearItems": 4,
@@ -1179,6 +2853,51 @@
     ]
   },
   {
+    "source": "quest:10784",
+    "name": "Crush the Bloodmaul Camp",
+    "gearItems": 4,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "31537 Darktread Boots",
+      "31538 Twin Moon Shoulderguards",
+      "31539 Chaintwine Cinch",
+      "31540 Fairweather's Wristguards"
+    ]
+  },
+  {
+    "source": "quest:10796",
+    "name": "Crush the Bloodmaul Camp!",
+    "gearItems": 4,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "31537 Darktread Boots",
+      "31538 Twin Moon Shoulderguards",
+      "31539 Chaintwine Cinch",
+      "31540 Fairweather's Wristguards"
+    ]
+  },
+  {
+    "source": "quest:10845",
+    "name": "Slay the Brood Mother",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31683 Dreadwing Skin Belt",
+      "31684 Netherhide Gloves",
+      "31685 Brood Mother Leggings",
+      "31686 Nether Protector's Chest"
+    ]
+  },
+  {
     "source": "quest:10867",
     "name": "There Can Be Only One Response",
     "gearItems": 4,
@@ -1191,6 +2910,216 @@
       "31688 Spiritcaller's Mask",
       "31689 Mok'Nathal Hero's Pantaloons",
       "31690 Belt of the Soul Saver"
+    ]
+  },
+  {
+    "source": "quest:10857",
+    "name": "Teleport This!",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31699 Imbued Draenethyst Crystal",
+      "31700 Runed Silver Staff",
+      "31701 Saboteur's Axe",
+      "31703 Nether-Stalker's Blade"
+    ]
+  },
+  {
+    "source": "quest:10853",
+    "name": "Spirit Calling",
+    "gearItems": 4,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "31711 Nether-Empowered Footgear",
+      "31712 Mok'Nathal Champion's Shoulderguards",
+      "31713 Ritualist's Helm",
+      "31714 Nether Drake Wristguards"
+    ]
+  },
+  {
+    "source": "quest:10876",
+    "name": "The Foot of the Citadel",
+    "gearItems": 4,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "31717 Shadowcast Tunic",
+      "31718 Darkstorm Tunic",
+      "31719 Stormstrike Vest",
+      "31720 Battlemaster's Breastplate"
+    ]
+  },
+  {
+    "source": "quest:10937",
+    "name": "Drill the Drillmaster",
+    "gearItems": 4,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "31717 Shadowcast Tunic",
+      "31718 Darkstorm Tunic",
+      "31719 Stormstrike Vest",
+      "31720 Battlemaster's Breastplate"
+    ]
+  },
+  {
+    "source": "quest:10887",
+    "name": "Escaping the Tomb",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "31731 Mekeda's Gift",
+      "31732 Unearthed Orb",
+      "31733 Akuno's Blade",
+      "31734 Ancient Draenei Crest"
+    ]
+  },
+  {
+    "source": "quest:10446",
+    "name": "The Final Code",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "31782 Warpstalker Breastplate",
+      "31783 Bloodfire Leggings",
+      "31784 Ancient Terokkar Hood",
+      "31785 Edge of Inevitability"
+    ]
+  },
+  {
+    "source": "quest:10447",
+    "name": "The Final Code",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "31782 Warpstalker Breastplate",
+      "31783 Bloodfire Leggings",
+      "31784 Ancient Terokkar Hood",
+      "31785 Edge of Inevitability"
+    ]
+  },
+  {
+    "source": "quest:9896",
+    "name": "Blacksting's Bane",
+    "gearItems": 4,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "31786 Blacksting Shoulders",
+      "31787 Stalwart Girdle",
+      "31788 Blacksting Gloves",
+      "31789 Marshfang Boots"
+    ]
+  },
+  {
+    "source": "quest:9898",
+    "name": "Nothin' Says Lovin' Like a Big Stinger",
+    "gearItems": 4,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "31786 Blacksting Shoulders",
+      "31787 Stalwart Girdle",
+      "31788 Blacksting Gloves",
+      "31789 Marshfang Boots"
+    ]
+  },
+  {
+    "source": "quest:10821",
+    "name": "You're Fired!",
+    "gearItems": 4,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31790 Expedition Pendant",
+      "31791 Wildlord's Band",
+      "31792 Evergrove Ranger's Cloak",
+      "31793 Ruuan Weald Wristguards"
+    ]
+  },
+  {
+    "source": "quest:10915",
+    "name": "The Fallen Exarch",
+    "gearItems": 4,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "31794 Sha'tari Vindicator's Legplates",
+      "31796 Sha'tari Marksman's Gloves",
+      "31797 Elekk Hide Spaulders",
+      "31798 Death-Speaker's Tunic"
+    ]
+  },
+  {
+    "source": "quest:10921",
+    "name": "Terokkarantula",
+    "gearItems": 4,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31819 Noble Plate Pauldrons",
+      "31820 Blessed Signet Ring",
+      "31821 Blade of Retribution",
+      "31823 Book of Many Blessings"
+    ]
+  },
+  {
+    "source": "quest:11073",
+    "name": "Terokk's Downfall",
+    "gearItems": 4,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "32829 Windcharger's Lance",
+      "32830 Severin's Cane",
+      "32831 Jeweled Rod",
+      "32832 Scout's Throwing Knives"
+    ]
+  },
+  {
+    "source": "quest:11041",
+    "name": "A Job Unfinished...",
+    "gearItems": 4,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "32865 Drake Tamer's Gloves",
+      "32866 Ascendant's Boots",
+      "32867 Dragonmaw Augur's Cinch",
+      "32868 Skybreaker's Mantle"
     ]
   },
   {
@@ -2180,6 +4109,230 @@
     ]
   },
   {
+    "source": "quest:9490",
+    "name": "The Rock Flayer Matriarch",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25478 Defender's Gauntlets",
+      "25479 Boots of the Earthcaller",
+      "25480 Wastewalker's Sash"
+    ]
+  },
+  {
+    "source": "quest:9466",
+    "name": "Wanted: Blacktalon the Savage",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25481 Sunstrider's Gauntlets",
+      "25482 Venn'ren's Boots",
+      "25483 Fine Sash"
+    ]
+  },
+  {
+    "source": "quest:9427",
+    "name": "Cleansing the Waters",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25484 Telhamat Pendant",
+      "25485 Amaan's Signet",
+      "25486 Demonslayer's Wristguards"
+    ]
+  },
+  {
+    "source": "quest:9418",
+    "name": "Avruu's Orb",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25487 Wind Dancer's Pendant",
+      "25488 Signet of Aeranas",
+      "25489 Windtalker's Cloak"
+    ]
+  },
+  {
+    "source": "quest:9370",
+    "name": "The Cleansing Must Be Stopped",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25499 Felblood Band",
+      "25500 Felforce Medallion",
+      "25501 Lost Anchorite's Cloak"
+    ]
+  },
+  {
+    "source": "quest:9391",
+    "name": "Marking the Path",
+    "gearItems": 3,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "25502 Lightbearer's Gauntlets",
+      "25503 Flamehandler's Gloves",
+      "25504 Pilgrim's Belt"
+    ]
+  },
+  {
+    "source": "quest:9545",
+    "name": "The Seer's Relic",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25506 Vindicator's Chain Helm",
+      "25507 Leggings of Telhamat",
+      "25508 Omenai Vest"
+    ]
+  },
+  {
+    "source": "quest:9752",
+    "name": "Escape from Umbrafen",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25517 Preserver's Medallion",
+      "25518 Explorer's Leggings",
+      "25519 Warden's Hammer"
+    ]
+  },
+  {
+    "source": "quest:9732",
+    "name": "Return to the Marsh",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25522 Marshstrider's Spaulders",
+      "25523 Windcaller's Gauntlets",
+      "25524 Cenarion Expedition Boots"
+    ]
+  },
+  {
+    "source": "quest:9734",
+    "name": "Return to the Marsh",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25522 Marshstrider's Spaulders",
+      "25523 Windcaller's Gauntlets",
+      "25524 Cenarion Expedition Boots"
+    ]
+  },
+  {
+    "source": "quest:9729",
+    "name": "Fhwoor Smash!",
+    "gearItems": 3,
+    "itemLevels": [
+      94,
+      94
+    ],
+    "examples": [
+      "25536 Sporeggar Smasher",
+      "25537 Hewing Axe of the Marsh",
+      "25538 Sporeling Claw"
+    ]
+  },
+  {
+    "source": "quest:9738",
+    "name": "Lost in Action",
+    "gearItems": 3,
+    "itemLevels": [
+      94,
+      94
+    ],
+    "examples": [
+      "25540 Dark Cloak of the Marsh",
+      "25541 Cenarion Ring of Casting",
+      "28029 Goldenvine Wraps"
+    ]
+  },
+  {
+    "source": "quest:9859",
+    "name": "Talbuk Mastery",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25543 Talbuk Sticker",
+      "25545 Talbuk Dirk",
+      "25636 Talbuk Cape"
+    ]
+  },
+  {
+    "source": "quest:9900",
+    "name": "Gava'xi",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25544 Zerid's Vintage Musket",
+      "25634 Oshu'gun Relic",
+      "25637 Ethereal Sash"
+    ]
+  },
+  {
+    "source": "quest:9810",
+    "name": "The Spirit Polluted",
+    "gearItems": 3,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "25556 Oversized Ogre Hauberk",
+      "25557 Salvaged Ango'rosh Pauldrons",
+      "25558 Ango'rosh Souleater's Cowl"
+    ]
+  },
+  {
+    "source": "quest:9815",
+    "name": "Muck Diving",
+    "gearItems": 3,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "25559 Lo'ap's Tunic of Muck Diving",
+      "25560 Lo'ap's Muck Diving Pads",
+      "25561 Muck-ridden Galoshes"
+    ]
+  },
+  {
     "source": "quest:9853",
     "name": "Gurok the Usurper",
     "gearItems": 3,
@@ -2191,6 +4344,622 @@
       "25562 Earthen Mark of Razing",
       "25563 Earthen Mark of Power",
       "25564 Earthen Mark of Health"
+    ]
+  },
+  {
+    "source": "quest:9862",
+    "name": "Murkblood Corrupters",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25565 Spaulders of the Ring",
+      "25566 Judicator's Gauntlets",
+      "25567 Cord of the Ring"
+    ]
+  },
+  {
+    "source": "quest:9863",
+    "name": "Vile Idolatry",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25568 Warcaster's Scaled Leggings",
+      "25569 Murkblood Avenger's Chestplate",
+      "25570 Melia's Lustrous Crown"
+    ]
+  },
+  {
+    "source": "quest:9874",
+    "name": "Stopping the Spread",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25568 Warcaster's Scaled Leggings",
+      "25569 Murkblood Avenger's Chestplate",
+      "25570 Melia's Lustrous Crown"
+    ]
+  },
+  {
+    "source": "quest:9878",
+    "name": "Solving the Problem",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25577 Greenblood Pantaloons",
+      "25578 Caustic Feelers",
+      "25579 Dark Shaman's Cover"
+    ]
+  },
+  {
+    "source": "quest:9867",
+    "name": "Murkblood Leaders...",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25583 Eighty Silver Links",
+      "25584 Murkblood Oven Mitts",
+      "25585 Murkblood Avenger's Legplates"
+    ]
+  },
+  {
+    "source": "quest:9873",
+    "name": "Ortor My Old Friend...",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25583 Eighty Silver Links",
+      "25584 Murkblood Oven Mitts",
+      "25585 Murkblood Avenger's Legplates"
+    ]
+  },
+  {
+    "source": "quest:9851",
+    "name": "Clefthoof Mastery",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25589 Clefthoof Helm",
+      "25591 Clefthoof Gloves",
+      "25592 Clefthoof Wristguards"
+    ]
+  },
+  {
+    "source": "quest:9856",
+    "name": "Windroc Mastery",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25593 Windroc Greaves",
+      "25594 Windroc Boots",
+      "25595 Windroc Shroud"
+    ]
+  },
+  {
+    "source": "quest:9933",
+    "name": "Message to Telaar",
+    "gearItems": 3,
+    "itemLevels": [
+      97,
+      97
+    ],
+    "examples": [
+      "25603 Lantresor's Warblade",
+      "25605 Burning Blade Devotee's Cinch",
+      "25606 Burning Blade Cultist Band"
+    ]
+  },
+  {
+    "source": "quest:9934",
+    "name": "Message to Garadar",
+    "gearItems": 3,
+    "itemLevels": [
+      97,
+      97
+    ],
+    "examples": [
+      "25607 Burning Blade Cultist Band",
+      "25608 Lantresor's Warblade",
+      "25609 Burning Blade Devotee's Cinch"
+    ]
+  },
+  {
+    "source": "quest:9816",
+    "name": "Have You Ever Seen One of These?",
+    "gearItems": 3,
+    "itemLevels": [
+      80,
+      84
+    ],
+    "examples": [
+      "25610 Fen Strider's Footguards",
+      "25611 The Witch Doctor's Wraps",
+      "25612 Daggerfen Mail"
+    ]
+  },
+  {
+    "source": "quest:9839",
+    "name": "Overlord Gorefist",
+    "gearItems": 3,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25618 Telaar Courier's Cloak",
+      "25619 Glowing Crystal Insignia",
+      "31770 Marsh Bracers"
+    ]
+  },
+  {
+    "source": "quest:9847",
+    "name": "A Spirit Ally?",
+    "gearItems": 3,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25620 Ancient Crystal Talisman",
+      "25621 Serpent Spirit's Drape",
+      "31770 Marsh Bracers"
+    ]
+  },
+  {
+    "source": "quest:9907",
+    "name": "An Audacious Advance",
+    "gearItems": 3,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "25622 Staff of the Four Golden Coins",
+      "25623 Bracers of the Battle Cleric",
+      "25624 King's Bulwark"
+    ]
+  },
+  {
+    "source": "quest:9922",
+    "name": "The Twin Clefts of Nagrand",
+    "gearItems": 3,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "25622 Staff of the Four Golden Coins",
+      "25623 Bracers of the Battle Cleric",
+      "25624 King's Bulwark"
+    ]
+  },
+  {
+    "source": "quest:9916",
+    "name": "Bleeding Hollow Supply Crates",
+    "gearItems": 3,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "25628 Ogre Mauler's Badge",
+      "25629 Ogre Handler's Shooter",
+      "25630 Ogre Basher's Slippers"
+    ]
+  },
+  {
+    "source": "quest:9924",
+    "name": "Corki's Gone Missing Again!",
+    "gearItems": 3,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "25631 Boots of the Specialist",
+      "25632 Wand of Happiness",
+      "25633 Uniting Charm"
+    ]
+  },
+  {
+    "source": "quest:9607",
+    "name": "Heart of Rage",
+    "gearItems": 3,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "25712 Perfectly Balanced Cape",
+      "25713 Holy Healing Band",
+      "25714 Crimson Pendant of Clarity"
+    ]
+  },
+  {
+    "source": "quest:9608",
+    "name": "Heart of Rage",
+    "gearItems": 3,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "25712 Perfectly Balanced Cape",
+      "25713 Holy Healing Band",
+      "25714 Crimson Pendant of Clarity"
+    ]
+  },
+  {
+    "source": "quest:9937",
+    "name": "Wanted: Durn the Hungerer",
+    "gearItems": 3,
+    "itemLevels": [
+      100,
+      100
+    ],
+    "examples": [
+      "25772 Crystalline Kopesh",
+      "25773 Hungering Bone Cudgel",
+      "25774 Azure Lightblade"
+    ]
+  },
+  {
+    "source": "quest:9938",
+    "name": "Wanted: Durn the Hungerer",
+    "gearItems": 3,
+    "itemLevels": [
+      100,
+      100
+    ],
+    "examples": [
+      "25772 Crystalline Kopesh",
+      "25773 Hungering Bone Cudgel",
+      "25774 Azure Lightblade"
+    ]
+  },
+  {
+    "source": "quest:9946",
+    "name": "Cho'war the Pillager",
+    "gearItems": 3,
+    "itemLevels": [
+      100,
+      100
+    ],
+    "examples": [
+      "25775 Ogre Slayer's Band",
+      "25776 Ogre Slayer's Pendant",
+      "25777 Ogre Slayer's Cover"
+    ]
+  },
+  {
+    "source": "quest:9955",
+    "name": "Cho'war the Pillager",
+    "gearItems": 3,
+    "itemLevels": [
+      100,
+      100
+    ],
+    "examples": [
+      "25775 Ogre Slayer's Band",
+      "25776 Ogre Slayer's Pendant",
+      "25777 Ogre Slayer's Cover"
+    ]
+  },
+  {
+    "source": "quest:9948",
+    "name": "Finding the Survivors",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25778 Manacles of Remembrance",
+      "25779 Bane of the Red Flight",
+      "25780 Warmaul Defender's Cloak"
+    ]
+  },
+  {
+    "source": "quest:9956",
+    "name": "The Ravaged Caravan",
+    "gearItems": 3,
+    "itemLevels": [
+      105,
+      105
+    ],
+    "examples": [
+      "25778 Manacles of Remembrance",
+      "25779 Bane of the Red Flight",
+      "25780 Warmaul Defender's Cloak"
+    ]
+  },
+  {
+    "source": "quest:9376",
+    "name": "A Pilgrim's Plight",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25781 Segmented Breastplate",
+      "25782 Sunstrider Legguards",
+      "25783 Pilgrim's Cover"
+    ]
+  },
+  {
+    "source": "quest:9387",
+    "name": "Source of the Corruption",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25913 Ring of the Slain Anchorite",
+      "25914 Broken Choker",
+      "25915 Fallen Vindicator's Blade"
+    ]
+  },
+  {
+    "source": "quest:10051",
+    "name": "Escape from Firewing Point!",
+    "gearItems": 3,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25916 Terokkar Axe",
+      "25917 Healer's Staff of the Forest",
+      "25918 Blood-Guided Knife"
+    ]
+  },
+  {
+    "source": "quest:10052",
+    "name": "Escape from Firewing Point!",
+    "gearItems": 3,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25916 Terokkar Axe",
+      "25917 Healer's Staff of the Forest",
+      "25918 Blood-Guided Knife"
+    ]
+  },
+  {
+    "source": "quest:9424",
+    "name": "Makuru's Vengeance",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25919 Sedai's Necklace",
+      "25920 Sedai's Blade",
+      "25921 Sedai's Ring"
+    ]
+  },
+  {
+    "source": "quest:10042",
+    "name": "Kill the Shadow Council!",
+    "gearItems": 3,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25933 Extra Sharp Blade",
+      "25934 Spiked Destroyer",
+      "25935 Invincible Stave"
+    ]
+  },
+  {
+    "source": "quest:10043",
+    "name": "Kill the Shadow Council!",
+    "gearItems": 3,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25933 Extra Sharp Blade",
+      "25934 Spiked Destroyer",
+      "25935 Invincible Stave"
+    ]
+  },
+  {
+    "source": "quest:9969",
+    "name": "The Final Reagents",
+    "gearItems": 3,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25963 Kokorek's Signet",
+      "25965 Cloak of Grasping Talons",
+      "25966 Arakkoa Sage's Shawl"
+    ]
+  },
+  {
+    "source": "quest:9974",
+    "name": "The Final Reagents",
+    "gearItems": 3,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25963 Kokorek's Signet",
+      "25965 Cloak of Grasping Talons",
+      "25966 Arakkoa Sage's Shawl"
+    ]
+  },
+  {
+    "source": "quest:10874",
+    "name": "Veil Shalas: Signal Fires",
+    "gearItems": 3,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25963 Kokorek's Signet",
+      "25965 Cloak of Grasping Talons",
+      "25966 Arakkoa Sage's Shawl"
+    ]
+  },
+  {
+    "source": "quest:10007",
+    "name": "Thinning the Ranks",
+    "gearItems": 3,
+    "itemLevels": [
+      80,
+      80
+    ],
+    "examples": [
+      "25971 Stout Oak Longbow",
+      "25972 Deadeye's Piece",
+      "25973 Dark Augur's Wand"
+    ]
+  },
+  {
+    "source": "quest:10008",
+    "name": "What Happens in Terokkar Stays in Terokkar",
+    "gearItems": 3,
+    "itemLevels": [
+      80,
+      80
+    ],
+    "examples": [
+      "25971 Stout Oak Longbow",
+      "25972 Deadeye's Piece",
+      "25973 Dark Augur's Wand"
+    ]
+  },
+  {
+    "source": "quest:9348",
+    "name": "Ravager Roundup",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25979 Flintlocke's Piloting Pants",
+      "25980 Aerodynamic Scaled Vest",
+      "25981 Dirigible Crash Helmet"
+    ]
+  },
+  {
+    "source": "quest:10161",
+    "name": "In Case of Emergency...",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25979 Flintlocke's Piloting Pants",
+      "25980 Aerodynamic Scaled Vest",
+      "25981 Dirigible Crash Helmet"
+    ]
+  },
+  {
+    "source": "quest:9350",
+    "name": "A Peon's Work is Never Done",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25982 Foreman's Sash",
+      "25983 Heavy Miner's Belt",
+      "25984 Miner's Brace"
+    ]
+  },
+  {
+    "source": "quest:9354",
+    "name": "Searching for New Materials",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25982 Foreman's Sash",
+      "25983 Heavy Miner's Belt",
+      "25984 Miner's Brace"
+    ]
+  },
+  {
+    "source": "quest:10099",
+    "name": "The Mastermind",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25982 Foreman's Sash",
+      "25983 Heavy Miner's Belt",
+      "25984 Miner's Brace"
+    ]
+  },
+  {
+    "source": "quest:10100",
+    "name": "The Mastermind",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25982 Foreman's Sash",
+      "25983 Heavy Miner's Belt",
+      "25984 Miner's Brace"
+    ]
+  },
+  {
+    "source": "quest:10255",
+    "name": "Testing the Antidote",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25985 Cenarion Naturalist's Staff",
+      "25986 Dreadtusk's Fury",
+      "25987 Helboar Carving Blade"
     ]
   },
   {
@@ -2222,6 +4991,34 @@
     ]
   },
   {
+    "source": "quest:10057",
+    "name": "Looking to the Leadership",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25989 Draenethyst Chaplet",
+      "25992 Enforcer's Chain",
+      "25993 Finely Wrought Chain"
+    ]
+  },
+  {
+    "source": "quest:10062",
+    "name": "Looking to the Leadership",
+    "gearItems": 3,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25989 Draenethyst Chaplet",
+      "25992 Enforcer's Chain",
+      "25993 Finely Wrought Chain"
+    ]
+  },
+  {
     "source": "quest:10084",
     "name": "Assault on Mageddon",
     "gearItems": 3,
@@ -2250,6 +5047,34 @@
     ]
   },
   {
+    "source": "quest:9833",
+    "name": "Lines of Communication",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "27753 Ensorcelled Marshfang Blade",
+      "27754 Keen Marshfang Slicer",
+      "27756 Marshfang Blade Axe"
+    ]
+  },
+  {
+    "source": "quest:9842",
+    "name": "The Sharpest Blades",
+    "gearItems": 3,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "27753 Ensorcelled Marshfang Blade",
+      "27754 Keen Marshfang Slicer",
+      "27756 Marshfang Blade Axe"
+    ]
+  },
+  {
     "source": "quest:10111",
     "name": "Bring Me The Egg!",
     "gearItems": 3,
@@ -2261,6 +5086,62 @@
       "28030 Spell-slinger's Protector",
       "28031 Nomad's Woven Cloak",
       "28032 Delicate Green Poncho"
+    ]
+  },
+  {
+    "source": "quest:10136",
+    "name": "Cruel's Intentions",
+    "gearItems": 3,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "28040 Vengeance of the Illidari",
+      "28041 Bladefist's Breadth",
+      "28042 Regal Protectorate"
+    ]
+  },
+  {
+    "source": "quest:10149",
+    "name": "Mission: End All, Be All",
+    "gearItems": 3,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "28040 Vengeance of the Illidari",
+      "28041 Bladefist's Breadth",
+      "28042 Regal Protectorate"
+    ]
+  },
+  {
+    "source": "quest:10400",
+    "name": "Overlord",
+    "gearItems": 3,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "28040 Vengeance of the Illidari",
+      "28041 Bladefist's Breadth",
+      "28042 Regal Protectorate"
+    ]
+  },
+  {
+    "source": "quest:10401",
+    "name": "Mission: End All, Be All",
+    "gearItems": 3,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "28040 Vengeance of the Illidari",
+      "28041 Bladefist's Breadth",
+      "28042 Regal Protectorate"
     ]
   },
   {
@@ -2278,6 +5159,174 @@
     ]
   },
   {
+    "source": "quest:10293",
+    "name": "Hitting the Motherlode",
+    "gearItems": 3,
+    "itemLevels": [
+      106,
+      106
+    ],
+    "examples": [
+      "29813 Cloak of Woven Energy",
+      "29814 Celestial Jewel Ring",
+      "29815 Chain of Glowing Tendrils"
+    ]
+  },
+  {
+    "source": "quest:10310",
+    "name": "Sabotage the Warp-Gate!",
+    "gearItems": 3,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "29978 Consortium Combatant's Robes",
+      "29979 Netherstorm Eyepatch",
+      "29980 Midrealm Leggings"
+    ]
+  },
+  {
+    "source": "quest:10191",
+    "name": "Mark V is Alive!",
+    "gearItems": 3,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "30226 Alley's Recurve",
+      "30227 Mark V's Throwing Star",
+      "30252 Unearthed Enkaat Wand"
+    ]
+  },
+  {
+    "source": "quest:10335",
+    "name": "Surveying the Ruins",
+    "gearItems": 3,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30253 Ethereal Gloves",
+      "30254 Zephyrion's Belt",
+      "30255 Chestguard of the Stormspire"
+    ]
+  },
+  {
+    "source": "quest:10280",
+    "name": "Special Delivery to Shattrath City",
+    "gearItems": 3,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30256 Pants of the Naaru",
+      "30257 Shattrath Leggings",
+      "30258 Chestplate of A'dal"
+    ]
+  },
+  {
+    "source": "quest:10205",
+    "name": "Warp-Raider Nesaad",
+    "gearItems": 3,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30265 Zaxxis Bracers",
+      "30266 Zaxxis Boots",
+      "30267 Zaxxis Gloves"
+    ]
+  },
+  {
+    "source": "quest:10309",
+    "name": "It's a Fel Reaver, But with Heart",
+    "gearItems": 3,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "30268 Heap Leggings",
+      "30269 Warp-Raider's Eyepatch",
+      "30270 Scavenged Breastplate"
+    ]
+  },
+  {
+    "source": "quest:10267",
+    "name": "Rightful Repossession",
+    "gearItems": 3,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30271 Midrealm Hat",
+      "30272 Eco-Dome Leggings",
+      "30273 Duro Footgear"
+    ]
+  },
+  {
+    "source": "quest:10206",
+    "name": "Pick Your Part",
+    "gearItems": 3,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "30274 Papa's Armbands",
+      "30275 Mech Tech Shoulders",
+      "30276 Wheeler Family Heirloom"
+    ]
+  },
+  {
+    "source": "quest:10235",
+    "name": "Declawing Doomclaw",
+    "gearItems": 3,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30277 Ripfang Paw",
+      "30278 Pilfered Ethereal Blade",
+      "30279 Mama's Insurance"
+    ]
+  },
+  {
+    "source": "quest:10261",
+    "name": "Wanted: Annihilator Servo!",
+    "gearItems": 3,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "30294 Red Pointy Hat",
+      "30295 Exotic Spiked Shoulders",
+      "30296 Lost Chestplate of the Reverent"
+    ]
+  },
+  {
+    "source": "quest:10413",
+    "name": "The Horrors of Pollution",
+    "gearItems": 3,
+    "itemLevels": [
+      114,
+      114
+    ],
+    "examples": [
+      "30338 Diviner's Cloak",
+      "30339 Protectorate Assassin's Ring",
+      "30340 Starkiller's Bauble"
+    ]
+  },
+  {
     "source": "quest:10630",
     "name": "Beneath Thrallmar",
     "gearItems": 3,
@@ -2289,6 +5338,34 @@
       "30855 Shatterstone Pick",
       "30856 Underworld Helm",
       "30857 Deep Core Lantern"
+    ]
+  },
+  {
+    "source": "quest:10771",
+    "name": "From the Ashes",
+    "gearItems": 3,
+    "itemLevels": [
+      108,
+      111
+    ],
+    "examples": [
+      "31414 Wild Wood Staff",
+      "31415 Iron Oak Shield",
+      "31416 Scorch Wood Bow"
+    ]
+  },
+  {
+    "source": "quest:10690",
+    "name": "The Den Mother",
+    "gearItems": 3,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31422 Heavy Elven Dirk",
+      "31423 Wolf Hewer's Axe",
+      "31424 Arcane Wand of Sylvanaar"
     ]
   },
   {
@@ -2320,6 +5397,34 @@
     ]
   },
   {
+    "source": "quest:10723",
+    "name": "Gorgrom the Dragon-Eater",
+    "gearItems": 3,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31541 Whistling Sword",
+      "31542 Fanged Axe",
+      "31543 Adjudicator's Staff"
+    ]
+  },
+  {
+    "source": "quest:10802",
+    "name": "Gorgrom the Dragon-Eater",
+    "gearItems": 3,
+    "itemLevels": [
+      108,
+      108
+    ],
+    "examples": [
+      "31541 Whistling Sword",
+      "31542 Fanged Axe",
+      "31543 Adjudicator's Staff"
+    ]
+  },
+  {
     "source": "quest:10930",
     "name": "The Big Bone Worm",
     "gearItems": 3,
@@ -2331,6 +5436,34 @@
       "31756 Dib'Muad's Crysknife",
       "31758 Revered Mother's Crysknife",
       "31759 Shani's Crysknife"
+    ]
+  },
+  {
+    "source": "quest:10898",
+    "name": "Skywing",
+    "gearItems": 3,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "31764 Stillfire Leggings",
+      "31765 Redeemer's Plate",
+      "31766 Skywitch Hat"
+    ]
+  },
+  {
+    "source": "quest:10923",
+    "name": "Evil Draws Near",
+    "gearItems": 3,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31816 Dragonbone Greatsword",
+      "31817 Dragonbone Shoulders",
+      "31818 Dragonbone Talisman"
     ]
   },
   {
@@ -3128,6 +6261,214 @@
     ]
   },
   {
+    "source": "quest:9342",
+    "name": "Marauding Crust Bursters",
+    "gearItems": 2,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25784 Imbued Chain",
+      "25785 Adept's Band"
+    ]
+  },
+  {
+    "source": "quest:9355",
+    "name": "A Job for an Intelligent Man",
+    "gearItems": 2,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "25784 Imbued Chain",
+      "25785 Adept's Band"
+    ]
+  },
+  {
+    "source": "quest:9351",
+    "name": "Voidwalkers Gone Wild",
+    "gearItems": 2,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25786 Hypnotist's Watch",
+      "25787 Charm of Alacrity"
+    ]
+  },
+  {
+    "source": "quest:9382",
+    "name": "The Fate of the Clefthoof",
+    "gearItems": 2,
+    "itemLevels": [
+      93,
+      93
+    ],
+    "examples": [
+      "25786 Hypnotist's Watch",
+      "25787 Charm of Alacrity"
+    ]
+  },
+  {
+    "source": "quest:10035",
+    "name": "Torgos!",
+    "gearItems": 2,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25936 Terokkar Tablet of Vim",
+      "25937 Terokkar Tablet of Precision"
+    ]
+  },
+  {
+    "source": "quest:10036",
+    "name": "Torgos!",
+    "gearItems": 2,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "25936 Terokkar Tablet of Vim",
+      "25937 Terokkar Tablet of Precision"
+    ]
+  },
+  {
+    "source": "quest:10792",
+    "name": "Zeth'Gor Must Burn!",
+    "gearItems": 2,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "27731 Vindicator's Cloak",
+      "27732 Infiltrator's Cloak"
+    ]
+  },
+  {
+    "source": "quest:9719",
+    "name": "Stalk the Stalker",
+    "gearItems": 2,
+    "itemLevels": [
+      97,
+      97
+    ],
+    "examples": [
+      "28108 Power Infused Mushroom",
+      "28109 Essence Infused Mushroom"
+    ]
+  },
+  {
+    "source": "quest:10258",
+    "name": "Honor the Fallen",
+    "gearItems": 2,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "29108 Blade of the Unyielding",
+      "29109 Rod of the Unyielding"
+    ]
+  },
+  {
+    "source": "quest:10323",
+    "name": "Shutting Down Manaforge Ara",
+    "gearItems": 2,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30365 Overseer's Signet",
+      "30377 Karja's Medallion"
+    ]
+  },
+  {
+    "source": "quest:10365",
+    "name": "Shutting Down Manaforge Ara",
+    "gearItems": 2,
+    "itemLevels": [
+      109,
+      109
+    ],
+    "examples": [
+      "30366 Manastorm Band",
+      "30378 Thalodien's Charm"
+    ]
+  },
+  {
+    "source": "container:31408",
+    "name": "Offering of the Sha'tar",
+    "gearItems": 2,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "31404 Green Trophy Tabard of the Illidari",
+      "31405 Purple Trophy Tabard of the Illidari"
+    ]
+  },
+  {
+    "source": "quest:10842",
+    "name": "Vengeful Souls",
+    "gearItems": 2,
+    "itemLevels": [
+      102,
+      102
+    ],
+    "examples": [
+      "31615 Ancient Draenei Arcane Relic",
+      "31617 Ancient Draenei War Talisman"
+    ]
+  },
+  {
+    "source": "quest:10879",
+    "name": "The Skettis Offensive",
+    "gearItems": 2,
+    "itemLevels": [
+      94,
+      94
+    ],
+    "examples": [
+      "31726 Necklace of Bloodied Feathers",
+      "31727 Choker of Bloodied Feathers"
+    ]
+  },
+  {
+    "source": "quest:10881",
+    "name": "The Shadow Tomb",
+    "gearItems": 2,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "31728 Heirloom Signet of Willpower",
+      "31729 Heirloom Signet of Valor"
+    ]
+  },
+  {
+    "source": "quest:10848",
+    "name": "Veil Rhaze: Unliving Evil",
+    "gearItems": 2,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "31761 Talonbranch Wand",
+      "31762 Feather-Wrapped Bow"
+    ]
+  },
+  {
     "source": "quest:11972",
     "name": "Shards of Ahune",
     "gearItems": 2,
@@ -3382,6 +6723,18 @@
     ]
   },
   {
+    "source": "quest:4786",
+    "name": "The Completed Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      38,
+      38
+    ],
+    "examples": [
+      "6900 Enchanted Gold Bloodrobe"
+    ]
+  },
+  {
     "source": "quest:1962",
     "name": "Spellfire Robes",
     "gearItems": 1,
@@ -3451,6 +6804,30 @@
     ],
     "examples": [
       "13262 Ashbringer"
+    ]
+  },
+  {
+    "source": "crafted:7493",
+    "name": "Quest: The Journey Has Just Begun",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "15138 Onyxia Scale Cloak"
+    ]
+  },
+  {
+    "source": "crafted:7497",
+    "name": "Quest: The Journey Has Just Begun",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "15138 Onyxia Scale Cloak"
     ]
   },
   {
@@ -4042,6 +7419,774 @@
     ]
   },
   {
+    "source": "quest:9034",
+    "name": "Dreadnaught Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22416 Dreadnaught Breastplate"
+    ]
+  },
+  {
+    "source": "quest:9036",
+    "name": "Dreadnaught Legplates",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22417 Dreadnaught Legplates"
+    ]
+  },
+  {
+    "source": "quest:9037",
+    "name": "Dreadnaught Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22418 Dreadnaught Helmet"
+    ]
+  },
+  {
+    "source": "quest:9038",
+    "name": "Dreadnaught Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22419 Dreadnaught Pauldrons"
+    ]
+  },
+  {
+    "source": "quest:9039",
+    "name": "Dreadnaught Sabatons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22420 Dreadnaught Sabatons"
+    ]
+  },
+  {
+    "source": "quest:9040",
+    "name": "Dreadnaught Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22421 Dreadnaught Gauntlets"
+    ]
+  },
+  {
+    "source": "quest:9041",
+    "name": "Dreadnaught Waistguard",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22422 Dreadnaught Waistguard"
+    ]
+  },
+  {
+    "source": "quest:9042",
+    "name": "Dreadnaught Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22423 Dreadnaught Bracers"
+    ]
+  },
+  {
+    "source": "quest:9050",
+    "name": "Redemption Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22424 Redemption Wristguards"
+    ]
+  },
+  {
+    "source": "quest:9043",
+    "name": "Redemption Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22425 Redemption Tunic"
+    ]
+  },
+  {
+    "source": "quest:9048",
+    "name": "Redemption Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22426 Redemption Handguards"
+    ]
+  },
+  {
+    "source": "quest:9044",
+    "name": "Redemption Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22427 Redemption Legguards"
+    ]
+  },
+  {
+    "source": "quest:9045",
+    "name": "Redemption Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22428 Redemption Headpiece"
+    ]
+  },
+  {
+    "source": "quest:9046",
+    "name": "Redemption Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22429 Redemption Spaulders"
+    ]
+  },
+  {
+    "source": "quest:9047",
+    "name": "Redemption Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22430 Redemption Boots"
+    ]
+  },
+  {
+    "source": "quest:9049",
+    "name": "Redemption Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22431 Redemption Girdle"
+    ]
+  },
+  {
+    "source": "quest:9054",
+    "name": "Cryptstalker Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22436 Cryptstalker Tunic"
+    ]
+  },
+  {
+    "source": "quest:9055",
+    "name": "Cryptstalker Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22437 Cryptstalker Legguards"
+    ]
+  },
+  {
+    "source": "quest:9056",
+    "name": "Cryptstalker Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22438 Cryptstalker Headpiece"
+    ]
+  },
+  {
+    "source": "quest:9057",
+    "name": "Cryptstalker Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22439 Cryptstalker Spaulders"
+    ]
+  },
+  {
+    "source": "quest:9058",
+    "name": "Cryptstalker Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22440 Cryptstalker Boots"
+    ]
+  },
+  {
+    "source": "quest:9059",
+    "name": "Cryptstalker Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22441 Cryptstalker Handguards"
+    ]
+  },
+  {
+    "source": "quest:9060",
+    "name": "Cryptstalker Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22442 Cryptstalker Girdle"
+    ]
+  },
+  {
+    "source": "quest:9061",
+    "name": "Cryptstalker Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22443 Cryptstalker Wristguards"
+    ]
+  },
+  {
+    "source": "quest:9068",
+    "name": "Earthshatter Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22464 Earthshatter Tunic"
+    ]
+  },
+  {
+    "source": "quest:9069",
+    "name": "Earthshatter Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22465 Earthshatter Legguards"
+    ]
+  },
+  {
+    "source": "quest:9070",
+    "name": "Earthshatter Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22466 Earthshatter Headpiece"
+    ]
+  },
+  {
+    "source": "quest:9071",
+    "name": "Earthshatter Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22467 Earthshatter Spaulders"
+    ]
+  },
+  {
+    "source": "quest:9072",
+    "name": "Earthshatter Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22468 Earthshatter Boots"
+    ]
+  },
+  {
+    "source": "quest:9073",
+    "name": "Earthshatter Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22469 Earthshatter Handguards"
+    ]
+  },
+  {
+    "source": "quest:9074",
+    "name": "Earthshatter Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22470 Earthshatter Girdle"
+    ]
+  },
+  {
+    "source": "quest:9075",
+    "name": "Earthshatter Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22471 Earthshatter Wristguards"
+    ]
+  },
+  {
+    "source": "quest:9077",
+    "name": "Bonescythe Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22476 Bonescythe Breastplate"
+    ]
+  },
+  {
+    "source": "quest:9078",
+    "name": "Bonescythe Legplates",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22477 Bonescythe Legplates"
+    ]
+  },
+  {
+    "source": "quest:9079",
+    "name": "Bonescythe Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22478 Bonescythe Helmet"
+    ]
+  },
+  {
+    "source": "quest:9080",
+    "name": "Bonescythe Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22479 Bonescythe Pauldrons"
+    ]
+  },
+  {
+    "source": "quest:9081",
+    "name": "Bonescythe Sabatons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22480 Bonescythe Sabatons"
+    ]
+  },
+  {
+    "source": "quest:9082",
+    "name": "Bonescythe Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22481 Bonescythe Gauntlets"
+    ]
+  },
+  {
+    "source": "quest:9083",
+    "name": "Bonescythe Waistguard",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22482 Bonescythe Waistguard"
+    ]
+  },
+  {
+    "source": "quest:9084",
+    "name": "Bonescythe Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22483 Bonescythe Bracers"
+    ]
+  },
+  {
+    "source": "quest:9086",
+    "name": "Dreamwalker Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22488 Dreamwalker Tunic"
+    ]
+  },
+  {
+    "source": "quest:9087",
+    "name": "Dreamwalker Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22489 Dreamwalker Legguards"
+    ]
+  },
+  {
+    "source": "quest:9088",
+    "name": "Dreamwalker Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22490 Dreamwalker Headpiece"
+    ]
+  },
+  {
+    "source": "quest:9089",
+    "name": "Dreamwalker Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22491 Dreamwalker Spaulders"
+    ]
+  },
+  {
+    "source": "quest:9090",
+    "name": "Dreamwalker Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22492 Dreamwalker Boots"
+    ]
+  },
+  {
+    "source": "quest:9091",
+    "name": "Dreamwalker Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22493 Dreamwalker Handguards"
+    ]
+  },
+  {
+    "source": "quest:9092",
+    "name": "Dreamwalker Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22494 Dreamwalker Girdle"
+    ]
+  },
+  {
+    "source": "quest:9093",
+    "name": "Dreamwalker Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22495 Dreamwalker Wristguards"
+    ]
+  },
+  {
+    "source": "quest:9095",
+    "name": "Frostfire Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22496 Frostfire Robe"
+    ]
+  },
+  {
+    "source": "quest:9096",
+    "name": "Frostfire Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22497 Frostfire Leggings"
+    ]
+  },
+  {
+    "source": "quest:9097",
+    "name": "Frostfire Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22498 Frostfire Circlet"
+    ]
+  },
+  {
+    "source": "quest:9098",
+    "name": "Frostfire Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22499 Frostfire Shoulderpads"
+    ]
+  },
+  {
+    "source": "quest:9099",
+    "name": "Frostfire Sandals",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22500 Frostfire Sandals"
+    ]
+  },
+  {
+    "source": "quest:9100",
+    "name": "Frostfire Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22501 Frostfire Gloves"
+    ]
+  },
+  {
+    "source": "quest:9101",
+    "name": "Frostfire Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22502 Frostfire Belt"
+    ]
+  },
+  {
+    "source": "quest:9102",
+    "name": "Frostfire Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22503 Frostfire Bindings"
+    ]
+  },
+  {
+    "source": "quest:9103",
+    "name": "Plagueheart Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22504 Plagueheart Robe"
+    ]
+  },
+  {
+    "source": "quest:9104",
+    "name": "Plagueheart Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22505 Plagueheart Leggings"
+    ]
+  },
+  {
+    "source": "quest:9105",
+    "name": "Plagueheart Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22506 Plagueheart Circlet"
+    ]
+  },
+  {
+    "source": "quest:9106",
+    "name": "Plagueheart Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22507 Plagueheart Shoulderpads"
+    ]
+  },
+  {
+    "source": "quest:9107",
+    "name": "Plagueheart Sandals",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22508 Plagueheart Sandals"
+    ]
+  },
+  {
+    "source": "quest:9108",
+    "name": "Plagueheart Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22509 Plagueheart Gloves"
+    ]
+  },
+  {
+    "source": "quest:9109",
+    "name": "Plagueheart Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22510 Plagueheart Belt"
+    ]
+  },
+  {
+    "source": "quest:9110",
+    "name": "Plagueheart Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "22511 Plagueheart Bindings"
+    ]
+  },
+  {
     "source": "quest:9270",
     "name": "Atiesh, Greatstaff of the Guardian",
     "gearItems": 1,
@@ -4270,6 +8415,18 @@
     ]
   },
   {
+    "source": "quest:9420",
+    "name": "The Finest Down",
+    "gearItems": 1,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "23587 Mirren's Drinking Hat"
+    ]
+  },
+  {
     "source": "quest:9673",
     "name": "Beast Training",
     "gearItems": 1,
@@ -4291,6 +8448,54 @@
     ],
     "examples": [
       "24138 Silver Crossbow"
+    ]
+  },
+  {
+    "source": "quest:9472",
+    "name": "Arelion's Mistress",
+    "gearItems": 1,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "25505 Carinda's Wedding Band"
+    ]
+  },
+  {
+    "source": "quest:9848",
+    "name": "Secrets of the Daggerfen",
+    "gearItems": 1,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25616 Tim's Trusty Helmet"
+    ]
+  },
+  {
+    "source": "quest:9823",
+    "name": "Us or Them",
+    "gearItems": 1,
+    "itemLevels": [
+      96,
+      96
+    ],
+    "examples": [
+      "25617 Captain Krosh's Crash Helmet"
+    ]
+  },
+  {
+    "source": "quest:10037",
+    "name": "Rather Be Fishin'",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "25978 Seth's Graphite Fishing Pole"
     ]
   },
   {
@@ -4327,6 +8532,18 @@
     ],
     "examples": [
       "28788 Tabard of the Protector"
+    ]
+  },
+  {
+    "source": "quest:10838",
+    "name": "The Demoniac Scryer",
+    "gearItems": 1,
+    "itemLevels": [
+      87,
+      87
+    ],
+    "examples": [
+      "31715 Demoniac Soul Prison"
     ]
   },
   {
@@ -4438,6 +8655,54 @@
     ]
   },
   {
+    "source": "quest:13408",
+    "name": "Hellfire Fortifications",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "40476 Insignia of the Alliance"
+    ]
+  },
+  {
+    "source": "quest:13409",
+    "name": "Hellfire Fortifications",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "40477 Insignia of the Horde"
+    ]
+  },
+  {
+    "source": "quest:6607",
+    "name": "Nat Pagle, Angler Extreme",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "45858 Nat's Lucky Fishing Pole"
+    ]
+  },
+  {
+    "source": "quest:13826",
+    "name": "Nat Pagle, Angler Extreme",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "45858 Nat's Lucky Fishing Pole"
+    ]
+  },
+  {
     "source": "vendor:33915",
     "name": "Argex Irongut",
     "gearItems": 1,
@@ -4543,6 +8808,18 @@
     ],
     "examples": [
       "51534 Wrathful Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "quest:24919",
+    "name": "The Lightbringer's Redemption",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "52252 Tabard of the Lightbringer"
     ]
   },
   {
@@ -5263,6 +9540,54 @@
     ],
     "examples": [
       "650024 Farmstead Carver"
+    ]
+  },
+  {
+    "source": "quest:10445",
+    "name": "The Vials of Eternity",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666002 Battle for Mount Hyjal Medallion"
+    ]
+  },
+  {
+    "source": "quest:13432",
+    "name": "The Vials of Eternity",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666002 Battle for Mount Hyjal Medallion"
+    ]
+  },
+  {
+    "source": "quest:10901",
+    "name": "The Cudgel of Kar'desh",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666003 Serpentshrine Cavern Medallion"
+    ]
+  },
+  {
+    "source": "quest:13431",
+    "name": "The Cudgel of Kar'desh",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666003 Serpentshrine Cavern Medallion"
     ]
   },
   {
