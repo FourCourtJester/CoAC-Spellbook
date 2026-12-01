@@ -27,7 +27,7 @@ describe('quest start items', () => {
     })
     const { sources, quests } = await collectSources(archive, { log: () => {} })
     expect(quests.get(96)?.requires).toEqual([])
-    expect(sources.get(7813)).toEqual([{ type: 'quest', id: 96, name: 'Call of Water', maps: [1] }])
+    expect(sources.get(7813)).toEqual([{ type: 'quest', id: 96, name: 'Call of Water', maps: [1], given: true }])
     const { itemPhase } = createPhaseResolver(sources, quests, () => 1)
     expect(itemPhase(7813)).toBe(1)
     expect(itemPhase(100)).toBe(1)
