@@ -347,8 +347,17 @@ export interface ClassInfo {
   primaryStat?: string
   /** Races that can be this class. */
   races: number[]
+  /** What the class can wear and wield; missing in data extracted before it was recorded. */
+  proficiency?: Proficiency
   /** Base health, mana and primary stats at `CharacterData.level`. */
   base: PrimaryStats & { health: number; mana: number }
+}
+
+/** Armor and weapon subclasses a class may use (item class 4 and 2), and whether it can dual wield. */
+export interface Proficiency {
+  armor: number[]
+  weapons: number[]
+  dualWield: boolean
 }
 
 export interface RaceInfo {

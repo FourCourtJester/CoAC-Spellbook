@@ -29,4 +29,7 @@ export const EXTRACT_TABLES = [
   'player_race_stats',
   'playercreateinfo',
   'ascension_custom_class',
+  // What each class can wear and wield: the proficiency spells it starts with or learns.
+  'playercreateinfo_spell_custom',
+  'ascension_custom_class_spell',
 ]

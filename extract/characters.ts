@@ -1,4 +1,4 @@
-import type { CharacterData, ClassInfo, PrimaryStats, RaceInfo } from '../../src/data/schema.ts'
+import type { CharacterData, ClassInfo, PrimaryStats, Proficiency, RaceInfo } from '../../src/data/schema.ts'
 import type { ClassClientInfo } from './classClient.ts'
 import type { TableSource } from './dumpArchive.ts'
 
@@ -28,6 +28,44 @@ const RACE_ICONS: Record<number, string> = {
   8: 'Achievement_Character_Troll_Male',
   10: 'Achievement_Character_Bloodelf_Male',
   11: 'Achievement_Character_Draenei_Male',
+}
+
+/**
+ * The stock proficiency spells, and the armor (item class 4) or weapon (item class 2) subclass each
+ * one allows. Cloaks are cloth, which every class has.
+ */
+const ARMOR_SPELLS: Record<number, number> = { 9078: 1, 9077: 2, 8737: 3, 750: 4, 9116: 6 }
+const WEAPON_SPELLS: Record<number, number> = {
+  196: 0, // axes
+  197: 1, // two-handed axes
+  264: 2, // bows
+  266: 3, // guns
+  198: 4, // maces
+  199: 5, // two-handed maces
+  200: 6, // polearms
+  201: 7, // swords
+  202: 8, // two-handed swords
+  227: 10, // staves
+  15590: 13, // fist weapons
+  1180: 15, // daggers
+  2567: 16, // thrown
+  5011: 18, // crossbows
+  5009: 19, // wands
+}
+const DUAL_WIELD = 674
+
+/** Turns a class's spells into what it can wear and wield. */
+export function proficiencyFromSpells(spells: Iterable<number>): Proficiency {
+  const armor = new Set<number>()
+  const weapons = new Set<number>()
+  let dualWield = false
+  for (const spell of spells) {
+    if (ARMOR_SPELLS[spell] !== undefined) armor.add(ARMOR_SPELLS[spell])
+    if (WEAPON_SPELLS[spell] !== undefined) weapons.add(WEAPON_SPELLS[spell])
+    if (spell === DUAL_WIELD) dualWield = true
+  }
+  const sorted = (s: Set<number>) => [...s].sort((a, b) => a - b)
+  return { armor: sorted(armor), weapons: sorted(weapons), dualWield }
 }
 
 const num = (v: unknown) => Number(v ?? 0)
@@ -76,6 +114,26 @@ export async function readCharacters(
     if (num(r.Level) !== level) return
     base.set(num(r.Class), { health: num(r.BaseHP), mana: num(r.BaseMana), ...primary(r) })
   })
+  // Proficiency spells: those every character of the class starts with (by class mask), and those
+  // the class learns by the level cap.
+  const spellsByClass = new Map<number, Set<number>>()
+  const addSpell = (cls: number, spell: number) => {
+    let set = spellsByClass.get(cls)
+    if (!set) spellsByClass.set(cls, (set = new Set()))
+    set.add(spell)
+  }
+  if (archive.has('playercreateinfo_spell_custom')) {
+    await archive.readTable('playercreateinfo_spell_custom', (r) => {
+      const mask = num(r.classmask) >>> 0
+      for (const cls of custom.keys()) if (mask === 0 || mask & (1 << (cls - 1))) addSpell(cls, num(r.Spell))
+    })
+  }
+  if (archive.has('ascension_custom_class_spell')) {
+    await archive.readTable('ascension_custom_class_spell', (r) => {
+      if (num(r.required_level) <= level) addSpell(num(r.class), num(r.spell_id))
+    })
+  }
+
   const raceStats = new Map<number, PrimaryStats>()
   if (archive.has('player_race_stats')) {
     await archive.readTable('player_race_stats', (r) => raceStats.set(num(r.Race), primary(r)))
@@ -101,6 +159,7 @@ export async function readCharacters(
       fallback: info.fallback,
       ...(info.primaryStat && { primaryStat: info.primaryStat }),
       races: [...races].sort((a, b) => a - b),
+      ...(spellsByClass.has(id) && { proficiency: proficiencyFromSpells(spellsByClass.get(id)!) }),
       base: stats,
     })
   }

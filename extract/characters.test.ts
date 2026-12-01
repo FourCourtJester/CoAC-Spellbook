@@ -75,3 +75,15 @@ describe('readCharacters', () => {
     expect(await readCharacters(tables({}), 60)).toBeUndefined()
   })
 })
+
+describe('proficiencyFromSpells', () => {
+  it('turns proficiency spells into armor and weapon subclasses', async () => {
+    const { proficiencyFromSpells } = await import('./characters.ts')
+    // Barbarian: axes, two-handed axes, daggers, dual wield, leather, cloth, and an unrelated spell.
+    expect(proficiencyFromSpells([196, 197, 1180, 674, 9077, 9078, 6603])).toEqual({
+      armor: [1, 2],
+      weapons: [0, 1, 15],
+      dualWield: true,
+    })
+  })
+})
