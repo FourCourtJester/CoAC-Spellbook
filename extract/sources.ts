@@ -34,6 +34,8 @@ export interface RawSource {
   quest?: number
   /** The item used to make this (a "Use:" item), which must itself be obtainable. */
   tool?: number
+  /** For upgrades: the raid boss whose defeat opens the rank. */
+  unlockedBy?: string
   /**
    * For a quest: the item is handed out on accepting the quest (StartItem), so it is available
    * once the quest can be picked up, without waiting for what the quest asks for.
@@ -101,6 +103,26 @@ async function loadSpawns(archive: TableSource, table: string): Promise<Spawns> 
 
 const ITEM_CLASS_RECIPE = 9
 const DEPRECATED = /deprecated/i
+
+/** Crafted quality tiers, in order: an item's description is exactly one of these. */
+const UPGRADE_TIERS = ['@Refined@', '@Superior@', '@Masterwork@']
+const INVENTORY_TYPE_BODY = 4
+const ITEM_CLASS_CONTAINER = 1
+const ITEM_CLASS_QUIVER = 11
+const ARCLIGHT_SPANNER = 6219
+/** "Rune of Ascension": what the Guardian of Time charges for Worldforged upgrades. */
+const RUNE_OF_ASCENSION = 375250
+/** Crafted items the server's upgrade kits refuse: these look-alike families are ambiguous. */
+const UNUPGRADABLE_NAMES = new Set([
+  'Reforged Blade of Heroes',
+  'Rituals of the New Moon',
+  'Crafted GUN 1',
+  'Crafted Shield 1',
+  'Crafted Sword 1',
+  'Crafted 1h mace 1',
+  'Slender Spellbook',
+  'Poison Staff',
+])
 const SPELL_TRIGGER_ON_USE = 0
 const RECIPE_NAME = /^(?:Plans|Pattern|Schematic|Formula|Recipe|Design|Manual|Technique|Book): (.+)$/
 
@@ -218,6 +240,8 @@ export interface QuestInfo {
 export interface CollectedSources {
   sources: Map<number, RawSource[]>
   quests: Map<number, QuestInfo>
+  /** What each item upgrades into (Worldforged ranks, crafted quality tiers), lowest rank first. */
+  upgrades: Map<number, number[]>
 }
 
 export interface CollectOptions {
@@ -236,7 +260,7 @@ export interface CollectOptions {
   /** Vendor prices from ItemExtendedCost.dbc (ClientData.extendedCostInfo). */
   extendedCost?: (id: number) => ItemCost | undefined
   /** Professions (skill line ID -> name) and highest skill rank for crafted items. */
-  crafting?: { skills: Record<string, string>; maxSkillRank: number }
+  crafting?: { skills: Record<string, string>; maxSkillRank: number; maxUpgradeSteps?: number }
   log?: (msg: string) => void
 }
 
@@ -444,8 +468,31 @@ export async function collectSources(
   const crafting = options.crafting
   /** Item class of every item, to tell quest items (12) and consumables (0) from loot. */
   const itemClass = new Map<number, number>()
+  /** Crafted upgrade chains, as the server builds them: items that look the same, by tier. */
+  const lookalikes = new Map<string, number[]>()
+  const upgradeTier = new Map<number, number>()
+  /** Items the server's kits won't upgrade: shirts, bags, quivers, the Arclight Spanner, ambiguous families. */
+  const notUpgradable = new Set<number>()
   await archive.readTable('item_template', (r) => {
     itemClass.set(num(r.entry), num(r.class))
+    if (num(r.InventoryType) !== 0) {
+      const key = [r.name, r.displayid, r.class, r.subclass, r.InventoryType].join('|')
+      let list = lookalikes.get(key)
+      if (!list) lookalikes.set(key, (list = []))
+      list.push(num(r.entry))
+      const tier = UPGRADE_TIERS.indexOf(String(r.description ?? ''))
+      if (tier >= 0) upgradeTier.set(num(r.entry), tier)
+      if (
+        num(r.InventoryType) === INVENTORY_TYPE_BODY ||
+        num(r.class) === ITEM_CLASS_CONTAINER ||
+        num(r.class) === ITEM_CLASS_QUIVER ||
+        num(r.ContainerSlots) > 0 ||
+        num(r.entry) === ARCLIGHT_SPANNER ||
+        UNUPGRADABLE_NAMES.has(String(r.name ?? ''))
+      ) {
+        notUpgradable.add(num(r.entry))
+      }
+    }
     const quest = num(r.startquest)
     if (quest > 0) {
       let list = questStarters.get(quest)
@@ -686,6 +733,71 @@ export async function collectSources(
     log(`Matched ${matched} of ${recipes.length} recipes to gear`)
   }
 
+  // --- Upgrades ---
+  const upgrades = new Map<number, number[]>()
+  const addUpgrade = (from: number, to: number) => {
+    let list = upgrades.get(from)
+    if (!list) upgrades.set(from, (list = []))
+    if (!list.includes(to)) list.push(to)
+  }
+  // Worldforged: the Guardian of Time trades an item and Runes of Ascension for its next rank. A
+  // rank past the first opens once a raid's last boss is dead, so it waits for that raid.
+  if (archive.has('worldforged_upgrade')) {
+    const creatureName = new Map(creatures.map((c) => [num(c.entry), String(c.name ?? '')]))
+    let count = 0
+    await archive.readTable('worldforged_upgrade', (r) => {
+      const base = num(r.base_item)
+      const target = num(r.target_item)
+      const unlock = num(r.unlock_creature)
+      const cost = num(r.cost)
+      add(target, {
+        type: 'upgrade',
+        id: base,
+        name: 'Guardian of Time',
+        maps: unlock ? mapsOfCreature(unlock) : [],
+        ...(cost > 0 && { cost: { items: [{ id: RUNE_OF_ASCENSION, count: cost }] } }),
+        requires: cost > 0 ? [base, RUNE_OF_ASCENSION] : [base],
+        ...(unlock && { unlockedBy: creatureName.get(unlock) ?? `creature ${unlock}` }),
+      })
+      addUpgrade(base, target)
+      count++
+    })
+    log(`Worldforged upgrades: ${count}`)
+  }
+  // Crafted: a profession upgrade kit raises a crafted item a quality tier (Refined, Superior,
+  // Masterwork), up to the server's limit. Chains link the one crafted base of a look to its
+  // tiers, and are left out when the look is ambiguous (two bases, or two items of one tier).
+  if (crafting) {
+    const maxSteps = crafting.maxUpgradeSteps ?? 2
+    let count = 0
+    for (const entries of lookalikes.values()) {
+      const tiers = entries.filter((e) => upgradeTier.has(e))
+      if (tiers.length === 0) continue
+      const bases = entries.filter(
+        (e) => !upgradeTier.has(e) && sources.get(e)?.some((s) => s.type === 'crafted') && !notUpgradable.has(e),
+      )
+      if (bases.length !== 1) continue
+      const chain = tiers.sort((a, b) => upgradeTier.get(a)! - upgradeTier.get(b)!)
+      if (new Set(chain.map((e) => upgradeTier.get(e))).size !== chain.length) continue
+      let previous = bases[0]!
+      for (const entry of chain) {
+        const tier = upgradeTier.get(entry)!
+        if (tier + 1 > maxSteps) break
+        add(entry, {
+          type: 'upgrade',
+          id: previous,
+          name: `${UPGRADE_TIERS[tier]!.replaceAll('@', '')} upgrade kit`,
+          maps: [],
+          requires: [previous],
+        })
+        addUpgrade(previous, entry)
+        previous = entry
+        count++
+      }
+    }
+    log(`Crafted upgrades (up to ${maxSteps} kit steps): ${count}`)
+  }
+
   // --- Disenchanting ---
   // Enchanting materials come from disenchanting gear. Gear to disenchant is always at hand, so
   // these sources count as available from the start.
@@ -728,7 +840,7 @@ export async function collectSources(
 
   // Retired items have no real source, whatever the tables still say.
   for (const id of deprecated) sources.delete(id)
-  return { sources, quests }
+  return { sources, quests, upgrades }
 }
 
 /**

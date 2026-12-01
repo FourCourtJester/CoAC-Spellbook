@@ -160,6 +160,11 @@ export type SourceType =
   | 'container'
   /** Crafted from a recipe. `id` is the recipe item's ID. */
   | 'crafted'
+  /**
+   * An upgrade of another item: a Worldforged rank bought from the Guardian of Time, or a crafted
+   * item raised a tier with a profession upgrade kit. `id` is the item upgraded.
+   */
+  | 'upgrade'
 
 /** What something costs: money in copper, honor and arena points, and items (tokens, marks). */
 export interface ItemCost {
@@ -194,6 +199,8 @@ export interface ItemSource {
   cost?: ItemCost
   /** When many sources of one type share an item (world drops), they are collapsed into one entry. */
   count?: number
+  /** For upgrades: the raid boss whose defeat opens the rank, when one is needed. */
+  unlockedBy?: string
 }
 
 export interface Item {
@@ -241,6 +248,8 @@ export interface Item {
   /** Flavour text, without the category tag. May contain |c colour codes. */
   description?: string
   sources: ItemSource[]
+  /** The next rank of this item that is available (a Worldforged or crafted upgrade): the planner lists only the top one. */
+  upgradesTo?: number
   /** Earliest content phase in which the item is obtainable. */
   phase: number
 }

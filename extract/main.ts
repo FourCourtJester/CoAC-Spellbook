@@ -147,7 +147,7 @@ async function main() {
   } else {
     log(`${scriptsDir} is missing; scripted bosses can't be placed. Re-run npm run data:fetch.`)
   }
-  const { sources: rawSources, quests } = await collectSources(archive, {
+  const { sources: rawSources, quests, upgrades } = await collectSources(archive, {
     craftSpells: client?.craftSpells(),
     taughtBy: client ? (spell) => client.taughtBy(spell) : undefined,
     extraCrafts: config.extraCrafts,
@@ -287,12 +287,29 @@ async function main() {
     : { spells: {}, enchantments: {}, randomEnchants: {}, randomSuffixes: {}, itemSets: {} }
 
   // Names for items the data refers to: set pieces, crafting materials, tokens in prices.
+  // Each item's best next rank that is in this phase: the planner lists only the top of a chain.
+  const byId = new Map(items.map((i) => [i.id, i]))
+  let upgradable = 0
+  for (const item of items) {
+    const next = (upgrades.get(item.id) ?? [])
+      .map((id) => byId.get(id))
+      .filter((i) => i !== undefined)
+      .sort((a, b) => b.itemLevel - a.itemLevel || b.quality - a.quality)[0]
+    if (next) {
+      item.upgradesTo = next.id
+      upgradable++
+    }
+  }
+  log(`Upgrades: ${upgradable} items upgrade into another available item`)
+
   const refIds = new Set<number>()
   for (const set of Object.values(tables.itemSets)) set.items.forEach((id) => refIds.add(id))
   for (const item of items) {
     for (const s of item.sources) {
       s.reagents?.forEach((r) => refIds.add(r.id))
       s.cost?.items?.forEach((i) => refIds.add(i.id))
+      // An upgrade names the item it upgrades.
+      if (s.type === 'upgrade' && s.id !== undefined) refIds.add(s.id)
     }
   }
   const itemRefs: ItemDataFile['itemRefs'] = {}

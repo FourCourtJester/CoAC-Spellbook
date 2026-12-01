@@ -38,7 +38,9 @@
       "129": "First Aid",
       "186": "Mining"
     },
-    "maxSkillRank": 300
+    "maxSkillRank": 300,
+    "maxUpgradeSteps": 2,
+    "$maxUpgradeStepsComment": "How many quality tiers a profession upgrade kit raises a crafted item (CoA.Crafting.MaxUpgradeSteps): 1 Refined, 2 Superior, 3 Masterwork."
   },
   "vendorLists": [
     { "entries": [9414500, 9414500], "name": "Mark of Triumph Exchange (Markus, Mar'toge)", "npcs": [1414502, 1414503], "phase": 1 },

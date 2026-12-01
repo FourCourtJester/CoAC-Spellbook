@@ -50,6 +50,9 @@ export class SqlDumpParser {
   private state = State.Scan
   private scanBuf = ''
   private createBuf = ''
+  /** The quote the CREATE statement is inside, if any, and whether the next character is escaped. */
+  private createQuote: string | undefined
+  private createEscape = false
   private token = ''
   private row: SqlValue[] = []
   private sink: ParsedRowSink
@@ -72,6 +75,8 @@ export class SqlDumpParser {
           if (this.scanBuf.endsWith('CREATE TABLE')) {
             this.state = State.Create
             this.createBuf = ''
+            this.createQuote = undefined
+            this.createEscape = false
             this.scanBuf = ''
           } else if (this.scanBuf.endsWith(' VALUES ') || this.scanBuf.endsWith(' VALUES(')) {
             this.scanBuf = ''
@@ -85,12 +90,27 @@ export class SqlDumpParser {
           break
         }
         case State.Create: {
-          const end = chunk.indexOf(';', i)
+          // The statement ends at a `;` outside quotes: column comments can hold one
+          // (COMMENT 'Runes of Ascension, item 375250; computed').
+          const start = i
+          let end = -1
+          for (; i < n; i++) {
+            const ch = chunk[i]!
+            if (this.createQuote) {
+              if (this.createEscape) this.createEscape = false
+              else if (ch === '\\') this.createEscape = true
+              else if (ch === this.createQuote) this.createQuote = undefined
+            } else if (ch === "'" || ch === '"' || ch === '`') {
+              this.createQuote = ch
+            } else if (ch === ';') {
+              end = i
+              break
+            }
+          }
           if (end === -1) {
-            this.createBuf += chunk.slice(i)
-            i = n
+            this.createBuf += chunk.slice(start)
           } else {
-            this.createBuf += chunk.slice(i, end)
+            this.createBuf += chunk.slice(start, end)
             i = end + 1
             this.sink.onColumns(parseCreateColumns(this.createBuf))
             this.state = State.Scan

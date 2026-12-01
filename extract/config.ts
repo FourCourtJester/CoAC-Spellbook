@@ -45,7 +45,11 @@ export interface ContentConfig {
    */
   pvpStats: string[]
   /** Crafting from recipe items: which professions count, and the highest skill rank available. */
-  crafting?: { skills: Record<string, string>; maxSkillRank: number }
+  /**
+   * `maxUpgradeSteps`: how many quality tiers a profession upgrade kit can raise a crafted item
+   * (CoA.Crafting.MaxUpgradeSteps on the server: 1 Refined, 2 Superior, 3 Masterwork). Default 2.
+   */
+  crafting?: { skills: Record<string, string>; maxSkillRank: number; maxUpgradeSteps?: number }
   /**
    * Vendor lists that scripts open (npc_vendor entries with no creature of their own), with a name,
    * the NPCs that open them (for location), and optionally a phase.

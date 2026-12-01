@@ -44,4 +44,10 @@ describe('SqlDumpParser', () => {
   it('rejects a truncated dump', () => {
     expect(() => parse("CREATE TABLE `t` (\n  `a` int\n);\nINSERT INTO `t` VALUES (1,'x")).toThrow()
   })
+
+  it('ends a CREATE statement only at a semicolon outside quotes', () => {
+    const sql =
+      "CREATE TABLE `w` (\n  `cost` int COMMENT 'Runes, item 375250; computed',\n  `unlock` int DEFAULT '0'\n);\nINSERT INTO `w` VALUES (5000,14834);\n"
+    expect(parse(sql)).toEqual({ columns: ['cost', 'unlock'], rows: [[5000, 14834]] })
+  })
 })

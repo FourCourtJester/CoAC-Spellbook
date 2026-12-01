@@ -283,6 +283,22 @@ After each extract, `reports/blocked-crafts.json` lists the materials with no so
 crafts each holds back. If a material there is actually obtainable in game, it's usually learned or
 gathered in a way the data doesn't record: add the craft to `extraCrafts`, or tell a developer.
 
+### Upgrades (Worldforged ranks and crafted tiers)
+
+Both kinds of upgrade are real items in the database, so they're listed as items with an
+**Upgrade** source:
+
+- **Worldforged**: the Guardian of Time trades an item and Runes for its next rank
+  (`worldforged_upgrade` in the server data). Below Zul'Gurub the top rank is an item level 60 blue,
+  always open; each epic rank opens after a raid's last boss (Hakkar, Ragnaros, Onyxia, Nefarian,
+  C'Thun), so it waits for that raid's stage.
+- **Crafted**: a profession upgrade kit raises a crafted item to its Refined, Superior and
+  Masterwork copies (same name and look, tagged with the tier). `crafting.maxUpgradeSteps` is how
+  far kits go, as `CoA.Crafting.MaxUpgradeSteps` on the server: 2 (Superior) by default.
+
+The planner's slot picker lists only the top rank available in the phase; the item browser lists
+every rank.
+
 ### Finding things that are missing
 
 After each extract, `reports/unplaced-sources.json` lists sources the data can't place, with the

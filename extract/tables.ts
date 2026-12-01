@@ -32,4 +32,6 @@ export const EXTRACT_TABLES = [
   // What each class can wear and wield: the proficiency spells it starts with or learns.
   'playercreateinfo_spell_custom',
   'ascension_custom_class_spell',
+  // Worldforged upgrades: base item -> next rank, its price and the boss that opens it.
+  'worldforged_upgrade',
 ]
