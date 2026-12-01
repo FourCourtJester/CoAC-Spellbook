@@ -228,8 +228,10 @@ will change:
   above the cap, and quests whose level is above it, wait for a phase that allows them.
   `itemLevelCap` is the highest item level the server gives out: one number, or caps by quality,
   `{ "default": 65, "epic": 61 }` from phase 0 (dungeon blues reach 65, heroic epics 61; anything
-  higher is removed from the server's loot). Both carry forward to later phases, so **give a phase
-  its own caps when the server opens it**: without that, Mythic epics stay held to 61. A hint for
+  higher is removed from the server's loot). The caps apply to loot only (drops, vendors, quests,
+  Worldforged ranks): **crafted gear and its upgrade kits aren't capped**, since a Superior Robe of
+  the Archmage (epic, item level 68) is live in phase 1. Both carry forward to later phases, so
+  **give a phase its own caps when the server opens it**: without that, Mythic epics stay held to 61. A hint for
   the epic cap: the server's own table for its random world loot (`Bloodforged.EpicMaxItemLevelByStage`)
   is 61, 61, 64, 65, then 70 for stages 0 to 4 and up. To keep a single item above a cap, add its ID
   to `includeItems`.

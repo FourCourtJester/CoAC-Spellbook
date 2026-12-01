@@ -201,11 +201,20 @@ async function main() {
       return
     }
 
-    let minPhase = Math.max(levelPhase(Number(row.RequiredLevel)), itemLevelPhase(Number(row.ItemLevel), Number(row.Quality)))
+    let minPhase = levelPhase(Number(row.RequiredLevel))
     if (config.pvpPhase !== undefined && Number(row.requiredhonorrank) > 0) minPhase = Math.max(minPhase, config.pvpPhase)
     const pvpPhase = config.pvpPhase !== undefined && hasPvpStat(row) ? config.pvpPhase : undefined
-    const phaseOfSource = (s: RawSource) =>
-      pvpPhase !== undefined && s.type !== 'crafted' ? Math.max(sourcePhase(s), pvpPhase) : sourcePhase(s)
+    // The item level cap is the server's limit on loot (drops, vendors, quests). Crafting isn't
+    // loot: crafted gear and its kit upgrades are made at any item level (a Superior Robe of the
+    // Archmage, item level 68, is live while heroic loot stops at 61).
+    const capPhase = itemLevelPhase(Number(row.ItemLevel), Number(row.Quality))
+    const crafted = (s: RawSource) => s.type === 'crafted' || (s.type === 'upgrade' && s.name?.endsWith('upgrade kit'))
+    const phaseOfSource = (s: RawSource) => {
+      let phase = sourcePhase(s)
+      if (pvpPhase !== undefined && s.type !== 'crafted') phase = Math.max(phase, pvpPhase)
+      if (!crafted(s)) phase = Math.max(phase, capPhase)
+      return phase
+    }
     if (minPhase > config.currentPhase && !include.has(id)) {
       counts.overLevelCap++ // or PvP
       return
