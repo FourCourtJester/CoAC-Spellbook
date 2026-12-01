@@ -114,6 +114,33 @@ describe('createPhaseResolver', () => {
     expect(itemPhase(81)).toBe(Infinity)
   })
 
+  it('places a quest that asks for an item made from the item it hands out', () => {
+    // A Taste of Flame: the quest gives a Stone of Relu (SHELL); using it makes the Filled
+    // Cursed Ooze Jar (JAR) the quest asks for; the reward is REWARD.
+    const SHELL = 1
+    const JAR = 2
+    const REWARD = 3
+    const q = new Map<number, QuestInfo>([[40, { maps: [0], requires: [JAR], prerequisites: [] }]])
+    const s = new Map<number, RawSource[]>([
+      [SHELL, [{ type: 'quest', id: 40, name: 'A Taste of Flame', maps: [0], given: true }]],
+      [JAR, [{ type: 'crafted', id: SHELL, name: 'Use: Shell', maps: [], tool: SHELL, requires: [SHELL] }]],
+      [REWARD, [{ type: 'quest', id: 40, name: 'A Taste of Flame', maps: [0] }]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, q, mapPhase)
+    expect(itemPhase(SHELL)).toBe(1)
+    expect(itemPhase(JAR)).toBe(1)
+    expect(itemPhase(REWARD)).toBe(1)
+  })
+
+  it('waits for the item that starts a quest before offering it', () => {
+    const q = new Map<number, QuestInfo>([[41, { maps: [0], starters: [5], requires: [], prerequisites: [] }]])
+    const s = new Map<number, RawSource[]>([
+      [5, [{ type: 'drop', id: 1, name: 'Raid boss', maps: [469] }]],
+      [6, [{ type: 'quest', id: 41, name: 'Head of the boss', maps: [0] }]],
+    ])
+    expect(createPhaseResolver(s, q, mapPhase).itemPhase(6)).toBe(2)
+  })
+
   it('does not cache answers that were cut short by a cycle', () => {
     // Gadget drops in phase 1 or is crafted from Bar; Bar only comes out of a box that needs a
     // Gadget. Asking about Gadget first reaches Bar while Gadget is still being worked out: that

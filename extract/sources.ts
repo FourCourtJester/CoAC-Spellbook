@@ -35,6 +35,11 @@ export interface RawSource {
   /** The item used to make this (a "Use:" item), which must itself be obtainable. */
   tool?: number
   /**
+   * For a quest: the item is handed out on accepting the quest (StartItem), so it is available
+   * once the quest can be picked up, without waiting for what the quest asks for.
+   */
+  given?: boolean
+  /**
    * Items needed to use this source: the container an item comes out of. The source is no earlier
    * than the earliest phase of each. (Quest requirements live in QuestInfo.)
    */
@@ -194,7 +199,9 @@ function expandLoot(
 /** What it takes to do a quest: where its givers are, items it needs, and quests before it. */
 export interface QuestInfo {
   maps: number[]
-  /** Required items and items that start the quest. */
+  /** Items that start the quest (a boss's head): needed to pick it up. */
+  starters?: number[]
+  /** Items the quest asks for: needed to complete it. */
   requires: number[]
   /** Quests that must be completed first. */
   prerequisites: number[]
@@ -474,20 +481,24 @@ export async function collectSources(
     await archive.readTable('quest_template_addon', (r) => addPrerequisite(num(r.ID), num(r.PrevQuestID)))
   }
   const rewardsByQuest = new Map<number, { name: string; rewards: Set<number> }>()
+  const givenByQuest: { item: number; quest: number; name: string }[] = []
   /** Spell -> quests whose reward teaches it. */
   const questsTeaching = new Map<number, { quest: number; name: string }[]>()
   await archive.readTable('quest_template', (q) => {
     const id = num(q.ID)
     addPrerequisite(num(q.RewardNextQuest), id)
-    const requires = new Set<number>(questStarters.get(id) ?? [])
+    const requires = new Set<number>()
     for (let i = 1; i <= 6; i++) requires.add(num(q[`RequiredItemId${i}`]))
     // The item the quest hands out on accepting it (a waterskin to fill, a salve to use) is a
     // source of that item, not a requirement: some quests take it back at the end.
     const startItem = num(q.StartItem)
+    if (startItem > 0) givenByQuest.push({ item: startItem, quest: id, name: String(q.LogTitle ?? '') })
     requires.delete(startItem)
     requires.delete(0)
+    const starters = questStarters.get(id)
     quests.set(id, {
       maps: [...(questMaps.get(id) ?? [])].sort((a, b) => a - b),
+      ...(starters?.length && { starters }),
       requires: [...requires],
       prerequisites: [],
     })
@@ -502,7 +513,6 @@ export async function collectSources(
     const rewards = new Set<number>()
     for (let i = 1; i <= 4; i++) rewards.add(num(q[`RewardItem${i}`]))
     for (let i = 1; i <= 6; i++) rewards.add(num(q[`RewardChoiceItemID${i}`]))
-    if (startItem > 0) rewards.add(startItem)
     rewards.delete(0)
     if (rewards.size > 0) rewardsByQuest.set(id, { name: String(q.LogTitle ?? ''), rewards })
   })
@@ -510,6 +520,9 @@ export async function collectSources(
   for (const [id, { name, rewards }] of rewardsByQuest) {
     const maps = quests.get(id)!.maps
     for (const item of rewards) add(item, { type: 'quest', id, name, maps })
+  }
+  for (const { item, quest, name } of givenByQuest) {
+    add(item, { type: 'quest', id: quest, name, maps: quests.get(quest)!.maps, given: true })
   }
 
   // --- Crafting ---
@@ -710,7 +723,7 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
     for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}:${s.via ?? ''}`, s)
     const deduped = [...unique.values()]
     if (deduped.length <= limit) {
-      for (const { requires: _requires, quest: _quest, tool: _tool, ...s } of deduped) out.push(s)
+      for (const { requires: _requires, quest: _quest, tool: _tool, given: _given, ...s } of deduped) out.push(s)
     } else {
       const maps = [...new Set(deduped.flatMap((s) => s.maps))].sort((a, b) => a - b)
       // Keep a price when every collapsed source charges the same (vendors in several cities).

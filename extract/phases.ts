@@ -9,8 +9,10 @@ import type { QuestInfo, RawSource } from './sources.ts'
  * - A craft needs every material it uses (and the item it is made with, for "Use:" crafts), and a
  *   vendor every token it charges: one with no known source at all makes it unobtainable.
  *   A craft a quest teaches also waits for the quest.
- * - A quest is raised to the phase of its required and starting items and of every prerequisite
- *   quest, so a quest given in a city at the end of a raid chain lands in the raid's phase.
+ * - A quest can be picked up once its giver's map, the item that starts it and every prerequisite
+ *   quest are available, so a quest given in a city at the end of a raid chain lands in the raid's
+ *   phase. It can be completed (its rewards) once the items it asks for are available too. An item
+ *   the quest hands out on accepting it only waits for the quest to be picked up.
  * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`).
  * - `overrides` pins specific sources by "type:id", for example "vendor:12785".
  *
@@ -31,7 +33,9 @@ export function createPhaseResolver(
   const overrides = options.overrides ?? {}
   const difficultyPhases = options.difficultyPhases ?? {}
   const itemPhases = new Map<number, number>()
+  /** When each quest can be completed, and when it can be picked up. */
   const questPhases = new Map<number, number>()
+  const offerPhases = new Map<number, number>()
   const prerequisites = acyclicPrerequisites(quests)
 
   const itemPhase = (item: number) => itemPhases.get(item) ?? Infinity
@@ -40,6 +44,12 @@ export function createPhaseResolver(
     const override = overrides[`quest:${quest}`]
     if (override !== undefined) return override
     return questPhases.get(quest) ?? Infinity
+  }
+
+  function offerPhase(quest: number): number {
+    const override = overrides[`quest:${quest}`]
+    if (override !== undefined) return override
+    return offerPhases.get(quest) ?? Infinity
   }
 
   /** Lowest map phase; with no maps, 1 if something else can place it, else Infinity. */
@@ -57,9 +67,12 @@ export function createPhaseResolver(
     return phase
   }
 
-  function evaluateQuest(quest: number, info: QuestInfo): number {
-    const placeable = info.requires.some((i) => sources.has(i)) || info.prerequisites.length > 0
-    let phase = raiseByItems(base(info.maps, placeable), info.requires)
+  /** When a quest can be picked up: its giver's map, the item that starts it, earlier quests. */
+  function evaluateOffer(quest: number, info: QuestInfo): number {
+    const starters = info.starters ?? []
+    const placeable =
+      starters.some((i) => sources.has(i)) || info.requires.some((i) => sources.has(i)) || info.prerequisites.length > 0
+    let phase = raiseByItems(base(info.maps, placeable), starters)
     for (const prev of prerequisites.get(quest) ?? []) phase = Math.max(phase, questPhase(prev))
     return phase
   }
@@ -67,7 +80,10 @@ export function createPhaseResolver(
   function sourcePhase(src: RawSource): number {
     const override = overrides[`${src.type}:${src.id}`]
     if (override !== undefined) return override
-    if (src.type === 'quest') return questPhase(src.id)
+    // An item handed out on accepting a quest only needs the quest to be offered; rewards need
+    // it completed. Keeping these apart stops a loop: a quest asking for X, made from the Y it
+    // hands out.
+    if (src.type === 'quest') return src.given ? offerPhase(src.id) : questPhase(src.id)
     const requires = src.requires ?? []
     // A craft whose materials can't be obtained at all can't be made, and nothing can be bought
     // with a token that can't be obtained. Tokens from scripts (Mark of Triumph) have no source
@@ -90,7 +106,12 @@ export function createPhaseResolver(
   for (let pass = 0; pass < 1000; pass++) {
     let changed = false
     for (const [quest, info] of quests) {
-      const phase = evaluateQuest(quest, info)
+      const offer = evaluateOffer(quest, info)
+      if (offer < (offerPhases.get(quest) ?? Infinity)) {
+        offerPhases.set(quest, offer)
+        changed = true
+      }
+      const phase = raiseByItems(offer, info.requires)
       if (phase < (questPhases.get(quest) ?? Infinity)) {
         questPhases.set(quest, phase)
         changed = true
