@@ -18,6 +18,8 @@ const SPELL = {
   spellLevel: 39,
   stackAmount: 49,
   pointsPerLevel: [77, 78, 79],
+  reagent: [52, 53, 54, 55, 56, 57, 58, 59],
+  reagentCount: [60, 61, 62, 63, 64, 65, 66, 67],
   durationIndex: 40,
   radiusIndex: [92, 93, 94],
   effect: [71, 72, 73],
@@ -27,11 +29,13 @@ const SPELL = {
   amplitude: [98, 99, 100],
   chainTarget: [104, 105, 106],
   itemType: [107, 108, 109],
+  triggerSpell: [116, 117, 118],
   miscValue: [110, 111, 112],
   name: 136,
   description: 170,
 } as const
 const SPELL_EFFECT_CREATE_ITEM = 24
+const SPELL_EFFECT_LEARN_SPELL = 36
 
 const ENCHANT = { type: [2, 3, 4], amount: [5, 6, 7], arg: [11, 12, 13], name: 14 } as const
 const ENCHANT_TYPE_EQUIP_SPELL = 3
@@ -43,6 +47,12 @@ const RANDOM_SUFFIX = { name: 1, enchantments: [19, 20, 21, 22, 23], allocation:
 /** RandPropPoints.dbc: item level, then five Epic, five Rare and five Uncommon columns. */
 const RAND_PROP_POINTS = { epic: 1, rare: 6, uncommon: 11 } as const
 const ITEM_SET = { name: 1, items: 18, spells: 35, thresholds: 43 } as const
+/** ItemExtendedCost.dbc: honor, arena points, then five required items and their counts. */
+const EXTENDED_COST = { honor: 1, arena: 2, items: [4, 5, 6, 7, 8], counts: [9, 10, 11, 12, 13] } as const
+/** Faction.dbc: the English name. */
+const FACTION_NAME = 23
+/** ItemDisplayInfo.dbc: the first inventory icon name. */
+const DISPLAY_ICON = 5
 const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2 } as const
 
 /** CoA stats that items carry as equip spells named like "PvE Power (+38)". */
@@ -57,6 +67,13 @@ export interface EnchantmentInfo {
   resistances: Partial<Record<Resistance, number>>
   /** Equip spells the enchantment applies. */
   spells: number[]
+}
+
+export interface CraftSpell {
+  spell: number
+  item: number
+  skillLine?: number
+  reagents: { id: number; count: number }[]
 }
 
 export interface ItemSetInfo {
@@ -79,6 +96,11 @@ export class ClientData {
   /** Optional: SpellDuration.dbc (duration index -> milliseconds) and SpellRadius.dbc (index -> yards). */
   private readonly durations = new Map<number, number>()
   private readonly radii = new Map<number, number>()
+  /** Optional: vendor prices, faction names and item icons. */
+  private readonly extendedCost?: DbcFile
+  private readonly extendedCostIndex: Map<number, number> = new Map()
+  private readonly factionNames: Map<number, string> = new Map()
+  private readonly displayIcons: Map<number, string> = new Map()
   /** Optional: ItemRandomSuffix.dbc and RandPropPoints.dbc, for random suffix rolls. */
   private readonly randomSuffix?: DbcFile
   private readonly randomSuffixIndex: Map<number, number> = new Map()
@@ -109,6 +131,21 @@ export class ClientData {
       this.randomSuffixIndex = this.randomSuffix.index()
       this.randPropPoints = read('RandPropPoints')
       this.randPropPointsIndex = this.randPropPoints.index()
+    }
+    if (existsSync(join(dir, 'ItemExtendedCost.dbc'))) {
+      this.extendedCost = read('ItemExtendedCost')
+      this.extendedCostIndex = this.extendedCost.index()
+    }
+    if (existsSync(join(dir, 'Faction.dbc'))) {
+      const d = read('Faction')
+      for (let r = 0; r < d.records; r++) this.factionNames.set(d.uint(r, 0), d.string(r, FACTION_NAME))
+    }
+    if (existsSync(join(dir, 'ItemDisplayInfo.dbc'))) {
+      const d = read('ItemDisplayInfo')
+      for (let r = 0; r < d.records; r++) {
+        const icon = d.string(r, DISPLAY_ICON)
+        if (icon) this.displayIcons.set(d.uint(r, 0), icon)
+      }
     }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')
@@ -253,6 +290,49 @@ export class ClientData {
     }
   }
 
+  /**
+   * The spells a spell teaches: itself, plus whatever its "learn spell" effects teach. Quests reward
+   * a craft either directly or through such a teaching spell.
+   */
+  taughtBy(spellId: number): number[] {
+    const row = this.spellIndex.get(spellId)
+    if (row === undefined) return []
+    const out = [spellId]
+    for (let i = 0; i < 3; i++) {
+      if (this.spell.uint(row, SPELL.effect[i]!) !== SPELL_EFFECT_LEARN_SPELL) continue
+      const taught = this.spell.uint(row, SPELL.triggerSpell[i]!)
+      if (taught) out.push(taught)
+    }
+    return out
+  }
+
+  /** True when ItemExtendedCost.dbc is present, so vendor token prices are known. */
+  hasExtendedCosts(): boolean {
+    return this.extendedCost !== undefined
+  }
+
+  /** A vendor price from ItemExtendedCost.dbc: honor, arena points and required items. */
+  extendedCostInfo(id: number): { honor?: number; arena?: number; items?: { id: number; count: number }[] } | undefined {
+    const dbc = this.extendedCost
+    const row = this.extendedCostIndex.get(id)
+    if (!dbc || row === undefined) return undefined
+    const items = EXTENDED_COST.items
+      .map((f, k) => ({ id: dbc.uint(row, f), count: dbc.uint(row, EXTENDED_COST.counts[k]!) }))
+      .filter((i) => i.id && i.count)
+    const honor = dbc.uint(row, EXTENDED_COST.honor)
+    const arena = dbc.uint(row, EXTENDED_COST.arena)
+    return { ...(honor && { honor }), ...(arena && { arena }), ...(items.length && { items }) }
+  }
+
+  factionName(id: number): string | undefined {
+    return this.factionNames.get(id)
+  }
+
+  /** The icon file name for an item_template.displayid. */
+  itemIcon(displayId: number): string | undefined {
+    return this.displayIcons.get(displayId)
+  }
+
   /** True when the files for random suffix rolls are present. */
   hasRandomSuffixes(): boolean {
     return this.randomSuffix !== undefined
@@ -305,20 +385,26 @@ export class ClientData {
     return { name: this.itemSet.string(row, ITEM_SET.name), items, bonuses }
   }
 
-  /** Every spell that creates an item, with the item and the profession (skill line) it belongs to. */
-  craftSpells(): { spell: number; item: number; skillLine?: number }[] {
+  /**
+   * Every spell that creates an item, with the item, the profession (skill line) it belongs to, and
+   * the materials one cast uses.
+   */
+  craftSpells(): CraftSpell[] {
     const skillOf = new Map<number, number>()
     for (let r = 0; r < this.skillLineAbility.records; r++) {
       skillOf.set(this.skillLineAbility.uint(r, SKILL_LINE_ABILITY.spell), this.skillLineAbility.uint(r, SKILL_LINE_ABILITY.skillLine))
     }
-    const out: { spell: number; item: number; skillLine?: number }[] = []
+    const out: CraftSpell[] = []
     for (let row = 0; row < this.spell.records; row++) {
       for (let i = 0; i < 3; i++) {
         if (this.spell.uint(row, SPELL.effect[i]!) !== SPELL_EFFECT_CREATE_ITEM) continue
         const item = this.spell.uint(row, SPELL.itemType[i]!)
         if (!item) continue
         const spell = this.spell.uint(row, 0)
-        out.push({ spell, item, skillLine: skillOf.get(spell) })
+        const reagents = SPELL.reagent
+          .map((f, k) => ({ id: this.spell.int(row, f), count: this.spell.uint(row, SPELL.reagentCount[k]!) }))
+          .filter((r) => r.id > 0 && r.count > 0)
+        out.push({ spell, item, skillLine: skillOf.get(spell), reagents })
       }
     }
     return out

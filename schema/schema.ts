@@ -5,7 +5,7 @@
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
-export const SCHEMA_VERSION = 4
+export const SCHEMA_VERSION = 5
 
 /** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
 export const STAT_KEYS = {
@@ -161,6 +161,17 @@ export type SourceType =
   /** Crafted from a recipe. `id` is the recipe item's ID. */
   | 'crafted'
 
+/** What something costs: money in copper, honor and arena points, and items (tokens, marks). */
+export interface ItemCost {
+  money?: number
+  honor?: number
+  arena?: number
+  items?: { id: number; count: number }[]
+}
+
+/** Reputation ranks, as item_template.RequiredReputationRank numbers them. */
+export const REPUTATION_RANKS = ['Hated', 'Hostile', 'Unfriendly', 'Neutral', 'Friendly', 'Honored', 'Revered', 'Exalted'] as const
+
 export interface ItemSource {
   type: SourceType
   /** Entry of the creature, gameobject, quest, or container item. Omitted when `count` > 1. */
@@ -175,6 +186,12 @@ export interface ItemSource {
   /** For crafted items: the profession and the skill rank the recipe needs. */
   profession?: string
   skillRank?: number
+  /** How a drop or container source gives the item, when it isn't plain loot. */
+  via?: 'skinning' | 'pickpocketing' | 'disenchanting'
+  /** For crafted items: the materials one craft uses. */
+  reagents?: { id: number; count: number }[]
+  /** For vendors: the price. */
+  cost?: ItemCost
   /** When many sources of one type share an item (world drops), they are collapsed into one entry. */
   count?: number
 }
@@ -215,6 +232,10 @@ export interface Item {
   randomEnchant?: { kind: 'property' | 'suffix'; group: number; factor?: number }
   /** Set for items whose stats scale with level (heirlooms). The stats above are then not final. */
   scalingStatDistribution?: number
+  /** Reputation needed to buy or use the item: a Faction.dbc ID and a REPUTATION_RANKS index. */
+  reputation?: { faction: number; rank: number }
+  /** Icon file name from ItemDisplayInfo.dbc ("INV_Helmet_03"), when the client data has it. */
+  icon?: string
   /** CoA's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
   tag?: { text: string; color?: string }
   /** Flavour text, without the category tag. May contain |c colour codes. */
@@ -285,4 +306,11 @@ export interface ItemDataFile {
   /** Possible rolls for each random suffix group, by group ID. */
   randomSuffixes: Record<number, RandomEnchantOption[]>
   itemSets: Record<number, ItemSetData>
+  /**
+   * Names of items the data refers to but may not include: set pieces, crafting materials, and
+   * tokens or marks in vendor prices.
+   */
+  itemRefs: Record<number, { name: string; quality: number; icon?: string }>
+  /** Faction names, for required reputation. */
+  factions: Record<number, string>
 }

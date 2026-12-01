@@ -21,7 +21,7 @@
   "pvpPhase": 99,
   "pvpStats": ["resilienceRating"],
   "crafting": {
-    "$comment": "Vanilla professions only (no Jewelcrafting or Inscription), up to skill 300.",
+    "$comment": "Vanilla professions only (no Jewelcrafting or Inscription), up to skill 300. Mining is here for smelting: bars are materials for other crafts.",
     "skills": {
       "164": "Blacksmithing",
       "165": "Leatherworking",
@@ -30,7 +30,8 @@
       "202": "Engineering",
       "333": "Enchanting",
       "185": "Cooking",
-      "129": "First Aid"
+      "129": "First Aid",
+      "186": "Mining"
     },
     "maxSkillRank": 300
   },
@@ -107,6 +108,10 @@
     { "id": 489, "name": "Warsong Gulch", "type": "battleground", "phase": 99 },
     { "id": 529, "name": "Arathi Basin", "type": "battleground", "phase": 99 }
   ],
+  "extraCrafts": [
+    { "spell": 14891, "name": "Spectral Chalice, Blackrock Depths", "maps": [230] }
+  ],
+  "$extraCraftsComment": "Crafts learned in ways the server data doesn't record (scripted objects), so their products and anything made from them aren't held back. 14891: Smelt Dark Iron, learned by giving gems to the Spectral Chalice in Blackrock Depths.",
   "excludeReferences": [24003],
   "$excludeReferencesComment": "24003: AzerothCore's stock pool of level 60-61 Outland greens (Laughing Skull, Vindicator and similar), which level 58-60 world mobs reference. Not seen dropping on CoA, so excluded to be safe.",
   "includeItems": [],
