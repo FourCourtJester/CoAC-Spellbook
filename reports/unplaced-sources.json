@@ -96,6 +96,54 @@
     ]
   },
   {
+    "source": "vendor:91000012",
+    "name": "",
+    "gearItems": 136,
+    "itemLevels": [
+      99,
+      99
+    ],
+    "examples": [
+      "210488 Dreadborne Breastplate",
+      "210489 Dreadborne Legplates",
+      "210490 Dreadborne Helmet",
+      "210491 Dreadborne Pauldrons",
+      "210492 Dreadborne Sabatons"
+    ]
+  },
+  {
+    "source": "vendor:91000010",
+    "name": "",
+    "gearItems": 136,
+    "itemLevels": [
+      90,
+      90
+    ],
+    "examples": [
+      "310488 Dreadborne Breastplate",
+      "310489 Dreadborne Legplates",
+      "310490 Dreadborne Helmet",
+      "310491 Dreadborne Pauldrons",
+      "310492 Dreadborne Sabatons"
+    ]
+  },
+  {
+    "source": "vendor:91000011",
+    "name": "",
+    "gearItems": 136,
+    "itemLevels": [
+      95,
+      95
+    ],
+    "examples": [
+      "1310488 Dreadborne Breastplate",
+      "1310489 Dreadborne Legplates",
+      "1310490 Dreadborne Helmet",
+      "1310491 Dreadborne Pauldrons",
+      "1310492 Dreadborne Sabatons"
+    ]
+  },
+  {
     "source": "vendor:9666821",
     "name": "",
     "gearItems": 131,
@@ -205,6 +253,38 @@
       "9119 Lieutenant Commander's Linked Headguard",
       "9120 Knight-Captain's Linked Hauberk",
       "9121 Knight-Captain's Linked Legguards"
+    ]
+  },
+  {
+    "source": "vendor:91000009",
+    "name": "",
+    "gearItems": 72,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "10488 Dreadborne Breastplate",
+      "10489 Dreadborne Legplates",
+      "10490 Dreadborne Helmet",
+      "10491 Dreadborne Pauldrons",
+      "10492 Dreadborne Sabatons"
+    ]
+  },
+  {
+    "source": "vendor:91000013",
+    "name": "",
+    "gearItems": 72,
+    "itemLevels": [
+      90,
+      104
+    ],
+    "examples": [
+      "10496 Dreadborne Ring",
+      "10860 Seal of the Earthshatterer",
+      "13565 Frozen Vrykul Signet",
+      "23059 Ring of the Dreadnaught",
+      "23060 Bonescythe Ring"
     ]
   },
   {
@@ -397,6 +477,22 @@
       "12137 Battlemaster's Ruination",
       "12138 Battlemaster's Wrath",
       "12139 Battlemaster's Rage"
+    ]
+  },
+  {
+    "source": "vendor:179538",
+    "name": "Millhouse Manastorm",
+    "gearItems": 12,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "69078 Purple Desert Satin Cord",
+      "69079 Purple Desert Satin Treads",
+      "69080 Purple Desert Satin Tunic",
+      "69081 Purple Desert Satin Gloves",
+      "69082 Purple Desert Satin Hood"
     ]
   },
   {
@@ -766,6 +862,21 @@
     ]
   },
   {
+    "source": "quest:7486",
+    "name": "A Hero's Reward",
+    "gearItems": 4,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "18398 Tidal Loop",
+      "18399 Ocean's Breeze",
+      "18620 Wavecrest Ring",
+      "18621 Blue Resilience"
+    ]
+  },
+  {
     "source": "drop:11502",
     "name": "Ragnaros",
     "gearItems": 4,
@@ -778,6 +889,36 @@
       "219138 Band of Sulfuras",
       "319138 Band of Sulfuras",
       "1319138 Band of Sulfuras"
+    ]
+  },
+  {
+    "source": "quest:8201",
+    "name": "A Collection of Heads",
+    "gearItems": 4,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "20213 Belt of Shrunken Heads",
+      "20215 Belt of Shriveled Heads",
+      "20216 Belt of Preserved Heads",
+      "20217 Belt of Tiny Heads"
+    ]
+  },
+  {
+    "source": "quest:8574",
+    "name": "Stalwart's Battlegear",
+    "gearItems": 4,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "21184 Deeprock Bracers",
+      "21185 Earthcalm Orb",
+      "21186 Rockfury Bracers",
+      "21189 Might of Cenarius"
     ]
   },
   {
@@ -1036,6 +1177,21 @@
     ]
   },
   {
+    "source": "quest:10440",
+    "name": "Success!",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30290 Leggings of Concentrated Power",
+      "30291 Nexus-Guard's Pauldrons",
+      "30293 Heavenly Inspiration",
+      "30520 Gold-Trimmed Cuffs"
+    ]
+  },
+  {
     "source": "quest:10523",
     "name": "The Cipher of Damnation - The First Fragment Recovered",
     "gearItems": 4,
@@ -1048,6 +1204,21 @@
       "30945 Grom'tor's Friend's Cousin's Tunic",
       "30956 Oronok's Old Bracers",
       "30981 Grom'tor's Pendant of Conquest"
+    ]
+  },
+  {
+    "source": "quest:10808",
+    "name": "Thwart the Dark Conclave",
+    "gearItems": 4,
+    "itemLevels": [
+      111,
+      111
+    ],
+    "examples": [
+      "30928 Sketh'lon Survivor's Tunic",
+      "30941 Ash Tempered Legguards",
+      "30955 Crown of Cinders",
+      "30960 Runed Sketh'lon Legplates"
     ]
   },
   {
@@ -1597,6 +1768,20 @@
     ]
   },
   {
+    "source": "quest:4024",
+    "name": "A Taste of Flame",
+    "gearItems": 3,
+    "itemLevels": [
+      58,
+      58
+    ],
+    "examples": [
+      "12066 Shaleskin Cape",
+      "12082 Wyrmhide Spaulders",
+      "12083 Valconian Sash"
+    ]
+  },
+  {
     "source": "quest:5265",
     "name": "The Argent Hold",
     "gearItems": 3,
@@ -1639,6 +1824,20 @@
     ]
   },
   {
+    "source": "quest:4813",
+    "name": "The Fragments Within",
+    "gearItems": 3,
+    "itemLevels": [
+      14,
+      14
+    ],
+    "examples": [
+      "15335 Briarsteel Shortsword",
+      "15396 Curvewood Dagger",
+      "15397 Oakthrush Staff"
+    ]
+  },
+  {
     "source": "quest:5088",
     "name": "Arikara",
     "gearItems": 3,
@@ -1667,6 +1866,48 @@
     ]
   },
   {
+    "source": "quest:5242",
+    "name": "A Final Blow",
+    "gearItems": 3,
+    "itemLevels": [
+      58,
+      58
+    ],
+    "examples": [
+      "15707 Brantwood Sash",
+      "15708 Blight Leather Gloves",
+      "15709 Gearforge Girdle"
+    ]
+  },
+  {
+    "source": "quest:8573",
+    "name": "Champion's Battlegear",
+    "gearItems": 3,
+    "itemLevels": [
+      66,
+      72
+    ],
+    "examples": [
+      "15713 Wrath of Cenarius",
+      "17647 Fist of Cenarius",
+      "21180 Earthstrike"
+    ]
+  },
+  {
+    "source": "quest:5253",
+    "name": "The Crystal of Zin-Malor",
+    "gearItems": 3,
+    "itemLevels": [
+      58,
+      58
+    ],
+    "examples": [
+      "15791 Turquoise Sash",
+      "15792 Plow Wood Spaulders",
+      "15795 Emerald Mist Gauntlets"
+    ]
+  },
+  {
     "source": "quest:5237",
     "name": "Mission Accomplished!",
     "gearItems": 3,
@@ -1692,6 +1933,34 @@
       "15799 Heroic Commendation Medal",
       "15800 Intrepid Shortsword",
       "15801 Valiant Shortsword"
+    ]
+  },
+  {
+    "source": "quest:7029",
+    "name": "Vyletongue Corruption",
+    "gearItems": 3,
+    "itemLevels": [
+      47,
+      47
+    ],
+    "examples": [
+      "17768 Woodseed Hoop",
+      "17770 Branchclaw Gauntlets",
+      "17778 Sagebrush Girdle"
+    ]
+  },
+  {
+    "source": "quest:7041",
+    "name": "Vyletongue Corruption",
+    "gearItems": 3,
+    "itemLevels": [
+      47,
+      47
+    ],
+    "examples": [
+      "17768 Woodseed Hoop",
+      "17770 Branchclaw Gauntlets",
+      "17778 Sagebrush Girdle"
     ]
   },
   {
@@ -1916,6 +2185,34 @@
       "20692 Multicolored Band",
       "20693 Weighted Cloak",
       "20694 Glowing Black Orb"
+    ]
+  },
+  {
+    "source": "quest:8548",
+    "name": "Volunteer's Battlegear",
+    "gearItems": 3,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "21178 Gloves of Earthen Power",
+      "21179 Band of Earthen Wrath",
+      "21187 Earthweave Cloak"
+    ]
+  },
+  {
+    "source": "quest:8572",
+    "name": "Veteran's Battlegear",
+    "gearItems": 3,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "21181 Grace of Earth",
+      "21182 Band of Earthen Might",
+      "21183 Earthpower Vest"
     ]
   },
   {
@@ -2255,6 +2552,20 @@
     ]
   },
   {
+    "source": "quest:9581",
+    "name": "Learning from the Crystals",
+    "gearItems": 3,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "26006 Crystal-Flecked Pants",
+      "26020 Shard-Covered Leggings",
+      "26032 Crystal-Studded Legguards"
+    ]
+  },
+  {
     "source": "quest:9761",
     "name": "Clearing the Way",
     "gearItems": 3,
@@ -2434,6 +2745,20 @@
       "31756 Dib'Muad's Crysknife",
       "31758 Revered Mother's Crysknife",
       "31759 Shani's Crysknife"
+    ]
+  },
+  {
+    "source": "quest:11162",
+    "name": "Challenge to the Black Flight",
+    "gearItems": 3,
+    "itemLevels": [
+      40,
+      40
+    ],
+    "examples": [
+      "33231 Oversized Stonemaul Hood",
+      "33237 Brogg's Battle Harness",
+      "33256 Refitted Bruiser Gauntlets"
     ]
   },
   {
@@ -2672,6 +2997,19 @@
     ]
   },
   {
+    "source": "quest:1946",
+    "name": "Nether-lace Garment",
+    "gearItems": 2,
+    "itemLevels": [
+      31,
+      31
+    ],
+    "examples": [
+      "7512 Nether-lace Robe",
+      "9515 Nether-lace Tunic"
+    ]
+  },
+  {
     "source": "quest:2994",
     "name": "Saving Sharpbeak",
     "gearItems": 2,
@@ -2682,6 +3020,19 @@
     "examples": [
       "9651 Gryphon Rider's Stormhammer",
       "9652 Gryphon Rider's Leggings"
+    ]
+  },
+  {
+    "source": "quest:2942",
+    "name": "The Morrow Stone",
+    "gearItems": 2,
+    "itemLevels": [
+      50,
+      50
+    ],
+    "examples": [
+      "9654 Cairnstone Sliver",
+      "9655 Seedtime Hoop"
     ]
   },
   {
@@ -2724,6 +3075,32 @@
     ]
   },
   {
+    "source": "quest:4201",
+    "name": "The Love Potion",
+    "gearItems": 2,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "11866 Nagmara's Whipping Belt",
+      "11962 Manacle Cuffs"
+    ]
+  },
+  {
+    "source": "quest:4261",
+    "name": "Ancient Spirit",
+    "gearItems": 2,
+    "itemLevels": [
+      56,
+      56
+    ],
+    "examples": [
+      "11873 Ethereal Mist Cape",
+      "11874 Clouddrift Mantle"
+    ]
+  },
+  {
     "source": "quest:4292",
     "name": "The Bait for Lar'korwi",
     "gearItems": 2,
@@ -2734,6 +3111,19 @@
     "examples": [
       "11876 Plainstalker Tunic",
       "11882 Outrider Leggings"
+    ]
+  },
+  {
+    "source": "quest:4513",
+    "name": "A Little Slime Goes a Long Way",
+    "gearItems": 2,
+    "itemLevels": [
+      54,
+      54
+    ],
+    "examples": [
+      "12050 Hazecover Boots",
+      "12051 Brazen Gauntlets"
     ]
   },
   {
@@ -3560,6 +3950,18 @@
     ]
   },
   {
+    "source": "crafted:12696",
+    "name": "Plans: Demon Forged Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      57,
+      57
+    ],
+    "examples": [
+      "12628 Demon Forged Breastplate"
+    ]
+  },
+  {
     "source": "quest:5063",
     "name": "Cap of the Scarlet Savant",
     "gearItems": 1,
@@ -3617,6 +4019,30 @@
     ],
     "examples": [
       "13473 Felstone Good Luck Charm"
+    ]
+  },
+  {
+    "source": "quest:6124",
+    "name": "Curing the Sick",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "15866 Veildust Medicine Bag"
+    ]
+  },
+  {
+    "source": "quest:6129",
+    "name": "Curing the Sick",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "15866 Veildust Medicine Bag"
     ]
   },
   {
@@ -4436,6 +4862,18 @@
     ]
   },
   {
+    "source": "quest:9628",
+    "name": "Salvaging the Data",
+    "gearItems": 1,
+    "itemLevels": [
+      14,
+      14
+    ],
+    "examples": [
+      "26016 Surveyor's Mantle"
+    ]
+  },
+  {
     "source": "quest:10139",
     "name": "Dispatching the Commander",
     "gearItems": 1,
@@ -4721,6 +5159,18 @@
     ],
     "examples": [
       "218129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "source": "crafted:218646",
+    "name": "Use: The Eye of Divinity",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "218608 Benediction"
     ]
   },
   {
@@ -5408,6 +5858,54 @@
     ]
   },
   {
+    "source": "quest:6125",
+    "name": "Power over Poison",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "875701 Cleansed Poison Sample Pendant"
+    ]
+  },
+  {
+    "source": "quest:6130",
+    "name": "Power over Poison",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "875701 Cleansed Poison Sample Pendant"
+    ]
+  },
+  {
+    "source": "quest:96",
+    "name": "Call of Water",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875712 Band of Flowing Rivers"
+    ]
+  },
+  {
+    "source": "quest:9509",
+    "name": "Call of Water",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875712 Band of Flowing Rivers"
+    ]
+  },
+  {
     "source": "quest:4490",
     "name": "Summon Felsteed",
     "gearItems": 1,
@@ -5669,6 +6167,18 @@
     ],
     "examples": [
       "1318129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "source": "crafted:1318646",
+    "name": "Use: The Eye of Divinity",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "1318608 Benediction"
     ]
   },
   {
