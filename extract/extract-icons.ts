@@ -1,0 +1,57 @@
+/**
+ * Extracts the icons the item data uses from a CoA client's MPQ archives into public/icons, as
+ * PNGs. Run it after the item extraction, which decides which icons are needed.
+ *
+ *   npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
+ *
+ * Each icon comes from the highest-priority archive that has it, so CoA's own icons and any it
+ * replaced are the ones the game shows. The game must be closed.
+ */
+import './dbc/production.ts'
+import { readFileSync } from 'node:fs'
+import { parseArgs } from 'node:util'
+import type { ItemDataFile } from '../src/data/schema.ts'
+import { openClient } from './dbc/clientArchives.ts'
+import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
+import { iconNames, writeIcons } from './icons/extractIcons.ts'
+
+const { values: args, positionals } = parseArgs({
+  options: {
+    client: { type: 'string' },
+    data: { type: 'string', default: 'public/data/items.json' },
+    out: { type: 'string', default: 'public/icons' },
+  },
+  allowPositionals: true,
+})
+
+async function main() {
+  if (!args.client) {
+    throw new Error('Pass the client folder: npm run data:icons -- --client "C:\\path\\to\\client"')
+  }
+  const given = [args.client, ...positionals].join(' ')
+  if (looksUnquoted(given)) {
+    throw new Error(`The path arrived as "${given}": the shell removed its backslashes. Put the path in quotes.`)
+  }
+  const file = JSON.parse(readFileSync(args.data!, 'utf8')) as ItemDataFile
+  const names = iconNames(file)
+  console.log(`Extracting ${names.length} icons into ${args.out}`)
+
+  const client = await openClient(toLocalPath(given))
+  try {
+    const result = writeIcons(names, (inner) => client.read(inner)?.data, args.out!)
+    console.log(
+      `${result.written} written, ${result.unchanged} unchanged, ${result.removed} removed (no longer used)`,
+    )
+    if (result.missing.length) {
+      console.log(`Not in any archive (the site shows a question mark): ${result.missing.join(', ')}`)
+    }
+    for (const f of result.failed) console.log(`Could not decode ${f.name}: ${f.error}`)
+  } finally {
+    client.close()
+  }
+}
+
+main().catch((err: unknown) => {
+  console.error(err instanceof Error ? err.message : err)
+  process.exit(1)
+})

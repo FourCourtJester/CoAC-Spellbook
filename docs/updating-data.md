@@ -43,15 +43,16 @@ npm run update
 
 It runs every step below in order, skipping what isn't needed: it re-extracts the DBC files from
 your client, fetches the newest live server data, rebuilds the database **only if the server
-changed** since the last build (that saves 10+ minutes), and extracts the items. Then, **only if
-the item data changed**, it commits `public/data`, `reports` and `config` as "Refresh item data"
-(with the item count and server version in the message) and pushes. Nothing else you have in
-progress is included. Close the game first, since the DBC step reads its archives. Options:
+changed** since the last build (that saves 10+ minutes), extracts the items, and then extracts the
+icons those items use. Then, **only if the item data or icons changed**, it commits `public/data`,
+`public/icons`, `reports` and `config` as "Refresh item data" (with the item count and server
+version in the message) and pushes. Nothing else you have in progress is included. Close the game
+first, since the DBC and icon steps read its archives. Options:
 
 | Option | Effect |
 |---|---|
 | `--client "<path>"` | Use (and remember) this client folder. |
-| `--no-client` | Skip the DBC step, keeping the files already in `data/dbc/`. |
+| `--no-client` | Skip the DBC and icon steps, keeping the files already in `data/dbc/` and `public/icons/`. |
 | `--rebuild` | Rebuild the database even if the server hasn't changed. |
 | `--phase N` | Extract for phase N instead of `currentPhase`. |
 | `--local-mysql --defaults-file my.cnf` | Use a local MySQL instead of Docker. |
@@ -239,7 +240,13 @@ craft unobtainable: that is what keeps CoA's Sanguine and Bloodforged sets (Esse
 "Bloody ... Essence" raid materials) out until they can be made. Items CoA has marked "Deprecated"
 in their names count as unobtainable.
 
-A vendor item is available once the tokens or marks it costs are (from `ItemExtendedCost.dbc`).
+A vendor item is available once the tokens or marks it costs are (from `ItemExtendedCost.dbc`). A
+token with **no source anywhere** makes the vendor's items unobtainable: that keeps the Naxxramas
+tier token exchanges (Desecrated tokens) out. Tokens that come from scripts, such as Mark of Triumph,
+have no source in the data either, so their vendors are placed by `vendorLists` instead, which
+overrides this. If a vendor you know is live disappears, pin it with `vendorLists` or
+`"vendor:ENTRY": 1` in `sourcePhases`. Items made by using another item ("Use: The Eye of
+Divinity") likewise need that item to have a source.
 
 After each extract, `reports/blocked-crafts.json` lists the materials with no source and how many
 crafts each holds back. If a material there is actually obtainable in game, it's usually learned or
@@ -253,6 +260,21 @@ items that are missing because of them, biggest first. Typical entries:
 - A vendor list with no name (`"source": "vendor:9480531"`): a menu-driven vendor. Add it to
   `vendorLists` with its phase.
 - A creature the data can't place: add `"drop:ENTRY": PHASE` to `sourcePhases`.
+
+## Icons
+
+The last step of `npm run update` reads `Interface\Icons\<name>.blp` from the client's archives for
+every icon the item data uses (items, materials, tokens, set pieces), decodes it and writes
+`public/icons/<name>.png`. Like the DBC files, each icon comes from the highest-priority archive, so
+CoA's own icons are the ones the game shows. Only icons whose image changed are rewritten, and icons
+no longer used are deleted, so a refresh only commits real changes. To run the step on its own,
+after `npm run data:extract`:
+
+```bash
+npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
+```
+
+Icons it can't find are listed at the end; the site shows the game's question mark for them.
 
 ## Troubleshooting
 
