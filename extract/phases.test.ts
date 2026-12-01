@@ -148,6 +148,34 @@ describe('createPhaseResolver', () => {
     expect(itemPhase(8)).toBe(1)
   })
 
+  it('does not place a quest by an item only the next quest hands out', () => {
+    // Mission: Kill the Messenger (60) has no known giver and asks for an item quest 61 hands out.
+    const q = new Map<number, QuestInfo>([
+      [60, { maps: [], requires: [9], prerequisites: [] }],
+      [61, { maps: [], requires: [], prerequisites: [60] }],
+    ])
+    const s = new Map<number, RawSource[]>([
+      [9, [{ type: 'quest', id: 61, name: 'Next', maps: [], given: true }]],
+      [10, [{ type: 'quest', id: 61, name: 'Next', maps: [] }]],
+    ])
+    const { questPhase, itemPhase } = createPhaseResolver(s, q, mapPhase)
+    expect(questPhase(60)).toBe(Infinity)
+    expect(itemPhase(10)).toBe(Infinity)
+  })
+
+  it('offers a quest started by an item another quest hands out', () => {
+    // Thalanaar Delivery (71) starts from a parcel quest 70 hands out.
+    const q = new Map<number, QuestInfo>([
+      [70, { maps: [469], requires: [], prerequisites: [] }],
+      [71, { maps: [], starters: [11], requires: [], prerequisites: [] }],
+    ])
+    const s = new Map<number, RawSource[]>([
+      [11, [{ type: 'quest', id: 70, name: 'Parcel', maps: [469], given: true }]],
+      [12, [{ type: 'quest', id: 71, name: 'Thalanaar Delivery', maps: [] }]],
+    ])
+    expect(createPhaseResolver(s, q, mapPhase).itemPhase(12)).toBe(2)
+  })
+
   it('waits for the item that starts a quest before offering it', () => {
     const q = new Map<number, QuestInfo>([[41, { maps: [0], starters: [5], requires: [], prerequisites: [] }]])
     const s = new Map<number, RawSource[]>([

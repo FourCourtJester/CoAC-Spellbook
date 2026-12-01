@@ -469,14 +469,18 @@ export async function collectSources(
     }
   })
   // Prerequisites: quest_template_addon.PrevQuestID (> 0 means it must be completed first), and
-  // quests offered automatically on completing another (RewardNextQuest).
+  // quests offered automatically on completing another (RewardNextQuest). A quest's own
+  // PrevQuestID wins: other quests' RewardNextQuest links to it are only used when it names none
+  // (an unused quest pointing at Escape Through Stealth would otherwise hold it back).
   const prerequisites = new Map<number, Set<number>>()
-  const addPrerequisite = (quest: number, prev: number) => {
+  const offeredAfter = new Map<number, Set<number>>()
+  const link = (map: Map<number, Set<number>>, quest: number, prev: number) => {
     if (prev <= 0 || prev === quest) return
-    let set = prerequisites.get(quest)
-    if (!set) prerequisites.set(quest, (set = new Set()))
+    let set = map.get(quest)
+    if (!set) map.set(quest, (set = new Set()))
     set.add(prev)
   }
+  const addPrerequisite = (quest: number, prev: number) => link(prerequisites, quest, prev)
   if (archive.has('quest_template_addon')) {
     await archive.readTable('quest_template_addon', (r) => addPrerequisite(num(r.ID), num(r.PrevQuestID)))
   }
@@ -486,7 +490,7 @@ export async function collectSources(
   const questsTeaching = new Map<number, { quest: number; name: string }[]>()
   await archive.readTable('quest_template', (q) => {
     const id = num(q.ID)
-    addPrerequisite(num(q.RewardNextQuest), id)
+    link(offeredAfter, num(q.RewardNextQuest), id)
     const requires = new Set<number>()
     for (let i = 1; i <= 6; i++) requires.add(num(q[`RequiredItemId${i}`]))
     // The item the quest hands out on accepting it (a waterskin to fill, a salve to use) is a
@@ -520,7 +524,7 @@ export async function collectSources(
     rewards.delete(0)
     if (rewards.size > 0) rewardsByQuest.set(id, { name: String(q.LogTitle ?? ''), rewards })
   })
-  for (const [id, info] of quests) info.prerequisites = [...(prerequisites.get(id) ?? [])]
+  for (const [id, info] of quests) info.prerequisites = [...(prerequisites.get(id) ?? offeredAfter.get(id) ?? [])]
   for (const [id, { name, rewards }] of rewardsByQuest) {
     const maps = quests.get(id)!.maps
     for (const item of rewards) add(item, { type: 'quest', id, name, maps })
