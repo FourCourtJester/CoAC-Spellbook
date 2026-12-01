@@ -297,6 +297,13 @@ Both kinds of upgrade are real items in the database, so they're listed as items
 - **Crafted**: a profession upgrade kit raises a crafted item to its Refined, Superior and
   Masterwork copies (same name and look, tagged with the tier). `crafting.maxUpgradeSteps` is how
   far kits go, as `CoA.Crafting.MaxUpgradeSteps` on the server: 2 (Superior) by default.
+  Masterwork kits need Molten Core and Blackwing Lair materials, so none exist before those stages.
+  Each rank costs the base's recipe plus one kit per tier (2 kits for Superior). The kit is the one
+  of the same profession named after one of the recipe's materials ("Thorium Bar Upgrade Kit" for
+  Lionheart Helm); failing that, the kit whose own recipe shares the most materials. A rank is only
+  available when its kit is: the Elementium kits (for Arcanite and Mooncloth recipes) need
+  Elementium Shard, which nothing drops yet, so those ranks wait. Recipes with no matching kit at
+  all (mostly Engineering goggles and Dark Iron gear) list their ranks without a kit cost.
 
 The planner's slot picker lists only the top rank available in the phase; the item browser lists
 every rank.

@@ -477,8 +477,11 @@ export async function collectSources(
   const notUpgradable = new Set<number>()
   /** Profession upgrade kits ("Thorium Bar Upgrade Kit"). */
   const upgradeKits = new Set<number>()
+  /** Item names, lower case, to match a kit to the material it is named after. */
+  const itemNames = new Map<number, string>()
   await archive.readTable('item_template', (r) => {
     itemClass.set(num(r.entry), num(r.class))
+    itemNames.set(num(r.entry), String(r.name ?? '').toLowerCase())
     if (UPGRADE_KIT_NAME.test(String(r.name ?? ''))) upgradeKits.add(num(r.entry))
     if (num(r.InventoryType) !== 0) {
       const key = [r.name, r.displayid, r.class, r.subclass, r.InventoryType].join('|')
@@ -783,9 +786,9 @@ export async function collectSources(
   // tiers, and are left out when the look is ambiguous (two bases, or two items of one tier).
   if (crafting) {
     const maxSteps = crafting.maxUpgradeSteps ?? 2
-    // The kit for a crafted item, as the server matches them: a kit whose own recipe is of the
-    // same profession and shares a material with the item's recipe. The closest match (most shared
-    // materials) wins.
+    // The kit for a crafted item: a kit of the same profession that can be made, named after one of
+    // the item's materials ("Thorium Bar Upgrade Kit" for a Thorium Bar recipe). Failing that, the
+    // kit whose own recipe shares the most materials with the item's.
     const craftsOf = new Map<number, NonNullable<typeof options.craftSpells>>()
     for (const craft of options.craftSpells ?? []) {
       let list = craftsOf.get(craft.item)
@@ -794,13 +797,18 @@ export async function collectSources(
     }
     const kitCrafts = [...upgradeKits].flatMap((k) => craftsOf.get(k) ?? [])
     const kitFor = (item: number): number | undefined => {
-      let best: { kit: number; shared: number } | undefined
+      let best: { kit: number; named: boolean; shared: number } | undefined
       for (const craft of craftsOf.get(item) ?? []) {
         const materials = new Set((craft.reagents ?? []).map((r) => r.id))
+        const materialNames = new Set([...materials].map((id) => itemNames.get(id)))
         for (const k of kitCrafts) {
           if (k.skillLine !== craft.skillLine) continue
+          const named = materialNames.has(itemNames.get(k.item)?.replace(/ upgrade kit$/, ''))
           const shared = (k.reagents ?? []).filter((r) => materials.has(r.id)).length
-          if (shared > 0 && (!best || shared > best.shared)) best = { kit: k.item, shared }
+          if (!named && shared === 0) continue
+          if (!best || (named && !best.named) || (named === best.named && shared > best.shared)) {
+            best = { kit: k.item, named, shared }
+          }
         }
       }
       return best?.kit
@@ -830,7 +838,9 @@ export async function collectSources(
           id: previous,
           name: `${UPGRADE_TIERS[tier]!.replaceAll('@', '')} upgrade kit`,
           maps: [],
-          requires: [previous],
+          // The kit gates the rank: with no kit to be had (the Elementium kits need a material
+          // nothing drops yet), the rank can't be made.
+          requires: kit === undefined ? [previous] : [previous, kit],
         })
         for (const craft of baseCrafts) {
           if (kit === undefined) {
