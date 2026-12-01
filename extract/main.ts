@@ -104,6 +104,9 @@ async function main() {
   }
   const { sources: rawSources, quests } = await collectSources(archive, {
     craftSpells: client?.craftSpells(),
+    taughtBy: client ? (spell) => client.taughtBy(spell) : undefined,
+    extraCrafts: config.extraCrafts,
+    extendedCost: client?.hasExtendedCosts() ? (id) => client.extendedCostInfo(id) : undefined,
     scriptInstance,
     vendorLists: config.vendorLists,
     excludeReferences: config.excludeReferences,
@@ -120,6 +123,7 @@ async function main() {
   const exclude = new Set(config.excludeItems)
   const items: Item[] = []
   const unknownStats: string[] = []
+  const refs = new Map<number, [name: string, quality: number, displayId: number]>()
   // PvP gear. Honor-rank gear is PvP whatever its source. Gear with a stat listed in pvpStats
   // (resilience) only counts as PvP from vendors, drops and quests: crafting it is fine.
   const pvpStatTypes = new Set(
@@ -138,6 +142,9 @@ async function main() {
   const counts = { gear: 0, noSource: 0, unplacedOnly: 0, laterPhase: 0, belowQuality: 0, overLevelCap: 0 }
 
   const { rows, columns } = await archive.readTable('item_template', (row) => {
+    // Every item's name, quality and display, for items the data refers to (set pieces,
+    // crafting materials, tokens in prices) whether or not they are gear.
+    refs.set(Number(row.entry), [String(row.name), Number(row.Quality), Number(row.displayid)])
     if (!isGear(row)) return
     counts.gear++
     const id = Number(row.entry)
@@ -184,9 +191,14 @@ async function main() {
       maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase),
     }))
     const phases = available.map((s) => phaseOfSource(s)).filter((p) => p !== Infinity)
+    // Vendors charge the item's buy price in money, on top of any tokens.
+    const money = Number(row.BuyPrice)
+    const priced = money > 0 ? open.map((s) => (s.type === 'vendor' ? { ...s, cost: { money, ...s.cost } } : s)) : open
+    const icon = client?.itemIcon(Number(row.displayid))
     items.push({
       ...toItem(row, (item, type) => unknownStats.push(`${item}:${type}`)),
-      sources: collapseSources(open),
+      ...(icon && { icon }),
+      sources: collapseSources(priced),
       phase: Math.max(minPhase === Infinity ? 1 : minPhase, phases.length ? Math.min(...phases) : 1),
     })
   })
@@ -215,6 +227,34 @@ async function main() {
   const tables = client
     ? enrichItems(items, client, randomGroups)
     : { spells: {}, enchantments: {}, randomEnchants: {}, randomSuffixes: {}, itemSets: {} }
+
+  // Names for items the data refers to: set pieces, crafting materials, tokens in prices.
+  const refIds = new Set<number>()
+  for (const set of Object.values(tables.itemSets)) set.items.forEach((id) => refIds.add(id))
+  for (const item of items) {
+    for (const s of item.sources) {
+      s.reagents?.forEach((r) => refIds.add(r.id))
+      s.cost?.items?.forEach((i) => refIds.add(i.id))
+    }
+  }
+  const itemRefs: ItemDataFile['itemRefs'] = {}
+  for (const id of [...refIds].sort((a, b) => a - b)) {
+    const ref = refs.get(id)
+    if (!ref) continue
+    const icon = client?.itemIcon(ref[2])
+    itemRefs[id] = { name: ref[0], quality: ref[1], ...(icon && { icon }) }
+  }
+  const factions: ItemDataFile['factions'] = {}
+  for (const item of items) {
+    const id = item.reputation?.faction
+    if (id === undefined || factions[id] !== undefined) continue
+    const name = client?.factionName(id)
+    if (name) factions[id] = name
+  }
+  log(
+    `References: ${Object.keys(itemRefs).length} item names, ${Object.keys(factions).length} factions, ` +
+      `${items.filter((i) => i.icon).length} item icons`,
+  )
   if (client) {
     log(
       `Client data: ${Object.keys(tables.spells).length} spell texts, ${Object.keys(tables.itemSets).length} item sets, ` +
@@ -223,7 +263,7 @@ async function main() {
   }
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
-    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables }))
+    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions }))
     .digest('hex')
     .slice(0, 16)
 
@@ -241,6 +281,8 @@ async function main() {
     maps,
     items,
     ...tables,
+    itemRefs,
+    factions,
   }
 
   mkdirSync(args.out!, { recursive: true })
@@ -260,6 +302,34 @@ async function main() {
       null,
       2,
     ) + '\n',
+  )
+
+  // Crafts held back because a material has no known source anywhere: which materials, and how
+  // many gear crafts each blocks. Worth a look when it changes.
+  const blocked = new Map<number, Set<number>>()
+  for (const [item, list] of rawSources) {
+    for (const s of list) {
+      if (s.type !== 'crafted') continue
+      for (const r of s.reagents ?? []) {
+        if (rawSources.has(r.id)) continue
+        let set = blocked.get(r.id)
+        if (!set) blocked.set(r.id, (set = new Set()))
+        set.add(item)
+      }
+    }
+  }
+  const gearIds = new Set(refs.keys())
+  const blockedReport = [...blocked]
+    .map(([material, crafted]) => ({
+      material: `${material} ${refs.get(material)?.[0] ?? ''}`.trim(),
+      crafts: crafted.size,
+      examples: [...crafted].filter((i) => gearIds.has(i)).slice(0, 5).map((i) => `${i} ${refs.get(i)?.[0] ?? ''}`),
+    }))
+    .sort((a, b) => b.crafts - a.crafts)
+  writeFileSync('reports/blocked-crafts.json', JSON.stringify(blockedReport, null, 2) + '\n')
+  log(
+    `${blockedReport.length} materials have no source, holding back crafts; see reports/blocked-crafts.json` +
+      (blockedReport.length ? ` (most: ${blockedReport.slice(0, 3).map((b) => `${b.material} x${b.crafts}`).join(', ')})` : ''),
   )
 
   // Sources the data can't place (vendor lists opened by scripts, unspawned creatures), with the

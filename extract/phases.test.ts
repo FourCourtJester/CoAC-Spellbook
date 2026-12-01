@@ -70,6 +70,53 @@ describe('createPhaseResolver', () => {
     expect(createPhaseResolver(s, new Map(), mapPhase).itemPhase(1)).toBe(1)
   })
 
+  it('blocks crafts whose materials have no source at all', () => {
+    const s = new Map<number, RawSource[]>([
+      [50, [{ type: 'drop', id: 1, name: 'Ore node', maps: [0] }]],
+      [60, [{ type: 'crafted', id: 9, name: 'Trainer', maps: [], reagents: [{ id: 50, count: 2 }] }]],
+      [61, [{ type: 'crafted', id: 9, name: 'Trainer', maps: [], reagents: [{ id: 50, count: 2 }, { id: 999, count: 1 }] }]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, new Map(), mapPhase)
+    expect(itemPhase(60)).toBe(1)
+    expect(itemPhase(61)).toBe(Infinity)
+  })
+
+  it('does not cache answers that were cut short by a cycle', () => {
+    // Gadget drops in phase 1 or is crafted from Bar; Bar only comes out of a box that needs a
+    // Gadget. Asking about Gadget first reaches Bar while Gadget is still being worked out: that
+    // path is cut short, but Bar is really phase 1 (through the dropped Gadget) and must not be
+    // remembered as unobtainable.
+    const GADGET = 1
+    const BAR = 2
+    const s = new Map<number, RawSource[]>([
+      [GADGET, [
+        { type: 'crafted', id: 10, name: 'Trainer', maps: [], reagents: [{ id: BAR, count: 1 }], requires: [BAR] },
+        { type: 'drop', id: 5, name: 'Mob', maps: [0] },
+      ]],
+      [BAR, [{ type: 'container', id: 9, name: 'Box', maps: [], requires: [GADGET] }]],
+    ])
+    const resolver = createPhaseResolver(s, new Map(), mapPhase)
+    expect(resolver.itemPhase(GADGET)).toBe(1)
+    expect(resolver.itemPhase(BAR)).toBe(1)
+  })
+
+  it('does not let a quest chain that loops back on itself block its quests', () => {
+    const q = new Map<number, QuestInfo>([
+      [101, { maps: [0], requires: [], prerequisites: [102] }],
+      [102, { maps: [0], requires: [], prerequisites: [101] }],
+    ])
+    const s = new Map<number, RawSource[]>([[80, [{ type: 'quest', id: 101, name: 'Loop', maps: [0] }]]])
+    const { itemPhase, questPhase } = createPhaseResolver(s, q, mapPhase)
+    expect(questPhase(101)).toBe(1)
+    expect(questPhase(102)).toBe(1)
+    expect(itemPhase(80)).toBe(1)
+  })
+
+  it('treats disenchanting as always available', () => {
+    const s = new Map<number, RawSource[]>([[70, [{ type: 'container', id: 41, name: 'Disenchanting', maps: [], via: 'disenchanting' }]]])
+    expect(createPhaseResolver(s, new Map(), mapPhase).itemPhase(70)).toBe(1)
+  })
+
   it('treats unplaced sources as Infinity and survives cycles', () => {
     const s = new Map<number, RawSource[]>([
       [1, [{ type: 'drop', id: 1, name: '', maps: [] }]],

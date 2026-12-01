@@ -1,4 +1,4 @@
-import type { ItemSource, SourceType } from '../../src/data/schema.ts'
+import type { ItemCost, ItemSource, SourceType } from '../../src/data/schema.ts'
 import type { TableSource } from './dumpArchive.ts'
 import type { VendorList } from './config.ts'
 import { inferCreatureMaps, type SummonEdge } from './placement.ts'
@@ -27,6 +27,11 @@ export interface RawSource {
   difficulty?: number
   profession?: string
   skillRank?: number
+  reagents?: { id: number; count: number }[]
+  cost?: ItemCost
+  via?: 'skinning' | 'pickpocketing' | 'disenchanting'
+  /** A quest that must be done first (a craft the quest teaches). */
+  quest?: number
   /**
    * Items needed to use this source: the container an item comes out of. The source is no earlier
    * than the earliest phase of each. (Quest requirements live in QuestInfo.)
@@ -88,6 +93,8 @@ async function loadSpawns(archive: TableSource, table: string): Promise<Spawns> 
 }
 
 const ITEM_CLASS_RECIPE = 9
+const DEPRECATED = /deprecated/i
+const SPELL_TRIGGER_ON_USE = 0
 const RECIPE_NAME = /^(?:Plans|Pattern|Schematic|Formula|Recipe|Design|Manual|Technique|Book): (.+)$/
 
 const SMART_ACTION_SUMMON_CREATURE = 12
@@ -203,8 +210,14 @@ export interface CollectOptions {
   vendorLists?: VendorList[]
   /** reference_loot_template entries to ignore, as if they were empty. */
   excludeReferences?: number[]
-  /** Spells that create items, from Spell.dbc (ClientData.craftSpells). */
-  craftSpells?: { spell: number; item: number; skillLine?: number }[]
+  /** Spells that create items, with their materials, from Spell.dbc (ClientData.craftSpells). */
+  craftSpells?: { spell: number; item: number; skillLine?: number; reagents?: { id: number; count: number }[] }[]
+  /** Crafts learned in ways the data doesn't record (config/content.json extraCrafts). */
+  extraCrafts?: { spell: number; name: string; maps?: number[] }[]
+  /** The spells a spell teaches, for quests that reward a craft (ClientData.taughtBy). */
+  taughtBy?: (spellId: number) => number[]
+  /** Vendor prices from ItemExtendedCost.dbc (ClientData.extendedCostInfo). */
+  extendedCost?: (id: number) => ItemCost | undefined
   /** Professions (skill line ID -> name) and highest skill rank for crafted items. */
   crafting?: { skills: Record<string, string>; maxSkillRank: number }
   log?: (msg: string) => void
@@ -229,6 +242,11 @@ export async function collectSources(
   const creatureLoot = await loadLoot(archive, 'creature_loot_template')
   const objectLoot = await loadLoot(archive, 'gameobject_loot_template')
   const itemLoot = await loadLoot(archive, 'item_loot_template')
+  // Gathering: skinning and pickpocketing creatures, and disenchanting items, give materials.
+  const optionalLoot = async (table: string) => (archive.has(table) ? loadLoot(archive, table) : new Map<number, LootRow[]>())
+  const skinningLoot = await optionalLoot('skinning_loot_template')
+  const pickpocketLoot = await optionalLoot('pickpocketing_loot_template')
+  const disenchantLoot = await optionalLoot('disenchant_loot_template')
 
   log('Loading spawns')
   const creatureSpawns = await loadSpawns(archive, 'creature')
@@ -297,6 +315,23 @@ export async function collectSources(
     }
   }
 
+  // Skinning and pickpocketing: materials such as leather come from these, not from loot.
+  for (const c of creatures) {
+    const entry = num(c.entry)
+    if (difficultyOf.has(entry)) continue
+    for (const [via, lootId, table] of [
+      ['skinning', num(c.skinloot), skinningLoot],
+      ['pickpocketing', num(c.pickpocketloot), pickpocketLoot],
+    ] as const) {
+      if (lootId <= 0) continue
+      const items = new Map<number, number | undefined>()
+      expandLoot(lootId, table, references, items)
+      if (items.size === 0) continue
+      const maps = mapsOfCreature(entry)
+      for (const item of items.keys()) add(item, { type: 'drop', id: entry, name: String(c.name), maps, via })
+    }
+  }
+
   // --- Gameobjects ---
   log('Resolving gameobject loot')
   const objects = await archive.loadTable('gameobject_template')
@@ -322,18 +357,19 @@ export async function collectSources(
 
   // --- Vendors ---
   log('Resolving vendors')
-  const vendorItems = new Map<number, number[]>()
+  type VendorRow = { item: number; extendedCost: number }
+  const vendorItems = new Map<number, VendorRow[]>()
   await archive.readTable('npc_vendor', (r) => {
     const entry = num(r.entry)
     let list = vendorItems.get(entry)
     if (!list) vendorItems.set(entry, (list = []))
-    list.push(num(r.item))
+    list.push({ item: num(r.item), extendedCost: num(r.ExtendedCost) })
   })
-  const expandVendor = (entry: number, seen = new Set<number>()): number[] => {
+  const expandVendor = (entry: number, seen = new Set<number>()): VendorRow[] => {
     if (seen.has(entry)) return []
     seen.add(entry)
     // A negative item is a reference to another vendor's list.
-    return (vendorItems.get(entry) ?? []).flatMap((i) => (i < 0 ? expandVendor(-i, seen) : [i]))
+    return (vendorItems.get(entry) ?? []).flatMap((row) => (row.item < 0 ? expandVendor(-row.item, seen) : [row]))
   }
   const listFor = (entry: number) =>
     (options.vendorLists ?? []).find((l) => entry >= l.entries[0] && entry <= l.entries[1])
@@ -345,8 +381,21 @@ export async function collectSources(
       ? [...new Set(list.npcs.flatMap(mapsOfCreature))].sort((a, b) => a - b)
       : mapsOfCreature(entry)
     const name = list?.name ?? creatureNames.get(entry) ?? ''
-    for (const item of new Set(expandVendor(entry))) {
-      add(item, { type: 'vendor', id: entry, name, maps })
+    const seenItems = new Set<number>()
+    for (const { item, extendedCost } of expandVendor(entry)) {
+      if (seenItems.has(item)) continue
+      seenItems.add(item)
+      // Tokens and marks the price asks for: the item is no earlier than they are obtainable.
+      const cost = extendedCost ? options.extendedCost?.(extendedCost) : undefined
+      const tokens = cost?.items?.map((i) => i.id) ?? []
+      add(item, {
+        type: 'vendor',
+        id: entry,
+        name,
+        maps,
+        ...(cost && Object.keys(cost).length > 0 && { cost }),
+        ...(tokens.length > 0 && { requires: tokens }),
+      })
     }
   }
 
@@ -372,6 +421,9 @@ export async function collectSources(
   /** Names of items that hold other items, for container sources. */
   const containerNames = new Map<number, string>()
   const gearByName = new Map<string, number>()
+  const disenchantEntries = new Set<number>()
+  const useSpells: { item: number; name: string; spell: number }[] = []
+  const deprecated = new Set<number>()
   const crafting = options.crafting
   await archive.readTable('item_template', (r) => {
     const quest = num(r.startquest)
@@ -381,7 +433,18 @@ export async function collectSources(
       list.push(num(r.entry))
     }
     const name = String(r.name ?? '')
+    // CoA marks retired items "Deprecated" in their names: they can't be obtained or used.
+    if (DEPRECATED.test(name)) {
+      deprecated.add(num(r.entry))
+      return
+    }
     if (itemLoot.has(num(r.entry))) containerNames.set(num(r.entry), name)
+    if (num(r.DisenchantID) > 0) disenchantEntries.add(num(r.DisenchantID))
+    // "Use:" spells, for items that make other items (a Salt Shaker refining salt).
+    for (let i = 1; i <= 5; i++) {
+      const spell = num(r[`spellid_${i}`])
+      if (spell > 0 && num(r[`spelltrigger_${i}`]) === SPELL_TRIGGER_ON_USE) useSpells.push({ item: num(r.entry), name, spell })
+    }
     if (!crafting) return
     if (num(r.class) === ITEM_CLASS_RECIPE) {
       const skill = num(r.RequiredSkill)
@@ -409,6 +472,8 @@ export async function collectSources(
     await archive.readTable('quest_template_addon', (r) => addPrerequisite(num(r.ID), num(r.PrevQuestID)))
   }
   const rewardsByQuest = new Map<number, { name: string; rewards: Set<number> }>()
+  /** Spell -> quests whose reward teaches it. */
+  const questsTeaching = new Map<number, { quest: number; name: string }[]>()
   await archive.readTable('quest_template', (q) => {
     const id = num(q.ID)
     addPrerequisite(num(q.RewardNextQuest), id)
@@ -420,6 +485,14 @@ export async function collectSources(
       requires: [...requires],
       prerequisites: [],
     })
+    for (const spell of [num(q.RewardSpell), num(q.RewardDisplaySpell)]) {
+      if (spell <= 0) continue
+      for (const taught of options.taughtBy?.(spell) ?? [spell]) {
+        let list = questsTeaching.get(taught)
+        if (!list) questsTeaching.set(taught, (list = []))
+        list.push({ quest: id, name: String(q.LogTitle ?? '') })
+      }
+    }
     const rewards = new Set<number>()
     for (let i = 1; i <= 4; i++) rewards.add(num(q[`RewardItem${i}`]))
     for (let i = 1; i <= 6; i++) rewards.add(num(q[`RewardChoiceItemID${i}`]))
@@ -457,25 +530,93 @@ export async function collectSources(
       const skillLine = craft.skillLine
       if (!skillLine || !crafting.skills[String(skillLine)]) continue
       const profession = crafting.skills[String(skillLine)]!
+      // The craft is no earlier than its recipe and every one of its materials.
+      const reagents = craft.reagents ?? []
+      const materials = reagents.length > 0 ? { reagents } : {}
       for (const recipe of recipesBySpell.get(craft.spell) ?? []) {
         add(craft.item, {
           type: 'crafted',
           id: recipe.id,
           name: recipe.name,
           maps: [],
-          requires: [recipe.id],
+          requires: [recipe.id, ...reagents.map((r) => r.id)],
           profession,
           skillRank: recipe.rank,
+          ...materials,
         })
         fromRecipes++
       }
       const trainer = trained.get(craft.spell)
       if (trainer && trainer.rank <= crafting.maxSkillRank) {
-        add(craft.item, { type: 'crafted', id: craft.spell, name: 'Trainer', maps: [], profession, skillRank: trainer.rank })
+        add(craft.item, {
+          type: 'crafted',
+          id: craft.spell,
+          name: 'Trainer',
+          maps: [],
+          profession,
+          skillRank: trainer.rank,
+          ...(reagents.length > 0 && { requires: reagents.map((r) => r.id) }),
+          ...materials,
+        })
         fromTrainers++
       }
     }
-    log(`Crafted items: ${fromRecipes} from recipes, ${fromTrainers} from trainers`)
+    // Crafts a quest teaches (Smelt Dark Iron, for example): no earlier than the quest.
+    let fromQuests = 0
+    for (const craft of options.craftSpells) {
+      const skillLine = craft.skillLine
+      if (!skillLine || !crafting.skills[String(skillLine)]) continue
+      const reagents = craft.reagents ?? []
+      for (const { quest, name } of questsTeaching.get(craft.spell) ?? []) {
+        add(craft.item, {
+          type: 'crafted',
+          id: quest,
+          name: `Quest: ${name}`,
+          maps: [],
+          quest,
+          profession: crafting.skills[String(skillLine)]!,
+          ...(reagents.length > 0 && { reagents, requires: reagents.map((r) => r.id) }),
+        })
+        fromQuests++
+      }
+    }
+    // Crafts learned in ways the data doesn't record, from the config.
+    for (const extra of options.extraCrafts ?? []) {
+      for (const craft of options.craftSpells.filter((c) => c.spell === extra.spell)) {
+        const reagents = craft.reagents ?? []
+        add(craft.item, {
+          type: 'crafted',
+          id: extra.spell,
+          name: extra.name,
+          maps: extra.maps ?? [],
+          ...(craft.skillLine && crafting.skills[String(craft.skillLine)] && { profession: crafting.skills[String(craft.skillLine)]! }),
+          ...(reagents.length > 0 && { reagents, requires: reagents.map((r) => r.id) }),
+        })
+      }
+    }
+    // Items whose "Use:" makes another item (a Salt Shaker refining salt): need the item itself
+    // and any materials.
+    const craftBySpell = new Map<number, (typeof options.craftSpells)[number]>()
+    for (const craft of options.craftSpells) craftBySpell.set(craft.spell, craft)
+    let fromUse = 0
+    for (const use of useSpells) {
+      const craft = craftBySpell.get(use.spell)
+      if (!craft || craft.item === use.item) continue
+      const reagents = craft.reagents ?? []
+      add(craft.item, {
+        type: 'crafted',
+        id: use.item,
+        name: `Use: ${use.name}`,
+        maps: [],
+        requires: [use.item, ...reagents.map((r) => r.id)],
+        ...(reagents.length > 0 && { reagents }),
+      })
+      fromUse++
+    }
+    log(
+      `Crafted items: ${fromRecipes} from recipes, ${fromTrainers} from trainers, ${fromQuests} taught by quests, ` +
+        `${fromUse} made by using items`,
+    )
   } else if (crafting) {
     // Without client data there is no spell -> item link, so recipes are matched to gear by
     // name ("Plans: Lionheart Helm" -> Lionheart Helm). Trainer crafts are missed.
@@ -496,6 +637,15 @@ export async function collectSources(
       matched++
     }
     log(`Matched ${matched} of ${recipes.length} recipes to gear`)
+  }
+
+  // --- Disenchanting ---
+  // Enchanting materials come from disenchanting gear. Gear to disenchant is always at hand, so
+  // these sources count as available from the start.
+  for (const entry of disenchantEntries) {
+    const items = new Map<number, number | undefined>()
+    expandLoot(entry, disenchantLoot, references, items)
+    for (const item of items.keys()) add(item, { type: 'container', id: entry, name: 'Disenchanting', maps: [], via: 'disenchanting' })
   }
 
   // --- Containers ---
@@ -529,6 +679,8 @@ export async function collectSources(
     if (added === 0) break
   }
 
+  // Retired items have no real source, whatever the tables still say.
+  for (const id of deprecated) sources.delete(id)
   return { sources, quests }
 }
 
@@ -547,13 +699,16 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
   for (const [type, list] of byType) {
     // The same entity can appear twice (two loot rows); keep one per id and difficulty.
     const unique = new Map<string, RawSource>()
-    for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}`, s)
+    for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}:${s.via ?? ''}`, s)
     const deduped = [...unique.values()]
     if (deduped.length <= limit) {
-      for (const { requires: _requires, ...s } of deduped) out.push(s)
+      for (const { requires: _requires, quest: _quest, ...s } of deduped) out.push(s)
     } else {
       const maps = [...new Set(deduped.flatMap((s) => s.maps))].sort((a, b) => a - b)
-      out.push({ type, maps, count: deduped.length })
+      // Keep a price when every collapsed source charges the same (vendors in several cities).
+      const costs = new Set(deduped.map((s) => JSON.stringify(s.cost ?? null)))
+      const cost = costs.size === 1 ? deduped[0]!.cost : undefined
+      out.push({ type, maps, count: deduped.length, ...(cost && { cost }) })
     }
   }
   return out

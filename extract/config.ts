@@ -49,6 +49,11 @@ export interface ContentConfig {
    * the NPCs that open them (for location), and optionally a phase.
    */
   vendorLists: VendorList[]
+  /**
+   * Crafts learned in ways the data doesn't record (scripted objects, NPC conversations), with
+   * where: for example Smelt Dark Iron at the Spectral Chalice in Blackrock Depths.
+   */
+  extraCrafts: { spell: number; name: string; maps?: number[] }[]
   /** reference_loot_template entries to ignore, for shared loot pools that don't drop on the realm. */
   excludeReferences: number[]
   /** Item IDs always included, regardless of sources. */
@@ -73,6 +78,7 @@ export function loadContentConfig(path: string): ContentConfig {
     crafting: raw.crafting && { ...raw.crafting, skills: withoutComments(raw.crafting.skills) },
     vendorLists: raw.vendorLists ?? [],
     excludeReferences: raw.excludeReferences ?? [],
+    extraCrafts: raw.extraCrafts ?? [],
     includeItems: raw.includeItems ?? [],
     excludeItems: raw.excludeItems ?? [],
   }

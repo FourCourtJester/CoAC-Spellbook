@@ -84,6 +84,9 @@ export function toItem(
     if (bonus) item.socketBonus = bonus
   }
 
+  const faction = num(row.RequiredReputationFaction)
+  if (faction) item.reputation = { faction, rank: num(row.RequiredReputationRank) }
+
   const itemSet = num(row.itemset)
   if (itemSet) item.itemSet = itemSet
 

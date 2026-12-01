@@ -104,6 +104,9 @@ The files it extracts:
 | `ItemSet.dbc` | yes | set bonuses |
 | `ItemRandomSuffix.dbc`, `RandPropPoints.dbc` | optional | random suffix rolls and their values |
 | `SpellDuration.dbc`, `SpellRadius.dbc` | optional | durations and radii in spell text (otherwise "?") |
+| `ItemExtendedCost.dbc` | optional | vendor prices in tokens, marks, honor (and phase gating of those vendor items) |
+| `Faction.dbc` | optional | faction names for required reputation |
+| `ItemDisplayInfo.dbc` | optional | item icon names |
 | `ChrClasses.dbc`, `ChrRaces.dbc` | optional | class and race pickers |
 | `Talent.dbc`, `TalentTab.dbc` | optional | talents |
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions |
@@ -214,6 +217,9 @@ change most:
   include all PvP gear.
 - **`excludeReferences`**: shared loot tables to ignore (for example 24003, the stock Outland
   greens).
+- **`extraCrafts`**: crafts learned in ways the server data doesn't record (scripted objects), with
+  where they're learned. For example Smelt Dark Iron at the Spectral Chalice in Blackrock Depths.
+  Without an entry, a material only that craft makes counts as unobtainable.
 - **`includeItems`** and **`excludeItems`**: item IDs to always include or always leave out.
 
 To preview a phase without editing the file:
@@ -223,6 +229,21 @@ npm run data:extract -- --phase 2
 ```
 
 That writes `public/data` too, so run plain `npm run data:extract` again before committing.
+
+### How crafts and vendor items are phased
+
+A crafted item is available once its recipe (or trainer, quest or item that teaches it) **and every
+material** is. Materials come from drops, vendors, gathering (skinning, pickpocketing, disenchanting,
+mining nodes and herbs), smelting and other crafts. A material with **no source anywhere** makes the
+craft unobtainable: that is what keeps CoA's Sanguine and Bloodforged sets (Essence of Blood, the
+"Bloody ... Essence" raid materials) out until they can be made. Items CoA has marked "Deprecated"
+in their names count as unobtainable.
+
+A vendor item is available once the tokens or marks it costs are (from `ItemExtendedCost.dbc`).
+
+After each extract, `reports/blocked-crafts.json` lists the materials with no source and how many
+crafts each holds back. If a material there is actually obtainable in game, it's usually learned or
+gathered in a way the data doesn't record: add the craft to `extraCrafts`, or tell a developer.
 
 ### Finding things that are missing
 

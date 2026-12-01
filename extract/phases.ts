@@ -4,13 +4,22 @@ import type { QuestInfo, RawSource } from './sources.ts'
  * Works out the content phase in which a source, and so an item, becomes obtainable.
  *
  * - A source's phase starts as the lowest phase among its maps.
- * - It is raised to the phase of every item it requires (the container an item comes from).
+ * - It is raised to the phase of every item it requires (the container an item comes from, a
+ *   vendor's tokens, a craft's recipe and materials).
+ * - A craft needs every material it uses: one with no known source at all makes it unobtainable.
+ *   A craft a quest teaches also waits for the quest.
  * - A quest is raised to the phase of its required and starting items and of every prerequisite
  *   quest, so a quest given in a city at the end of a raid chain lands in the raid's phase.
  * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`).
  * - `overrides` pins specific sources by "type:id", for example "vendor:12785".
  *
  * Infinity means the source cannot be placed: no known location and nothing to infer one from.
+ *
+ * Items and quests can depend on themselves through a chain (a bar from a box that needs a gadget
+ * made from the bar), so phases are found by iterating to a fixed point rather than by recursion:
+ * everything starts unobtainable, and each pass lowers an item or quest to the best phase its
+ * sources allow with the current estimates, until nothing changes. A loop alone can never make
+ * anything obtainable, and the result doesn't depend on the order things are looked at.
  */
 export function createPhaseResolver(
   sources: Map<number, RawSource[]>,
@@ -20,10 +29,17 @@ export function createPhaseResolver(
 ) {
   const overrides = options.overrides ?? {}
   const difficultyPhases = options.difficultyPhases ?? {}
-  const itemMemo = new Map<number, number>()
-  const questMemo = new Map<number, number>()
-  const resolvingItems = new Set<number>()
-  const resolvingQuests = new Set<number>()
+  const itemPhases = new Map<number, number>()
+  const questPhases = new Map<number, number>()
+  const prerequisites = acyclicPrerequisites(quests)
+
+  const itemPhase = (item: number) => itemPhases.get(item) ?? Infinity
+
+  function questPhase(quest: number): number {
+    const override = overrides[`quest:${quest}`]
+    if (override !== undefined) return override
+    return questPhases.get(quest) ?? Infinity
+  }
 
   /** Lowest map phase; with no maps, 1 if something else can place it, else Infinity. */
   function base(maps: number[], placeable: boolean): number {
@@ -40,37 +56,10 @@ export function createPhaseResolver(
     return phase
   }
 
-  function itemPhase(item: number): number {
-    const memo = itemMemo.get(item)
-    if (memo !== undefined) return memo
-    // A cycle (an item needed to obtain itself) contributes nothing on this path.
-    if (resolvingItems.has(item)) return Infinity
-    resolvingItems.add(item)
-    let best = Infinity
-    for (const src of sources.get(item) ?? []) best = Math.min(best, sourcePhase(src))
-    resolvingItems.delete(item)
-    itemMemo.set(item, best)
-    return best
-  }
-
-  function questPhase(quest: number): number {
-    const override = overrides[`quest:${quest}`]
-    if (override !== undefined) return override
-    const memo = questMemo.get(quest)
-    if (memo !== undefined) return memo
-    const info = quests.get(quest)
-    if (!info) return Infinity
-    if (resolvingQuests.has(quest)) return 1
-    resolvingQuests.add(quest)
+  function evaluateQuest(quest: number, info: QuestInfo): number {
     const placeable = info.requires.some((i) => sources.has(i)) || info.prerequisites.length > 0
     let phase = raiseByItems(base(info.maps, placeable), info.requires)
-    for (const prev of info.prerequisites) {
-      const p = questPhase(prev)
-      // An unknown prerequisite (missing from the data) doesn't block the quest.
-      if (p !== Infinity || quests.has(prev)) phase = Math.max(phase, p)
-    }
-    resolvingQuests.delete(quest)
-    questMemo.set(quest, phase)
+    for (const prev of prerequisites.get(quest) ?? []) phase = Math.max(phase, questPhase(prev))
     return phase
   }
 
@@ -79,12 +68,75 @@ export function createPhaseResolver(
     if (override !== undefined) return override
     if (src.type === 'quest') return questPhase(src.id)
     const requires = src.requires ?? []
+    // A craft whose materials can't be obtained at all can't be made.
+    if (src.reagents?.some((r) => !sources.has(r.id))) return Infinity
     // A craft taught by a trainer has no location and needs nothing: it is always available.
-    const placeable = requires.length > 0 || src.type === 'crafted'
-    const phase = raiseByItems(base(src.maps, placeable), requires)
+    // Disenchanting works on gear that is always at hand.
+    const placeable = requires.length > 0 || src.type === 'crafted' || src.via === 'disenchanting'
+    let phase = raiseByItems(base(src.maps, placeable), requires)
+    // A craft a quest teaches waits for the quest.
+    if (src.quest !== undefined) phase = Math.max(phase, questPhase(src.quest))
     const difficultyPhase = src.difficulty ? (difficultyPhases[String(src.difficulty)] ?? 1) : 1
     return Math.max(phase, difficultyPhase)
   }
 
+  // Iterate to the fixed point. Phases only go down, so this ends; the cap is a safety net.
+  for (let pass = 0; pass < 1000; pass++) {
+    let changed = false
+    for (const [quest, info] of quests) {
+      const phase = evaluateQuest(quest, info)
+      if (phase < (questPhases.get(quest) ?? Infinity)) {
+        questPhases.set(quest, phase)
+        changed = true
+      }
+    }
+    for (const [item, list] of sources) {
+      let best = Infinity
+      for (const src of list) best = Math.min(best, sourcePhase(src))
+      if (best < itemPhase(item)) {
+        itemPhases.set(item, best)
+        changed = true
+      }
+    }
+    if (!changed) break
+  }
+
   return { itemPhase, questPhase, sourcePhase }
+}
+
+/**
+ * Quest prerequisites with any loops broken: a quest chain that leads back to itself doesn't hold
+ * its quests back. The link that closes each loop (found by depth-first search) is dropped, and
+ * prerequisites that aren't in the data are left out.
+ */
+function acyclicPrerequisites(quests: Map<number, QuestInfo>): Map<number, number[]> {
+  const result = new Map<number, number[]>()
+  const state = new Map<number, 'open' | 'done'>()
+  for (const start of quests.keys()) {
+    if (state.has(start)) continue
+    // Iterative depth-first search, to stay safe on long chains.
+    const stack: { quest: number; next: number }[] = [{ quest: start, next: 0 }]
+    state.set(start, 'open')
+    result.set(start, [])
+    while (stack.length) {
+      const top = stack[stack.length - 1]!
+      const prereqs = quests.get(top.quest)?.prerequisites ?? []
+      if (top.next >= prereqs.length) {
+        state.set(top.quest, 'done')
+        stack.pop()
+        continue
+      }
+      const prev = prereqs[top.next++]!
+      if (!quests.has(prev)) continue
+      const seen = state.get(prev)
+      if (seen === 'open') continue // closes a loop: drop this link
+      result.get(top.quest)!.push(prev)
+      if (seen === undefined) {
+        state.set(prev, 'open')
+        result.set(prev, [])
+        stack.push({ quest: prev, next: 0 })
+      }
+    }
+  }
+  return result
 }

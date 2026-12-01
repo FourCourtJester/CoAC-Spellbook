@@ -1,0 +1,4842 @@
+[
+  {
+    "material": "1201023 Essence of Blood",
+    "crafts": 258,
+    "examples": [
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath",
+      "7010906 Sanguine Stompers of Wrath"
+    ]
+  },
+  {
+    "material": "1201029 Bloody Nefarious Essence (Deprecated)",
+    "crafts": 186,
+    "examples": [
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath",
+      "7010906 Sanguine Stompers of Wrath"
+    ]
+  },
+  {
+    "material": "1203046 Bloody Plague Essence (Deprecated)",
+    "crafts": 80,
+    "examples": [
+      "7022416 Sanguine Dreadnaught Breastplate",
+      "7022417 Sanguine Dreadnaught Legplates",
+      "7022418 Sanguine Dreadnaught Helmet",
+      "7022419 Sanguine Dreadnaught Pauldrons",
+      "7022420 Sanguine Dreadnaught Sabatons"
+    ]
+  },
+  {
+    "material": "1202999 Bloody Molten Essence (Deprecated)",
+    "crafts": 72,
+    "examples": [
+      "7016853 Sanguine Lawbringer Chestguard",
+      "7016854 Sanguine Lawbringer Helm",
+      "7016855 Sanguine Lawbringer Legplates",
+      "7016856 Sanguine Lawbringer Spaulders",
+      "7016857 Sanguine Lawbringer Bracers"
+    ]
+  },
+  {
+    "material": "1203045 Bloody Old God Essence (Deprecated)",
+    "crafts": 45,
+    "examples": [
+      "7021329 Sanguine Conqueror's Crown",
+      "7021330 Sanguine Conqueror's Spaulders",
+      "7021331 Sanguine Conqueror's Breastplate",
+      "7021332 Sanguine Conqueror's Legguards",
+      "7021333 Sanguine Conqueror's Greaves"
+    ]
+  },
+  {
+    "material": "1303720 Cured Savage Meat",
+    "crafts": 34,
+    "examples": [
+      "967510 Fused Living Soup",
+      "967513 Fused Charred Steak",
+      "967516 Fused Steamed Wontons",
+      "967519 Fused Air Fried Chops",
+      "967522 Fused Rock's Stew"
+    ]
+  },
+  {
+    "material": "1303725 Homicite Bar",
+    "crafts": 14,
+    "examples": [
+      "967173 Mountainous Belt Buckle",
+      "967176 Deflecting Belt Buckle",
+      "967179 Roguish Belt Buckle",
+      "967182 Dancing Belt Buckle",
+      "967185 Magus Belt Buckle"
+    ]
+  },
+  {
+    "material": "1303711 Blightroot Extract",
+    "crafts": 11,
+    "examples": [
+      "967444 Distilled Flask of Manifesting Power",
+      "967447 Distilled Flask of the Warsong",
+      "967450 Distilled Flask of the Kirin Tor",
+      "967453 Distilled Flask of Butchery",
+      "967459 Distilled Flask of Unrelenting Power"
+    ]
+  },
+  {
+    "material": "1303723 Shadowcharred Animated Meat",
+    "crafts": 9,
+    "examples": [
+      "967510 Fused Living Soup",
+      "967522 Fused Rock's Stew",
+      "967531 Fused Clear-Cut Steak",
+      "967570 Fused Simmered Stew",
+      "967576 Fused Wizard Soup"
+    ]
+  },
+  {
+    "material": "1303721 Seared Savage Chimaera Meat",
+    "crafts": 9,
+    "examples": [
+      "967513 Fused Charred Steak",
+      "967528 Fused Clear-Cut Wontons",
+      "967534 Fused Piercing Chops",
+      "967558 Fused Red-Hot Stew",
+      "967582 Fused Hearty Living Soup"
+    ]
+  },
+  {
+    "material": "1303722 Salted Naga Tail",
+    "crafts": 8,
+    "examples": [
+      "967516 Fused Steamed Wontons",
+      "967525 Fused Clear-Cut Chops",
+      "967537 Fused Piercing Steak",
+      "967564 Fused Duck Stew",
+      "967573 Fused Wizard Wontons"
+    ]
+  },
+  {
+    "material": "1303724 Scorched Silithid Meat",
+    "crafts": 8,
+    "examples": [
+      "967519 Fused Air Fried Chops",
+      "967540 Fused Seared Wontons",
+      "967543 Fused Seared Chops",
+      "967567 Fused Chunky Stew",
+      "967585 Fused Hearty Air Fried Chops"
+    ]
+  },
+  {
+    "material": "1303470 Cured Sanguine Infused Meat (Deprecated)",
+    "crafts": 7,
+    "examples": [
+      "967546 Fused Savory Stew",
+      "967549 Fused Savory Chops",
+      "967552 Fused Savory Steak",
+      "967555 Fused Savory Wontons",
+      "967561 Fused Blazing Stew"
+    ]
+  },
+  {
+    "material": "1303476 Cured Demon Infused Meat (Deprecated)",
+    "crafts": 6,
+    "examples": [
+      "967546 Fused Savory Stew",
+      "967549 Fused Savory Chops",
+      "967552 Fused Savory Steak",
+      "967555 Fused Savory Wontons",
+      "967561 Fused Blazing Stew"
+    ]
+  },
+  {
+    "material": "1303716 Cured Feralhide",
+    "crafts": 6,
+    "examples": [
+      "967155 Flamescale Gambeson",
+      "967158 Devilsaur Gambeson",
+      "967161 Magescale Gambeson",
+      "967164 Scorpion Strike Gambeson",
+      "967167 Earth Warder Gambeson"
+    ]
+  },
+  {
+    "material": "1303702 Profane Cloth",
+    "crafts": 6,
+    "examples": [
+      "967215 Chain Cloak Lining",
+      "967218 Sustaining Cloak Lining",
+      "967221 Flowing Cloak Lining",
+      "967224 Rampager's Cloak Lining",
+      "967227 Absorptive Cloak Lining"
+    ]
+  },
+  {
+    "material": "1303728 Wintersteel",
+    "crafts": 5,
+    "examples": [
+      "967173 Mountainous Belt Buckle",
+      "967182 Dancing Belt Buckle",
+      "967185 Magus Belt Buckle",
+      "967203 Silver Prismatic Polish",
+      "967206 Iron Sights Scope"
+    ]
+  },
+  {
+    "material": "1303727 Plague Iron",
+    "crafts": 5,
+    "examples": [
+      "967176 Deflecting Belt Buckle",
+      "967179 Roguish Belt Buckle",
+      "967188 Cleric's Belt Buckle",
+      "967200 Mithril Sharpening Polish",
+      "967212 Reflex Scope"
+    ]
+  },
+  {
+    "material": "13759 Raw Nightfin Snapper",
+    "crafts": 4,
+    "examples": [
+      "13931 Nightfin Soup",
+      "967528 Fused Clear-Cut Wontons",
+      "967588 Fused Hearty Charred Steak",
+      "967594 Fused Vibrant Chops"
+    ]
+  },
+  {
+    "material": "1303726 Ebon Dragonsteel",
+    "crafts": 4,
+    "examples": [
+      "967191 Warlord's Belt Buckle",
+      "967194 Guardman's Belt Buckle",
+      "967197 Gold Magnification Polish",
+      "967209 Focused Precision Scope"
+    ]
+  },
+  {
+    "material": "1303715 Spectral Rose",
+    "crafts": 3,
+    "examples": [
+      "967444 Distilled Flask of Manifesting Power",
+      "967450 Distilled Flask of the Kirin Tor",
+      "967468 Distilled Flask of the Executioner"
+    ]
+  },
+  {
+    "material": "800405 Fel Blood",
+    "crafts": 3,
+    "examples": [
+      "12360 Arcanite Bar",
+      "14342 Mooncloth",
+      "15409 Refined Deeprock Salt"
+    ]
+  },
+  {
+    "material": "450006 Depleted Warglaive of Azzinoth",
+    "crafts": 2,
+    "examples": [
+      "32837 Havoc, Warglaive of Azzinoth",
+      "32838 Vengeance, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "1303712 Storm Brine",
+    "crafts": 2,
+    "examples": [
+      "967462 Distilled Flask of Savage Assault",
+      "967465 Distilled Flask of Shattering Thunder"
+    ]
+  },
+  {
+    "material": "100578 Lava Eel",
+    "crafts": 2,
+    "examples": [
+      "100609 Chilled Lava Eel",
+      "100626 Azerothian Schmorgus Board"
+    ]
+  },
+  {
+    "material": "1303719 Firewater Cured Yeti Hide",
+    "crafts": 2,
+    "examples": [
+      "967155 Flamescale Gambeson",
+      "967170 Riverscale Gambeson"
+    ]
+  },
+  {
+    "material": "1303718 Sulfur-Tanned Stegodon Hide",
+    "crafts": 2,
+    "examples": [
+      "967158 Devilsaur Gambeson",
+      "967167 Earth Warder Gambeson"
+    ]
+  },
+  {
+    "material": "1303717 Cleansed Plague Leather",
+    "crafts": 2,
+    "examples": [
+      "967161 Magescale Gambeson",
+      "967164 Scorpion Strike Gambeson"
+    ]
+  },
+  {
+    "material": "1303703 Dragonweave",
+    "crafts": 2,
+    "examples": [
+      "967215 Chain Cloak Lining",
+      "967227 Absorptive Cloak Lining"
+    ]
+  },
+  {
+    "material": "1303705 Ghostweave",
+    "crafts": 2,
+    "examples": [
+      "967218 Sustaining Cloak Lining",
+      "967230 Nimble Cloak Lining"
+    ]
+  },
+  {
+    "material": "1303704 Blackrock Fireweave",
+    "crafts": 2,
+    "examples": [
+      "967221 Flowing Cloak Lining",
+      "967224 Rampager's Cloak Lining"
+    ]
+  },
+  {
+    "material": "450007 Depleted Warglaive of Azzinoth",
+    "crafts": 2,
+    "examples": [
+      "332838 Vengeance, Warglaive of Azzinoth",
+      "332837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "450008 Depleted Warglaive of Azzinoth",
+    "crafts": 2,
+    "examples": [
+      "232838 Vengeance, Warglaive of Azzinoth",
+      "232837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "1450007 Depleted Warglaive of Azzinoth",
+    "crafts": 2,
+    "examples": [
+      "1332838 Vengeance, Warglaive of Azzinoth",
+      "1332837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "8365 Raw Mithril Head Trout",
+    "crafts": 1,
+    "examples": [
+      "8364 Mithril Head Trout"
+    ]
+  },
+  {
+    "material": "20816 Delicate Copper Wire",
+    "crafts": 1,
+    "examples": [
+      "7191 Fused Wiring"
+    ]
+  },
+  {
+    "material": "354299 Pure Frostfire Water",
+    "crafts": 1,
+    "examples": [
+      "12820 Winterfall Firewater"
+    ]
+  },
+  {
+    "material": "414045 Challenge Reward: Mark of Descension",
+    "crafts": 1,
+    "examples": [
+      "375250 Rune of Descension"
+    ]
+  },
+  {
+    "material": "450001 Intact Vial of Kael'thas Sunstrider",
+    "crafts": 1,
+    "examples": [
+      "32837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "450000 Intact Vial of Lady Vashj",
+    "crafts": 1,
+    "examples": [
+      "32838 Vengeance, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "450010 Frame of Thori'dal",
+    "crafts": 1,
+    "examples": [
+      "34334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "450009 The String of Time",
+    "crafts": 1,
+    "examples": [
+      "34334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "44856 Turkey Parts",
+    "crafts": 1,
+    "examples": [
+      "44834 Wild Turkey"
+    ]
+  },
+  {
+    "material": "355101 Empty Zeppelin Battery",
+    "crafts": 1,
+    "examples": [
+      "355103 Charged Zeppelin Battery"
+    ]
+  },
+  {
+    "material": "355102 Heart of Storms",
+    "crafts": 1,
+    "examples": [
+      "355103 Charged Zeppelin Battery"
+    ]
+  },
+  {
+    "material": "354080 Dragonhawk Meat",
+    "crafts": 1,
+    "examples": [
+      "354079 Fairbreeze Feast"
+    ]
+  },
+  {
+    "material": "43621 Broken Noggenfogger Elixir",
+    "crafts": 1,
+    "examples": [
+      "8529 Noggenfogger Elixir"
+    ]
+  },
+  {
+    "material": "590054 Blessed Hammer of the Third War",
+    "crafts": 1,
+    "examples": [
+      "200410 Mystic Scroll: Hammerstorm"
+    ]
+  },
+  {
+    "material": "1703200 Invasion Plans - Light's Guidance (Horde)",
+    "crafts": 1,
+    "examples": [
+      "201438 Mystic Scroll: Synergistic Light"
+    ]
+  },
+  {
+    "material": "1703199 Invasion Plans - Light's Guidance (Alliance)",
+    "crafts": 1,
+    "examples": [
+      "201438 Mystic Scroll: Synergistic Light"
+    ]
+  },
+  {
+    "material": "1703127 Evaporating Elemental Water",
+    "crafts": 1,
+    "examples": [
+      "201477 Mystic Scroll: Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703128 Crumbling Elemental Earth",
+    "crafts": 1,
+    "examples": [
+      "201477 Mystic Scroll: Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703129 Faltering Elemental Fire",
+    "crafts": 1,
+    "examples": [
+      "201477 Mystic Scroll: Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "750010 Kindling Timber",
+    "crafts": 1,
+    "examples": [
+      "201556 Mystic Scroll: Kindling"
+    ]
+  },
+  {
+    "material": "750011 Blazeborn Ember",
+    "crafts": 1,
+    "examples": [
+      "201556 Mystic Scroll: Kindling"
+    ]
+  },
+  {
+    "material": "923822 Extracted Soul",
+    "crafts": 1,
+    "examples": [
+      "200049 Mystic Scroll: Soul Harvest"
+    ]
+  },
+  {
+    "material": "6291 Raw Brilliant Smallfish",
+    "crafts": 1,
+    "examples": [
+      "6290 Brilliant Smallfish"
+    ]
+  },
+  {
+    "material": "13754 Raw Glossy Mightfish",
+    "crafts": 1,
+    "examples": [
+      "13927 Cooked Glossy Mightfish"
+    ]
+  },
+  {
+    "material": "13756 Raw Summer Bass",
+    "crafts": 1,
+    "examples": [
+      "13929 Hot Smoked Bass"
+    ]
+  },
+  {
+    "material": "13758 Raw Redgill",
+    "crafts": 1,
+    "examples": [
+      "13930 Filet of Redgill"
+    ]
+  },
+  {
+    "material": "13760 Raw Sunscale Salmon",
+    "crafts": 1,
+    "examples": [
+      "13932 Poached Sunscale Salmon"
+    ]
+  },
+  {
+    "material": "13889 Raw Whitescale Salmon",
+    "crafts": 1,
+    "examples": [
+      "13935 Baked Salmon"
+    ]
+  },
+  {
+    "material": "13888 Darkclaw Lobster",
+    "crafts": 1,
+    "examples": [
+      "13933 Lobster Stew"
+    ]
+  },
+  {
+    "material": "27422 Barbed Gill Trout",
+    "crafts": 1,
+    "examples": [
+      "27661 Blackened Trout"
+    ]
+  },
+  {
+    "material": "24477 Jaggal Clam Meat",
+    "crafts": 1,
+    "examples": [
+      "30155 Clam Bar"
+    ]
+  },
+  {
+    "material": "13757 Lightning Eel",
+    "crafts": 1,
+    "examples": [
+      "33866 Stormchops"
+    ]
+  },
+  {
+    "material": "33823 Bloodfin Catfish",
+    "crafts": 1,
+    "examples": [
+      "33867 Broiled Bloodfin"
+    ]
+  },
+  {
+    "material": "100579 Cunning Carp",
+    "crafts": 1,
+    "examples": [
+      "100583 Seared Cunning Carp"
+    ]
+  },
+  {
+    "material": "100584 Ghost Dust",
+    "crafts": 1,
+    "examples": [
+      "100597 Ghostly Goulash"
+    ]
+  },
+  {
+    "material": "100585 Large Hydra Scale",
+    "crafts": 1,
+    "examples": [
+      "100598 Hydra Scale Soup"
+    ]
+  },
+  {
+    "material": "100588 Silithid Innards",
+    "crafts": 1,
+    "examples": [
+      "100599 Silithid Snack"
+    ]
+  },
+  {
+    "material": "100590 Pterrordax Wing",
+    "crafts": 1,
+    "examples": [
+      "100603 Crispy Pterrordax Wing"
+    ]
+  },
+  {
+    "material": "100591 Stegodon Meat",
+    "crafts": 1,
+    "examples": [
+      "100604 Hearty Stegodon Stew"
+    ]
+  },
+  {
+    "material": "100592 Ravasaur Ribs",
+    "crafts": 1,
+    "examples": [
+      "100605 Rubbed Ravasaur Ribs"
+    ]
+  },
+  {
+    "material": "100593 Makrinni Claw",
+    "crafts": 1,
+    "examples": [
+      "100606 Steamed Makrinni Claw"
+    ]
+  },
+  {
+    "material": "100594 Hippogryph Meat",
+    "crafts": 1,
+    "examples": [
+      "100607 Hippogryph Steak"
+    ]
+  },
+  {
+    "material": "100595 Chillwind Flank",
+    "crafts": 1,
+    "examples": [
+      "100608 Chillwind Flank Steak"
+    ]
+  },
+  {
+    "material": "1303472 Cured Core Infused Meat (Deprecated)",
+    "crafts": 1,
+    "examples": [
+      "967579 Fused Heightened Wontons"
+    ]
+  },
+  {
+    "material": "33784 Darkrune Fragment",
+    "crafts": 1,
+    "examples": [
+      "32643 Darkrune"
+    ]
+  },
+  {
+    "material": "6218 Runed Copper Rod",
+    "crafts": 1,
+    "examples": [
+      "6339 Runed Silver Rod"
+    ]
+  },
+  {
+    "material": "967144 Perfect Battle Scarred Hide",
+    "crafts": 1,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps"
+    ]
+  },
+  {
+    "material": "967020 Perfect Sandworm Leather",
+    "crafts": 1,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps"
+    ]
+  },
+  {
+    "material": "967023 Perfect Plaguebat Leather",
+    "crafts": 1,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps"
+    ]
+  },
+  {
+    "material": "967026 Perfect Black Dragonscale",
+    "crafts": 1,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps"
+    ]
+  },
+  {
+    "material": "967029 Perfect Blue Dragonscale",
+    "crafts": 1,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps"
+    ]
+  },
+  {
+    "material": "967032 Perfect Devilsaur Leather",
+    "crafts": 1,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps"
+    ]
+  },
+  {
+    "material": "967035 Perfect Yeti Leather",
+    "crafts": 1,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps"
+    ]
+  },
+  {
+    "material": "967147 Pure Homicite",
+    "crafts": 1,
+    "examples": [
+      "1201027 Homicite Buckle"
+    ]
+  },
+  {
+    "material": "967038 Pure Chitin Alloy",
+    "crafts": 1,
+    "examples": [
+      "1201027 Homicite Buckle"
+    ]
+  },
+  {
+    "material": "967041 Pure Plague Iron",
+    "crafts": 1,
+    "examples": [
+      "1201027 Homicite Buckle"
+    ]
+  },
+  {
+    "material": "967044 Pure Dragonsteel",
+    "crafts": 1,
+    "examples": [
+      "1201027 Homicite Buckle"
+    ]
+  },
+  {
+    "material": "967047 Pure Living Iron",
+    "crafts": 1,
+    "examples": [
+      "1201027 Homicite Buckle"
+    ]
+  },
+  {
+    "material": "967050 Pure Star Metal",
+    "crafts": 1,
+    "examples": [
+      "1201027 Homicite Buckle"
+    ]
+  },
+  {
+    "material": "967053 Pure Wintersteel",
+    "crafts": 1,
+    "examples": [
+      "1201027 Homicite Buckle"
+    ]
+  },
+  {
+    "material": "967153 Interlaced Profane Cloth",
+    "crafts": 1,
+    "examples": [
+      "1201028 Profane Thread"
+    ]
+  },
+  {
+    "material": "967017 Interlaced Winterweave",
+    "crafts": 1,
+    "examples": [
+      "1201028 Profane Thread"
+    ]
+  },
+  {
+    "material": "967014 Interlaced Plagueweave",
+    "crafts": 1,
+    "examples": [
+      "1201028 Profane Thread"
+    ]
+  },
+  {
+    "material": "967011 Interlaced Dragonweave Cloth",
+    "crafts": 1,
+    "examples": [
+      "1201028 Profane Thread"
+    ]
+  },
+  {
+    "material": "967008 Interlaced Scarlet Cloth",
+    "crafts": 1,
+    "examples": [
+      "1201028 Profane Thread"
+    ]
+  },
+  {
+    "material": "967005 Interlaced Infused Deadwind Cloth",
+    "crafts": 1,
+    "examples": [
+      "1201028 Profane Thread"
+    ]
+  },
+  {
+    "material": "967002 Interlaced Twilight Cloth",
+    "crafts": 1,
+    "examples": [
+      "1201028 Profane Thread"
+    ]
+  },
+  {
+    "material": "967661 Sanguine Lotus",
+    "crafts": 1,
+    "examples": [
+      "1201030 Sanguine Lacquer"
+    ]
+  },
+  {
+    "material": "967074 Flourishing Desert Root",
+    "crafts": 1,
+    "examples": [
+      "1201030 Sanguine Lacquer"
+    ]
+  },
+  {
+    "material": "967077 Flourishing Necrotic Lotus",
+    "crafts": 1,
+    "examples": [
+      "1201030 Sanguine Lacquer"
+    ]
+  },
+  {
+    "material": "967080 Flourishing Corruption Cap",
+    "crafts": 1,
+    "examples": [
+      "1201030 Sanguine Lacquer"
+    ]
+  },
+  {
+    "material": "967083 Flourishing Jurassic Bulp",
+    "crafts": 1,
+    "examples": [
+      "1201030 Sanguine Lacquer"
+    ]
+  },
+  {
+    "material": "967086 Flourishing Storm Frond",
+    "crafts": 1,
+    "examples": [
+      "1201030 Sanguine Lacquer"
+    ]
+  },
+  {
+    "material": "967089 Flourishing Winterbloom",
+    "crafts": 1,
+    "examples": [
+      "1201030 Sanguine Lacquer"
+    ]
+  },
+  {
+    "material": "6010900 Bloodforged Wristguards of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010900 Sanguine Wristguards of Wrath"
+    ]
+  },
+  {
+    "material": "6010901 Bloodforged Belt of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010901 Sanguine Belt of Wrath"
+    ]
+  },
+  {
+    "material": "6010902 Bloodforged Shoulderpads of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010902 Sanguine Shoulderpads of Wrath"
+    ]
+  },
+  {
+    "material": "6010905 Bloodforged Grips of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "6010906 Bloodforged Stompers of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010906 Sanguine Stompers of Wrath"
+    ]
+  },
+  {
+    "material": "6010907 Bloodforged Chestplate of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010907 Sanguine Chestplate of Wrath"
+    ]
+  },
+  {
+    "material": "6016951 Bloodforged Judgement Bindings",
+    "crafts": 1,
+    "examples": [
+      "7016951 Sanguine Judgement Bindings"
+    ]
+  },
+  {
+    "material": "6016952 Bloodforged Judgement Belt",
+    "crafts": 1,
+    "examples": [
+      "7016952 Sanguine Judgement Belt"
+    ]
+  },
+  {
+    "material": "6016953 Bloodforged Judgement Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016953 Sanguine Judgement Spaulders"
+    ]
+  },
+  {
+    "material": "6016956 Bloodforged Judgement Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016956 Sanguine Judgement Gauntlets"
+    ]
+  },
+  {
+    "material": "6016957 Bloodforged Judgement Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7016957 Sanguine Judgement Sabatons"
+    ]
+  },
+  {
+    "material": "6016958 Bloodforged Judgement Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7016958 Sanguine Judgement Breastplate"
+    ]
+  },
+  {
+    "material": "6016959 Bloodforged Bracelets of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016959 Sanguine Bracelets of Wrath"
+    ]
+  },
+  {
+    "material": "6016960 Bloodforged Waistband of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016960 Sanguine Waistband of Wrath"
+    ]
+  },
+  {
+    "material": "6016961 Bloodforged Pauldrons of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016961 Sanguine Pauldrons of Wrath"
+    ]
+  },
+  {
+    "material": "6016964 Bloodforged Gauntlets of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016964 Sanguine Gauntlets of Wrath"
+    ]
+  },
+  {
+    "material": "6016965 Bloodforged Sabatons of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016965 Sanguine Sabatons of Wrath"
+    ]
+  },
+  {
+    "material": "6016966 Bloodforged Breastplate of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016966 Sanguine Breastplate of Wrath"
+    ]
+  },
+  {
+    "material": "6016897 Bloodforged Stormrage Chestguard",
+    "crafts": 1,
+    "examples": [
+      "7016897 Sanguine Stormrage Chestguard"
+    ]
+  },
+  {
+    "material": "6016898 Bloodforged Stormrage Boots",
+    "crafts": 1,
+    "examples": [
+      "7016898 Sanguine Stormrage Boots"
+    ]
+  },
+  {
+    "material": "6016899 Bloodforged Stormrage Handguards",
+    "crafts": 1,
+    "examples": [
+      "7016899 Sanguine Stormrage Handguards"
+    ]
+  },
+  {
+    "material": "6016902 Bloodforged Stormrage Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7016902 Sanguine Stormrage Pauldrons"
+    ]
+  },
+  {
+    "material": "6016903 Bloodforged Stormrage Belt",
+    "crafts": 1,
+    "examples": [
+      "7016903 Sanguine Stormrage Belt"
+    ]
+  },
+  {
+    "material": "6016904 Bloodforged Stormrage Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016904 Sanguine Stormrage Bracers"
+    ]
+  },
+  {
+    "material": "6016905 Bloodforged Bloodfang Chestpiece",
+    "crafts": 1,
+    "examples": [
+      "7016905 Sanguine Bloodfang Chestpiece"
+    ]
+  },
+  {
+    "material": "6016906 Bloodforged Bloodfang Boots",
+    "crafts": 1,
+    "examples": [
+      "7016906 Sanguine Bloodfang Boots"
+    ]
+  },
+  {
+    "material": "6016907 Bloodforged Bloodfang Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016907 Sanguine Bloodfang Gloves"
+    ]
+  },
+  {
+    "material": "6016910 Bloodforged Bloodfang Belt",
+    "crafts": 1,
+    "examples": [
+      "7016910 Sanguine Bloodfang Belt"
+    ]
+  },
+  {
+    "material": "6016911 Bloodforged Bloodfang Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016911 Sanguine Bloodfang Bracers"
+    ]
+  },
+  {
+    "material": "6016832 Bloodforged Bloodfang Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016832 Sanguine Bloodfang Spaulders"
+    ]
+  },
+  {
+    "material": "6016935 Bloodforged Dragonstalker's Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016935 Sanguine Dragonstalker's Bracers"
+    ]
+  },
+  {
+    "material": "6016936 Bloodforged Dragonstalker's Belt",
+    "crafts": 1,
+    "examples": [
+      "7016936 Sanguine Dragonstalker's Belt"
+    ]
+  },
+  {
+    "material": "6016937 Bloodforged Dragonstalker's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016937 Sanguine Dragonstalker's Spaulders"
+    ]
+  },
+  {
+    "material": "6016940 Bloodforged Dragonstalker's Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016940 Sanguine Dragonstalker's Gauntlets"
+    ]
+  },
+  {
+    "material": "6016941 Bloodforged Dragonstalker's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7016941 Sanguine Dragonstalker's Greaves"
+    ]
+  },
+  {
+    "material": "6016942 Bloodforged Dragonstalker's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7016942 Sanguine Dragonstalker's Breastplate"
+    ]
+  },
+  {
+    "material": "6016943 Bloodforged Bracers of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016943 Sanguine Bracers of Ten Storms"
+    ]
+  },
+  {
+    "material": "6016944 Bloodforged Belt of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016944 Sanguine Belt of Ten Storms"
+    ]
+  },
+  {
+    "material": "6016945 Bloodforged Epaulets of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016945 Sanguine Epaulets of Ten Storms"
+    ]
+  },
+  {
+    "material": "6016948 Bloodforged Gloves of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016948 Sanguine Gauntlets of Ten Storms"
+    ]
+  },
+  {
+    "material": "6016949 Bloodforged Greaves of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016949 Sanguine Greaves of Ten Storms"
+    ]
+  },
+  {
+    "material": "6016950 Bloodforged Breastplate of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016950 Sanguine Breastplate of Ten Storms"
+    ]
+  },
+  {
+    "material": "6016912 Bloodforged Netherwind Boots",
+    "crafts": 1,
+    "examples": [
+      "7016912 Sanguine Netherwind Boots"
+    ]
+  },
+  {
+    "material": "6016913 Bloodforged Netherwind Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016913 Sanguine Netherwind Gloves"
+    ]
+  },
+  {
+    "material": "6016916 Bloodforged Netherwind Robes",
+    "crafts": 1,
+    "examples": [
+      "7016916 Sanguine Netherwind Robes"
+    ]
+  },
+  {
+    "material": "6016917 Bloodforged Netherwind Mantle",
+    "crafts": 1,
+    "examples": [
+      "7016917 Sanguine Netherwind Mantle"
+    ]
+  },
+  {
+    "material": "6016918 Bloodforged Netherwind Bindings",
+    "crafts": 1,
+    "examples": [
+      "7016918 Sanguine Netherwind Bindings"
+    ]
+  },
+  {
+    "material": "6016919 Bloodforged Boots of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016919 Sanguine Boots of Transcendence"
+    ]
+  },
+  {
+    "material": "6016920 Bloodforged Handguards of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016920 Sanguine Handguards of Transcendence"
+    ]
+  },
+  {
+    "material": "6016923 Bloodforged Robes of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016923 Sanguine Robes of Transcendence"
+    ]
+  },
+  {
+    "material": "6016924 Bloodforged Pauldrons of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016924 Sanguine Pauldrons of Transcendence"
+    ]
+  },
+  {
+    "material": "6016925 Bloodforged Belt of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016925 Sanguine Belt of Transcendence"
+    ]
+  },
+  {
+    "material": "6016926 Bloodforged Bindings of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016926 Sanguine Bindings of Transcendence"
+    ]
+  },
+  {
+    "material": "6016927 Bloodforged Nemesis Boots",
+    "crafts": 1,
+    "examples": [
+      "7016927 Sanguine Nemesis Boots"
+    ]
+  },
+  {
+    "material": "6016928 Bloodforged Nemesis Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016928 Sanguine Nemesis Gloves"
+    ]
+  },
+  {
+    "material": "6016931 Bloodforged Nemesis Robes",
+    "crafts": 1,
+    "examples": [
+      "7016931 Sanguine Nemesis Robes"
+    ]
+  },
+  {
+    "material": "6016932 Bloodforged Nemesis Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016932 Sanguine Nemesis Spaulders"
+    ]
+  },
+  {
+    "material": "6016933 Bloodforged Nemesis Belt",
+    "crafts": 1,
+    "examples": [
+      "7016933 Sanguine Nemesis Belt"
+    ]
+  },
+  {
+    "material": "6016934 Bloodforged Nemesis Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016934 Sanguine Nemesis Bracers"
+    ]
+  },
+  {
+    "material": "6016818 Bloodforged Netherwind Belt",
+    "crafts": 1,
+    "examples": [
+      "7016818 Sanguine Netherwind Belt"
+    ]
+  },
+  {
+    "material": "6021329 Bloodforged Conqueror's Crown",
+    "crafts": 1,
+    "examples": [
+      "7021329 Sanguine Conqueror's Crown"
+    ]
+  },
+  {
+    "material": "6021330 Bloodforged Conqueror's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7021330 Sanguine Conqueror's Spaulders"
+    ]
+  },
+  {
+    "material": "6021331 Bloodforged Conqueror's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7021331 Sanguine Conqueror's Breastplate"
+    ]
+  },
+  {
+    "material": "6021332 Bloodforged Conqueror's Legguards",
+    "crafts": 1,
+    "examples": [
+      "7021332 Sanguine Conqueror's Legguards"
+    ]
+  },
+  {
+    "material": "6021333 Bloodforged Conqueror's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7021333 Sanguine Conqueror's Greaves"
+    ]
+  },
+  {
+    "material": "6021387 Bloodforged Avenger's Crown",
+    "crafts": 1,
+    "examples": [
+      "7021387 Sanguine Avenger's Crown"
+    ]
+  },
+  {
+    "material": "6021388 Bloodforged Avenger's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7021388 Sanguine Avenger's Greaves"
+    ]
+  },
+  {
+    "material": "6021389 Bloodforged Avenger's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7021389 Sanguine Avenger's Breastplate"
+    ]
+  },
+  {
+    "material": "6021390 Bloodforged Avenger's Legguards",
+    "crafts": 1,
+    "examples": [
+      "7021390 Sanguine Avenger's Legguards"
+    ]
+  },
+  {
+    "material": "6021391 Bloodforged Avenger's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021391 Sanguine Avenger's Pauldrons"
+    ]
+  },
+  {
+    "material": "6022416 Bloodforged Dreadnaught Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7022416 Sanguine Dreadnaught Breastplate"
+    ]
+  },
+  {
+    "material": "6022417 Bloodforged Dreadnaught Legplates",
+    "crafts": 1,
+    "examples": [
+      "7022417 Sanguine Dreadnaught Legplates"
+    ]
+  },
+  {
+    "material": "6022418 Bloodforged Dreadnaught Helmet",
+    "crafts": 1,
+    "examples": [
+      "7022418 Sanguine Dreadnaught Helmet"
+    ]
+  },
+  {
+    "material": "6022419 Bloodforged Dreadnaught Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7022419 Sanguine Dreadnaught Pauldrons"
+    ]
+  },
+  {
+    "material": "6022420 Bloodforged Dreadnaught Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7022420 Sanguine Dreadnaught Sabatons"
+    ]
+  },
+  {
+    "material": "6022421 Bloodforged Dreadnaught Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7022421 Sanguine Dreadnaught Gauntlets"
+    ]
+  },
+  {
+    "material": "6022422 Bloodforged Dreadnaught Waistguard",
+    "crafts": 1,
+    "examples": [
+      "7022422 Sanguine Dreadnaught Waistguard"
+    ]
+  },
+  {
+    "material": "6022423 Bloodforged Dreadnaught Bracers",
+    "crafts": 1,
+    "examples": [
+      "7022423 Sanguine Dreadnaught Bracers"
+    ]
+  },
+  {
+    "material": "6022424 Bloodforged Redemption Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022424 Sanguine Redemption Wristguards"
+    ]
+  },
+  {
+    "material": "6022425 Bloodforged Redemption Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022425 Sanguine Redemption Tunic"
+    ]
+  },
+  {
+    "material": "6022426 Bloodforged Redemption Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022426 Sanguine Redemption Handguards"
+    ]
+  },
+  {
+    "material": "6022427 Bloodforged Redemption Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022427 Sanguine Redemption Legguards"
+    ]
+  },
+  {
+    "material": "6022428 Bloodforged Redemption Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022428 Sanguine Redemption Headpiece"
+    ]
+  },
+  {
+    "material": "6022429 Bloodforged Redemption Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022429 Sanguine Redemption Spaulders"
+    ]
+  },
+  {
+    "material": "6022430 Bloodforged Redemption Boots",
+    "crafts": 1,
+    "examples": [
+      "7022430 Sanguine Redemption Boots"
+    ]
+  },
+  {
+    "material": "6022431 Bloodforged Redemption Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022431 Sanguine Redemption Girdle"
+    ]
+  },
+  {
+    "material": "6023059 Bloodforged Ring of the Dreadnaught",
+    "crafts": 1,
+    "examples": [
+      "7023059 Sanguine Ring of the Dreadnaught"
+    ]
+  },
+  {
+    "material": "6023066 Bloodforged Ring of Redemption",
+    "crafts": 1,
+    "examples": [
+      "7023066 Sanguine Ring of Redemption"
+    ]
+  },
+  {
+    "material": "6021353 Bloodforged Genesis Helm",
+    "crafts": 1,
+    "examples": [
+      "7021353 Sanguine Genesis Helm"
+    ]
+  },
+  {
+    "material": "6021354 Bloodforged Genesis Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7021354 Sanguine Genesis Shoulderpads"
+    ]
+  },
+  {
+    "material": "6021355 Bloodforged Genesis Boots",
+    "crafts": 1,
+    "examples": [
+      "7021355 Sanguine Genesis Boots"
+    ]
+  },
+  {
+    "material": "6021356 Bloodforged Genesis Trousers",
+    "crafts": 1,
+    "examples": [
+      "7021356 Sanguine Genesis Trousers"
+    ]
+  },
+  {
+    "material": "6021357 Bloodforged Genesis Vest",
+    "crafts": 1,
+    "examples": [
+      "7021357 Sanguine Genesis Vest"
+    ]
+  },
+  {
+    "material": "6021359 Bloodforged Deathdealer's Boots",
+    "crafts": 1,
+    "examples": [
+      "7021359 Sanguine Deathdealer's Boots"
+    ]
+  },
+  {
+    "material": "6021360 Bloodforged Deathdealer's Helm",
+    "crafts": 1,
+    "examples": [
+      "7021360 Sanguine Deathdealer's Helm"
+    ]
+  },
+  {
+    "material": "6021361 Bloodforged Deathdealer's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7021361 Sanguine Deathdealer's Spaulders"
+    ]
+  },
+  {
+    "material": "6021362 Bloodforged Deathdealer's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021362 Sanguine Deathdealer's Leggings"
+    ]
+  },
+  {
+    "material": "6021364 Bloodforged Deathdealer's Vest",
+    "crafts": 1,
+    "examples": [
+      "7021364 Sanguine Deathdealer's Vest"
+    ]
+  },
+  {
+    "material": "6021365 Bloodforged Striker's Footguards",
+    "crafts": 1,
+    "examples": [
+      "7021365 Sanguine Striker's Footguards"
+    ]
+  },
+  {
+    "material": "6021366 Bloodforged Striker's Diadem",
+    "crafts": 1,
+    "examples": [
+      "7021366 Sanguine Striker's Diadem"
+    ]
+  },
+  {
+    "material": "6021367 Bloodforged Striker's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021367 Sanguine Striker's Pauldrons"
+    ]
+  },
+  {
+    "material": "6021368 Bloodforged Striker's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021368 Sanguine Striker's Leggings"
+    ]
+  },
+  {
+    "material": "6021370 Bloodforged Striker's Hauberk",
+    "crafts": 1,
+    "examples": [
+      "7021370 Sanguine Striker's Hauberk"
+    ]
+  },
+  {
+    "material": "6021372 Bloodforged Stormcaller's Diadem",
+    "crafts": 1,
+    "examples": [
+      "7021372 Sanguine Stormcaller's Diadem"
+    ]
+  },
+  {
+    "material": "6021373 Bloodforged Stormcaller's Footguards",
+    "crafts": 1,
+    "examples": [
+      "7021373 Sanguine Stormcaller's Footguards"
+    ]
+  },
+  {
+    "material": "6021374 Bloodforged Stormcaller's Hauberk",
+    "crafts": 1,
+    "examples": [
+      "7021374 Sanguine Stormcaller's Hauberk"
+    ]
+  },
+  {
+    "material": "6021375 Bloodforged Stormcaller's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021375 Sanguine Stormcaller's Leggings"
+    ]
+  },
+  {
+    "material": "6021376 Bloodforged Stormcaller's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021376 Sanguine Stormcaller's Pauldrons"
+    ]
+  },
+  {
+    "material": "6022488 Bloodforged Dreamwalker Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022488 Sanguine Dreamwalker Tunic"
+    ]
+  },
+  {
+    "material": "6022489 Bloodforged Dreamwalker Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022489 Sanguine Dreamwalker Legguards"
+    ]
+  },
+  {
+    "material": "6022490 Bloodforged Dreamwalker Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022490 Sanguine Dreamwalker Headpiece"
+    ]
+  },
+  {
+    "material": "6022491 Bloodforged Dreamwalker Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022491 Sanguine Dreamwalker Spaulders"
+    ]
+  },
+  {
+    "material": "6022492 Bloodforged Dreamwalker Boots",
+    "crafts": 1,
+    "examples": [
+      "7022492 Sanguine Dreamwalker Boots"
+    ]
+  },
+  {
+    "material": "6022493 Bloodforged Dreamwalker Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022493 Sanguine Dreamwalker Handguards"
+    ]
+  },
+  {
+    "material": "6022494 Bloodforged Dreamwalker Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022494 Sanguine Dreamwalker Girdle"
+    ]
+  },
+  {
+    "material": "6022495 Bloodforged Dreamwalker Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022495 Sanguine Dreamwalker Wristguards"
+    ]
+  },
+  {
+    "material": "6022476 Bloodforged Bonescythe Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7022476 Sanguine Bonescythe Breastplate"
+    ]
+  },
+  {
+    "material": "6022477 Bloodforged Bonescythe Legplates",
+    "crafts": 1,
+    "examples": [
+      "7022477 Sanguine Bonescythe Legplates"
+    ]
+  },
+  {
+    "material": "6022478 Bloodforged Bonescythe Helmet",
+    "crafts": 1,
+    "examples": [
+      "7022478 Sanguine Bonescythe Helmet"
+    ]
+  },
+  {
+    "material": "6022479 Bloodforged Bonescythe Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7022479 Sanguine Bonescythe Pauldrons"
+    ]
+  },
+  {
+    "material": "6022480 Bloodforged Bonescythe Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7022480 Sanguine Bonescythe Sabatons"
+    ]
+  },
+  {
+    "material": "6022481 Bloodforged Bonescythe Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7022481 Sanguine Bonescythe Gauntlets"
+    ]
+  },
+  {
+    "material": "6022482 Bloodforged Bonescythe Waistguard",
+    "crafts": 1,
+    "examples": [
+      "7022482 Sanguine Bonescythe Waistguard"
+    ]
+  },
+  {
+    "material": "6022483 Bloodforged Bonescythe Bracers",
+    "crafts": 1,
+    "examples": [
+      "7022483 Sanguine Bonescythe Bracers"
+    ]
+  },
+  {
+    "material": "6022436 Bloodforged Cryptstalker Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022436 Sanguine Cryptstalker Tunic"
+    ]
+  },
+  {
+    "material": "6022437 Bloodforged Cryptstalker Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022437 Sanguine Cryptstalker Legguards"
+    ]
+  },
+  {
+    "material": "6022438 Bloodforged Cryptstalker Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022438 Sanguine Cryptstalker Headpiece"
+    ]
+  },
+  {
+    "material": "6022439 Bloodforged Cryptstalker Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022439 Sanguine Cryptstalker Spaulders"
+    ]
+  },
+  {
+    "material": "6022440 Bloodforged Cryptstalker Boots",
+    "crafts": 1,
+    "examples": [
+      "7022440 Sanguine Cryptstalker Boots"
+    ]
+  },
+  {
+    "material": "6022441 Bloodforged Cryptstalker Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022441 Sanguine Cryptstalker Handguards"
+    ]
+  },
+  {
+    "material": "6022442 Bloodforged Cryptstalker Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022442 Sanguine Cryptstalker Girdle"
+    ]
+  },
+  {
+    "material": "6022443 Bloodforged Cryptstalker Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022443 Sanguine Cryptstalker Wristguards"
+    ]
+  },
+  {
+    "material": "6022464 Bloodforged Earthshatter Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022464 Sanguine Earthshatter Tunic"
+    ]
+  },
+  {
+    "material": "6022465 Bloodforged Earthshatter Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022465 Sanguine Earthshatter Legguards"
+    ]
+  },
+  {
+    "material": "6022466 Bloodforged Earthshatter Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022466 Sanguine Earthshatter Headpiece"
+    ]
+  },
+  {
+    "material": "6022467 Bloodforged Earthshatter Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022467 Sanguine Earthshatter Spaulders"
+    ]
+  },
+  {
+    "material": "6022468 Bloodforged Earthshatter Boots",
+    "crafts": 1,
+    "examples": [
+      "7022468 Sanguine Earthshatter Boots"
+    ]
+  },
+  {
+    "material": "6022469 Bloodforged Earthshatter Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022469 Sanguine Earthshatter Handguards"
+    ]
+  },
+  {
+    "material": "6022470 Bloodforged Earthshatter Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022470 Sanguine Earthshatter Girdle"
+    ]
+  },
+  {
+    "material": "6022471 Bloodforged Earthshatter Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022471 Sanguine Earthshatter Wristguards"
+    ]
+  },
+  {
+    "material": "6023064 Bloodforged Ring of the Dreamwalker",
+    "crafts": 1,
+    "examples": [
+      "7023064 Sanguine Ring of the Dreamwalker"
+    ]
+  },
+  {
+    "material": "6023060 Bloodforged Bonescythe Ring",
+    "crafts": 1,
+    "examples": [
+      "7023060 Sanguine Bonescythe Ring"
+    ]
+  },
+  {
+    "material": "6023067 Bloodforged Ring of the Cryptstalker",
+    "crafts": 1,
+    "examples": [
+      "7023067 Sanguine Ring of the Cryptstalker"
+    ]
+  },
+  {
+    "material": "6023065 Bloodforged Ring of the Earthshatterer",
+    "crafts": 1,
+    "examples": [
+      "7023065 Sanguine Ring of the Earthshatterer"
+    ]
+  },
+  {
+    "material": "6021343 Bloodforged Enigma Robes",
+    "crafts": 1,
+    "examples": [
+      "7021343 Sanguine Enigma Robes"
+    ]
+  },
+  {
+    "material": "6021344 Bloodforged Enigma Boots",
+    "crafts": 1,
+    "examples": [
+      "7021344 Sanguine Enigma Boots"
+    ]
+  },
+  {
+    "material": "6021345 Bloodforged Enigma Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7021345 Sanguine Enigma Shoulderpads"
+    ]
+  },
+  {
+    "material": "6021346 Bloodforged Enigma Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021346 Sanguine Enigma Leggings"
+    ]
+  },
+  {
+    "material": "6021347 Bloodforged Enigma Circlet",
+    "crafts": 1,
+    "examples": [
+      "7021347 Sanguine Enigma Circlet"
+    ]
+  },
+  {
+    "material": "6021348 Bloodforged Oracle's Tiara",
+    "crafts": 1,
+    "examples": [
+      "7021348 Sanguine Tiara of the Oracle"
+    ]
+  },
+  {
+    "material": "6021349 Bloodforged Oracle's Footwraps",
+    "crafts": 1,
+    "examples": [
+      "7021349 Sanguine Footwraps of the Oracle"
+    ]
+  },
+  {
+    "material": "6021350 Bloodforged Oracle's Mantle",
+    "crafts": 1,
+    "examples": [
+      "7021350 Sanguine Mantle of the Oracle"
+    ]
+  },
+  {
+    "material": "6021351 Bloodforged Oracle's Vestments",
+    "crafts": 1,
+    "examples": [
+      "7021351 Sanguine Vestments of the Oracle"
+    ]
+  },
+  {
+    "material": "6021352 Bloodforged Oracle's Trousers",
+    "crafts": 1,
+    "examples": [
+      "7021352 Sanguine Trousers of the Oracle"
+    ]
+  },
+  {
+    "material": "6021334 Bloodforged Doomcaller's Robes",
+    "crafts": 1,
+    "examples": [
+      "7021334 Sanguine Doomcaller's Robes"
+    ]
+  },
+  {
+    "material": "6021335 Bloodforged Doomcaller's Mantle",
+    "crafts": 1,
+    "examples": [
+      "7021335 Sanguine Doomcaller's Mantle"
+    ]
+  },
+  {
+    "material": "6021336 Bloodforged Doomcaller's Trousers",
+    "crafts": 1,
+    "examples": [
+      "7021336 Sanguine Doomcaller's Trousers"
+    ]
+  },
+  {
+    "material": "6021337 Bloodforged Doomcaller's Circlet",
+    "crafts": 1,
+    "examples": [
+      "7021337 Sanguine Doomcaller's Circlet"
+    ]
+  },
+  {
+    "material": "6021338 Bloodforged Doomcaller's Footwraps",
+    "crafts": 1,
+    "examples": [
+      "7021338 Sanguine Doomcaller's Footwraps"
+    ]
+  },
+  {
+    "material": "6022496 Bloodforged Frostfire Robe",
+    "crafts": 1,
+    "examples": [
+      "7022496 Sanguine Frostfire Robe"
+    ]
+  },
+  {
+    "material": "6022497 Bloodforged Frostfire Leggings",
+    "crafts": 1,
+    "examples": [
+      "7022497 Sanguine Frostfire Leggings"
+    ]
+  },
+  {
+    "material": "6022498 Bloodforged Frostfire Circlet",
+    "crafts": 1,
+    "examples": [
+      "7022498 Sanguine Frostfire Circlet"
+    ]
+  },
+  {
+    "material": "6022499 Bloodforged Frostfire Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7022499 Sanguine Frostfire Shoulderpads"
+    ]
+  },
+  {
+    "material": "6022500 Bloodforged Frostfire Sandals",
+    "crafts": 1,
+    "examples": [
+      "7022500 Sanguine Frostfire Sandals"
+    ]
+  },
+  {
+    "material": "6022501 Bloodforged Frostfire Gloves",
+    "crafts": 1,
+    "examples": [
+      "7022501 Sanguine Frostfire Gloves"
+    ]
+  },
+  {
+    "material": "6022502 Bloodforged Frostfire Belt",
+    "crafts": 1,
+    "examples": [
+      "7022502 Sanguine Frostfire Belt"
+    ]
+  },
+  {
+    "material": "6022503 Bloodforged Frostfire Bindings",
+    "crafts": 1,
+    "examples": [
+      "7022503 Sanguine Frostfire Bindings"
+    ]
+  },
+  {
+    "material": "6022512 Bloodforged Robe of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022512 Sanguine Robe of Faith"
+    ]
+  },
+  {
+    "material": "6022513 Bloodforged Leggings of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022513 Sanguine Leggings of Faith"
+    ]
+  },
+  {
+    "material": "6022514 Bloodforged Circlet of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022514 Sanguine Circlet of Faith"
+    ]
+  },
+  {
+    "material": "6022515 Bloodforged Shoulderpads of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022515 Sanguine Shoulderpads of Faith"
+    ]
+  },
+  {
+    "material": "6022516 Bloodforged Sandals of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022516 Sanguine Sandals of Faith"
+    ]
+  },
+  {
+    "material": "6022517 Bloodforged Gloves of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022517 Sanguine Gloves of Faith"
+    ]
+  },
+  {
+    "material": "6022518 Bloodforged Belt of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022518 Sanguine Belt of Faith"
+    ]
+  },
+  {
+    "material": "6022519 Bloodforged Bindings of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022519 Sanguine Bindings of Faith"
+    ]
+  },
+  {
+    "material": "6022504 Bloodforged Plagueheart Robe",
+    "crafts": 1,
+    "examples": [
+      "7022504 Sanguine Plagueheart Robe"
+    ]
+  },
+  {
+    "material": "6022505 Bloodforged Plagueheart Leggings",
+    "crafts": 1,
+    "examples": [
+      "7022505 Sanguine Plagueheart Leggings"
+    ]
+  },
+  {
+    "material": "6022506 Bloodforged Plagueheart Circlet",
+    "crafts": 1,
+    "examples": [
+      "7022506 Sanguine Plagueheart Circlet"
+    ]
+  },
+  {
+    "material": "6022507 Bloodforged Plagueheart Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7022507 Sanguine Plagueheart Shoulderpads"
+    ]
+  },
+  {
+    "material": "6022508 Bloodforged Plagueheart Sandals",
+    "crafts": 1,
+    "examples": [
+      "7022508 Sanguine Plagueheart Sandals"
+    ]
+  },
+  {
+    "material": "6022509 Bloodforged Plagueheart Gloves",
+    "crafts": 1,
+    "examples": [
+      "7022509 Sanguine Plagueheart Gloves"
+    ]
+  },
+  {
+    "material": "6022510 Bloodforged Plagueheart Belt",
+    "crafts": 1,
+    "examples": [
+      "7022510 Sanguine Plagueheart Belt"
+    ]
+  },
+  {
+    "material": "6022511 Bloodforged Plagueheart Bindings",
+    "crafts": 1,
+    "examples": [
+      "7022511 Sanguine Plagueheart Bindings"
+    ]
+  },
+  {
+    "material": "6023063 Bloodforged Plagueheart Ring",
+    "crafts": 1,
+    "examples": [
+      "7023063 Sanguine Plagueheart Ring"
+    ]
+  },
+  {
+    "material": "6023062 Bloodforged Frostfire Ring",
+    "crafts": 1,
+    "examples": [
+      "7023062 Sanguine Frostfire Ring"
+    ]
+  },
+  {
+    "material": "6023061 Bloodforged Ring of Faith",
+    "crafts": 1,
+    "examples": [
+      "7023061 Sanguine Ring of Faith"
+    ]
+  },
+  {
+    "material": "6016853 Bloodforged Lawbringer Chestguard",
+    "crafts": 1,
+    "examples": [
+      "7016853 Sanguine Lawbringer Chestguard"
+    ]
+  },
+  {
+    "material": "6016854 Bloodforged Lawbringer Helm",
+    "crafts": 1,
+    "examples": [
+      "7016854 Sanguine Lawbringer Helm"
+    ]
+  },
+  {
+    "material": "6016855 Bloodforged Lawbringer Legplates",
+    "crafts": 1,
+    "examples": [
+      "7016855 Sanguine Lawbringer Legplates"
+    ]
+  },
+  {
+    "material": "6016856 Bloodforged Lawbringer Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016856 Sanguine Lawbringer Spaulders"
+    ]
+  },
+  {
+    "material": "6016857 Bloodforged Lawbringer Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016857 Sanguine Lawbringer Bracers"
+    ]
+  },
+  {
+    "material": "6016858 Bloodforged Lawbringer Belt",
+    "crafts": 1,
+    "examples": [
+      "7016858 Sanguine Lawbringer Belt"
+    ]
+  },
+  {
+    "material": "6016859 Bloodforged Lawbringer Boots",
+    "crafts": 1,
+    "examples": [
+      "7016859 Sanguine Lawbringer Boots"
+    ]
+  },
+  {
+    "material": "6016860 Bloodforged Lawbringer Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016860 Sanguine Lawbringer Gauntlets"
+    ]
+  },
+  {
+    "material": "6010480 Bloodforged Faceguard of Might",
+    "crafts": 1,
+    "examples": [
+      "7010480 Sanguine Faceguard of Might"
+    ]
+  },
+  {
+    "material": "6010481 Bloodforged Shoulderpads of Might",
+    "crafts": 1,
+    "examples": [
+      "7010481 Sanguine Shoulderpads of Might"
+    ]
+  },
+  {
+    "material": "6010482 Bloodforged Chestplate of Might",
+    "crafts": 1,
+    "examples": [
+      "7010482 Sanguine Chestplate of Might"
+    ]
+  },
+  {
+    "material": "6010483 Bloodforged Wristguards of Might",
+    "crafts": 1,
+    "examples": [
+      "7010483 Sanguine Wristguards of Might"
+    ]
+  },
+  {
+    "material": "6010484 Bloodforged Handguards of Might",
+    "crafts": 1,
+    "examples": [
+      "7010484 Sanguine Handguards of Might"
+    ]
+  },
+  {
+    "material": "6010485 Bloodforged Girdle of Might",
+    "crafts": 1,
+    "examples": [
+      "7010485 Sanguine Girdle of Might"
+    ]
+  },
+  {
+    "material": "6010486 Bloodforged Legguards of Might",
+    "crafts": 1,
+    "examples": [
+      "7010486 Sanguine Legguards of Might"
+    ]
+  },
+  {
+    "material": "6010487 Bloodforged Stompers of Might",
+    "crafts": 1,
+    "examples": [
+      "7010487 Sanguine Stompers of Might"
+    ]
+  },
+  {
+    "material": "6016861 Bloodforged Bracers of Might",
+    "crafts": 1,
+    "examples": [
+      "7016861 Sanguine Bracers of Might"
+    ]
+  },
+  {
+    "material": "6016862 Bloodforged Sabatons of Might",
+    "crafts": 1,
+    "examples": [
+      "7016862 Sanguine Sabatons of Might"
+    ]
+  },
+  {
+    "material": "6016863 Bloodforged Gauntlets of Might",
+    "crafts": 1,
+    "examples": [
+      "7016863 Sanguine Gauntlets of Might"
+    ]
+  },
+  {
+    "material": "6016864 Bloodforged Belt of Might",
+    "crafts": 1,
+    "examples": [
+      "7016864 Sanguine Belt of Might"
+    ]
+  },
+  {
+    "material": "6016865 Bloodforged Breastplate of Might",
+    "crafts": 1,
+    "examples": [
+      "7016865 Sanguine Breastplate of Might"
+    ]
+  },
+  {
+    "material": "6016866 Bloodforged Helm of Might",
+    "crafts": 1,
+    "examples": [
+      "7016866 Sanguine Helm of Might"
+    ]
+  },
+  {
+    "material": "6016867 Bloodforged Legplates of Might",
+    "crafts": 1,
+    "examples": [
+      "7016867 Sanguine Legplates of Might"
+    ]
+  },
+  {
+    "material": "6016868 Bloodforged Pauldrons of Might",
+    "crafts": 1,
+    "examples": [
+      "7016868 Sanguine Pauldrons of Might"
+    ]
+  },
+  {
+    "material": "6016828 Bloodforged Cenarion Belt",
+    "crafts": 1,
+    "examples": [
+      "7016828 Sanguine Cenarion Belt"
+    ]
+  },
+  {
+    "material": "6016829 Bloodforged Cenarion Boots",
+    "crafts": 1,
+    "examples": [
+      "7016829 Sanguine Cenarion Boots"
+    ]
+  },
+  {
+    "material": "6016830 Bloodforged Cenarion Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016830 Sanguine Cenarion Bracers"
+    ]
+  },
+  {
+    "material": "6016831 Bloodforged Cenarion Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016831 Sanguine Cenarion Gloves"
+    ]
+  },
+  {
+    "material": "6016833 Bloodforged Cenarion Vestments",
+    "crafts": 1,
+    "examples": [
+      "7016833 Sanguine Cenarion Vestments"
+    ]
+  },
+  {
+    "material": "6016834 Bloodforged Cenarion Helm",
+    "crafts": 1,
+    "examples": [
+      "7016834 Sanguine Cenarion Helm"
+    ]
+  },
+  {
+    "material": "6016835 Bloodforged Cenarion Leggings",
+    "crafts": 1,
+    "examples": [
+      "7016835 Sanguine Cenarion Leggings"
+    ]
+  },
+  {
+    "material": "6016836 Bloodforged Cenarion Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016836 Sanguine Cenarion Spaulders"
+    ]
+  },
+  {
+    "material": "6016820 Bloodforged Nightslayer Chestpiece",
+    "crafts": 1,
+    "examples": [
+      "7016820 Sanguine Nightslayer Chestpiece"
+    ]
+  },
+  {
+    "material": "6016821 Bloodforged Nightslayer Cover",
+    "crafts": 1,
+    "examples": [
+      "7016821 Sanguine Nightslayer Cover"
+    ]
+  },
+  {
+    "material": "6016822 Bloodforged Nightslayer Pants",
+    "crafts": 1,
+    "examples": [
+      "7016822 Sanguine Nightslayer Pants"
+    ]
+  },
+  {
+    "material": "6016823 Bloodforged Nightslayer Shoulder Pads",
+    "crafts": 1,
+    "examples": [
+      "7016823 Sanguine Nightslayer Shoulder Pads"
+    ]
+  },
+  {
+    "material": "6016824 Bloodforged Nightslayer Boots",
+    "crafts": 1,
+    "examples": [
+      "7016824 Sanguine Nightslayer Boots"
+    ]
+  },
+  {
+    "material": "6016825 Bloodforged Nightslayer Bracelets",
+    "crafts": 1,
+    "examples": [
+      "7016825 Sanguine Nightslayer Bracelets"
+    ]
+  },
+  {
+    "material": "6016826 Bloodforged Nightslayer Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016826 Sanguine Nightslayer Gloves"
+    ]
+  },
+  {
+    "material": "6016827 Bloodforged Nightslayer Belt",
+    "crafts": 1,
+    "examples": [
+      "7016827 Sanguine Nightslayer Belt"
+    ]
+  },
+  {
+    "material": "6016837 Bloodforged Earthfury Boots",
+    "crafts": 1,
+    "examples": [
+      "7016837 Sanguine Earthfury Boots"
+    ]
+  },
+  {
+    "material": "6016838 Bloodforged Earthfury Belt",
+    "crafts": 1,
+    "examples": [
+      "7016838 Sanguine Earthfury Belt"
+    ]
+  },
+  {
+    "material": "6016839 Bloodforged Earthfury Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016839 Sanguine Earthfury Gauntlets"
+    ]
+  },
+  {
+    "material": "6016840 Bloodforged Earthfury Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016840 Sanguine Earthfury Bracers"
+    ]
+  },
+  {
+    "material": "6016841 Bloodforged Earthfury Vestments",
+    "crafts": 1,
+    "examples": [
+      "7016841 Sanguine Earthfury Vestments"
+    ]
+  },
+  {
+    "material": "6016842 Bloodforged Earthfury Helmet",
+    "crafts": 1,
+    "examples": [
+      "7016842 Sanguine Earthfury Helmet"
+    ]
+  },
+  {
+    "material": "6016843 Bloodforged Earthfury Legguards",
+    "crafts": 1,
+    "examples": [
+      "7016843 Sanguine Earthfury Legguards"
+    ]
+  },
+  {
+    "material": "6016844 Bloodforged Earthfury Epaulets",
+    "crafts": 1,
+    "examples": [
+      "7016844 Sanguine Earthfury Epaulets"
+    ]
+  },
+  {
+    "material": "6016845 Bloodforged Giantstalker's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7016845 Sanguine Giantstalker's Breastplate"
+    ]
+  },
+  {
+    "material": "6016846 Bloodforged Giantstalker's Helmet",
+    "crafts": 1,
+    "examples": [
+      "7016846 Sanguine Giantstalker's Helmet"
+    ]
+  },
+  {
+    "material": "6016847 Bloodforged Giantstalker's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7016847 Sanguine Giantstalker's Leggings"
+    ]
+  },
+  {
+    "material": "6016848 Bloodforged Giantstalker's Epaulets",
+    "crafts": 1,
+    "examples": [
+      "7016848 Sanguine Giantstalker's Epaulets"
+    ]
+  },
+  {
+    "material": "6016849 Bloodforged Giantstalker's Boots",
+    "crafts": 1,
+    "examples": [
+      "7016849 Sanguine Giantstalker's Boots"
+    ]
+  },
+  {
+    "material": "6016850 Bloodforged Giantstalker's Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016850 Sanguine Giantstalker's Bracers"
+    ]
+  },
+  {
+    "material": "6016851 Bloodforged Giantstalker's Belt",
+    "crafts": 1,
+    "examples": [
+      "7016851 Sanguine Giantstalker's Belt"
+    ]
+  },
+  {
+    "material": "6016852 Bloodforged Giantstalker's Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016852 Sanguine Giantstalker's Gloves"
+    ]
+  },
+  {
+    "material": "6016795 Bloodforged Arcanist Crown",
+    "crafts": 1,
+    "examples": [
+      "7016795 Sanguine Arcanist Crown"
+    ]
+  },
+  {
+    "material": "6016796 Bloodforged Arcanist Leggings",
+    "crafts": 1,
+    "examples": [
+      "7016796 Sanguine Arcanist Leggings"
+    ]
+  },
+  {
+    "material": "6016797 Bloodforged Arcanist Mantle",
+    "crafts": 1,
+    "examples": [
+      "7016797 Sanguine Arcanist Mantle"
+    ]
+  },
+  {
+    "material": "6016798 Bloodforged Arcanist Robes",
+    "crafts": 1,
+    "examples": [
+      "7016798 Sanguine Arcanist Robes"
+    ]
+  },
+  {
+    "material": "6016799 Bloodforged Arcanist Bindings",
+    "crafts": 1,
+    "examples": [
+      "7016799 Sanguine Arcanist Bindings"
+    ]
+  },
+  {
+    "material": "6016800 Bloodforged Arcanist Boots",
+    "crafts": 1,
+    "examples": [
+      "7016800 Sanguine Arcanist Boots"
+    ]
+  },
+  {
+    "material": "6016801 Bloodforged Arcanist Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016801 Sanguine Arcanist Gloves"
+    ]
+  },
+  {
+    "material": "6016802 Bloodforged Arcanist Belt",
+    "crafts": 1,
+    "examples": [
+      "7016802 Sanguine Arcanist Belt"
+    ]
+  },
+  {
+    "material": "6016811 Bloodforged Boots of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016811 Sanguine Boots of Prophecy"
+    ]
+  },
+  {
+    "material": "6016812 Bloodforged Gloves of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016812 Sanguine Gloves of Prophecy"
+    ]
+  },
+  {
+    "material": "6016813 Bloodforged Circlet of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016813 Sanguine Circlet of Prophecy"
+    ]
+  },
+  {
+    "material": "6016814 Bloodforged Pants of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016814 Sanguine Pants of Prophecy"
+    ]
+  },
+  {
+    "material": "6016815 Bloodforged Robes of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016815 Sanguine Robes of Prophecy"
+    ]
+  },
+  {
+    "material": "6016816 Bloodforged Pauldrons of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016816 Sanguine Pauldrons of Prophecy"
+    ]
+  },
+  {
+    "material": "6016817 Bloodforged Girdle of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016817 Sanguine Girdle of Prophecy"
+    ]
+  },
+  {
+    "material": "6016819 Bloodforged Vambraces of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016819 Sanguine Vambraces of Prophecy"
+    ]
+  },
+  {
+    "material": "36913 Saronite Bar",
+    "crafts": 1,
+    "examples": [
+      "40769 Scrapbot Construction Kit"
+    ]
+  },
+  {
+    "material": "41511 Bolt of Imbued Frostweave",
+    "crafts": 1,
+    "examples": [
+      "41609 Wispcloak"
+    ]
+  },
+  {
+    "material": "10465 Egg of Hakkar",
+    "crafts": 1,
+    "examples": [
+      "10662 Filled Egg of Hakkar"
+    ]
+  },
+  {
+    "material": "11616 DEBUG Samophlange Manual Page",
+    "crafts": 1,
+    "examples": [
+      "11149 Samophlange Manual"
+    ]
+  },
+  {
+    "material": "11613 DEBUG Samophlange Manual Cover",
+    "crafts": 1,
+    "examples": [
+      "11149 Samophlange Manual"
+    ]
+  },
+  {
+    "material": "12721 Good Luck Half-Charm",
+    "crafts": 1,
+    "examples": [
+      "12723 Good Luck Charm"
+    ]
+  },
+  {
+    "material": "18584 Warglaive of Azzinoth (Left)",
+    "crafts": 1,
+    "examples": [
+      "18582 The Twin Blades of Azzinoth"
+    ]
+  },
+  {
+    "material": "19464 Basalthane Mutagen Sample",
+    "crafts": 1,
+    "examples": [
+      "19465 Coalesced Magma Element"
+    ]
+  },
+  {
+    "material": "21106 Draconic for Dummies - Chapter IV",
+    "crafts": 1,
+    "examples": [
+      "21111 Draconic For Dummies: Volume II"
+    ]
+  },
+  {
+    "material": "21107 Draconic for Dummies - Chapter V",
+    "crafts": 1,
+    "examples": [
+      "21111 Draconic For Dummies: Volume II"
+    ]
+  },
+  {
+    "material": "21109 Draconic for Dummies - Chapter VII",
+    "crafts": 1,
+    "examples": [
+      "21111 Draconic For Dummies: Volume II"
+    ]
+  },
+  {
+    "material": "21960 Handmade Woodcraft",
+    "crafts": 1,
+    "examples": [
+      "22291 Box of Woodcrafts"
+    ]
+  },
+  {
+    "material": "22117 Pledge of Loyalty: Stormwind",
+    "crafts": 1,
+    "examples": [
+      "22285 Stormwind Pledge Collection"
+    ]
+  },
+  {
+    "material": "22119 Pledge of Loyalty: Ironforge",
+    "crafts": 1,
+    "examples": [
+      "22286 Ironforge Pledge Collection"
+    ]
+  },
+  {
+    "material": "22120 Pledge of Loyalty: Darnassus",
+    "crafts": 1,
+    "examples": [
+      "22290 Darnassus Pledge Collection"
+    ]
+  },
+  {
+    "material": "22121 Pledge of Loyalty: Undercity",
+    "crafts": 1,
+    "examples": [
+      "22300 Undercity Pledge Collection"
+    ]
+  },
+  {
+    "material": "22122 Pledge of Loyalty: Thunder Bluff",
+    "crafts": 1,
+    "examples": [
+      "22297 Thunder Bluff Pledge Collection"
+    ]
+  },
+  {
+    "material": "22140 Sentinel's Card",
+    "crafts": 1,
+    "examples": [
+      "22289 Stack of Cards"
+    ]
+  },
+  {
+    "material": "22141 Ironforge Guard's Card",
+    "crafts": 1,
+    "examples": [
+      "22287 Parcel of Cards"
+    ]
+  },
+  {
+    "material": "22142 Grunt's Card",
+    "crafts": 1,
+    "examples": [
+      "22293 Package of Cards"
+    ]
+  },
+  {
+    "material": "22143 Stormwind Guard's Card",
+    "crafts": 1,
+    "examples": [
+      "22284 Bundle of Cards"
+    ]
+  },
+  {
+    "material": "22144 Bluffwatcher's Card",
+    "crafts": 1,
+    "examples": [
+      "22295 Satchel of Cards"
+    ]
+  },
+  {
+    "material": "22145 Guardian's Moldy Card",
+    "crafts": 1,
+    "examples": [
+      "22299 Sheaf of Cards"
+    ]
+  },
+  {
+    "material": "22173 Dwarven Homebrew",
+    "crafts": 1,
+    "examples": [
+      "22288 Case of Homebrew"
+    ]
+  },
+  {
+    "material": "22174 Romantic Poem",
+    "crafts": 1,
+    "examples": [
+      "22298 Book of Romantic Poems"
+    ]
+  },
+  {
+    "material": "22175 Freshly Baked Pie",
+    "crafts": 1,
+    "examples": [
+      "22292 Box of Fresh Pies"
+    ]
+  },
+  {
+    "material": "22176 Homemade Bread",
+    "crafts": 1,
+    "examples": [
+      "22283 Sack of Homemade Bread"
+    ]
+  },
+  {
+    "material": "22177 Freshly Picked Flowers",
+    "crafts": 1,
+    "examples": [
+      "22296 Basket of Flowers"
+    ]
+  },
+  {
+    "material": "22726 Splinter of Atiesh",
+    "crafts": 1,
+    "examples": [
+      "22727 Frame of Atiesh"
+    ]
+  },
+  {
+    "material": "31525 Vial of Primal Reagents",
+    "crafts": 1,
+    "examples": [
+      "31530 Sample of Primal Mooncloth"
+    ]
+  },
+  {
+    "material": "34023 Empty Apothecary's Flask",
+    "crafts": 1,
+    "examples": [
+      "34024 Flask of Vrykul Blood"
+    ]
+  },
+  {
+    "material": "35739 Incomplete Journal",
+    "crafts": 1,
+    "examples": [
+      "35738 Brann Bronzebeard's Journal"
+    ]
+  },
+  {
+    "material": "37156 Three of Rogues",
+    "crafts": 1,
+    "examples": [
+      "37163 Rogues Deck"
+    ]
+  },
+  {
+    "material": "37140 Ace of Rogues",
+    "crafts": 1,
+    "examples": [
+      "37163 Rogues Deck"
+    ]
+  },
+  {
+    "material": "37158 Five of Rogues",
+    "crafts": 1,
+    "examples": [
+      "37163 Rogues Deck"
+    ]
+  },
+  {
+    "material": "37157 Four of Rogues",
+    "crafts": 1,
+    "examples": [
+      "37163 Rogues Deck"
+    ]
+  },
+  {
+    "material": "37147 Two of Swords",
+    "crafts": 1,
+    "examples": [
+      "37164 Swords Deck"
+    ]
+  },
+  {
+    "material": "37159 Three of Swords",
+    "crafts": 1,
+    "examples": [
+      "37164 Swords Deck"
+    ]
+  },
+  {
+    "material": "37160 Four of Swords",
+    "crafts": 1,
+    "examples": [
+      "37164 Swords Deck"
+    ]
+  },
+  {
+    "material": "37145 Ace of Swords",
+    "crafts": 1,
+    "examples": [
+      "37164 Swords Deck"
+    ]
+  },
+  {
+    "material": "39738 Thunderbrew's Hard Ale",
+    "crafts": 1,
+    "examples": [
+      "39737 Secret Strength of the Frenzyheart"
+    ]
+  },
+  {
+    "material": "39739 Wolvar Berries",
+    "crafts": 1,
+    "examples": [
+      "39737 Secret Strength of the Frenzyheart"
+    ]
+  },
+  {
+    "material": "39747 Dormant Polished Crystal",
+    "crafts": 1,
+    "examples": [
+      "39748 Energized Polished Crystal"
+    ]
+  },
+  {
+    "material": "42977 Two of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "42978 Three of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "42979 Four of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "42980 Five of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "42981 Six of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "42982 Seven of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "42983 Eight of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "42975 Ace of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
+  },
+  {
+    "material": "34752 Rhino Dogs",
+    "crafts": 1,
+    "examples": [
+      "43144 Mustard Dog Basket!"
+    ]
+  },
+  {
+    "material": "43614 Broken Wrath Elixir",
+    "crafts": 1,
+    "examples": [
+      "40068 Wrath Elixir"
+    ]
+  },
+  {
+    "material": "43620 Broken Spellpower Elixir",
+    "crafts": 1,
+    "examples": [
+      "40070 Spellpower Elixir"
+    ]
+  },
+  {
+    "material": "44154 Two of Demons",
+    "crafts": 1,
+    "examples": [
+      "44158 Demons Deck"
+    ]
+  },
+  {
+    "material": "44155 Three of Demons",
+    "crafts": 1,
+    "examples": [
+      "44158 Demons Deck"
+    ]
+  },
+  {
+    "material": "44156 Four of Demons",
+    "crafts": 1,
+    "examples": [
+      "44158 Demons Deck"
+    ]
+  },
+  {
+    "material": "44157 Five of Demons",
+    "crafts": 1,
+    "examples": [
+      "44158 Demons Deck"
+    ]
+  },
+  {
+    "material": "44143 Ace of Demons",
+    "crafts": 1,
+    "examples": [
+      "44158 Demons Deck"
+    ]
+  },
+  {
+    "material": "44165 Ace of Mages",
+    "crafts": 1,
+    "examples": [
+      "44148 Mages Deck"
+    ]
+  },
+  {
+    "material": "44145 Three of Mages",
+    "crafts": 1,
+    "examples": [
+      "44148 Mages Deck"
+    ]
+  },
+  {
+    "material": "44146 Four of Mages",
+    "crafts": 1,
+    "examples": [
+      "44148 Mages Deck"
+    ]
+  },
+  {
+    "material": "44147 Five of Mages",
+    "crafts": 1,
+    "examples": [
+      "44148 Mages Deck"
+    ]
+  },
+  {
+    "material": "44144 Two of Mages",
+    "crafts": 1,
+    "examples": [
+      "44148 Mages Deck"
+    ]
+  },
+  {
+    "material": "44261 Two of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44262 Three of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44263 Four of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44264 Five of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44265 Six of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44266 Seven of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44267 Eight of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44260 Ace of Prisms",
+    "crafts": 1,
+    "examples": [
+      "44259 Prisms Deck"
+    ]
+  },
+  {
+    "material": "44269 Two of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44270 Three of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44271 Four of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44272 Five of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44273 Six of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44274 Seven of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44275 Eight of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44268 Ace of Nobles",
+    "crafts": 1,
+    "examples": [
+      "44326 Nobles Deck"
+    ]
+  },
+  {
+    "material": "44278 Two of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44279 Three of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44280 Four of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44281 Five of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44282 Six of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44284 Seven of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44285 Eight of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44277 Ace of Chaos",
+    "crafts": 1,
+    "examples": [
+      "44276 Chaos Deck"
+    ]
+  },
+  {
+    "material": "44287 Two of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44288 Three of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44289 Four of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44290 Five of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44291 Six of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44292 Seven of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44293 Eight of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "44286 Ace of Undeath",
+    "crafts": 1,
+    "examples": [
+      "44294 Undeath Deck"
+    ]
+  },
+  {
+    "material": "45924 Certificate of Appreciation",
+    "crafts": 1,
+    "examples": [
+      "45942 XS-001 Constructor Bot"
+    ]
+  },
+  {
+    "material": "49655 Lovely Charm",
+    "crafts": 1,
+    "examples": [
+      "49916 Lovely Charm Bracelet"
+    ]
+  },
+  {
+    "material": "49740 Remnants of Quel'Delar",
+    "crafts": 1,
+    "examples": [
+      "49739 Reforged Quel'Delar"
+    ]
+  },
+  {
+    "material": "54738 Fel Core Fragment",
+    "crafts": 1,
+    "examples": [
+      "54739 Unstable Fel Core"
+    ]
+  },
+  {
+    "material": "54740 Fel Core",
+    "crafts": 1,
+    "examples": [
+      "2202788 Skill Card - Fel Core"
+    ]
+  },
+  {
+    "material": "54800 Head of Slaag",
+    "crafts": 1,
+    "examples": [
+      "54753 Sack of Heads"
+    ]
+  },
+  {
+    "material": "54732 Head of Maggoc",
+    "crafts": 1,
+    "examples": [
+      "54753 Sack of Heads"
+    ]
+  },
+  {
+    "material": "54733 Head of Durn the Hungerer",
+    "crafts": 1,
+    "examples": [
+      "54753 Sack of Heads"
+    ]
+  },
+  {
+    "material": "54734 Head of Grulloc",
+    "crafts": 1,
+    "examples": [
+      "54753 Sack of Heads"
+    ]
+  },
+  {
+    "material": "54752 Empty Sack",
+    "crafts": 1,
+    "examples": [
+      "54753 Sack of Heads"
+    ]
+  },
+  {
+    "material": "97722 Fractured Earth Totem",
+    "crafts": 1,
+    "examples": [
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
+    "material": "97771 Fractured Fire Totem",
+    "crafts": 1,
+    "examples": [
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
+    "material": "97891 Fractured Water Totem",
+    "crafts": 1,
+    "examples": [
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
+    "material": "97911 Fractured Air Totem",
+    "crafts": 1,
+    "examples": [
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
+    "material": "121422 Darkmoon Harlequin's Cleaver",
+    "crafts": 1,
+    "examples": [
+      "98570 Mystic Orb"
+    ]
+  },
+  {
+    "material": "218564 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "218563 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "219464 Basalthane Mutagen Sample",
+    "crafts": 1,
+    "examples": [
+      "219465 Coalesced Magma Element"
+    ]
+  },
+  {
+    "material": "218126 Infernos, the Extinguished",
+    "crafts": 1,
+    "examples": [
+      "218129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "material": "222726 Splinter of Atiesh",
+    "crafts": 1,
+    "examples": [
+      "222727 Frame of Atiesh"
+    ]
+  },
+  {
+    "material": "254033 Shard of Despair",
+    "crafts": 1,
+    "examples": [
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "254034 Shard of Despair",
+    "crafts": 1,
+    "examples": [
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "254035 Shard of Despair",
+    "crafts": 1,
+    "examples": [
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "254036 Shard of Despair",
+    "crafts": 1,
+    "examples": [
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "254056 Manastorm Manipulator Core",
+    "crafts": 1,
+    "examples": [
+      "254061 Millhouse's Magnificent Manastorm Manipulation MKIII"
+    ]
+  },
+  {
+    "material": "254057 Manastorm Manipulator Casing",
+    "crafts": 1,
+    "examples": [
+      "254061 Millhouse's Magnificent Manastorm Manipulation MKIII"
+    ]
+  },
+  {
+    "material": "254058 Manastorm Manipulator Activation Key",
+    "crafts": 1,
+    "examples": [
+      "254061 Millhouse's Magnificent Manastorm Manipulation MKIII"
+    ]
+  },
+  {
+    "material": "254059 Manastorm Manipulator Power Stone",
+    "crafts": 1,
+    "examples": [
+      "254061 Millhouse's Magnificent Manastorm Manipulation MKIII"
+    ]
+  },
+  {
+    "material": "254060 Manastorm Manipulator Wiring",
+    "crafts": 1,
+    "examples": [
+      "254061 Millhouse's Magnificent Manastorm Manipulation MKIII"
+    ]
+  },
+  {
+    "material": "317204 Eye of Sulfuras",
+    "crafts": 1,
+    "examples": [
+      "317182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "material": "318563 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "319016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "319464 Basalthane Mutagen Sample",
+    "crafts": 1,
+    "examples": [
+      "319465 Coalesced Magma Element"
+    ]
+  },
+  {
+    "material": "318126 Infernos, the Extinguished",
+    "crafts": 1,
+    "examples": [
+      "318129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "material": "322726 Splinter of Atiesh",
+    "crafts": 1,
+    "examples": [
+      "322727 Frame of Atiesh"
+    ]
+  },
+  {
+    "material": "355106 Powerless Runestone",
+    "crafts": 1,
+    "examples": [
+      "355111 Rod of Ursol"
+    ]
+  },
+  {
+    "material": "355108 Carved Fang",
+    "crafts": 1,
+    "examples": [
+      "355111 Rod of Ursol"
+    ]
+  },
+  {
+    "material": "355110 Inscribed Claw",
+    "crafts": 1,
+    "examples": [
+      "355111 Rod of Ursol"
+    ]
+  },
+  {
+    "material": "355210 Empty Bucket",
+    "crafts": 1,
+    "examples": [
+      "355206 Fresh Water"
+    ]
+  },
+  {
+    "material": "355211 Empty Bucket",
+    "crafts": 1,
+    "examples": [
+      "355207 Ocean Water"
+    ]
+  },
+  {
+    "material": "355212 Empty Bucket",
+    "crafts": 1,
+    "examples": [
+      "355208 Plagued Water"
+    ]
+  },
+  {
+    "material": "450002 Intact Vial of Lady Vashj",
+    "crafts": 1,
+    "examples": [
+      "332838 Vengeance, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "450003 Intact Vial of Kael'thas Sunstrider",
+    "crafts": 1,
+    "examples": [
+      "332837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "450004 Intact Vial of Lady Vashj",
+    "crafts": 1,
+    "examples": [
+      "232838 Vengeance, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "450005 Intact Vial of Kael'thas Sunstrider",
+    "crafts": 1,
+    "examples": [
+      "232837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "450012 Frame of Thori'dal",
+    "crafts": 1,
+    "examples": [
+      "334334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "450011 The String of Time",
+    "crafts": 1,
+    "examples": [
+      "334334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "450014 Frame of Thori'dal",
+    "crafts": 1,
+    "examples": [
+      "1334334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "450013 The String of Time",
+    "crafts": 1,
+    "examples": [
+      "1334334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "450016 Frame of Thori'dal",
+    "crafts": 1,
+    "examples": [
+      "234334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "450015 The String of Time",
+    "crafts": 1,
+    "examples": [
+      "234334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "499179 Ancient Broken Leaf",
+    "crafts": 1,
+    "examples": [
+      "499178 Ancient Leaf"
+    ]
+  },
+  {
+    "material": "558510 [UNUSED] Manzana caramelizada",
+    "crafts": 1,
+    "examples": [
+      "558512 [UNUSED Gancho de golosinas"
+    ]
+  },
+  {
+    "material": "558511 [UNUSED] Algodon de azucar",
+    "crafts": 1,
+    "examples": [
+      "558512 [UNUSED Gancho de golosinas"
+    ]
+  },
+  {
+    "material": "559096 Cockroach Particle",
+    "crafts": 1,
+    "examples": [
+      "559078 Cockroach Juice"
+    ]
+  },
+  {
+    "material": "559101 Coin",
+    "crafts": 1,
+    "examples": [
+      "559098 Payment from Little Nico"
+    ]
+  },
+  {
+    "material": "590051 Warm Radiant Fragment of Oshu'gun",
+    "crafts": 1,
+    "examples": [
+      "590052 Radiant Oshu'gun Diamond"
+    ]
+  },
+  {
+    "material": "590053 Blessed Hammer of the Third War",
+    "crafts": 1,
+    "examples": [
+      "200370 Mystic Scroll: Hammerstorm"
+    ]
+  },
+  {
+    "material": "1002017 Abyssal Spark",
+    "crafts": 1,
+    "examples": [
+      "1002000 Abyssal Fire"
+    ]
+  },
+  {
+    "material": "1002018 Abyssal Droplet",
+    "crafts": 1,
+    "examples": [
+      "1002001 Abyssal Water"
+    ]
+  },
+  {
+    "material": "1002019 Abyssal Fragment",
+    "crafts": 1,
+    "examples": [
+      "1002002 Abyssal Earth"
+    ]
+  },
+  {
+    "material": "1002020 Abyssal Draft",
+    "crafts": 1,
+    "examples": [
+      "1002004 Abyssal Air"
+    ]
+  },
+  {
+    "material": "1203100 Nether Spore",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203103 Twisted Spore",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203109 Void Spore",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203118 Fragmented Nether Lode",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203121 Fragmented Twisted Lode",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203127 Fragmented Void Lode",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203136 Nether Hide Scraps",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203139 Twisted Leather Scraps",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203145 Void Leather Scraps",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203148 Shattered Nether Shard",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203151 Impotent Twisted Effigy",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203157 Impotent Void Effigy",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203166 Frayed Nether Weave",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203169 Frayed Twisted Weave",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203175 Frayed Void Weave",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203178 Nether Tinged Meat Chunks",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203181 Twisted Tinged Meat Chunks",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203187 Void Tinged Meat Chunks",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203190 Twisted Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203192 Void Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203193 Twisted Geode",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203195 Void Geode",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203196 Twisted Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203198 Void Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203199 Twisted Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203201 Void Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203202 Bloody Twisted Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203204 Bloody Void Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203205 Twisted Tinged Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203207 Void Tinged Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203498 Blooming Twisted Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203500 Blooming Void Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203501 Large Twisted Geode",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203503 Large Void Geode",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203504 Thick Twisted Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203506 Thick Void Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203507 Shiny Twisted Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203509 Shiny Void Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203510 Intact Twisted Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203512 Intact Void Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203513 Twisted Infused Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203515 Void Infused Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1201002 Silver Mark of War"
+    ]
+  },
+  {
+    "material": "1203106 Dread Spore",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203124 Fragmented Dread Lode",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203142 Dread Leather Scraps",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203154 Impotent Dread Effigy",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203172 Frayed Dread Weave",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203184 Dread Tinged Meat Chunks",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203191 Dread Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203194 Dread Geode",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203197 Dread Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203200 Dread Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203203 Bloody Dread Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203206 Dread Tinged Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203499 Blooming Dread Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203502 Large Dread Geode",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203505 Thick Dread Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203508 Shiny Dread Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203511 Intact Dread Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203514 Dread Infused Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303106 Scourge Spore",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303124 Fragmented Scourge Lode",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303142 Scourge Leather Scraps",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303154 Impotent Scourge Effigy",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303172 Frayed Scourge Weave",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303184 Scourge Tinged Meat Chunks",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303191 Scourge Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303194 Scourge Geode",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303197 Scourge Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303200 Scourge Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303203 Bloody Scourge Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303206 Scourge Tinged Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1303100 Sanguine Spore",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303118 Fragmented Sanguine Lode",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303136 Sanguine Hide Scraps",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303148 Shattered Sanguine Shard",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303166 Frayed Sanguine Weave",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303178 Sanguine Tinged Meat Chunks",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303499 Blooming Scourge Plant Parts",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303502 Large Scourge Geode",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303505 Thick Scourge Hided Limb",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303508 Shiny Scourge Tinged Trinket",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303511 Intact Scourge Weave Garmets",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303514 Scourge Infused Meaty Limb",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303734 Echoes of Blood",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303768 Stegodon Hide Scraps",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303769 Yeti Hide Scraps",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303778 Broken Frostmaul Heart",
+    "crafts": 1,
+    "examples": [
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1318563 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "1319016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1318564 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "1319016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1319464 Basalthane Mutagen Sample",
+    "crafts": 1,
+    "examples": [
+      "1319465 Coalesced Magma Element"
+    ]
+  },
+  {
+    "material": "1318126 Infernos, the Extinguished",
+    "crafts": 1,
+    "examples": [
+      "1318129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "material": "1322726 Splinter of Atiesh",
+    "crafts": 1,
+    "examples": [
+      "1322727 Frame of Atiesh"
+    ]
+  },
+  {
+    "material": "1450002 Intact Vial of Lady Vashj",
+    "crafts": 1,
+    "examples": [
+      "1332838 Vengeance, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "1450003 Intact Vial of Kael'thas Sunstrider",
+    "crafts": 1,
+    "examples": [
+      "1332837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "1703101 Occulus's Time Lost Formula",
+    "crafts": 1,
+    "examples": [
+      "2216277 Skill Card - Time Bomb"
+    ]
+  },
+  {
+    "material": "1703102 Chronalis's Time Lost Formula",
+    "crafts": 1,
+    "examples": [
+      "2216277 Skill Card - Time Bomb"
+    ]
+  },
+  {
+    "material": "1703105 Ancient Magram Tablet",
+    "crafts": 1,
+    "examples": [
+      "2013374 Golden Skill Card - Thunderlizard Bite"
+    ]
+  },
+  {
+    "material": "1703104 Ancient Gelkis Tablet",
+    "crafts": 1,
+    "examples": [
+      "2013374 Golden Skill Card - Thunderlizard Bite"
+    ]
+  },
+  {
+    "material": "1703106 Ectoplasm",
+    "crafts": 1,
+    "examples": [
+      "2202924 Golden Skill Card - Moonlit Slumber"
+    ]
+  },
+  {
+    "material": "1703107 Evaporating Elemental Water",
+    "crafts": 1,
+    "examples": [
+      "2217077 Skill Card - Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703108 Crumbling Elemental Earth",
+    "crafts": 1,
+    "examples": [
+      "2217077 Skill Card - Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703109 Faltering Elemental Fire",
+    "crafts": 1,
+    "examples": [
+      "2217077 Skill Card - Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703110 Prophet's Decipher",
+    "crafts": 1,
+    "examples": [
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703111 Prophecy of Thunder",
+    "crafts": 1,
+    "examples": [
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703112 Prophecy of the Arcanist",
+    "crafts": 1,
+    "examples": [
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703113 Prophecy of Lightning",
+    "crafts": 1,
+    "examples": [
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703114 Fragment of a Holy Hammer",
+    "crafts": 1,
+    "examples": [
+      "2013386 Skill Card - Holy Hammer Nova"
+    ]
+  },
+  {
+    "material": "1703115 Living Shrapnel",
+    "crafts": 1,
+    "examples": [
+      "2217111 Skill Card - Shrouded in Shrapnel"
+    ]
+  },
+  {
+    "material": "1703116 Whispering Blood",
+    "crafts": 1,
+    "examples": [
+      "2202950 Skill Card - Vampire Lord"
+    ]
+  },
+  {
+    "material": "1703117 Terror Blood",
+    "crafts": 1,
+    "examples": [
+      "2202950 Skill Card - Vampire Lord"
+    ]
+  },
+  {
+    "material": "1703118 Dread Blood",
+    "crafts": 1,
+    "examples": [
+      "2202950 Skill Card - Vampire Lord"
+    ]
+  },
+  {
+    "material": "1703122 Frozen Giant's Tears",
+    "crafts": 1,
+    "examples": [
+      "1703121 Frozen Light"
+    ]
+  },
+  {
+    "material": "1703120 Holy Water",
+    "crafts": 1,
+    "examples": [
+      "2202022 Skill Card - Lesser Frozen Light"
+    ]
+  },
+  {
+    "material": "1703124 Time Crystal",
+    "crafts": 1,
+    "examples": [
+      "2202844 Skill Card - Eternity"
+    ]
+  },
+  {
+    "material": "1703125 Prototype Holster Design",
+    "crafts": 1,
+    "examples": [
+      "2216133 Skill Card - Exploit Weakness"
+    ]
+  },
+  {
+    "material": "2010159 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000159 Smoldering Zul'Gurub Cache"
+    ]
+  },
+  {
+    "material": "2010160 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000160 Decayed Zul'Gurub Cache"
+    ]
+  },
+  {
+    "material": "2010161 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000161 Stained Zul'Gurub Cache"
+    ]
+  },
+  {
+    "material": "2010162 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000162 Smoldering Molten Core Cache"
+    ]
+  },
+  {
+    "material": "2010163 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000163 Decayed Molten Core Cache"
+    ]
+  },
+  {
+    "material": "2010164 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000164 Stained Molten Core Cache"
+    ]
+  },
+  {
+    "material": "2010165 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000168 Smoldering Blackwing Lair Cache"
+    ]
+  },
+  {
+    "material": "2010166 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000169 Decayed Blackwing Lair Cache"
+    ]
+  },
+  {
+    "material": "2010167 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000170 Stained Blackwing Lair Cache"
+    ]
+  },
+  {
+    "material": "2010168 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000165 Smoldering Onyxia Cache"
+    ]
+  },
+  {
+    "material": "2010169 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000166 Decayed Onyxia Cache"
+    ]
+  },
+  {
+    "material": "2010170 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000167 Stained Onyxia Cache"
+    ]
+  },
+  {
+    "material": "2010171 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000171 Smoldering Ahn'Qiraj Ruins Cache"
+    ]
+  },
+  {
+    "material": "2010172 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000172 Decayed Ahn'Qiraj Ruins Cache"
+    ]
+  },
+  {
+    "material": "2010173 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000173 Stained Ahn'Qiraj Ruins Cache"
+    ]
+  },
+  {
+    "material": "2010174 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000174 Smoldering Ahn'Qiraj Temple Cache"
+    ]
+  },
+  {
+    "material": "2010175 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000175 Decayed Ahn'Qiraj Temple Cache"
+    ]
+  },
+  {
+    "material": "2010176 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000176 Stained Ahn'Qiraj Temple Cache"
+    ]
+  },
+  {
+    "material": "2010177 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000177 Smoldering Naxxramas Cache"
+    ]
+  },
+  {
+    "material": "2010178 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000178 Decayed Naxxramas Cache"
+    ]
+  },
+  {
+    "material": "2010179 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2000179 Stained Naxxramas Cache"
+    ]
+  },
+  {
+    "material": "2011160 Bloodbound Hakkari Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001160 Intact Zul'Gurub Cache"
+    ]
+  },
+  {
+    "material": "2011161 Bloodbound Hakkari Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001161 Pristine Zul'Gurub Cache"
+    ]
+  },
+  {
+    "material": "2011163 Bloodbound Molten Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001163 Intact Molten Core Cache"
+    ]
+  },
+  {
+    "material": "2011164 Bloodbound Molten Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001164 Pristine Molten Core Cache"
+    ]
+  },
+  {
+    "material": "2011166 Bloodbound Nefarious Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001169 Intact Blackwing Lair Cache"
+    ]
+  },
+  {
+    "material": "2011167 Bloodbound Nefarious Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001170 Pristine Blackwing Lair Cache"
+    ]
+  },
+  {
+    "material": "2011169 Bloodbound Nefarious Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001166 Intact Onyxia Cache"
+    ]
+  },
+  {
+    "material": "2011170 Bloodbound Nefarious Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001167 Pristine Onyxia Cache"
+    ]
+  },
+  {
+    "material": "2011172 Bloodbound Old God's Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001172 Intact Ahn'Qiraj Ruins Cache"
+    ]
+  },
+  {
+    "material": "2011173 Bloodbound Old God's Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001173 Pristine Ahn'Qiraj Ruins Cache"
+    ]
+  },
+  {
+    "material": "2011175 Bloodbound Old God's Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001175 Intact Ahn'Qiraj Temple Cache"
+    ]
+  },
+  {
+    "material": "2011176 Bloodbound Old God's Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001176 Pristine Ahn'Qiraj Temple Cache"
+    ]
+  },
+  {
+    "material": "2011178 Bloodbound Plague Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001178 Intact Naxxramas Cache"
+    ]
+  },
+  {
+    "material": "2011179 Bloodbound Plague Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "2001179 Pristine Naxxramas Cache"
+    ]
+  },
+  {
+    "material": "2967692 Bloodbound Core Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "967692 Battered Hidden Cache"
+    ]
+  },
+  {
+    "material": "2967693 Bloodbound Scourge Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "967693 Intact Hidden Cache"
+    ]
+  },
+  {
+    "material": "2967694 Bloodbound Demon Forged Hidden Cache",
+    "crafts": 1,
+    "examples": [
+      "967694 Pristine Hidden Cache"
+    ]
+  },
+  {
+    "material": "6009379 Bloodforged Sang'thraze the Deflector",
+    "crafts": 1,
+    "examples": [
+      "6009372 Bloodforged Sul'thraze the Lasher"
+    ]
+  }
+]

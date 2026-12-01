@@ -20,4 +20,7 @@ export const EXTRACT_TABLES = [
   'creature_summon_groups',
   'npc_trainer',
   'item_enchantment_template',
+  'skinning_loot_template',
+  'pickpocketing_loot_template',
+  'disenchant_loot_template',
 ]
