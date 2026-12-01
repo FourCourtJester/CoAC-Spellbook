@@ -8,6 +8,11 @@ export interface VendorList {
   /** Creature entries of the NPCs that open the lists; their spawns give the location. */
   npcs?: number[]
   phase?: number
+  /**
+   * Whether the phase's item level cap applies to what the lists sell. False for vendors whose
+   * gear is above the loot cap on purpose (the Mark of Triumph epics are item level 64).
+   */
+  itemLevelCap?: boolean
 }
 
 export interface ContentConfig {

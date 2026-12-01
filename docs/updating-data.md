@@ -229,8 +229,9 @@ will change:
   `itemLevelCap` is the highest item level the server gives out: one number, or caps by quality,
   `{ "default": 65, "epic": 61 }` from phase 0 (dungeon blues reach 65, heroic epics 61; anything
   higher is removed from the server's loot). The caps apply to loot only (drops, vendors, quests,
-  Worldforged ranks): **crafted gear and its upgrade kits aren't capped**, since a Superior Robe of
-  the Archmage (epic, item level 68) is live in phase 1. Both carry forward to later phases, so
+  Worldforged ranks). **Crafted gear and its upgrade kits aren't capped**, since a Superior Robe of
+  the Archmage (epic, item level 68) is live in phase 1, and neither are vendor lists marked
+  `"itemLevelCap": false` (see `vendorLists` below). Both carry forward to later phases, so
   **give a phase its own caps when the server opens it**: without that, Mythic epics stay held to 61. A hint for
   the epic cap: the server's own table for its random world loot (`Bloodforged.EpicMaxItemLevelByStage`)
   is 61, 61, 64, 65, then 70 for stages 0 to 4 and up. To keep a single item above a cap, add its ID
@@ -242,7 +243,8 @@ will change:
 - **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 2`
   (a vendor), `"drop:6109": 3` (a creature's loot), `"quest:8745": 7` (a quest).
 - **`vendorLists`**: vendor lists that NPCs open through a menu (Mark of Triumph, token exchanges),
-  with a name, the NPCs that open them, and a phase.
+  with a name, the NPCs that open them, and a phase. `"itemLevelCap": false` lets a list sell gear
+  above the loot cap: the Mark of Triumph Exchange's epics are item level 64 in phase 1.
 - **`pvpPhase`** and **`pvpStats`**: PvP gear waits for `pvpPhase`. Gear that needs an honor rank
   is always PvP. Gear with a stat in `pvpStats` (resilience) only counts as PvP from vendors,
   drops and quests: crafted PvP gear is always included. Set `pvpPhase` to the live phase to

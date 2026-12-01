@@ -209,10 +209,13 @@ async function main() {
     // Archmage, item level 68, is live while heroic loot stops at 61).
     const capPhase = itemLevelPhase(Number(row.ItemLevel), Number(row.Quality))
     const crafted = (s: RawSource) => s.type === 'crafted' || (s.type === 'upgrade' && s.name?.endsWith('upgrade kit'))
+    const uncappedVendor = (s: RawSource) =>
+      s.type === 'vendor' && config.vendorLists.some((l) => l.itemLevelCap === false && s.id >= l.entries[0] && s.id <= l.entries[1])
+    const uncapped = (s: RawSource) => crafted(s) || uncappedVendor(s)
     const phaseOfSource = (s: RawSource) => {
       let phase = sourcePhase(s)
       if (pvpPhase !== undefined && s.type !== 'crafted') phase = Math.max(phase, pvpPhase)
-      if (!crafted(s)) phase = Math.max(phase, capPhase)
+      if (!uncapped(s)) phase = Math.max(phase, capPhase)
       return phase
     }
     if (minPhase > config.currentPhase && !include.has(id)) {
@@ -232,7 +235,7 @@ async function main() {
       else if (raw.every((s) => sourcePhase(s) === Infinity)) {
         // Sources the item level cap would shut anyway (Outland quests, Worldforged ranks above
         // the cap) aren't worth placing: leave them out of the report.
-        const reportable = raw.filter((s) => crafted(s) || capPhase <= config.currentPhase)
+        const reportable = raw.filter((s) => uncapped(s) || capPhase <= config.currentPhase)
         if (reportable.length === 0) {
           counts.overLevelCap++
           return
