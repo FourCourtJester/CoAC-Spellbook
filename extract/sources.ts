@@ -481,6 +481,10 @@ export async function collectSources(
     addPrerequisite(num(q.RewardNextQuest), id)
     const requires = new Set<number>(questStarters.get(id) ?? [])
     for (let i = 1; i <= 6; i++) requires.add(num(q[`RequiredItemId${i}`]))
+    // The item the quest hands out on accepting it (a waterskin to fill, a salve to use) is a
+    // source of that item, not a requirement: some quests take it back at the end.
+    const startItem = num(q.StartItem)
+    requires.delete(startItem)
     requires.delete(0)
     quests.set(id, {
       maps: [...(questMaps.get(id) ?? [])].sort((a, b) => a - b),
@@ -498,6 +502,7 @@ export async function collectSources(
     const rewards = new Set<number>()
     for (let i = 1; i <= 4; i++) rewards.add(num(q[`RewardItem${i}`]))
     for (let i = 1; i <= 6; i++) rewards.add(num(q[`RewardChoiceItemID${i}`]))
+    if (startItem > 0) rewards.add(startItem)
     rewards.delete(0)
     if (rewards.size > 0) rewardsByQuest.set(id, { name: String(q.LogTitle ?? ''), rewards })
   })
