@@ -244,7 +244,9 @@ will change:
   (a vendor), `"drop:6109": 3` (a creature's loot), `"quest:8745": 7` (a quest).
 - **`vendorLists`**: vendor lists that NPCs open through a menu (Mark of Triumph, token exchanges),
   with a name, the NPCs that open them, and a phase. `"itemLevelCap": false` lets a list sell gear
-  above the loot cap: the Mark of Triumph Exchange's epics are item level 64 in phase 1.
+  above the loot cap: the Mark of Triumph Exchange's epics and Terrance Denman's rings (an ordinary
+  vendor in Stormwind and Orgrimmar, listed only for this) are item level 64 in phase 1. Without
+  `npcs` or `phase`, a vendor keeps its own spawns and phase.
 - **`pvpPhase`** and **`pvpStats`**: PvP gear waits for `pvpPhase`. Gear that needs an honor rank
   is always PvP. Gear with a stat in `pvpStats` (resilience) only counts as PvP from vendors,
   drops and quests: crafted PvP gear is always included. Set `pvpPhase` to the live phase to

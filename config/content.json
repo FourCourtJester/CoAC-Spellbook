@@ -44,6 +44,7 @@
   },
   "vendorLists": [
     { "entries": [9414500, 9414500], "name": "Mark of Triumph Exchange (Markus, Mar'toge)", "npcs": [1414502, 1414503], "phase": 1, "itemLevelCap": false },
+    { "entries": [1532172, 1532173], "name": "Terrance Denman (Ring Vendor)", "itemLevelCap": false },
     { "entries": [9414501, 9414516], "name": "Heroic dungeon items (Markus, Mar'toge)", "npcs": [1414502, 1414503], "phase": 1 },
     { "entries": [9416001, 9416016], "name": "Mythic dungeon items (Edrim Skysong)", "npcs": [416000], "phase": 2 },
     { "entries": [91000001, 91000004], "name": "Tier 1 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 4 },
