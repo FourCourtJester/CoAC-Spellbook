@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { inflateSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { decodeBlp, type Image } from './blp.ts'
-import { FALLBACK_ICON, iconNames, writeIcons } from './extractIcons.ts'
+import { FALLBACK_ICON, iconNames, iconPath, PAPERDOLL_ICONS, writeIcons } from './extractIcons.ts'
 import { encodePng } from './png.ts'
 
 /** A BLP2 file with one image. `palette` is BGRA, as stored. */
@@ -131,7 +131,13 @@ describe('icons', () => {
       items: [{ icon: 'INV_Sword_04' }, { icon: 'inv_sword_04' }, {}] as never,
       itemRefs: { 1: { name: 'Bar', quality: 1, icon: 'INV_Ingot_03' } },
     })
-    expect(names).toEqual(['INV_Ingot_03', FALLBACK_ICON, 'INV_Sword_04'])
+    expect(names.filter((n) => !PAPERDOLL_ICONS.includes(n))).toEqual(['INV_Ingot_03', FALLBACK_ICON, 'INV_Sword_04'])
+    expect(names).toEqual(expect.arrayContaining(PAPERDOLL_ICONS))
+  })
+
+  it('finds empty-slot pictures in the character sheet folder', () => {
+    expect(iconPath('UI-PaperDoll-Slot-Head')).toBe('Interface\\PaperDoll\\UI-PaperDoll-Slot-Head.blp')
+    expect(iconPath('INV_Sword_04')).toBe('Interface\\Icons\\INV_Sword_04.blp')
   })
 
   it('writes PNGs, keeps unchanged files and removes unused ones', () => {

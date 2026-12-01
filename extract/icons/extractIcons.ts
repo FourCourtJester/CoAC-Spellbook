@@ -7,6 +7,29 @@ import { encodePng } from './png.ts'
 /** The icon the game shows for an item with a missing icon; the site falls back to it too. */
 export const FALLBACK_ICON = 'INV_Misc_QuestionMark'
 
+/** The character sheet's empty-slot pictures, from Interface\PaperDoll (the back slot uses the chest's). */
+export const PAPERDOLL_ICONS = [
+  'UI-PaperDoll-Slot-Head',
+  'UI-PaperDoll-Slot-Neck',
+  'UI-PaperDoll-Slot-Shoulder',
+  'UI-PaperDoll-Slot-Chest',
+  'UI-PaperDoll-Slot-Wrists',
+  'UI-PaperDoll-Slot-Hands',
+  'UI-PaperDoll-Slot-Waist',
+  'UI-PaperDoll-Slot-Legs',
+  'UI-PaperDoll-Slot-Feet',
+  'UI-PaperDoll-Slot-Finger',
+  'UI-PaperDoll-Slot-Trinket',
+  'UI-PaperDoll-Slot-MainHand',
+  'UI-PaperDoll-Slot-SecondaryHand',
+  'UI-PaperDoll-Slot-Ranged',
+]
+
+/** Where an icon is in the client: the icons folder, or the character sheet's folder. */
+export function iconPath(name: string): string {
+  return name.startsWith('UI-PaperDoll-') ? `Interface\\PaperDoll\\${name}.blp` : `Interface\\Icons\\${name}.blp`
+}
+
 /**
  * Every icon the site shows: items, the items they refer to (materials, tokens, set pieces), and
  * the class, spec and race icons of the character creator.
@@ -17,6 +40,7 @@ export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'chara
     if (icon && !names.has(icon.toLowerCase())) names.set(icon.toLowerCase(), icon)
   }
   add(FALLBACK_ICON)
+  for (const name of PAPERDOLL_ICONS) add(name)
   for (const item of file.items) add(item.icon)
   for (const ref of Object.values(file.itemRefs ?? {})) add(ref.icon)
   for (const cls of file.characters?.classes ?? []) {
@@ -54,7 +78,7 @@ export function writeIcons(
   const result: IconResult = { written: 0, unchanged: 0, removed: 0, missing: [], failed: [] }
   const keep = new Set<string>()
   for (const name of names) {
-    const blp = read(`Interface\\Icons\\${name}.blp`)
+    const blp = read(iconPath(name))
     if (!blp) {
       result.missing.push(name)
       continue
