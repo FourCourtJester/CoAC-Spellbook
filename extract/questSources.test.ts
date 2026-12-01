@@ -32,4 +32,20 @@ describe('quest start items', () => {
     expect(itemPhase(7813)).toBe(1)
     expect(itemPhase(100)).toBe(1)
   })
+
+  it("prefer a quest's own PrevQuestID over other quests' offer-next links", async () => {
+    const archive = tables({
+      quest_template: [
+        { ID: 993, LogTitle: 'A Lost Master' },
+        { ID: 988, LogTitle: '<UNUSED>', RewardNextQuest: 995 },
+        { ID: 995, LogTitle: 'Escape Through Stealth' },
+        { ID: 20, LogTitle: 'First', RewardNextQuest: 21 },
+        { ID: 21, LogTitle: 'Offered after First' },
+      ],
+      quest_template_addon: [{ ID: 995, PrevQuestID: 993 }],
+    })
+    const { quests } = await collectSources(archive, { log: () => {} })
+    expect(quests.get(995)?.prerequisites).toEqual([993])
+    expect(quests.get(21)?.prerequisites).toEqual([20])
+  })
 })

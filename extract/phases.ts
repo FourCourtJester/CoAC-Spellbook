@@ -76,9 +76,14 @@ export function createPhaseResolver(
   /** When a quest can be picked up: its giver's map, the item that starts it, earlier quests. */
   function evaluateOffer(quest: number, info: QuestInfo): number {
     const starters = info.starters ?? []
-    const placeable =
-      starters.some((i) => sources.has(i)) || info.requires.some((i) => sources.has(i)) || info.prerequisites.length > 0
-    let phase = raiseByItems(base(info.maps, placeable), starters)
+    // Items only known as handed out by quests don't place anything: a quest with no known giver
+    // that asks for one (handed out by the next quest in its chain) stays unplaced.
+    // The item that starts a quest does gate it, even when another quest hands it out (a parcel
+    // to deliver).
+    const known = (i: number) => sources.has(i) && !givenOnly.has(i)
+    const placeable = starters.some((i) => sources.has(i)) || info.requires.some(known) || info.prerequisites.length > 0
+    let phase = base(info.maps, placeable)
+    for (const item of starters) if (sources.has(item)) phase = Math.max(phase, itemPhase(item))
     for (const prev of prerequisites.get(quest) ?? []) phase = Math.max(phase, questPhase(prev))
     return phase
   }
