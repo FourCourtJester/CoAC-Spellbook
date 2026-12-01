@@ -96,54 +96,6 @@
     ]
   },
   {
-    "source": "vendor:91000012",
-    "name": "",
-    "gearItems": 136,
-    "itemLevels": [
-      99,
-      99
-    ],
-    "examples": [
-      "210488 Dreadborne Breastplate",
-      "210489 Dreadborne Legplates",
-      "210490 Dreadborne Helmet",
-      "210491 Dreadborne Pauldrons",
-      "210492 Dreadborne Sabatons"
-    ]
-  },
-  {
-    "source": "vendor:91000010",
-    "name": "",
-    "gearItems": 136,
-    "itemLevels": [
-      90,
-      90
-    ],
-    "examples": [
-      "310488 Dreadborne Breastplate",
-      "310489 Dreadborne Legplates",
-      "310490 Dreadborne Helmet",
-      "310491 Dreadborne Pauldrons",
-      "310492 Dreadborne Sabatons"
-    ]
-  },
-  {
-    "source": "vendor:91000011",
-    "name": "",
-    "gearItems": 136,
-    "itemLevels": [
-      95,
-      95
-    ],
-    "examples": [
-      "1310488 Dreadborne Breastplate",
-      "1310489 Dreadborne Legplates",
-      "1310490 Dreadborne Helmet",
-      "1310491 Dreadborne Pauldrons",
-      "1310492 Dreadborne Sabatons"
-    ]
-  },
-  {
     "source": "vendor:9666821",
     "name": "",
     "gearItems": 131,
@@ -253,38 +205,6 @@
       "9119 Lieutenant Commander's Linked Headguard",
       "9120 Knight-Captain's Linked Hauberk",
       "9121 Knight-Captain's Linked Legguards"
-    ]
-  },
-  {
-    "source": "vendor:91000009",
-    "name": "",
-    "gearItems": 72,
-    "itemLevels": [
-      86,
-      86
-    ],
-    "examples": [
-      "10488 Dreadborne Breastplate",
-      "10489 Dreadborne Legplates",
-      "10490 Dreadborne Helmet",
-      "10491 Dreadborne Pauldrons",
-      "10492 Dreadborne Sabatons"
-    ]
-  },
-  {
-    "source": "vendor:91000013",
-    "name": "",
-    "gearItems": 72,
-    "itemLevels": [
-      90,
-      104
-    ],
-    "examples": [
-      "10496 Dreadborne Ring",
-      "10860 Seal of the Earthshatterer",
-      "13565 Frozen Vrykul Signet",
-      "23059 Ring of the Dreadnaught",
-      "23060 Bonescythe Ring"
     ]
   },
   {
@@ -480,70 +400,6 @@
     ]
   },
   {
-    "source": "vendor:9781001",
-    "name": "Guardian of Time",
-    "gearItems": 16,
-    "itemLevels": [
-      1,
-      1
-    ],
-    "examples": [
-      "1339077 Pendant of the Sorcerer",
-      "1339080 Ring of the Sorcerer",
-      "1339083 Ring of the Seer",
-      "1339090 Mystical Cloak of Elements",
-      "1339095 Mystical Belt of Elements"
-    ]
-  },
-  {
-    "source": "vendor:32294",
-    "name": "Knight Dameron",
-    "gearItems": 14,
-    "itemLevels": [
-      1,
-      1
-    ],
-    "examples": [
-      "44091 Sharpened Scarlet Kris",
-      "44092 Reforged Truesilver Champion",
-      "44093 Upgraded Dwarven Hand Cannon",
-      "44094 The Blessed Hammer of Grace",
-      "44095 Grand Staff of Jordan"
-    ]
-  },
-  {
-    "source": "vendor:32296",
-    "name": "Stone Guard Mukar",
-    "gearItems": 14,
-    "itemLevels": [
-      1,
-      1
-    ],
-    "examples": [
-      "44091 Sharpened Scarlet Kris",
-      "44092 Reforged Truesilver Champion",
-      "44093 Upgraded Dwarven Hand Cannon",
-      "44094 The Blessed Hammer of Grace",
-      "44095 Grand Staff of Jordan"
-    ]
-  },
-  {
-    "source": "vendor:900008",
-    "name": "",
-    "gearItems": 11,
-    "itemLevels": [
-      10,
-      10
-    ],
-    "examples": [
-      "1004000 Herbalist's Hat",
-      "1004001 Miner's Hat",
-      "1004002 Skinner's Hat",
-      "1004003 Alchemist's Hat",
-      "1004004 Blacksmith's Hat"
-    ]
-  },
-  {
     "source": "vendor:12805",
     "name": "Officer Areyn",
     "gearItems": 9,
@@ -557,6 +413,22 @@
       "18441 Sergeant's Cape",
       "18442 Master Sergeant's Insignia",
       "18443 Master Sergeant's Insignia"
+    ]
+  },
+  {
+    "source": "vendor:178081",
+    "name": "Chromie",
+    "gearItems": 9,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "97279 Prestigious Battleplate of Winged Triumph",
+      "97280 Prestigious Gauntlets of Winged Triumph",
+      "97281 Prestigious Faceguard of Winged Triumph",
+      "97282 Prestigious Greaves of Winged Triumph",
+      "97283 Prestigious Mantle of Winged Triumph"
     ]
   },
   {
@@ -1596,36 +1468,6 @@
       "354447 Faded Promise Ring",
       "500823 Verdant Ember Loop",
       "1378606 Rough Weathered Ring"
-    ]
-  },
-  {
-    "source": "vendor:9781000",
-    "name": "Guardian of Time",
-    "gearItems": 4,
-    "itemLevels": [
-      59,
-      59
-    ],
-    "examples": [
-      "1513965 Time-Lost Pocket Watch",
-      "1513966 Time-Lost Tear",
-      "1513967 Time-Lost Lucky Coin",
-      "1513968 Time-Lost Relic"
-    ]
-  },
-  {
-    "source": "vendor:900011",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      1,
-      1
-    ],
-    "examples": [
-      "1642946 Charmed Ancient Bone Bow",
-      "1642992 Discerning Eye of the Beast",
-      "1644092 Reforged Truesilver Champion",
-      "1644095 Grand Staff of Jordan"
     ]
   },
   {
