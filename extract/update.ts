@@ -10,6 +10,7 @@
  *   3. Rebuild the world database in MySQL (Docker), unless the server commit is unchanged since the
  *      last build. --rebuild forces it.
  *   4. Extract the items into public/data.
+ *   5. Extract the icons those items use into public/icons (when a client path is known).
  *
  * Options:
  *   --client <path>   Game client folder. Saved to data/local.json for next time.
@@ -21,8 +22,8 @@
  *   --no-commit       Leave the regenerated data uncommitted.
  *   --no-push         Commit, but don't push.
  *
- * When the item data changed, it commits public/data, reports and config (only those paths, so
- * other work in progress is untouched) as "Refresh item data" and pushes. When nothing changed it
+ * When the item data or icons changed, it commits public/data, public/icons, reports and config
+ * (only those paths, so other work in progress is untouched) as "Refresh item data" and pushes. When nothing changed it
  * says so and commits nothing.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -110,7 +111,7 @@ function main() {
 
   // 1. Client DBC files.
   if (client) {
-    step(`1/4  Extract DBC files from ${client}`)
+    step(`1/5  Extract DBC files from ${client}`)
     runScript('scripts/extract-dbc.ts', ['--client', client])
     if (givenClient && givenClient !== settings.client) {
       mkdirSync(dirname(LOCAL_SETTINGS), { recursive: true })
@@ -118,7 +119,7 @@ function main() {
       console.log(`Saved the client path to ${LOCAL_SETTINGS}; next time just run npm run update.`)
     }
   } else {
-    step('1/4  Extract DBC files: skipped')
+    step('1/5  Extract DBC files: skipped')
     console.log(
       existsSync('data/dbc')
         ? 'Using the DBC files already in data/dbc. Pass --client "<path>" to re-extract them.'
@@ -128,13 +129,13 @@ function main() {
   }
 
   // 2. Server data.
-  step('2/4  Fetch the server data')
+  step('2/5  Fetch the server data')
   runScript('scripts/fetch-data.ts')
 
   // 3. World database.
   const reason = rebuildReason()
   if (reason) {
-    step(`3/4  Build the world database (${reason})`)
+    step(`3/5  Build the world database (${reason})`)
     if (args['local-mysql']) {
       runScript('scripts/build-db.ts', args['defaults-file'] ? ['--defaults-file', args['defaults-file']] : [])
     } else {
@@ -147,18 +148,26 @@ function main() {
       ])
     }
   } else {
-    step('3/4  Build the world database: skipped (server unchanged since the last build)')
+    step('3/5  Build the world database: skipped (server unchanged since the last build)')
   }
 
   // 4. Items.
-  step('4/4  Extract the items')
+  step('4/5  Extract the items')
   runScript('scripts/extract/main.ts', args.phase ? ['--phase', args.phase] : [])
+
+  // 5. Icons.
+  if (client) {
+    step('5/5  Extract the icons')
+    runScript('scripts/extract-icons.ts', ['--client', client])
+  } else {
+    step('5/5  Extract the icons: skipped (no client path)')
+  }
 
   commitData()
 }
 
 /** Paths a data refresh commits. */
-const DATA_PATHS = ['public/data', 'reports', 'config']
+const DATA_PATHS = ['public/data', 'public/icons', 'reports', 'config']
 
 function git(gitArgs: string[]): { ok: boolean; out: string } {
   const result = spawnSync('git', gitArgs, { encoding: 'utf8' })
@@ -171,10 +180,10 @@ function commitData() {
     console.log('Not a git checkout: nothing to commit.')
     return
   }
-  // Only the item data decides whether there is anything worth committing.
-  const changed = git(['status', '--porcelain', '--', 'public/data']).out
+  // Only the item data and icons decide whether there is anything worth committing.
+  const changed = git(['status', '--porcelain', '--', 'public/data', 'public/icons']).out
   if (!changed) {
-    console.log('The item data is unchanged: nothing to commit.')
+    console.log('The item data and icons are unchanged: nothing to commit.')
     return
   }
   const manifest = JSON.parse(readFileSync('public/data/manifest.json', 'utf8')) as {
@@ -187,7 +196,7 @@ function commitData() {
     `${manifest.counts.items} items, phase ${manifest.phase}, ` +
     `server ${manifest.source.serverCommit?.slice(0, 7) ?? 'unknown'}, data version ${manifest.dataVersion}`
   if (args['no-commit']) {
-    console.log(`The item data changed (${summary}). Not committed (--no-commit).`)
+    console.log(`The item data or icons changed (${summary}). Not committed (--no-commit).`)
     return
   }
 

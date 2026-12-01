@@ -32,6 +32,8 @@ export interface RawSource {
   via?: 'skinning' | 'pickpocketing' | 'disenchanting'
   /** A quest that must be done first (a craft the quest teaches). */
   quest?: number
+  /** The item used to make this (a "Use:" item), which must itself be obtainable. */
+  tool?: number
   /**
    * Items needed to use this source: the container an item comes out of. The source is no earlier
    * than the earliest phase of each. (Quest requirements live in QuestInfo.)
@@ -608,6 +610,7 @@ export async function collectSources(
         id: use.item,
         name: `Use: ${use.name}`,
         maps: [],
+        tool: use.item,
         requires: [use.item, ...reagents.map((r) => r.id)],
         ...(reagents.length > 0 && { reagents }),
       })
@@ -702,7 +705,7 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
     for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}:${s.via ?? ''}`, s)
     const deduped = [...unique.values()]
     if (deduped.length <= limit) {
-      for (const { requires: _requires, quest: _quest, ...s } of deduped) out.push(s)
+      for (const { requires: _requires, quest: _quest, tool: _tool, ...s } of deduped) out.push(s)
     } else {
       const maps = [...new Set(deduped.flatMap((s) => s.maps))].sort((a, b) => a - b)
       // Keep a price when every collapsed source charges the same (vendors in several cities).

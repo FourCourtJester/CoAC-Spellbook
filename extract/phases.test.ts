@@ -81,6 +81,39 @@ describe('createPhaseResolver', () => {
     expect(itemPhase(61)).toBe(Infinity)
   })
 
+  it('blocks vendor items whose tokens have no source, unless the vendor is pinned', () => {
+    const vendor = (id: number, token: number): RawSource => ({
+      type: 'vendor',
+      id,
+      name: '',
+      maps: [],
+      cost: { items: [{ id: token, count: 1 }] },
+      requires: [token],
+    })
+    const s = new Map<number, RawSource[]>([
+      [50, [{ type: 'drop', id: 1, name: 'Boss', maps: [0] }]],
+      [60, [vendor(7, 50)]],
+      [61, [vendor(8, 999)]],
+      [62, [vendor(9, 999)]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, new Map(), mapPhase, { overrides: { 'vendor:9': 1 } })
+    expect(itemPhase(60)).toBe(1)
+    expect(itemPhase(61)).toBe(Infinity)
+    expect(itemPhase(62)).toBe(1)
+  })
+
+  it('blocks crafts made with an item that has no source', () => {
+    const use = (tool: number): RawSource => ({ type: 'crafted', id: tool, name: 'Use: Eye', maps: [], tool, requires: [tool] })
+    const s = new Map<number, RawSource[]>([
+      [70, [{ type: 'drop', id: 1, name: 'Boss', maps: [0] }]],
+      [80, [use(70)]],
+      [81, [use(999)]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, new Map(), mapPhase)
+    expect(itemPhase(80)).toBe(1)
+    expect(itemPhase(81)).toBe(Infinity)
+  })
+
   it('does not cache answers that were cut short by a cycle', () => {
     // Gadget drops in phase 1 or is crafted from Bar; Bar only comes out of a box that needs a
     // Gadget. Asking about Gadget first reaches Bar while Gadget is still being worked out: that

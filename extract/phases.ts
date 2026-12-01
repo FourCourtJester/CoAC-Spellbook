@@ -6,7 +6,8 @@ import type { QuestInfo, RawSource } from './sources.ts'
  * - A source's phase starts as the lowest phase among its maps.
  * - It is raised to the phase of every item it requires (the container an item comes from, a
  *   vendor's tokens, a craft's recipe and materials).
- * - A craft needs every material it uses: one with no known source at all makes it unobtainable.
+ * - A craft needs every material it uses (and the item it is made with, for "Use:" crafts), and a
+ *   vendor every token it charges: one with no known source at all makes it unobtainable.
  *   A craft a quest teaches also waits for the quest.
  * - A quest is raised to the phase of its required and starting items and of every prerequisite
  *   quest, so a quest given in a city at the end of a raid chain lands in the raid's phase.
@@ -68,8 +69,13 @@ export function createPhaseResolver(
     if (override !== undefined) return override
     if (src.type === 'quest') return questPhase(src.id)
     const requires = src.requires ?? []
-    // A craft whose materials can't be obtained at all can't be made.
+    // A craft whose materials can't be obtained at all can't be made, and nothing can be bought
+    // with a token that can't be obtained. Tokens from scripts (Mark of Triumph) have no source
+    // in the data, so their vendors are placed by vendorLists, which overrides this.
     if (src.reagents?.some((r) => !sources.has(r.id))) return Infinity
+    if (src.cost?.items?.some((c) => !sources.has(c.id))) return Infinity
+    // Nor can anything be made with an item that can't be obtained.
+    if (src.tool !== undefined && !sources.has(src.tool)) return Infinity
     // A craft taught by a trainer has no location and needs nothing: it is always available.
     // Disenchanting works on gear that is always at hand.
     const placeable = requires.length > 0 || src.type === 'crafted' || src.via === 'disenchanting'
