@@ -303,11 +303,17 @@ export async function collectSources(
   const creatureNames = new Map<number, string>()
   /** Heroic template entry -> base entry and difficulty index. */
   const difficultyOf = new Map<number, { base: number; difficulty: number }>()
+  /** Base entry -> the difficulties it has a template for. */
+  const withDifficulty = new Map<number, Set<number>>()
   for (const c of creatures) {
     creatureNames.set(num(c.entry), String(c.name ?? ''))
     for (let d = 1; d <= 3; d++) {
       const heroic = num(c[`difficulty_entry_${d}`])
-      if (heroic > 0) difficultyOf.set(heroic, { base: num(c.entry), difficulty: d })
+      if (heroic <= 0) continue
+      difficultyOf.set(heroic, { base: num(c.entry), difficulty: d })
+      let set = withDifficulty.get(num(c.entry))
+      if (!set) withDifficulty.set(num(c.entry), (set = new Set()))
+      set.add(d)
     }
   }
 
@@ -748,6 +754,45 @@ export async function collectSources(
       matched++
     }
     log(`Matched ${matched} of ${recipes.length} recipes to gear`)
+  }
+
+  // --- Dungeon loot variants ---
+  // coa_dungeon_loot_variant names each dungeon item's Heroic and Mythic versions. For most
+  // dungeons the server's SQL already writes those into the Heroic and Mythic loot tables. Newer
+  // custom dungeons (Vaults of the Inquisition, Road to De Other Side) list only the normal item, and
+  // the version comes from this table: His Majesty Darkandle's Signet of Burning Shadows is 298385
+  // on Heroic, 298386 on Mythic. A version with no drop of its own drops where the base does, at
+  // its difficulty, and the base stops dropping at that difficulty.
+  if (archive.has('coa_dungeon_loot_variant')) {
+    let count = 0
+    await archive.readTable('coa_dungeon_loot_variant', (r) => {
+      const base = num(r.base_item)
+      const variants = [
+        { item: num(r.heroic_item), difficulty: 1 },
+        { item: num(r.mythic_item), difficulty: 2 },
+      ].filter((v) => v.item > 0 && v.item !== base)
+      const baseSources = sources.get(base)
+      if (variants.length === 0 || !baseSources) return
+      // Only creatures with a template for that difficulty (dungeon mobs and bosses): a world mob
+      // that drops the base item has no Heroic.
+      const normalDrops = baseSources.filter((s) => s.type === 'drop' && !s.difficulty)
+      const swapped = new Set<number>()
+      for (const v of variants) {
+        if (sources.get(v.item)?.some((s) => s.type === 'drop')) continue
+        const drops = normalDrops.filter((s) => withDifficulty.get(s.id)?.has(v.difficulty))
+        for (const s of drops) add(v.item, { ...s, difficulty: v.difficulty })
+        if (drops.length > 0) {
+          swapped.add(v.difficulty)
+          count++
+        }
+      }
+      if (swapped.size === 0) return
+      sources.set(
+        base,
+        baseSources.filter((s) => !(s.type === 'drop' && s.difficulty && swapped.has(s.difficulty))),
+      )
+    })
+    log(`Dungeon loot variants: ${count}`)
   }
 
   // --- Upgrades ---

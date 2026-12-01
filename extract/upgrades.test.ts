@@ -140,3 +140,47 @@ describe('crafted upgrade kits', () => {
     expect(sources.get(11)?.[0]?.requires).toEqual([10, 50])
   })
 })
+
+describe('dungeon loot variants', () => {
+  it('gives a Heroic or Mythic version with no drop the base item boss drop', async () => {
+    const archive = tables({
+      item_template: [
+        gear(559332, 'Signet of Burning Shadows'),
+        gear(298385, 'Signet of Burning Shadows'),
+        gear(298386, 'Signet of Burning Shadows'),
+        gear(871, 'Flurry Axe'),
+        gear(1550871, 'Flurry Axe'),
+      ],
+      creature_template: [
+        { entry: 162703, lootid: 162703, name: 'His Majesty Darkandle', difficulty_entry_1: 262703, difficulty_entry_2: 362703 },
+        { entry: 262703, lootid: 262703, name: 'His Majesty Darkandle' },
+        { entry: 362703, lootid: 362703, name: 'His Majesty Darkandle' },
+        { entry: 500, lootid: 500, name: 'Dungeon Trash', difficulty_entry_1: 501 },
+        { entry: 501, lootid: 501, name: 'Dungeon Trash' },
+      ],
+      creature: [
+        { guid: 1, id: 162703, map: 936 },
+        { guid: 2, id: 500, map: 34 },
+      ],
+      creature_loot_template: [
+        { Entry: 162703, Item: 559332, Reference: 0, Chance: 0, GroupId: 1 },
+        { Entry: 262703, Item: 559332, Reference: 0, Chance: 0, GroupId: 1 },
+        { Entry: 500, Item: 871, Reference: 0, Chance: 1, GroupId: 0 },
+        { Entry: 501, Item: 1550871, Reference: 0, Chance: 1, GroupId: 0 },
+      ],
+      coa_dungeon_loot_variant: [
+        { base_item: 559332, heroic_item: 298385, mythic_item: 298386 },
+        { base_item: 871, heroic_item: 1550871, mythic_item: 0 },
+      ],
+    })
+    const { sources } = await collectSources(archive, { log: () => {} })
+    expect(sources.get(298385)).toEqual([
+      expect.objectContaining({ type: 'drop', id: 162703, maps: [936], difficulty: 1 }),
+    ])
+    expect(sources.get(298386)).toEqual([expect.objectContaining({ id: 162703, difficulty: 2 })])
+    // The base drops on Normal only now.
+    expect(sources.get(559332)?.map((s) => s.difficulty ?? 0)).toEqual([0])
+    // A version the loot tables already drop is left as the server built it.
+    expect(sources.get(1550871)).toEqual([expect.objectContaining({ id: 500, difficulty: 1 })])
+  })
+})

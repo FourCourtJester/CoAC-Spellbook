@@ -240,6 +240,10 @@ will change:
   from the server source; set the others here.
 - **`difficultyPhases`**: when Heroic (`1`), Mythic (`2`) and Ascended (`3`) drops become available
   (also taken from the server source).
+  Heroic and Mythic versions of dungeon items come from the loot tables, and for the newer custom
+  dungeons (Vaults of the Inquisition, Road to De Other Side), whose bosses list only the normal
+  item, from the server's `coa_dungeon_loot_variant` table: the version drops where the normal item
+  does, at its difficulty.
 - **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 2`
   (a vendor), `"drop:6109": 3` (a creature's loot), `"quest:8745": 7` (a quest).
 - **`vendorLists`**: vendor lists that NPCs open through a menu (Mark of Triumph, token exchanges),
