@@ -633,17 +633,17 @@
     ]
   },
   {
-    "material": "22726 Splinter of Atiesh",
-    "crafts": 1,
-    "examples": [
-      "22727 Frame of Atiesh"
-    ]
-  },
-  {
     "material": "33784 Darkrune Fragment",
     "crafts": 1,
     "examples": [
       "32643 Darkrune"
+    ]
+  },
+  {
+    "material": "22726 Splinter of Atiesh",
+    "crafts": 1,
+    "examples": [
+      "22727 Frame of Atiesh"
     ]
   },
   {
