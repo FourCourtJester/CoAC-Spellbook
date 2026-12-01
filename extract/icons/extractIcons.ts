@@ -7,8 +7,11 @@ import { encodePng } from './png.ts'
 /** The icon the game shows for an item with a missing icon; the site falls back to it too. */
 export const FALLBACK_ICON = 'INV_Misc_QuestionMark'
 
-/** Every icon the site shows: items, and the items they refer to (materials, tokens, set pieces). */
-export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs'>): string[] {
+/**
+ * Every icon the site shows: items, the items they refer to (materials, tokens, set pieces), and
+ * the class, spec and race icons of the character creator.
+ */
+export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters'>): string[] {
   const names = new Map<string, string>()
   const add = (icon: string | undefined) => {
     if (icon && !names.has(icon.toLowerCase())) names.set(icon.toLowerCase(), icon)
@@ -16,6 +19,11 @@ export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs'>): strin
   add(FALLBACK_ICON)
   for (const item of file.items) add(item.icon)
   for (const ref of Object.values(file.itemRefs ?? {})) add(ref.icon)
+  for (const cls of file.characters?.classes ?? []) {
+    add(cls.icon)
+    for (const spec of cls.specs ?? []) add(spec.icon)
+  }
+  for (const race of file.characters?.races ?? []) add(race.icon)
   return [...names.values()].sort()
 }
 

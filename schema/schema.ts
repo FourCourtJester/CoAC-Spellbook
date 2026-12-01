@@ -320,10 +320,26 @@ export interface ItemDataFile {
 /** The five primary stats. */
 export type PrimaryStats = Record<'strength' | 'agility' | 'stamina' | 'intellect' | 'spirit', number>
 
+export interface SpecInfo {
+  id: number
+  name: string
+  icon?: string
+  primaryStat?: string
+  description?: string
+}
+
 export interface ClassInfo {
   /** Class ID: its bit in an item's allowableClass mask is 1 << (id - 1). */
   id: number
   name: string
+  /** The client's class token ("BARBARIAN"). */
+  token?: string
+  /** The class colour from the client, as #rrggbb. */
+  color?: string
+  /** The class icon: the client's class icon, else its first spec's icon. */
+  icon?: string
+  /** The class's specs, in the game's order. */
+  specs?: SpecInfo[]
   /** Power type: 0 mana, 1 rage, 2 focus, 3 energy, 6 runic power. */
   power: number
   /** CoA custom classes: the standard class whose rules they follow, and their main stat. */
@@ -338,6 +354,7 @@ export interface ClassInfo {
 export interface RaceInfo {
   id: number
   name: string
+  icon?: string
   /** Added to the class's base stats. */
   stats: PrimaryStats
 }

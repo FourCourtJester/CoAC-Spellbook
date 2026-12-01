@@ -14,6 +14,7 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; use: 
   { name: 'SpellRadius', required: false, fields: 4, use: 'radii in spell text' },
   { name: 'ChrClasses', required: false, fields: 60, use: 'class picker (planner)' },
   { name: 'ChrRaces', required: false, fields: 69, use: 'race picker (planner)' },
+  { name: 'ChrSpecs', required: false, fields: 65, use: 'specs and their icons (planner)' },
   { name: 'Talent', required: false, fields: 23, use: 'talents (phase 4)' },
   { name: 'TalentTab', required: false, fields: 24, use: 'talent trees (phase 4)' },
   { name: 'gtCombatRatings', required: false, fields: 1, use: 'rating conversions (planner)' },

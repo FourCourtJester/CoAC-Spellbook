@@ -19,6 +19,7 @@ import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
+import { readClassClientInfo } from './classClient.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
@@ -215,7 +216,11 @@ async function main() {
     })
   }
   const level = capPhase?.levelCap ?? 60
-  const characters = (await readCharacters(archive, level)) ?? { level, classes: [], races: [] }
+  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!))) ?? {
+    level,
+    classes: [],
+    races: [],
+  }
   if (characters.classes.length) {
     log(`Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}`)
   } else {

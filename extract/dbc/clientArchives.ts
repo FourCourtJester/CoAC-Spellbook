@@ -36,6 +36,8 @@ export interface ClientArchives {
   unrecognised: string[]
   /** A file (inner path such as `DBFilesClient\Spell.dbc`) from the highest-priority archive that has it. */
   read(inner: string): { data: Uint8Array; archive: string } | undefined
+  /** Names of the files matching `mask` (StormLib wildcards) in any archive of the load order. */
+  search(mask: string): string[]
   /** Archives outside the load order that contain any of the files, with the ones they contain. */
   alsoIn(inners: string[]): Promise<{ archive: string; files: string[] }[]>
   close(): void
@@ -86,6 +88,19 @@ export async function openClient(clientDir: string): Promise<ClientArchives> {
       } finally {
         file.close()
       }
+    },
+    search(mask) {
+      const names = new Map<string, string>()
+      for (const { mpq } of opened) {
+        let found: { fileName: string }[]
+        try {
+          found = mpq.search(mask)
+        } catch {
+          continue // an archive without a file list can't be searched
+        }
+        for (const f of found) if (!names.has(f.fileName.toLowerCase())) names.set(f.fileName.toLowerCase(), f.fileName)
+      }
+      return [...names.values()].sort()
     },
     async alsoIn(inners) {
       const out: { archive: string; files: string[] }[] = []

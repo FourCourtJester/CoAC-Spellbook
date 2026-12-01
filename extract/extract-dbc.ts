@@ -55,6 +55,10 @@ async function main() {
     for (const { archive, files } of result.alsoIn) console.log(`  ${archive}: ${files.join(', ')}`)
   }
 
+  const colors = Object.keys(result.ui.classColors).length
+  const icons = Object.keys(result.ui.classIcons).length
+  console.log(`\nClass colours: ${colors} found${colors ? '' : ' (classes will use a neutral colour)'}; class icons: ${icons} found`)
+
   console.log('\nExtracted:')
   for (const f of result.files) {
     console.log(`  ${`${f.name}.dbc`.padEnd(36)} ${f.archive ? `from ${f.archive}` : 'not found in any archive'}`)
