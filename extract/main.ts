@@ -18,6 +18,7 @@ import { ClientData } from './clientData.ts'
 import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
+import { readCharacters } from './characters.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
@@ -213,6 +214,13 @@ async function main() {
       list.push({ ench: Number(r.ench), chance: Number(r.chance) })
     })
   }
+  const level = capPhase?.levelCap ?? 60
+  const characters = (await readCharacters(archive, level)) ?? { level, classes: [], races: [] }
+  if (characters.classes.length) {
+    log(`Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}`)
+  } else {
+    log('No class data in this database build: the planner has no classes. Rebuild with npm run update -- --rebuild.')
+  }
   archive.close()
 
   // The package's row counts and columns only hold before SQL updates are applied.
@@ -264,7 +272,7 @@ async function main() {
   }
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
-    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions }))
+    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions, characters }))
     .digest('hex')
     .slice(0, 16)
 
@@ -284,6 +292,7 @@ async function main() {
     ...tables,
     itemRefs,
     factions,
+    characters,
   }
 
   mkdirSync(args.out!, { recursive: true })

@@ -23,4 +23,10 @@ export const EXTRACT_TABLES = [
   'skinning_loot_template',
   'pickpocketing_loot_template',
   'disenchant_loot_template',
+  // Characters, for the planner: base stats per class and level, race modifiers, which race and
+  // class pairs exist, and CoA's custom classes.
+  'player_class_stats',
+  'player_race_stats',
+  'playercreateinfo',
+  'ascension_custom_class',
 ]

@@ -313,4 +313,38 @@ export interface ItemDataFile {
   itemRefs: Record<number, { name: string; quality: number; icon?: string }>
   /** Faction names, for required reputation. */
   factions: Record<number, string>
+  /** Playable classes and races, for the planner. Missing from data extracted before it existed. */
+  characters?: CharacterData
+}
+
+/** The five primary stats. */
+export type PrimaryStats = Record<'strength' | 'agility' | 'stamina' | 'intellect' | 'spirit', number>
+
+export interface ClassInfo {
+  /** Class ID: its bit in an item's allowableClass mask is 1 << (id - 1). */
+  id: number
+  name: string
+  /** Power type: 0 mana, 1 rage, 2 focus, 3 energy, 6 runic power. */
+  power: number
+  /** CoA custom classes: the standard class whose rules they follow, and their main stat. */
+  fallback?: number
+  primaryStat?: string
+  /** Races that can be this class. */
+  races: number[]
+  /** Base health, mana and primary stats at `CharacterData.level`. */
+  base: PrimaryStats & { health: number; mana: number }
+}
+
+export interface RaceInfo {
+  id: number
+  name: string
+  /** Added to the class's base stats. */
+  stats: PrimaryStats
+}
+
+export interface CharacterData {
+  /** The level the base stats are for: the current phase's level cap. */
+  level: number
+  classes: ClassInfo[]
+  races: RaceInfo[]
 }
