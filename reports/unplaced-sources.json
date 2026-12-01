@@ -240,22 +240,6 @@
     ]
   },
   {
-    "source": "vendor:9990345",
-    "name": "",
-    "gearItems": 6,
-    "itemLevels": [
-      6,
-      60
-    ],
-    "examples": [
-      "354076 Fundamentals of Arcana - Third Edition",
-      "354077 Everyday Applications of Pyromancy",
-      "354078 Principles of Cryomancy - Ultimate Edition, Version 2",
-      "354158 Arkonite Orb",
-      "450630 Crystalized Mana Wyrm Core"
-    ]
-  },
-  {
     "source": "container:1175636",
     "name": "Battleground Spoils",
     "gearItems": 5,
@@ -496,19 +480,19 @@
     ]
   },
   {
-    "source": "vendor:9990344",
+    "source": "vendor:9990345",
     "name": "",
     "gearItems": 5,
     "itemLevels": [
-      8,
-      60
+      6,
+      16
     ],
     "examples": [
-      "354063 Bottle of Endless Melon Juice",
-      "354096 Light of the Highborne",
-      "450623 Lyrath's Pan Flute",
-      "450637 An'owyn Fragment",
-      "1388577 Terrible Defias Mixture"
+      "354076 Fundamentals of Arcana - Third Edition",
+      "354077 Everyday Applications of Pyromancy",
+      "354078 Principles of Cryomancy - Ultimate Edition, Version 2",
+      "354158 Arkonite Orb",
+      "450630 Crystalized Mana Wyrm Core"
     ]
   },
   {
@@ -659,6 +643,21 @@
       "354110 Bloodcrystal Branch",
       "450625 Sin'dorei Battle Staff",
       "450627 Scourge Blight Staff"
+    ]
+  },
+  {
+    "source": "vendor:9990344",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      8,
+      20
+    ],
+    "examples": [
+      "354063 Bottle of Endless Melon Juice",
+      "354096 Light of the Highborne",
+      "450623 Lyrath's Pan Flute",
+      "450637 An'owyn Fragment"
     ]
   },
   {
@@ -3328,27 +3327,495 @@
     ]
   },
   {
-    "source": "object:1345148",
-    "name": "Terrible Defias Mixture",
+    "source": "upgrade:18637",
+    "name": "Refined upgrade kit",
     "gearItems": 1,
     "itemLevels": [
-      60,
-      60
+      57,
+      57
     ],
     "examples": [
-      "1388577 Terrible Defias Mixture"
+      "1157886 Major Recombobulator"
     ]
   },
   {
-    "source": "object:1345006",
-    "name": "Apothecary's Lantern",
+    "source": "upgrade:1157886",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "1157887 Major Recombobulator"
+    ]
+  },
+  {
+    "source": "upgrade:354059",
+    "name": "Guardian of Time",
     "gearItems": 1,
     "itemLevels": [
       60,
       60
     ],
     "examples": [
-      "1388831 Apothecary's Lantern"
+      "1388062 Prodigy's Staff"
+    ]
+  },
+  {
+    "source": "upgrade:354063",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388066 Bottle of Endless Melon Juice"
+    ]
+  },
+  {
+    "source": "upgrade:354067",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388070 Exodar Fragment"
+    ]
+  },
+  {
+    "source": "upgrade:354071",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388073 Faded Ward of the East Sanctum"
+    ]
+  },
+  {
+    "source": "upgrade:354076",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388078 Fundamentals of Arcana - Third Edition"
+    ]
+  },
+  {
+    "source": "upgrade:354077",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388079 Everyday Applications of Pyromancy"
+    ]
+  },
+  {
+    "source": "upgrade:354078",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388080 Principles of Cryomancy - Ultimate Edition, Version 2"
+    ]
+  },
+  {
+    "source": "upgrade:354085",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388084 Serpentbane Ring"
+    ]
+  },
+  {
+    "source": "upgrade:354090",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388089 Stillpine Cloak"
+    ]
+  },
+  {
+    "source": "upgrade:354096",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388094 Light of the Highborne"
+    ]
+  },
+  {
+    "source": "upgrade:354109",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388106 Cryostasis Heart"
+    ]
+  },
+  {
+    "source": "upgrade:354110",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388107 Bloodcrystal Branch"
+    ]
+  },
+  {
+    "source": "upgrade:354118",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388115 Ritualistic Nazzivien Headdress"
+    ]
+  },
+  {
+    "source": "upgrade:354121",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388118 Bloodwater"
+    ]
+  },
+  {
+    "source": "upgrade:354122",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388119 Vindicator's Shoulderguards"
+    ]
+  },
+  {
+    "source": "upgrade:354123",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388120 Ravager Trainer's Spaulders"
+    ]
+  },
+  {
+    "source": "upgrade:354158",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388150 Arkonite Orb"
+    ]
+  },
+  {
+    "source": "upgrade:450623",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388640 Lyrath's Pan Flute"
+    ]
+  },
+  {
+    "source": "upgrade:450625",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388642 Sin'dorei Battle Staff"
+    ]
+  },
+  {
+    "source": "upgrade:450627",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388644 Scourge Blight Staff"
+    ]
+  },
+  {
+    "source": "upgrade:450628",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388645 Broken Windrunner Scotch Bottle"
+    ]
+  },
+  {
+    "source": "upgrade:450630",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388647 Crystalized Mana Wyrm Core"
+    ]
+  },
+  {
+    "source": "upgrade:450635",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388652 Second War Axe"
+    ]
+  },
+  {
+    "source": "upgrade:450637",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388654 An'owyn Fragment"
+    ]
+  },
+  {
+    "source": "upgrade:450638",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388655 Lost Bone Necklace"
+    ]
+  },
+  {
+    "source": "upgrade:450876",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388766 Fallen Bow"
+    ]
+  },
+  {
+    "source": "upgrade:521047",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389164 Spellribbon Wand"
+    ]
+  },
+  {
+    "source": "upgrade:521049",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389166 Rusty Falchion"
+    ]
+  },
+  {
+    "source": "upgrade:521050",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389167 Duskwither Hatchet"
+    ]
+  },
+  {
+    "source": "upgrade:521094",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389208 Rusty Greaves"
+    ]
+  },
+  {
+    "source": "upgrade:521101",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389215 Darnassus Longbow"
+    ]
+  },
+  {
+    "source": "upgrade:521104",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389218 Fish Gutter"
+    ]
+  },
+  {
+    "source": "upgrade:521112",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389226 Silt Shore Hammer"
+    ]
+  },
+  {
+    "source": "upgrade:521172",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389282 Bloodmyst Totem"
+    ]
+  },
+  {
+    "source": "upgrade:521178",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389286 Ghostclaw Vest"
+    ]
+  },
+  {
+    "source": "upgrade:521180",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389288 Dreadscar Girdle"
+    ]
+  },
+  {
+    "source": "upgrade:521182",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389290 Kel'gash's War Breeches"
+    ]
+  },
+  {
+    "source": "upgrade:824398",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389914 Vulture Cult Idol"
+    ]
+  },
+  {
+    "source": "upgrade:650024",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389927 Farmstead Carver"
     ]
   },
   {
