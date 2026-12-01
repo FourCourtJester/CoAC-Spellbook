@@ -11,8 +11,9 @@ import type { QuestInfo, RawSource } from './sources.ts'
  *   A craft a quest teaches also waits for the quest.
  * - A quest can be picked up once its giver's map, the item that starts it and every prerequisite
  *   quest are available, so a quest given in a city at the end of a raid chain lands in the raid's
- *   phase. It can be completed (its rewards) once the items it asks for are available too. An item
- *   the quest hands out on accepting it only waits for the quest to be picked up.
+ *   phase. A quest above a phase's level cap waits for a phase that allows it. It can be completed
+ *   (its rewards) once the items it asks for are available too. An item the quest hands out on
+ *   accepting it only waits for the quest to be picked up.
  * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`).
  * - `overrides` pins specific sources by "type:id", for example "vendor:12785".
  *
@@ -28,7 +29,12 @@ export function createPhaseResolver(
   sources: Map<number, RawSource[]>,
   quests: Map<number, QuestInfo>,
   mapPhase: (map: number) => number,
-  options: { overrides?: Record<string, number>; difficultyPhases?: Record<string, number> } = {},
+  options: {
+    overrides?: Record<string, number>
+    difficultyPhases?: Record<string, number>
+    /** The phase whose level cap first allows a level (quests above the cap wait for a later one). */
+    levelPhase?: (level: number) => number
+  } = {},
 ) {
   const overrides = options.overrides ?? {}
   const difficultyPhases = options.difficultyPhases ?? {}
@@ -83,6 +89,7 @@ export function createPhaseResolver(
     const known = (i: number) => sources.has(i) && !givenOnly.has(i)
     const placeable = starters.some((i) => sources.has(i)) || info.requires.some(known) || info.prerequisites.length > 0
     let phase = base(info.maps, placeable)
+    if (info.level && options.levelPhase) phase = Math.max(phase, options.levelPhase(info.level))
     for (const item of starters) if (sources.has(item)) phase = Math.max(phase, itemPhase(item))
     for (const prev of prerequisites.get(quest) ?? []) phase = Math.max(phase, questPhase(prev))
     return phase

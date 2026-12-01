@@ -199,6 +199,8 @@ function expandLoot(
 /** What it takes to do a quest: where its givers are, items it needs, and quests before it. */
 export interface QuestInfo {
   maps: number[]
+  /** The quest's level (QuestLevel); -1 or 0 for quests that scale with the player. */
+  level?: number
   /** Items that start the quest (a boss's head): needed to pick it up. */
   starters?: number[]
   /** Items the quest asks for: needed to complete it. */
@@ -504,8 +506,10 @@ export async function collectSources(
     requires.delete(startItem)
     requires.delete(0)
     const starters = questStarters.get(id)
+    const level = num(q.QuestLevel)
     quests.set(id, {
       maps: [...(questMaps.get(id) ?? [])].sort((a, b) => a - b),
+      ...(level > 0 && { level }),
       ...(starters?.length && { starters }),
       requires: [...requires],
       prerequisites: [],
