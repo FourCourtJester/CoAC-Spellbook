@@ -3807,6 +3807,20 @@
     ]
   },
   {
+    "source": "crafted:18655",
+    "name": "Schematic: Major Recombobulator",
+    "gearItems": 3,
+    "itemLevels": [
+      55,
+      59
+    ],
+    "examples": [
+      "18637 Major Recombobulator",
+      "1157886 Major Recombobulator",
+      "1157887 Major Recombobulator"
+    ]
+  },
+  {
     "source": "quest:8232",
     "name": "The Green Drake",
     "gearItems": 3,
@@ -4266,6 +4280,90 @@
       "22107 Feralheart Boots",
       "22111 Feralheart Kilt",
       "22112 Feralheart Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:22221",
+    "name": "Plans: Obsidian Mail Tunic",
+    "gearItems": 3,
+    "itemLevels": [
+      76,
+      82
+    ],
+    "examples": [
+      "22191 Obsidian Mail Tunic",
+      "1153170 Obsidian Mail Tunic",
+      "1153171 Obsidian Mail Tunic"
+    ]
+  },
+  {
+    "source": "crafted:22220",
+    "name": "Plans: Black Grasp of the Destroyer",
+    "gearItems": 3,
+    "itemLevels": [
+      76,
+      82
+    ],
+    "examples": [
+      "22194 Black Grasp of the Destroyer",
+      "1153167 Black Grasp of the Destroyer",
+      "1153168 Black Grasp of the Destroyer"
+    ]
+  },
+  {
+    "source": "crafted:22214",
+    "name": "Plans: Light Obsidian Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      68,
+      74
+    ],
+    "examples": [
+      "22195 Light Obsidian Belt",
+      "1153164 Light Obsidian Belt",
+      "1153165 Light Obsidian Belt"
+    ]
+  },
+  {
+    "source": "crafted:22222",
+    "name": "Plans: Thick Obsidian Breastplate",
+    "gearItems": 3,
+    "itemLevels": [
+      70,
+      76
+    ],
+    "examples": [
+      "22196 Thick Obsidian Breastplate",
+      "1153161 Thick Obsidian Breastplate",
+      "1153162 Thick Obsidian Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:22209",
+    "name": "Plans: Heavy Obsidian Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      68,
+      74
+    ],
+    "examples": [
+      "22197 Heavy Obsidian Belt",
+      "1153155 Heavy Obsidian Belt",
+      "1153156 Heavy Obsidian Belt"
+    ]
+  },
+  {
+    "source": "crafted:22219",
+    "name": "Plans: Jagged Obsidian Shield",
+    "gearItems": 3,
+    "itemLevels": [
+      76,
+      82
+    ],
+    "examples": [
+      "22198 Jagged Obsidian Shield",
+      "1153158 Jagged Obsidian Shield",
+      "1153159 Jagged Obsidian Shield"
     ]
   },
   {
@@ -7393,18 +7491,6 @@
     ]
   },
   {
-    "source": "crafted:18655",
-    "name": "Schematic: Major Recombobulator",
-    "gearItems": 1,
-    "itemLevels": [
-      55,
-      55
-    ],
-    "examples": [
-      "18637 Major Recombobulator"
-    ]
-  },
-  {
     "source": "quest:7908",
     "name": "Arena Master",
     "gearItems": 1,
@@ -7582,78 +7668,6 @@
     ],
     "examples": [
       "21517 Gnomish Turban of Psychic Might"
-    ]
-  },
-  {
-    "source": "crafted:22221",
-    "name": "Plans: Obsidian Mail Tunic",
-    "gearItems": 1,
-    "itemLevels": [
-      76,
-      76
-    ],
-    "examples": [
-      "22191 Obsidian Mail Tunic"
-    ]
-  },
-  {
-    "source": "crafted:22220",
-    "name": "Plans: Black Grasp of the Destroyer",
-    "gearItems": 1,
-    "itemLevels": [
-      76,
-      76
-    ],
-    "examples": [
-      "22194 Black Grasp of the Destroyer"
-    ]
-  },
-  {
-    "source": "crafted:22214",
-    "name": "Plans: Light Obsidian Belt",
-    "gearItems": 1,
-    "itemLevels": [
-      68,
-      68
-    ],
-    "examples": [
-      "22195 Light Obsidian Belt"
-    ]
-  },
-  {
-    "source": "crafted:22222",
-    "name": "Plans: Thick Obsidian Breastplate",
-    "gearItems": 1,
-    "itemLevels": [
-      70,
-      70
-    ],
-    "examples": [
-      "22196 Thick Obsidian Breastplate"
-    ]
-  },
-  {
-    "source": "crafted:22209",
-    "name": "Plans: Heavy Obsidian Belt",
-    "gearItems": 1,
-    "itemLevels": [
-      68,
-      68
-    ],
-    "examples": [
-      "22197 Heavy Obsidian Belt"
-    ]
-  },
-  {
-    "source": "crafted:22219",
-    "name": "Plans: Jagged Obsidian Shield",
-    "gearItems": 1,
-    "itemLevels": [
-      76,
-      76
-    ],
-    "examples": [
-      "22198 Jagged Obsidian Shield"
     ]
   },
   {
