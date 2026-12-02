@@ -139,8 +139,8 @@
     "11502": [409]
   },
   "$creatureMapsNames": "643 Sneed (Deadmines), 8443 Avatar of Hakkar (Sunken Temple), 7796 Nekrum Gutchewer and 7789 Sandfury Cretin (Zul'Farrak), 9476 Watchman Doomgrip and 16059 Theldren (Blackrock Depths), 10268 Gizrul the Slavener and 10680 Summoned Blackhand Dreadweaver (Blackrock Spire), 10439 Ramstein the Gorger and 10813 Balnazzar (Stratholme), 14516 Death Knight Darkreaver (Scholomance), 11502 Ragnaros (Molten Core).",
-  "uncappedSources": ["quest:8574"],
-  "$uncappedSourcesComment": "Sources whose gear is above the item level cap and still live. quest:8574 is Stalwart's Battlegear in Silithus (Deeprock and Rockfury Bracers, epic item level 62). Vendor lists use their own itemLevelCap: false.",
+  "uncappedSources": ["quest:8574", "vendor:11557"],
+  "$uncappedSourcesComment": "Sources whose gear is above the item level cap and still live. quest:8574 is Stalwart's Battlegear in Silithus (Deeprock and Rockfury Bracers, epic item level 62). vendor:11557 is Meilosh, the Timbermaw quartermaster (67 blues at Revered, 71 epics at Exalted; checked in game). Vendor lists use their own itemLevelCap: false.",
   "includeItems": [],
   "excludeItems": []
 }
