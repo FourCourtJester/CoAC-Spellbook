@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { RatingKind, SpecInfo } from '../../src/data/schema.ts'
+import type { CritCurve, RatingKind, SpecInfo } from '../../src/data/schema.ts'
 import { DbcFile } from './dbc.ts'
 
 /** ChrClasses.dbc: ID, and the class token ("BARBARIAN") the specs and colours use. */
@@ -46,6 +46,16 @@ export interface ClassClientInfo {
    * the level's gtCombatRatings value over the class's scalar. Undefined without the files.
    */
   ratings?: (classId: number, level: number) => Partial<Record<RatingKind, number>>
+  /**
+   * Crit chance from agility and from intellect for a class at a level, as the server works it out
+   * (Player::GetMeleeCritFromAgility, GetSpellCritFromIntellect). Undefined without the files.
+   */
+  crit?: (classId: number, level: number) => { melee?: CritCurve; spell?: CritCurve }
+  /**
+   * Mana per second per point of Spirit, before the square root of Intellect, for a class at a level
+   * (gtRegenMPPerSpt, Player::UpdateManaRegen). Undefined without the file or the row.
+   */
+  regen?: (classId: number, level: number) => number | undefined
 }
 
 /** Reads what the client says about classes: tokens, specs, colours and icons. Missing files give empty maps. */
@@ -90,7 +100,7 @@ export function readClassClientInfo(dbcDir: string): ClassClientInfo {
   const ui = existsSync(uiFile)
     ? (JSON.parse(readFileSync(uiFile, 'utf8')) as { classColors?: Record<string, string>; classIcons?: Record<string, string> })
     : {}
-  return { tokens, specs, colors: ui.classColors ?? {}, icons: ui.classIcons ?? {}, ...readRatings(dbcDir) }
+  return { tokens, specs, colors: ui.classColors ?? {}, icons: ui.classIcons ?? {}, ...readRatings(dbcDir), ...readCrit(dbcDir), ...readRegen(dbcDir) }
 }
 
 function readRatings(dbcDir: string): Pick<ClassClientInfo, 'ratings'> {
@@ -113,6 +123,56 @@ function readRatings(dbcDir: string): Pick<ClassClientInfo, 'ratings'> {
         if (perPercent > 0 && classScalar > 0) out[kind] = Math.round((perPercent / classScalar) * 10000) / 10000
       }
       return out
+    },
+  }
+}
+
+/** gtRegenMPPerSpt: one value per class and level, row (classId - 1) * 100 + level - 1. */
+function readRegen(dbcDir: string): Pick<ClassClientInfo, 'regen'> {
+  const file = join(dbcDir, 'gtRegenMPPerSpt.dbc')
+  if (!existsSync(file)) return {}
+  const d = DbcFile.read(file)
+  return {
+    regen: (classId, level) => {
+      const row = (classId - 1) * GT_MAX_LEVEL + Math.min(Math.max(level, 1), GT_MAX_LEVEL) - 1
+      if (row >= d.records) return undefined
+      const v = d.float(row, 0)
+      return v > 0 ? Math.round(v * 1e8) / 1e8 : undefined
+    },
+  }
+}
+
+/**
+ * The gtChanceTo*Crit tables: a base chance per class (row classId - 1) and a chance per point of
+ * the stat per class and level (row (classId - 1) * 100 + level - 1), both as fractions. CoAC's
+ * ClassicPlus formulas replace them only for the original classes (ClassicPlusStats.h), which
+ * aren't playable, so the client's values are the server's.
+ */
+function readCrit(dbcDir: string): Pick<ClassClientInfo, 'crit'> {
+  const pair = (kind: 'Melee' | 'Spell') => {
+    const ratio = join(dbcDir, `gtChanceTo${kind}Crit.dbc`)
+    const base = join(dbcDir, `gtChanceTo${kind}CritBase.dbc`)
+    return existsSync(ratio) && existsSync(base) ? { ratio: DbcFile.read(ratio), base: DbcFile.read(base) } : undefined
+  }
+  const melee = pair('Melee')
+  const spell = pair('Spell')
+  if (!melee && !spell) return {}
+  const curve = (files: { ratio: DbcFile; base: DbcFile } | undefined, classId: number, level: number): CritCurve | undefined => {
+    if (!files) return undefined
+    const row = (classId - 1) * GT_MAX_LEVEL + Math.min(Math.max(level, 1), GT_MAX_LEVEL) - 1
+    if (classId - 1 >= files.base.records || row >= files.ratio.records) return undefined
+    // A class without the stat's ratio (a rage class's intellect) still has the base chance.
+    const perPoint = Math.max(files.ratio.float(row, 0), 0)
+    const base = files.base.float(classId - 1, 0)
+    if (!perPoint && !base) return undefined
+    const round = (n: number) => Math.round(n * 1e6) / 1e6
+    return { base: round(base * 100), perPoint: round(perPoint * 100) }
+  }
+  return {
+    crit: (classId, level) => {
+      const m = curve(melee, classId, level)
+      const s = curve(spell, classId, level)
+      return { ...(m && { melee: m }), ...(s && { spell: s }) }
     },
   }
 }

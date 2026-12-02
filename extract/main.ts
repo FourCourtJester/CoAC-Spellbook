@@ -28,6 +28,7 @@ import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
+import { readRacials } from './racials.ts'
 import { readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
@@ -282,7 +283,8 @@ async function main() {
     })
   }
   const level = capPhase?.levelCap ?? 60
-  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!))) ?? {
+  const effectTypes = client ? (spell: number) => client.spellEffects(spell).map((e) => e.effect) : undefined
+  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!), effectTypes)) ?? {
     level,
     classes: [],
     races: [],
@@ -292,6 +294,18 @@ async function main() {
   for (const cls of characters.classes) {
     const list = talents.get(cls.id)
     if (list?.length) cls.talents = list
+  }
+  // Racial passives that change stats.
+  if (client) {
+    const racials = readRacials(
+      client,
+      characters.races.map((r) => r.id),
+      characters.classes.map((c) => c.id),
+    )
+    for (const race of characters.races) {
+      const traits = racials.get(race.id)
+      if (traits?.length) race.traits = traits
+    }
   }
   if (characters.classes.length) {
     const talentCount = characters.classes.reduce((n, c) => n + (c.talents?.length ?? 0), 0)
@@ -454,6 +468,32 @@ async function main() {
   mkdirSync('reports', { recursive: true })
   writeFileSync('reports/unplaced-sources.json', JSON.stringify(report, null, 2) + '\n')
   log(`${report.length} sources could not be placed; see reports/unplaced-sources.json`)
+
+  // The game's own stat tooltip texts, to word the planner's tooltips like the game's.
+  const uiFile = join(args.dbc!, 'client-ui.json')
+  const ui = existsSync(uiFile)
+    ? (JSON.parse(readFileSync(uiFile, 'utf8')) as { tooltipStrings?: Record<string, string>; tooltipSnippets?: string[] })
+    : {}
+  if (ui.tooltipStrings) {
+    const lines = [
+      '# The game\'s stat tooltip texts',
+      '',
+      'From the client\'s interface files, by the data update. The planner words its tooltips like these.',
+      '',
+      '## Global strings',
+      '',
+      ...Object.entries(ui.tooltipStrings)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([name, text]) => `- \`${name}\`: ${text.replace(/\n/g, ' ⏎ ')}`),
+      '',
+      '## Other lines about hit and caps',
+      '',
+      ...(ui.tooltipSnippets ?? []).map((s) => `- ${s}`),
+      '',
+    ]
+    writeFileSync('reports/client-tooltips.md', lines.join('\n'))
+    log(`${Object.keys(ui.tooltipStrings).length} tooltip texts from the client; see reports/client-tooltips.md`)
+  }
 
   if (unknownStats.length) {
     log(`Skipped stat types the server does not define (item:type): ${unknownStats.join(', ')}`)
