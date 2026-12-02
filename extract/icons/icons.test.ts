@@ -132,7 +132,7 @@ describe('icons', () => {
       itemRefs: { 1: { name: 'Bar', quality: 1, icon: 'INV_Ingot_03' } },
       enchants: [{ icon: 'Spell_Holy_GreaterHeal' }] as never,
     })
-    expect(names.filter((n) => !PAPERDOLL_ICONS.includes(n))).toEqual(['INV_Ingot_03', FALLBACK_ICON, 'INV_Sword_04', 'Spell_Holy_GreaterHeal'])
+    expect(names.filter((n) => !PAPERDOLL_ICONS.includes(n))).toEqual(['INV_Ingot_03', FALLBACK_ICON, 'INV_Sword_04', 'Spell_Holy_GreaterHeal', 'Trade_Engraving'])
     expect(names).toEqual(expect.arrayContaining(PAPERDOLL_ICONS))
   })
 

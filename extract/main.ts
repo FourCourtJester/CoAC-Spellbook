@@ -178,7 +178,7 @@ async function main() {
   const exclude = new Set(config.excludeItems)
   const items: Item[] = []
   const unknownStats: string[] = []
-  const refs = new Map<number, [name: string, quality: number, displayId: number]>()
+  const refs = new Map<number, [name: string, quality: number, displayId: number, buyPrice: number]>()
   // PvP gear. Honor-rank gear is PvP whatever its source. Gear with a stat listed in pvpStats
   // (resilience) only counts as PvP from vendors, drops and quests: crafting it is fine.
   const pvpStatTypes = new Set(
@@ -199,7 +199,7 @@ async function main() {
   const { rows, columns } = await archive.readTable('item_template', (row) => {
     // Every item's name, quality and display, for items the data refers to (set pieces,
     // crafting materials, tokens in prices) whether or not they are gear.
-    refs.set(Number(row.entry), [String(row.name), Number(row.Quality), Number(row.displayid)])
+    refs.set(Number(row.entry), [String(row.name), Number(row.Quality), Number(row.displayid), Number(row.BuyPrice) || 0])
     if (!isGear(row)) return
     counts.gear++
     const id = Number(row.entry)
@@ -337,6 +337,14 @@ async function main() {
     : { spells: {}, enchantments: {}, randomEnchants: {}, randomSuffixes: {}, itemSets: {} }
 
   // Enchants: those with a source open in this phase, at the level cap's values.
+  // An enchant an item applies (an armor kit, an arcanum, a signet) comes from wherever that item
+  // does: its recipe, vendor or quest, with the item's price.
+  const fromItem = (s: RawSource): RawSource[] => {
+    if (s.type !== 'crafted' || !s.name?.startsWith('Use: ') || s.id === undefined) return [s]
+    const own = (rawSources.get(s.id) ?? []).filter((o) => sourcePhase(o) <= config.currentPhase)
+    const money = refs.get(s.id)?.[3] ?? 0
+    return own.length ? own.map((o) => (o.type === 'vendor' && money > 0 ? { ...o, cost: { money, ...o.cost } } : o)) : [s]
+  }
   const enchants: Enchant[] = []
   for (const spell of enchantSpells) {
     if (!enchantsGear(spell)) continue
@@ -365,7 +373,7 @@ async function main() {
       ...(profession && info.requiredSkillRank > 0 && { requiredSkill: { profession, rank: info.requiredSkillRank } }),
       ...(requiredLevel > 0 && { requiredLevel }),
       sources: collapseSources(
-        available.map((s) => ({ ...s, maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase) })),
+        available.flatMap(fromItem).map((s) => ({ ...s, maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase) })),
       ),
       phase: Math.max(levelGate, Math.min(...available.map((s) => sourcePhase(s)))),
     })

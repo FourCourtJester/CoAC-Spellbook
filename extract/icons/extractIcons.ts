@@ -28,6 +28,9 @@ export const PAPERDOLL_ICONS = [
   'INV_Misc_Cape_02',
 ]
 
+/** Enchanting's icon: the gear slots' enchant buttons, and enchants without an icon of their own. */
+export const ENCHANTING_ICON = 'Trade_Engraving'
+
 /** Where an icon is in the client: the icons folder, or the character sheet's folder. */
 export function iconPath(name: string): string {
   return name.startsWith('UI-PaperDoll-') ? `Interface\\PaperDoll\\${name}.blp` : `Interface\\Icons\\${name}.blp`
@@ -44,6 +47,7 @@ export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'chara
   }
   add(FALLBACK_ICON)
   for (const name of PAPERDOLL_ICONS) add(name)
+  add(ENCHANTING_ICON)
   for (const item of file.items) add(item.icon)
   for (const ref of Object.values(file.itemRefs ?? {})) add(ref.icon)
   for (const cls of file.characters?.classes ?? []) {
