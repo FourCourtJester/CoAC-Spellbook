@@ -192,182 +192,6 @@
     ]
   },
   {
-    "source": "container:1175636",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175637",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175638",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175639",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1175640",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675636",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675637",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675638",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675639",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:1675640",
-    "name": "Battleground Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "container:2021814",
-    "name": "Dungeon Spoils",
-    "gearItems": 5,
-    "itemLevels": [
-      55,
-      57
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent",
-      "13353 Book of the Dead",
-      "16718 Wildheart Spaulders",
-      "16725 Lightforge Boots",
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
     "source": "quest:5944",
     "name": "In Dreams",
     "gearItems": 5,
@@ -576,20 +400,6 @@
       "9649 Royal Highmark Vestments",
       "9650 Honorguard Chestpiece",
       "10686 Aegis of Battle"
-    ]
-  },
-  {
-    "source": "quest:3528",
-    "name": "The God Hakkar",
-    "gearItems": 3,
-    "itemLevels": [
-      54,
-      54
-    ],
-    "examples": [
-      "10749 Avenguard Helm",
-      "10750 Lifeforce Dirk",
-      "10751 Gemburst Circlet"
     ]
   },
   {
@@ -1094,19 +904,6 @@
     ]
   },
   {
-    "source": "quest:2994",
-    "name": "Saving Sharpbeak",
-    "gearItems": 2,
-    "itemLevels": [
-      53,
-      53
-    ],
-    "examples": [
-      "9651 Gryphon Rider's Stormhammer",
-      "9652 Gryphon Rider's Leggings"
-    ]
-  },
-  {
     "source": "quest:2987",
     "name": "Gordunni Cobalt",
     "gearItems": 2,
@@ -1172,19 +969,6 @@
     ]
   },
   {
-    "source": "drop:10813",
-    "name": "Balnazzar",
-    "gearItems": 2,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "13353 Book of the Dead",
-      "16725 Lightforge Boots"
-    ]
-  },
-  {
     "source": "quest:4771",
     "name": "Dawn's Gambit",
     "gearItems": 2,
@@ -1224,19 +1008,6 @@
     ]
   },
   {
-    "source": "quest:6163",
-    "name": "Ramstein",
-    "gearItems": 2,
-    "itemLevels": [
-      62,
-      62
-    ],
-    "examples": [
-      "17001 Elemental Circle",
-      "18022 Royal Seal of Alexis"
-    ]
-  },
-  {
     "source": "quest:6621",
     "name": "King of the Foulweald",
     "gearItems": 2,
@@ -1273,19 +1044,6 @@
     "examples": [
       "18535 Milli's Shield",
       "18536 Milli's Lexicon"
-    ]
-  },
-  {
-    "source": "quest:8181",
-    "name": "Confront Yeh'kinya",
-    "gearItems": 2,
-    "itemLevels": [
-      59,
-      59
-    ],
-    "examples": [
-      "20218 Faded Hakkari Cloak",
-      "20219 Tattered Hakkari Cape"
     ]
   },
   {
@@ -1390,19 +1148,6 @@
     "examples": [
       "20707 Cenarion Reservist's Pants",
       "20717 Desert Bloom Gloves"
-    ]
-  },
-  {
-    "source": "quest:8949",
-    "name": "Falrin's Vendetta",
-    "gearItems": 2,
-    "itemLevels": [
-      63,
-      63
-    ],
-    "examples": [
-      "22149 Beads of Ogre Mojo",
-      "22150 Beads of Ogre Might"
     ]
   },
   {
@@ -1772,18 +1517,6 @@
     ]
   },
   {
-    "source": "drop:8443",
-    "name": "Avatar of Hakkar",
-    "gearItems": 1,
-    "itemLevels": [
-      55,
-      55
-    ],
-    "examples": [
-      "12462 Embrace of the Wind Serpent"
-    ]
-  },
-  {
     "source": "crafted:7493",
     "name": "Quest: The Journey Has Just Begun",
     "gearItems": 1,
@@ -1805,114 +1538,6 @@
     ],
     "examples": [
       "15138 Onyxia Scale Cloak"
-    ]
-  },
-  {
-    "source": "drop:10268",
-    "name": "Gizrul the Slavener",
-    "gearItems": 1,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "16718 Wildheart Spaulders"
-    ]
-  },
-  {
-    "source": "drop:10439",
-    "name": "Ramstein the Gorger",
-    "gearItems": 1,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "16737 Gauntlets of Valor"
-    ]
-  },
-  {
-    "source": "crafted:17204",
-    "name": "Use: Eye of Sulfuras",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "17182 Sulfuras, Hand of Ragnaros"
-    ]
-  },
-  {
-    "source": "crafted:113510",
-    "name": "Use: Eye of Sulfuras",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "17182 Sulfuras, Hand of Ragnaros"
-    ]
-  },
-  {
-    "source": "crafted:113511",
-    "name": "Use: Bloodforged Eye of Sulfuras",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "17182 Sulfuras, Hand of Ragnaros"
-    ]
-  },
-  {
-    "source": "crafted:414001",
-    "name": "Use: Felforged Glaivehead",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "17182 Sulfuras, Hand of Ragnaros"
-    ]
-  },
-  {
-    "source": "crafted:414002",
-    "name": "Use: Felforged Effigy",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "17182 Sulfuras, Hand of Ragnaros"
-    ]
-  },
-  {
-    "source": "crafted:414003",
-    "name": "Use: Purified Soul Essence",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "17182 Sulfuras, Hand of Ragnaros"
-    ]
-  },
-  {
-    "source": "crafted:414004",
-    "name": "Use: Tainted Soul Essence",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "17182 Sulfuras, Hand of Ragnaros"
     ]
   },
   {
@@ -2141,18 +1766,6 @@
     ],
     "examples": [
       "18713 Rhok'delar, Longbow of the Ancient Keepers"
-    ]
-  },
-  {
-    "source": "quest:7668",
-    "name": "The Darkreaver Menace",
-    "gearItems": 1,
-    "itemLevels": [
-      62,
-      62
-    ],
-    "examples": [
-      "18807 Helm of Latent Power"
     ]
   },
   {
@@ -2633,18 +2246,6 @@
     ],
     "examples": [
       "196708 Slayer's Philosopher Stone"
-    ]
-  },
-  {
-    "source": "crafted:217204",
-    "name": "Use: Eye of Sulfuras",
-    "gearItems": 1,
-    "itemLevels": [
-      85,
-      85
-    ],
-    "examples": [
-      "217182 Sulfuras, Hand of Ragnaros"
     ]
   },
   {
@@ -3749,18 +3350,6 @@
     ],
     "examples": [
       "1157887 Major Recombobulator"
-    ]
-  },
-  {
-    "source": "crafted:1317204",
-    "name": "Use: Eye of Sulfuras",
-    "gearItems": 1,
-    "itemLevels": [
-      81,
-      81
-    ],
-    "examples": [
-      "1317182 Sulfuras, Hand of Ragnaros"
     ]
   },
   {
