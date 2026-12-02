@@ -35,10 +35,13 @@ export function createPhaseResolver(
     difficultyPhases?: Record<string, number>
     /** The phase whose level cap first allows a level (quests above the cap wait for a later one). */
     levelPhase?: (level: number) => number
+    /** The earliest phase: of things available from the start (trainer crafts). Default 1. */
+    firstPhase?: number
   } = {},
 ) {
   const overrides = options.overrides ?? {}
   const difficultyPhases = options.difficultyPhases ?? {}
+  const firstPhase = options.firstPhase ?? 1
   const itemPhases = new Map<number, number>()
   /** When each quest can be completed, and when it can be picked up. */
   const questPhases = new Map<number, number>()
@@ -62,7 +65,7 @@ export function createPhaseResolver(
   /** Lowest map phase; with no maps, 1 if something else can place it, else Infinity. */
   function base(maps: number[], placeable: boolean): number {
     if (maps.length > 0) return Math.min(...maps.map(mapPhase))
-    return placeable ? 1 : Infinity
+    return placeable ? firstPhase : Infinity
   }
 
   // Items only known as handed out by quests. Quest data can be loose about these (a chain where
@@ -117,7 +120,7 @@ export function createPhaseResolver(
     let phase = raiseByItems(base(src.maps, placeable), requires)
     // A craft a quest teaches waits for the quest.
     if (src.quest !== undefined) phase = Math.max(phase, questPhase(src.quest))
-    const difficultyPhase = src.difficulty ? (difficultyPhases[String(src.difficulty)] ?? 1) : 1
+    const difficultyPhase = src.difficulty ? (difficultyPhases[String(src.difficulty)] ?? firstPhase) : firstPhase
     return Math.max(phase, difficultyPhase)
   }
 

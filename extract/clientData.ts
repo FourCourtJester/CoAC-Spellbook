@@ -11,6 +11,12 @@ import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src
 import { DbcFile } from './dbc.ts'
 
 const SPELL = {
+  attributes: 4,
+  /** Shapeshift forms the spell needs (0: any). */
+  stances: 12,
+  equippedItemClass: 68,
+  equippedItemSubClassMask: 69,
+  iconId: 133,
   procChance: 35,
   procCharges: 36,
   maxLevel: 37,
@@ -55,7 +61,7 @@ const FACTION_NAME = 23
 const DISPLAY_ICON = 5
 const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2 } as const
 
-/** CoA stats that items carry as equip spells named like "PvE Power (+38)". */
+/** CoAC stats that items carry as equip spells named like "PvE Power (+38)". */
 const SPELL_STATS: { pattern: RegExp; stat: StatKey }[] = [
   { pattern: /^PvE Power \(\+(\d+)\)$/, stat: 'pvePower' },
   { pattern: /^PvP Power \(\+(\d+)\)$/, stat: 'pvpPower' },
@@ -106,6 +112,8 @@ export class ClientData {
   private readonly randomSuffixIndex: Map<number, number> = new Map()
   private readonly randPropPoints?: DbcFile
   private readonly randPropPointsIndex: Map<number, number> = new Map()
+  /** Optional: SpellIcon.dbc, icon ID -> icon name. */
+  private readonly spellIcons: Map<number, string> = new Map()
 
   /** Level used for level-scaled values in spell text ($PL, $ppl1): the planner's level cap. */
   playerLevel: number
@@ -143,8 +151,16 @@ export class ClientData {
     if (existsSync(join(dir, 'ItemDisplayInfo.dbc'))) {
       const d = read('ItemDisplayInfo')
       for (let r = 0; r < d.records; r++) {
-        const icon = d.string(r, DISPLAY_ICON)
+        // A few names carry the file's extension ("inv_bow_1h_sid.blp"): the icon is the name.
+        const icon = d.string(r, DISPLAY_ICON).replace(/\.blp$/i, '')
         if (icon) this.displayIcons.set(d.uint(r, 0), icon)
+      }
+    }
+    if (existsSync(join(dir, 'SpellIcon.dbc'))) {
+      const d = read('SpellIcon')
+      for (let r = 0; r < d.records; r++) {
+        const path = d.string(r, 1)
+        if (path) this.spellIcons.set(d.uint(r, 0), path.split(/[\\/]/).pop()!.replace(/\.blp$/i, ''))
       }
     }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
@@ -170,7 +186,44 @@ export class ClientData {
     return row === undefined ? undefined : this.spell.string(row, SPELL.name)
   }
 
-  /** A CoA stat an equip spell represents ("PvE Power (+38)"), if any. */
+  /** The spell's icon name (Interface\\Icons\\<name>), when SpellIcon.dbc is there. */
+  spellIcon(id: number): string | undefined {
+    const row = this.spellIndex.get(id)
+    return row === undefined ? undefined : this.spellIcons.get(this.spell.uint(row, SPELL.iconId))
+  }
+
+  /** The spell's three effects: effect type, aura type, misc value, and the value it applies. */
+  spellEffects(id: number): { effect: number; aura: number; misc: number; value: number; triggerSpell: number }[] {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return []
+    return [0, 1, 2]
+      .map((i) => ({
+        effect: this.spell.uint(row, SPELL.effect[i]!),
+        aura: this.spell.uint(row, SPELL.aura[i]!),
+        misc: this.spell.int(row, SPELL.miscValue[i]!),
+        // basePoints + 1, as the client shows it (dice of one side add nothing).
+        value: this.spell.int(row, SPELL.basePoints[i]!) + Math.max(this.spell.int(row, SPELL.dieSides[i]!), 1),
+        triggerSpell: this.spell.uint(row, SPELL.triggerSpell[i]!),
+      }))
+      .filter((e) => e.effect !== 0)
+  }
+
+  /** What the spell needs to work: a shapeshift form, or a kind of equipped item. */
+  spellRequirements(
+    id: number,
+  ): { passive: boolean; stances: number; itemClass: number; itemSubClassMask: number } | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    return {
+      // SPELL_ATTR0_PASSIVE: always on, rather than a buff the player casts.
+      passive: (this.spell.uint(row, SPELL.attributes) & 0x40) !== 0,
+      stances: this.spell.uint(row, SPELL.stances),
+      itemClass: this.spell.int(row, SPELL.equippedItemClass),
+      itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),
+    }
+  }
+
+  /** A CoAC stat an equip spell represents ("PvE Power (+38)"), if any. */
   spellStat(id: number): { stat: StatKey; value: number } | undefined {
     const name = this.spellName(id)
     if (!name) return undefined

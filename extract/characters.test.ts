@@ -28,7 +28,7 @@ const stats = (Class: number, Level: number, Strength: number) => ({
 })
 
 describe('readCharacters', () => {
-  it('lists playable classes at the level cap, with client names for custom classes', async () => {
+  it("lists CoAC's classes at the level cap, with client names, specs, colours and icons", async () => {
     const data = await readCharacters(
       tables({
         playercreateinfo: [
@@ -47,20 +47,43 @@ describe('readCharacters', () => {
         ],
       }),
       60,
+      {
+        tokens: new Map([[14, 'FELSWORN']]),
+        specs: new Map([['FELSWORN', [{ id: 9, name: 'Havoc', icon: 'Ability_Havoc' }]]]),
+        colors: { FELSWORN: '#a330c9' },
+        icons: {},
+      },
     )
-    expect(data?.classes.map((c) => [c.id, c.name, c.races])).toEqual([
-      [1, 'Warrior', [1, 2]],
-      [14, 'Felsworn', [1]],
-    ])
-    expect(data?.classes[0]?.base).toMatchObject({ health: 1500, strength: 120 })
-    expect(data?.classes[1]).toMatchObject({ fallback: 4, power: 3, primaryStat: 'Agility' })
+    // The stock Warrior isn't a CoAC class.
+    expect(data?.classes.map((c) => [c.id, c.name, c.races])).toEqual([[14, 'Felsworn', [1]]])
+    expect(data?.classes[0]).toMatchObject({
+      token: 'FELSWORN',
+      color: '#a330c9',
+      icon: 'Ability_Havoc', // no class icon in the client: the first spec's
+      specs: [{ id: 9, name: 'Havoc', icon: 'Ability_Havoc' }],
+      fallback: 4,
+      power: 3,
+      primaryStat: 'Agility',
+      base: { health: 1500, strength: 80 },
+    })
     expect(data?.races).toEqual([
-      { id: 1, name: 'Human', stats: { strength: 0, agility: 0, stamina: 0, intellect: 0, spirit: 0 } },
-      { id: 2, name: 'Orc', stats: { strength: 3, agility: -3, stamina: 1, intellect: -3, spirit: 2 } },
+      { id: 1, name: 'Human', icon: 'Achievement_Character_Human_Male', stats: { strength: 0, agility: 0, stamina: 0, intellect: 0, spirit: 0 } },
     ])
   })
 
   it('returns nothing for a database build without the tables', async () => {
     expect(await readCharacters(tables({}), 60)).toBeUndefined()
+  })
+})
+
+describe('proficiencyFromSpells', () => {
+  it('turns proficiency spells into armor and weapon subclasses', async () => {
+    const { proficiencyFromSpells } = await import('./characters.ts')
+    // Barbarian: axes, two-handed axes, daggers, dual wield, leather, cloth, and an unrelated spell.
+    expect(proficiencyFromSpells([196, 197, 1180, 674, 9077, 9078, 6603])).toEqual({
+      armor: [1, 2],
+      weapons: [0, 1, 15],
+      dualWield: true,
+    })
   })
 })

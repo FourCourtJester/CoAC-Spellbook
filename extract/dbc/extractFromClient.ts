@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { openClient } from './clientArchives.ts'
+import { type ClientUi, scanClientUi } from './clientUi.ts'
 
 export { findDataDir } from './clientArchives.ts'
 
@@ -14,6 +15,8 @@ export interface ExtractResult {
   files: { name: string; archive?: string; bytes?: number }[]
   /** Archives outside the load order that also contain requested files. */
   alsoIn: { archive: string; files: string[] }[]
+  /** Class colours and icons found in the client, also written to client-ui.json. */
+  ui: ClientUi
 }
 
 /**
@@ -40,8 +43,10 @@ export async function extractDbcFromClient(clientDir: string, outDir: string, na
       archive,
       files: files.map((f) => f.slice('DBFilesClient\\'.length)),
     }))
+    const ui = scanClientUi(client)
+    writeFileSync(join(outDir, 'client-ui.json'), JSON.stringify(ui, null, 2) + '\n')
     const { dataDir, locale, archives, unrecognised } = client
-    return { dataDir, ...(locale && { locale }), archives, unrecognised, files, alsoIn }
+    return { dataDir, ...(locale && { locale }), archives, unrecognised, files, alsoIn, ui }
   } finally {
     client.close()
   }

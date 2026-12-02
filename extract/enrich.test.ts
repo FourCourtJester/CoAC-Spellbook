@@ -37,7 +37,7 @@ describe('enrichItems suffixes', () => {
 })
 
 describe('enrichItems', () => {
-  it('turns CoA stat spells into stats and keeps other spells', () => {
+  it('turns CoAC stat spells into stats and keeps other spells', () => {
     const items = [item({ spells: [{ id: 101638, trigger: 1 }, { id: 23930, trigger: 1 }] })]
     const tables = enrichItems(items, client, new Map())
     expect(items[0]!.stats).toEqual({ strength: 10, pvePower: 38 })

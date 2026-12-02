@@ -8,6 +8,11 @@ export interface VendorList {
   /** Creature entries of the NPCs that open the lists; their spawns give the location. */
   npcs?: number[]
   phase?: number
+  /**
+   * Whether the phase's item level cap applies to what the lists sell. False for vendors whose
+   * gear is above the loot cap on purpose (the Mark of Triumph epics are item level 64).
+   */
+  itemLevelCap?: boolean
 }
 
 export interface ContentConfig {
@@ -20,10 +25,12 @@ export interface ContentConfig {
   /** Lowest item quality to include (0 Poor, 1 Common, 2 Uncommon, ...). */
   minQuality: number
   /**
-   * Content phases in order. `levelCap` is the highest required level obtainable in that phase;
-   * it carries forward to later phases that omit it.
+   * Content phases in order. `levelCap` is the highest required level obtainable in that phase,
+   * and `itemLevelCap` the highest item level: one number, or caps by quality with a default
+   * (`{ "default": 65, "epic": 61 }`: dungeon blues reach 65, heroic epics 61). Both carry forward
+   * to later phases that omit them, so raise them by hand as the server opens more.
    */
-  phases: { phase: number; name: string; levelCap?: number }[]
+  phases: { phase: number; name: string; levelCap?: number; itemLevelCap?: ItemLevelCap }[]
   maps: MapInfo[]
   /**
    * Pins the phase of individual sources, keyed "type:id" (type is drop, object, vendor, quest or
@@ -43,7 +50,11 @@ export interface ContentConfig {
    */
   pvpStats: string[]
   /** Crafting from recipe items: which professions count, and the highest skill rank available. */
-  crafting?: { skills: Record<string, string>; maxSkillRank: number }
+  /**
+   * `maxUpgradeSteps`: how many quality tiers a profession upgrade kit can raise a crafted item
+   * (CoA.Crafting.MaxUpgradeSteps on the server: 1 Refined, 2 Superior, 3 Masterwork). Default 2.
+   */
+  crafting?: { skills: Record<string, string>; maxSkillRank: number; maxUpgradeSteps?: number }
   /**
    * Vendor lists that scripts open (npc_vendor entries with no creature of their own), with a name,
    * the NPCs that open them (for location), and optionally a phase.
@@ -58,6 +69,13 @@ export interface ContentConfig {
   excludeReferences: number[]
   /** Item IDs always included, regardless of sources. */
   includeItems: number[]
+  /**
+   * Sources whose gear is above the item level cap on purpose, written "type:id" like
+   * sourcePhases ("quest:8574"). Vendor lists say so with their own itemLevelCap: false.
+   */
+  uncappedSources: string[]
+  /** Maps of creatures the data can't place (bosses summoned mid-encounter), by creature entry. */
+  creatureMaps: Record<string, number[]>
   /** Item IDs never included. */
   excludeItems: number[]
 }
@@ -80,6 +98,12 @@ export function loadContentConfig(path: string): ContentConfig {
     excludeReferences: raw.excludeReferences ?? [],
     extraCrafts: raw.extraCrafts ?? [],
     includeItems: raw.includeItems ?? [],
+    creatureMaps: Object.fromEntries(
+      Object.entries((raw.creatureMaps ?? {}) as Record<string, unknown>).filter(
+        (e): e is [string, number[]] => !e[0].startsWith('$') && Array.isArray(e[1]),
+      ),
+    ),
+    uncappedSources: (raw.uncappedSources ?? []).filter((s: unknown) => typeof s === 'string' && !s.startsWith('$')),
     excludeItems: raw.excludeItems ?? [],
   }
   if (config.unplacedSources !== 'exclude' && config.unplacedSources !== 'include') {
@@ -127,6 +151,31 @@ export function levelPhaseLookup(config: ContentConfig): (requiredLevel: number)
     for (const p of phases) {
       if (p.levelCap !== undefined) cap = p.levelCap
       if (requiredLevel <= cap) return p.phase
+    }
+    return phases.length ? Infinity : 1
+  }
+}
+
+/** One item level cap, or caps by quality name with a default. */
+export type ItemLevelCap = number | ({ default?: number } & Partial<Record<QualityName, number>>)
+
+const QUALITY_NAMES = ['poor', 'common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'heirloom'] as const
+type QualityName = (typeof QUALITY_NAMES)[number]
+
+function capFor(cap: ItemLevelCap, quality: number): number | undefined {
+  if (typeof cap === 'number') return cap
+  return cap[QUALITY_NAMES[quality] as QualityName] ?? cap.default
+}
+
+/** Earliest phase whose item level cap (for the item's quality) allows its item level; Infinity when none does. */
+export function itemLevelPhaseLookup(config: ContentConfig): (itemLevel: number, quality: number) => number {
+  const phases = [...config.phases].sort((a, b) => a.phase - b.phase)
+  return (itemLevel, quality) => {
+    let cap = Infinity
+    for (const p of phases) {
+      const c = p.itemLevelCap === undefined ? undefined : capFor(p.itemLevelCap, quality)
+      if (c !== undefined) cap = c
+      if (itemLevel <= cap) return p.phase
     }
     return phases.length ? Infinity : 1
   }

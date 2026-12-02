@@ -1,0 +1,60 @@
+import type { ClientArchives } from './clientArchives.ts'
+
+/** Class colours and icons from the client's interface code and icon folder. */
+export interface ClientUi {
+  /** Colour of each class, by class token ("BARBARIAN"), as #rrggbb. */
+  classColors: Record<string, string>
+  /** Icon of each class (an Interface\Icons name), by class token. */
+  classIcons: Record<string, string>
+}
+
+const hex = (v: number) =>
+  Math.round(Math.max(0, Math.min(1, v)) * 255)
+    .toString(16)
+    .padStart(2, '0')
+
+/**
+ * Reads class colours from the client's Lua files: entries of a class colour table such as
+ * RAID_CLASS_COLORS, written `["BARBARIAN"] = { r = 0.78, g = 0.61, b = 0.43 }` or
+ * `["BARBARIAN"] = CreateColor(0.78, 0.61, 0.43)`. Files that name a CLASS_COLORS table come first,
+ * so their colours win over any other table with the same shape.
+ */
+export function parseClassColors(files: { name: string; text: string }[]): Record<string, string> {
+  const colors: Record<string, string> = {}
+  const tableEntry = /\[\s*["']([A-Z_]+)["']\s*\]\s*=\s*\{\s*r\s*=\s*([\d.]+)\s*,\s*g\s*=\s*([\d.]+)\s*,\s*b\s*=\s*([\d.]+)/g
+  const createColor = /\[\s*["']([A-Z_]+)["']\s*\]\s*=\s*CreateColor\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/g
+  const ordered = [...files].sort((a, b) => Number(/CLASS_COLORS/.test(b.text)) - Number(/CLASS_COLORS/.test(a.text)))
+  for (const { text } of ordered) {
+    for (const re of [tableEntry, createColor]) {
+      for (const m of text.matchAll(re)) {
+        const token = m[1]!
+        if (colors[token] === undefined) colors[token] = `#${hex(Number(m[2]))}${hex(Number(m[3]))}${hex(Number(m[4]))}`
+      }
+    }
+  }
+  return colors
+}
+
+/** "ClassIcon_WitchDoctor" -> "WITCHDOCTOR", to match class tokens. */
+export function classIconToken(iconName: string): string {
+  return iconName
+    .replace(/^ClassIcon_/i, '')
+    .replace(/[^A-Za-z]/g, '')
+    .toUpperCase()
+}
+
+/** Scans the client's archives for class colours and class icons. */
+export function scanClientUi(client: ClientArchives): ClientUi {
+  const lua = client
+    .search('Interface\\*.lua')
+    .map((name) => ({ name, data: client.read(name)?.data }))
+    .filter((f): f is { name: string; data: Uint8Array } => f.data !== undefined)
+    .map(({ name, data }) => ({ name, text: Buffer.from(data).toString('utf8') }))
+    .filter((f) => /CLASS_COLORS|CreateColor|\br\s*=\s*[\d.]+\s*,\s*g\s*=/.test(f.text))
+  const classIcons: Record<string, string> = {}
+  for (const path of client.search('Interface\\Icons\\ClassIcon_*')) {
+    const name = path.split('\\').at(-1)!.replace(/\.blp$/i, '')
+    classIcons[classIconToken(name)] ??= name
+  }
+  return { classColors: parseClassColors(lua), classIcons }
+}

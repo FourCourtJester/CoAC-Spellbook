@@ -8,6 +8,8 @@ declare module '@wowserhq/stormjs' {
     static open(path: string, mode?: 'r' | ''): Promise<MPQ>
     hasFile(name: string): boolean
     openFile(name: string): MpqFile
+    /** Files matching a wildcard mask, from the archive's (listfile). Throws when the search fails. */
+    search(mask: string, listfile?: string): { fileName: string; plainName: string; fileSize: number }[]
     close(): void
   }
   export const FS: {

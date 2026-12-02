@@ -7,15 +7,51 @@ import { encodePng } from './png.ts'
 /** The icon the game shows for an item with a missing icon; the site falls back to it too. */
 export const FALLBACK_ICON = 'INV_Misc_QuestionMark'
 
-/** Every icon the site shows: items, and the items they refer to (materials, tokens, set pieces). */
-export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs'>): string[] {
+/** The character sheet's empty-slot pictures, from Interface\PaperDoll (the back slot uses the chest's). */
+export const PAPERDOLL_ICONS = [
+  'UI-PaperDoll-Slot-Head',
+  'UI-PaperDoll-Slot-Neck',
+  'UI-PaperDoll-Slot-Shoulder',
+  'UI-PaperDoll-Slot-Chest',
+  'UI-PaperDoll-Slot-Wrists',
+  'UI-PaperDoll-Slot-Hands',
+  'UI-PaperDoll-Slot-Waist',
+  'UI-PaperDoll-Slot-Legs',
+  'UI-PaperDoll-Slot-Feet',
+  'UI-PaperDoll-Slot-Finger',
+  'UI-PaperDoll-Slot-Trinket',
+  'UI-PaperDoll-Slot-MainHand',
+  'UI-PaperDoll-Slot-SecondaryHand',
+  'UI-PaperDoll-Slot-Ranged',
+  // The back slot: a dedicated picture if CoAC's client has one, else a cloak icon shown greyed.
+  'UI-PaperDoll-Slot-Back',
+  'INV_Misc_Cape_02',
+]
+
+/** Where an icon is in the client: the icons folder, or the character sheet's folder. */
+export function iconPath(name: string): string {
+  return name.startsWith('UI-PaperDoll-') ? `Interface\\PaperDoll\\${name}.blp` : `Interface\\Icons\\${name}.blp`
+}
+
+/**
+ * Every icon the site shows: items, the items they refer to (materials, tokens, set pieces), and
+ * the class, spec and race icons of the character creator, and the planner's talent icons.
+ */
+export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters'>): string[] {
   const names = new Map<string, string>()
   const add = (icon: string | undefined) => {
     if (icon && !names.has(icon.toLowerCase())) names.set(icon.toLowerCase(), icon)
   }
   add(FALLBACK_ICON)
+  for (const name of PAPERDOLL_ICONS) add(name)
   for (const item of file.items) add(item.icon)
   for (const ref of Object.values(file.itemRefs ?? {})) add(ref.icon)
+  for (const cls of file.characters?.classes ?? []) {
+    add(cls.icon)
+    for (const spec of cls.specs ?? []) add(spec.icon)
+    for (const talent of cls.talents ?? []) add(talent.icon)
+  }
+  for (const race of file.characters?.races ?? []) add(race.icon)
   return [...names.values()].sort()
 }
 
@@ -46,7 +82,7 @@ export function writeIcons(
   const result: IconResult = { written: 0, unchanged: 0, removed: 0, missing: [], failed: [] }
   const keep = new Set<string>()
   for (const name of names) {
-    const blp = read(`Interface\\Icons\\${name}.blp`)
+    const blp = read(iconPath(name))
     if (!blp) {
       result.missing.push(name)
       continue

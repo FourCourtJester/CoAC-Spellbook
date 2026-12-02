@@ -1,7 +1,7 @@
 /**
  * Shared data schema: the shape of the generated JSON in public/data, plus the game enums both the
  * extraction scripts and the app need. Enum values come from the server source
- * (src/server/game/Entities/Item/ItemTemplate.h in the CoA AzerothCore fork).
+ * (src/server/game/Entities/Item/ItemTemplate.h in the CoAC server).
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
@@ -55,7 +55,7 @@ export const STAT_KEYS = {
   48: 'blockValue',
 } as const satisfies Record<number, string>
 
-/** CoA stats that items carry as equip spells rather than item stats. */
+/** CoAC stats that items carry as equip spells rather than item stats. */
 export const SPELL_STAT_KEYS = ['pvePower', 'pvpPower'] as const
 
 export type StatKey = (typeof STAT_KEYS)[keyof typeof STAT_KEYS] | (typeof SPELL_STAT_KEYS)[number]
@@ -160,6 +160,11 @@ export type SourceType =
   | 'container'
   /** Crafted from a recipe. `id` is the recipe item's ID. */
   | 'crafted'
+  /**
+   * An upgrade of another item: a Worldforged rank bought from the Guardian of Time, or a crafted
+   * item raised a tier with a profession upgrade kit. `id` is the item upgraded.
+   */
+  | 'upgrade'
 
 /** What something costs: money in copper, honor and arena points, and items (tokens, marks). */
 export interface ItemCost {
@@ -194,6 +199,8 @@ export interface ItemSource {
   cost?: ItemCost
   /** When many sources of one type share an item (world drops), they are collapsed into one entry. */
   count?: number
+  /** For upgrades: the raid boss whose defeat opens the rank, when one is needed. */
+  unlockedBy?: string
 }
 
 export interface Item {
@@ -236,11 +243,13 @@ export interface Item {
   reputation?: { faction: number; rank: number }
   /** Icon file name from ItemDisplayInfo.dbc ("INV_Helmet_03"), when the client data has it. */
   icon?: string
-  /** CoA's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
+  /** CoAC's item category from the description ("Worldforged", "Heroic Dungeon", "Sanguine"). */
   tag?: { text: string; color?: string }
   /** Flavour text, without the category tag. May contain |c colour codes. */
   description?: string
   sources: ItemSource[]
+  /** The next rank of this item that is available (a Worldforged or crafted upgrade): the planner lists only the top one. */
+  upgradesTo?: number
   /** Earliest content phase in which the item is obtainable. */
   phase: number
 }
@@ -320,24 +329,146 @@ export interface ItemDataFile {
 /** The five primary stats. */
 export type PrimaryStats = Record<'strength' | 'agility' | 'stamina' | 'intellect' | 'spirit', number>
 
+export interface SpecInfo {
+  id: number
+  name: string
+  icon?: string
+  primaryStat?: string
+  description?: string
+}
+
 export interface ClassInfo {
   /** Class ID: its bit in an item's allowableClass mask is 1 << (id - 1). */
   id: number
   name: string
+  /** The client's class token ("BARBARIAN"). */
+  token?: string
+  /** The class colour from the client, as #rrggbb. */
+  color?: string
+  /** The class icon: the client's class icon, else its first spec's icon. */
+  icon?: string
+  /** The class's specs, in the game's order. */
+  specs?: SpecInfo[]
   /** Power type: 0 mana, 1 rage, 2 focus, 3 energy, 6 runic power. */
   power: number
-  /** CoA custom classes: the standard class whose rules they follow, and their main stat. */
+  /** CoAC custom classes: the standard class whose rules they follow, and their main stat. */
   fallback?: number
   primaryStat?: string
   /** Races that can be this class. */
   races: number[]
+  /** What the class can wear and wield; missing in data extracted before it was recorded. */
+  proficiency?: Proficiency
   /** Base health, mana and primary stats at `CharacterData.level`. */
   base: PrimaryStats & { health: number; mana: number }
+  /**
+   * Rating for 1% (1 point of skill for defense, 1 expertise) at `CharacterData.level`, from the
+   * client's gtCombatRatings and the class's gtOCTClassCombatRatingScalar. Missing in data
+   * extracted without them.
+   */
+  ratings?: Partial<Record<RatingKind, number>>
+  /**
+   * The class's talents that change stats (the class tree and each spec's), from CoAC's
+   * CharacterAdvancement catalog. Missing in data extracted without it.
+   */
+  talents?: TalentInfo[]
+}
+
+/** What a talent changes. Percentage-point targets (crit, hit, haste...) are always in percent. */
+export type TalentTarget =
+  | 'strength'
+  | 'agility'
+  | 'stamina'
+  | 'intellect'
+  | 'spirit'
+  | 'allStats'
+  | 'health'
+  | 'mana'
+  | 'armor'
+  | 'attackPower'
+  | 'rangedAttackPower'
+  | 'spellPower'
+  | 'manaRegen'
+  | 'spellPenetration'
+  | 'blockValue'
+  | 'hitMelee'
+  | 'hitSpell'
+  | 'critMelee'
+  | 'critSpell'
+  | 'hasteMelee'
+  | 'hasteSpell'
+  | 'dodge'
+  | 'parry'
+  | 'block'
+  | 'expertise'
+  | 'defense'
+  | `${Resistance}Resistance`
+  /** A combat rating, in rating points (hitRating, critMeleeRating...). */
+  | StatKey
+  /** A stat effect the planner doesn't model (a stat from another stat): listed, never counted. */
+  | 'other'
+
+export interface TalentEffect {
+  target: TalentTarget
+  value: number
+  /** A percentage of the stat (+10% Strength) rather than points. */
+  percent?: boolean
+  /**
+   * Why the planner doesn't count it: only in a form, only with some weapons or one school of
+   * magic, a buff the player casts rather than always on, or an effect it doesn't model (a stat
+   * from another stat).
+   */
+  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'unmodelled'
+}
+
+export interface TalentRank {
+  spell: number
+  /** The rank's tooltip text. */
+  text: string
+  effects: TalentEffect[]
+}
+
+export interface TalentInfo {
+  /** The CharacterAdvancement entry. */
+  id: number
+  name: string
+  icon?: string
+  /** The spec whose tree it's in; absent for the class tree. */
+  spec?: number
+  /** Granted without spending points (a spec's passives). */
+  automatic?: boolean
+  ranks: TalentRank[]
+}
+
+/** The combat ratings the planner converts. */
+export type RatingKind =
+  | 'defense'
+  | 'dodge'
+  | 'parry'
+  | 'block'
+  | 'hitMelee'
+  | 'hitRanged'
+  | 'hitSpell'
+  | 'critMelee'
+  | 'critRanged'
+  | 'critSpell'
+  | 'resilience'
+  | 'hasteMelee'
+  | 'hasteRanged'
+  | 'hasteSpell'
+  | 'expertise'
+  | 'armorPenetration'
+
+/** Armor and weapon subclasses a class may use (item class 4 and 2), and whether it can dual wield. */
+export interface Proficiency {
+  armor: number[]
+  weapons: number[]
+  dualWield: boolean
 }
 
 export interface RaceInfo {
   id: number
   name: string
+  icon?: string
   /** Added to the class's base stats. */
   stats: PrimaryStats
 }

@@ -19,14 +19,21 @@ export const EXTRACT_TABLES = [
   'smart_scripts',
   'creature_summon_groups',
   'npc_trainer',
+  'trainer_spell',
   'item_enchantment_template',
   'skinning_loot_template',
   'pickpocketing_loot_template',
   'disenchant_loot_template',
   // Characters, for the planner: base stats per class and level, race modifiers, which race and
-  // class pairs exist, and CoA's custom classes.
+  // class pairs exist, and CoAC's custom classes.
   'player_class_stats',
   'player_race_stats',
   'playercreateinfo',
   'ascension_custom_class',
+  // What each class can wear and wield: the proficiency spells it starts with or learns.
+  'playercreateinfo_spell_custom',
+  'ascension_custom_class_spell',
+  // Worldforged upgrades: base item -> next rank, its price and the boss that opens it.
+  'worldforged_upgrade',
+  'coa_dungeon_loot_variant',
 ]

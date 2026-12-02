@@ -13,12 +13,22 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } 
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { SCHEMA_VERSION, STAT_KEYS, type Item, type ItemDataFile } from '../../src/data/schema.ts'
-import { levelPhaseLookup, loadContentConfig, mapPhaseLookup, sourcePhaseOverrides } from './config.ts'
+import {
+  type ContentConfig,
+  itemLevelPhaseLookup,
+  levelPhaseLookup,
+  loadContentConfig,
+  mapPhaseLookup,
+  sourcePhaseOverrides,
+} from './config.ts'
 import { ClientData } from './clientData.ts'
 import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
 import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
+import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
+import { readClassClientInfo } from './classClient.ts'
+import { readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
@@ -50,6 +60,39 @@ async function sha256File(path: string): Promise<string> {
   return hash.digest('hex')
 }
 
+/**
+ * Takes the stage of each raid and world boss map, and of Heroic and Mythic difficulty, from the
+ * server source, so the config can't drift from the server. Reports what it changed.
+ */
+function applyReleaseStages(config: ContentConfig, stages: ReleaseStages | undefined) {
+  if (!stages) {
+    log(`${RELEASE_POLICY} isn't in the server checkout: using the map phases in the config. Re-run npm run data:fetch.`)
+    return
+  }
+  const changed: string[] = []
+  for (const map of config.maps) {
+    const stage = stages.maps.get(map.id)
+    if (stage === undefined || stage === map.phase) continue
+    changed.push(`${map.name} ${map.phase} -> ${stage}`)
+    map.phase = stage
+  }
+  for (const [map, stage] of stages.maps) {
+    if (!config.maps.some((m) => m.id === map)) changed.push(`map ${map} (stage ${stage}) isn't listed in the config`)
+  }
+  const setDifficulty = (key: string, stage: number | undefined) => {
+    if (stage === undefined || config.difficultyPhases[key] === stage) return
+    changed.push(`difficulty ${key} ${config.difficultyPhases[key] ?? '-'} -> ${stage}`)
+    config.difficultyPhases[key] = stage
+  }
+  setDifficulty('1', stages.heroic)
+  setDifficulty('2', stages.mythic)
+  setDifficulty('3', stages.mythic)
+  log(
+    `Release stages from the server: ${stages.maps.size} raid and world boss maps` +
+      (changed.length ? `; the config differed: ${changed.join(', ')}` : ', matching the config'),
+  )
+}
+
 async function main() {
   const pkgDir = join(args.server!, 'data/coa-world')
   if (!existsSync(join(pkgDir, 'baseline.json'))) {
@@ -62,8 +105,11 @@ async function main() {
   const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as Baseline
   const config = loadContentConfig(args.config!)
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
+  applyReleaseStages(config, readReleaseStages(args.server!))
   const phaseOf = mapPhaseLookup(config)
   const levelPhase = levelPhaseLookup(config)
+  const itemLevelPhase = itemLevelPhaseLookup(config)
+  const uncappedSources = new Set(config.uncappedSources)
   const packageOnly = args['package-only']
 
   let archive: TableSource
@@ -103,12 +149,13 @@ async function main() {
   } else {
     log(`${scriptsDir} is missing; scripted bosses can't be placed. Re-run npm run data:fetch.`)
   }
-  const { sources: rawSources, quests } = await collectSources(archive, {
+  const { sources: rawSources, quests, upgrades } = await collectSources(archive, {
     craftSpells: client?.craftSpells(),
     taughtBy: client ? (spell) => client.taughtBy(spell) : undefined,
     extraCrafts: config.extraCrafts,
     extendedCost: client?.hasExtendedCosts() ? (id) => client.extendedCostInfo(id) : undefined,
     scriptInstance,
+    creatureMaps: config.creatureMaps,
     vendorLists: config.vendorLists,
     excludeReferences: config.excludeReferences,
     crafting: config.crafting,
@@ -118,6 +165,7 @@ async function main() {
     overrides: sourcePhaseOverrides(config),
     difficultyPhases: config.difficultyPhases,
     levelPhase,
+    firstPhase: Math.min(...config.phases.map((p) => p.phase)),
   })
 
   log(`Reading items (content phase <= ${config.currentPhase})`)
@@ -159,8 +207,20 @@ async function main() {
     let minPhase = levelPhase(Number(row.RequiredLevel))
     if (config.pvpPhase !== undefined && Number(row.requiredhonorrank) > 0) minPhase = Math.max(minPhase, config.pvpPhase)
     const pvpPhase = config.pvpPhase !== undefined && hasPvpStat(row) ? config.pvpPhase : undefined
-    const phaseOfSource = (s: RawSource) =>
-      pvpPhase !== undefined && s.type !== 'crafted' ? Math.max(sourcePhase(s), pvpPhase) : sourcePhase(s)
+    // The item level cap is the server's limit on loot (drops, vendors, quests). Crafting isn't
+    // loot: crafted gear and its kit upgrades are made at any item level (a Superior Robe of the
+    // Archmage, item level 68, is live while heroic loot stops at 61).
+    const capPhase = itemLevelPhase(Number(row.ItemLevel), Number(row.Quality))
+    const crafted = (s: RawSource) => s.type === 'crafted' || (s.type === 'upgrade' && s.name?.endsWith('upgrade kit'))
+    const uncappedVendor = (s: RawSource) =>
+      s.type === 'vendor' && config.vendorLists.some((l) => l.itemLevelCap === false && s.id >= l.entries[0] && s.id <= l.entries[1])
+    const uncapped = (s: RawSource) => crafted(s) || uncappedVendor(s) || uncappedSources.has(`${s.type}:${s.id}`)
+    const phaseOfSource = (s: RawSource) => {
+      let phase = sourcePhase(s)
+      if (pvpPhase !== undefined && s.type !== 'crafted') phase = Math.max(phase, pvpPhase)
+      if (!uncapped(s)) phase = Math.max(phase, capPhase)
+      return phase
+    }
     if (minPhase > config.currentPhase && !include.has(id)) {
       counts.overLevelCap++ // or PvP
       return
@@ -176,8 +236,15 @@ async function main() {
     if (available.length === 0 && !include.has(id)) {
       if (raw.length === 0) counts.noSource++
       else if (raw.every((s) => sourcePhase(s) === Infinity)) {
+        // Sources the item level cap would shut anyway (Outland quests, Worldforged ranks above
+        // the cap) aren't worth placing: leave them out of the report.
+        const reportable = raw.filter((s) => uncapped(s) || capPhase <= config.currentPhase)
+        if (reportable.length === 0) {
+          counts.overLevelCap++
+          return
+        }
         counts.unplacedOnly++
-        for (const key of new Set(raw.map((s) => `${s.type}:${s.id}`))) {
+        for (const key of new Set(reportable.map((s) => `${s.type}:${s.id}`))) {
           let entry = unplaced.get(key)
           if (!entry) unplaced.set(key, (entry = { name: raw.find((s) => `${s.type}:${s.id}` === key)!.name, items: [] }))
           entry.items.push({ id, name: String(row.name), itemLevel: Number(row.ItemLevel) })
@@ -215,9 +282,23 @@ async function main() {
     })
   }
   const level = capPhase?.levelCap ?? 60
-  const characters = (await readCharacters(archive, level)) ?? { level, classes: [], races: [] }
+  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!))) ?? {
+    level,
+    classes: [],
+    races: [],
+  }
+  // Talents that change stats, from the client's talent catalog.
+  const talents = client ? readTalents(args.dbc!, client, level) : new Map()
+  for (const cls of characters.classes) {
+    const list = talents.get(cls.id)
+    if (list?.length) cls.talents = list
+  }
   if (characters.classes.length) {
-    log(`Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}`)
+    const talentCount = characters.classes.reduce((n, c) => n + (c.talents?.length ?? 0), 0)
+    log(
+      `Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}` +
+        (talentCount ? `, ${talentCount} talents that change stats` : ', no talent catalog (extract the client to add talents)'),
+    )
   } else {
     log('No class data in this database build: the planner has no classes. Rebuild with npm run update -- --rebuild.')
   }
@@ -238,12 +319,29 @@ async function main() {
     : { spells: {}, enchantments: {}, randomEnchants: {}, randomSuffixes: {}, itemSets: {} }
 
   // Names for items the data refers to: set pieces, crafting materials, tokens in prices.
+  // Each item's best next rank that is in this phase: the planner lists only the top of a chain.
+  const byId = new Map(items.map((i) => [i.id, i]))
+  let upgradable = 0
+  for (const item of items) {
+    const next = (upgrades.get(item.id) ?? [])
+      .map((id) => byId.get(id))
+      .filter((i) => i !== undefined)
+      .sort((a, b) => b.itemLevel - a.itemLevel || b.quality - a.quality)[0]
+    if (next) {
+      item.upgradesTo = next.id
+      upgradable++
+    }
+  }
+  log(`Upgrades: ${upgradable} items upgrade into another available item`)
+
   const refIds = new Set<number>()
   for (const set of Object.values(tables.itemSets)) set.items.forEach((id) => refIds.add(id))
   for (const item of items) {
     for (const s of item.sources) {
       s.reagents?.forEach((r) => refIds.add(r.id))
       s.cost?.items?.forEach((i) => refIds.add(i.id))
+      // An upgrade names the item it upgrades.
+      if (s.type === 'upgrade' && s.id !== undefined) refIds.add(s.id)
     }
   }
   const itemRefs: ItemDataFile['itemRefs'] = {}
@@ -363,7 +461,7 @@ async function main() {
   log(`Wrote ${items.length} items (${(itemsJson.length / 1e6).toFixed(1)} MB), version ${dataVersion}`)
   log(
     `Gear rows: ${counts.gear}. Skipped: ${counts.belowQuality} below quality ${config.minQuality}, ` +
-      `${counts.overLevelCap} over the level cap or PvP, ` +
+      `${counts.overLevelCap} over the level or item level cap or PvP, ` +
       `${counts.noSource} with no source, ${counts.unplacedOnly} with only unplaced sources, ` +
       `${counts.laterPhase} from a later phase.`,
   )

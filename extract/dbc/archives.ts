@@ -5,7 +5,7 @@
  *   1. Base archives: common, common-2, expansion, lichking.
  *   2. Locale archives in Data/<locale>/: locale, speech, expansion-locale, lichking-locale, ...
  *   3. Blizzard patches: patch, patch-2, patch-3, then the locale's patch-<locale>, -2, -3.
- *   4. Custom patches (what private realms such as CoA ship): Data/patch-4..9 then patch-A..Z,
+ *   4. Custom patches (what private realms such as CoAC ship): Data/patch-4..9 then patch-A..Z,
  *      then the locale's patch-<locale>-4..9 and -A..Z.
  *
  * Archives this doesn't recognise are reported, not used.

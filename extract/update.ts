@@ -124,7 +124,7 @@ function main() {
       existsSync('data/dbc')
         ? 'Using the DBC files already in data/dbc. Pass --client "<path>" to re-extract them.'
         : 'No client path and no data/dbc: spell text, set bonuses and crafting details will be limited.\n' +
-            'Pass --client "<path to your CoA client>" to extract them.',
+            'Pass --client "<path to your CoAC client>" to extract them.',
     )
   }
 

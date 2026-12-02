@@ -34,6 +34,8 @@ export interface RawSource {
   quest?: number
   /** The item used to make this (a "Use:" item), which must itself be obtainable. */
   tool?: number
+  /** For upgrades: the raid boss whose defeat opens the rank. */
+  unlockedBy?: string
   /**
    * For a quest: the item is handed out on accepting the quest (StartItem), so it is available
    * once the quest can be picked up, without waiting for what the quest asks for.
@@ -101,6 +103,28 @@ async function loadSpawns(archive: TableSource, table: string): Promise<Spawns> 
 
 const ITEM_CLASS_RECIPE = 9
 const DEPRECATED = /deprecated/i
+
+/** Crafted quality tiers, in order: an item's description is exactly one of these. */
+const UPGRADE_TIERS = ['@Refined@', '@Superior@', '@Masterwork@']
+const INVENTORY_TYPE_BODY = 4
+const ITEM_CLASS_CONTAINER = 1
+const ITEM_CLASS_QUIVER = 11
+const ARCLIGHT_SPANNER = 6219
+/** Profession upgrade kits: "Thorium Bar Upgrade Kit", "Light Leather Upgrade Kit". */
+const UPGRADE_KIT_NAME = /Upgrade Kit$/
+/** "Rune of Ascension": what the Guardian of Time charges for Worldforged upgrades. */
+const RUNE_OF_ASCENSION = 375250
+/** Crafted items the server's upgrade kits refuse: these look-alike families are ambiguous. */
+const UNUPGRADABLE_NAMES = new Set([
+  'Reforged Blade of Heroes',
+  'Rituals of the New Moon',
+  'Crafted GUN 1',
+  'Crafted Shield 1',
+  'Crafted Sword 1',
+  'Crafted 1h mace 1',
+  'Slender Spellbook',
+  'Poison Staff',
+])
 const SPELL_TRIGGER_ON_USE = 0
 const RECIPE_NAME = /^(?:Plans|Pattern|Schematic|Formula|Recipe|Design|Manual|Technique|Book): (.+)$/
 
@@ -168,7 +192,31 @@ async function loadSummons(archive: TableSource, creatureSpawns: Spawns, objectS
   return edges
 }
 
-/** Expands a loot entry into item IDs, following references. Chance is kept only for direct, ungrouped rows. */
+/**
+ * Each row's chance to drop, in percent, as the server rolls loot: its own chance, or for a
+ * grouped row without one, an even share of what the group's other rows leave (a group drops one
+ * of its items). Undefined for an ungrouped row without a chance.
+ */
+function rowChances(rows: LootRow[]): (number | undefined)[] {
+  const explicit = new Map<number, number>()
+  const shared = new Map<number, number>()
+  for (const r of rows) {
+    if (r.groupId <= 0) continue
+    if (r.chance > 0) explicit.set(r.groupId, (explicit.get(r.groupId) ?? 0) + r.chance)
+    else shared.set(r.groupId, (shared.get(r.groupId) ?? 0) + 1)
+  }
+  return rows.map((r) => {
+    if (r.chance > 0) return r.chance
+    if (r.groupId <= 0) return undefined
+    return Math.max(0, 100 - (explicit.get(r.groupId) ?? 0)) / shared.get(r.groupId)!
+  })
+}
+
+/**
+ * Expands a loot entry into item IDs with their chance to drop, in percent, following references
+ * (a reference's items drop at the reference's chance times their own). Undefined where a chance
+ * isn't known.
+ */
 function expandLoot(
   entry: number,
   table: Map<number, LootRow[]>,
@@ -176,24 +224,44 @@ function expandLoot(
   out: Map<number, number | undefined>,
   depth = 0,
   seen = new Set<number>(),
+  scale: number | undefined = 1,
 ): void {
   const rows = table.get(entry)
   if (!rows) return
-  for (const row of rows) {
+  const chances = rowChances(rows)
+  rows.forEach((row, i) => {
+    const rowChance = chances[i]
     if (row.reference > 0) {
-      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference)) continue
+      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference)) return
       seen.add(row.reference)
-      expandLoot(row.reference, references, references, out, depth + 1, seen)
+      const inner = scale !== undefined && rowChance !== undefined ? (scale * rowChance) / 100 : undefined
+      expandLoot(row.reference, references, references, out, depth + 1, seen, inner)
       seen.delete(row.reference)
     } else if (row.item > 0) {
-      const chance = depth === 0 && row.groupId === 0 && row.chance > 0 ? row.chance : undefined
+      const chance = scale !== undefined && rowChance !== undefined ? Math.round(scale * rowChance * 1000) / 1000 : undefined
       // Keep the highest known chance if the item appears more than once.
       const prev = out.get(row.item)
       if (!out.has(row.item) || (chance !== undefined && (prev === undefined || chance > prev))) {
         out.set(row.item, chance)
       }
     }
-  }
+  })
+}
+
+/** Drop chances at or below this, beside a better drop of the same item, are noise. */
+const NOISE_DROP_CHANCE = 1
+
+/**
+ * Leaves out drops of 1% or less when the item also drops somewhere at more than 1%. Stray loot
+ * rows make the Stockades' prisoners "drop" many dungeon bosses' items at 0.01% to 1% (Vice Grips
+ * comes from Antu'sul in Zul'Farrak, nowhere else); without this the item reads as a random
+ * drop across a dozen zones. Items that only ever drop rarely (world drops) keep every source, and
+ * so do items whose better drop is from a creature nowhere in the world (Winterfall Totemic has
+ * no spawn on CoAC: the Frostsaber Gloves pattern is a world drop there).
+ */
+export function pruneNoiseDrops<T extends { type: string; chance?: number; maps: number[] }>(list: T[]): T[] {
+  if (!list.some((s) => s.type === 'drop' && (s.chance ?? 0) > NOISE_DROP_CHANCE && s.maps.length > 0)) return list
+  return list.filter((s) => s.type !== 'drop' || s.chance === undefined || s.chance > NOISE_DROP_CHANCE)
 }
 
 /** What it takes to do a quest: where its givers are, items it needs, and quests before it. */
@@ -218,11 +286,15 @@ export interface QuestInfo {
 export interface CollectedSources {
   sources: Map<number, RawSource[]>
   quests: Map<number, QuestInfo>
+  /** What each item upgrades into (Worldforged ranks, crafted quality tiers), lowest rank first. */
+  upgrades: Map<number, number[]>
 }
 
 export interface CollectOptions {
   /** Creature script name -> instance script, from scriptInstances(). */
   scriptInstance?: Map<string, string>
+  /** Maps of creatures the data can't place (bosses summoned mid-encounter), by creature entry. */
+  creatureMaps?: Record<string, number[]>
   /** Named vendor lists and the NPCs that open them (from config/content.json). */
   vendorLists?: VendorList[]
   /** reference_loot_template entries to ignore, as if they were empty. */
@@ -236,7 +308,7 @@ export interface CollectOptions {
   /** Vendor prices from ItemExtendedCost.dbc (ClientData.extendedCostInfo). */
   extendedCost?: (id: number) => ItemCost | undefined
   /** Professions (skill line ID -> name) and highest skill rank for crafted items. */
-  crafting?: { skills: Record<string, string>; maxSkillRank: number }
+  crafting?: { skills: Record<string, string>; maxSkillRank: number; maxUpgradeSteps?: number }
   log?: (msg: string) => void
 }
 
@@ -277,11 +349,17 @@ export async function collectSources(
   const creatureNames = new Map<number, string>()
   /** Heroic template entry -> base entry and difficulty index. */
   const difficultyOf = new Map<number, { base: number; difficulty: number }>()
+  /** Base entry -> the difficulties it has a template for. */
+  const withDifficulty = new Map<number, Set<number>>()
   for (const c of creatures) {
     creatureNames.set(num(c.entry), String(c.name ?? ''))
     for (let d = 1; d <= 3; d++) {
       const heroic = num(c[`difficulty_entry_${d}`])
-      if (heroic > 0) difficultyOf.set(heroic, { base: num(c.entry), difficulty: d })
+      if (heroic <= 0) continue
+      difficultyOf.set(heroic, { base: num(c.entry), difficulty: d })
+      let set = withDifficulty.get(num(c.entry))
+      if (!set) withDifficulty.set(num(c.entry), (set = new Set()))
+      set.add(d)
     }
   }
 
@@ -303,7 +381,11 @@ export async function collectSources(
     instanceMap,
     summons: await loadSummons(archive, creatureSpawns, objectSpawns),
   })
-  log(`Placed ${inferredMaps.size} unspawned creatures by script or summoner`)
+  // Configured placements fill in what neither spawns nor scripts tell.
+  for (const [entry, maps] of Object.entries(options.creatureMaps ?? {})) {
+    if (!creatureMaps.has(Number(entry)) && !inferredMaps.has(Number(entry))) inferredMaps.set(Number(entry), new Set(maps))
+  }
+  log(`Placed ${inferredMaps.size} unspawned creatures by script, summoner or config`)
 
   const mapsOfCreature = (entry: number): number[] => {
     const base = difficultyOf.get(entry)?.base ?? entry
@@ -444,8 +526,37 @@ export async function collectSources(
   const crafting = options.crafting
   /** Item class of every item, to tell quest items (12) and consumables (0) from loot. */
   const itemClass = new Map<number, number>()
+  /** Crafted upgrade chains, as the server builds them: items that look the same, by tier. */
+  const lookalikes = new Map<string, number[]>()
+  const upgradeTier = new Map<number, number>()
+  /** Items the server's kits won't upgrade: shirts, bags, quivers, the Arclight Spanner, ambiguous families. */
+  const notUpgradable = new Set<number>()
+  /** Profession upgrade kits ("Thorium Bar Upgrade Kit"). */
+  const upgradeKits = new Set<number>()
+  /** Item names, lower case, to match a kit to the material it is named after. */
+  const itemNames = new Map<number, string>()
   await archive.readTable('item_template', (r) => {
     itemClass.set(num(r.entry), num(r.class))
+    itemNames.set(num(r.entry), String(r.name ?? '').toLowerCase())
+    if (UPGRADE_KIT_NAME.test(String(r.name ?? ''))) upgradeKits.add(num(r.entry))
+    if (num(r.InventoryType) !== 0) {
+      const key = [r.name, r.displayid, r.class, r.subclass, r.InventoryType].join('|')
+      let list = lookalikes.get(key)
+      if (!list) lookalikes.set(key, (list = []))
+      list.push(num(r.entry))
+      const tier = UPGRADE_TIERS.indexOf(String(r.description ?? ''))
+      if (tier >= 0) upgradeTier.set(num(r.entry), tier)
+      if (
+        num(r.InventoryType) === INVENTORY_TYPE_BODY ||
+        num(r.class) === ITEM_CLASS_CONTAINER ||
+        num(r.class) === ITEM_CLASS_QUIVER ||
+        num(r.ContainerSlots) > 0 ||
+        num(r.entry) === ARCLIGHT_SPANNER ||
+        UNUPGRADABLE_NAMES.has(String(r.name ?? ''))
+      ) {
+        notUpgradable.add(num(r.entry))
+      }
+    }
     const quest = num(r.startquest)
     if (quest > 0) {
       let list = questStarters.get(quest)
@@ -453,7 +564,7 @@ export async function collectSources(
       list.push(num(r.entry))
     }
     const name = String(r.name ?? '')
-    // CoA marks retired items "Deprecated" in their names: they can't be obtained or used.
+    // CoAC marks retired items "Deprecated" in their names: they can't be obtained or used.
     if (DEPRECATED.test(name)) {
       deprecated.add(num(r.entry))
       return
@@ -474,7 +585,7 @@ export async function collectSources(
         recipes.push({ id: num(r.entry), name, target, skill, rank: num(r.RequiredSkillRank), spells })
       }
     } else if (!options.craftSpells && num(r.InventoryType) !== 0) {
-      // Several items can share a name (CoA's upgraded copies); the lowest ID is the base item.
+      // Several items can share a name (CoAC's upgraded copies); the lowest ID is the base item.
       const prev = gearByName.get(name)
       if (prev === undefined || num(r.entry) < prev) gearByName.set(name, num(r.entry))
     }
@@ -568,6 +679,15 @@ export async function collectSources(
     if (archive.has('npc_trainer')) {
       await archive.readTable('npc_trainer', (r) => {
         trained.set(num(r.SpellID), { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
+      })
+    }
+    // The newer trainer table, which CoAC uses for its own recipes (profession upgrade kits).
+    if (archive.has('trainer_spell')) {
+      await archive.readTable('trainer_spell', (r) => {
+        const spell = num(r.SpellId)
+        const rank = num(r.ReqSkillRank)
+        const known = trained.get(spell)
+        if (!known || rank < known.rank) trained.set(spell, { skill: num(r.ReqSkillLine), rank })
       })
     }
     let fromRecipes = 0
@@ -686,6 +806,159 @@ export async function collectSources(
     log(`Matched ${matched} of ${recipes.length} recipes to gear`)
   }
 
+  for (const [id, list] of sources) sources.set(id, pruneNoiseDrops(list))
+
+  // --- Dungeon loot variants ---
+  // coa_dungeon_loot_variant names each dungeon item's Heroic and Mythic versions. For most
+  // dungeons the server's SQL already writes those into the Heroic and Mythic loot tables. Newer
+  // custom dungeons (Vaults of the Inquisition, Road to De Other Side) list only the normal item, and
+  // the version comes from this table: His Majesty Darkandle's Signet of Burning Shadows is 298385
+  // on Heroic, 298386 on Mythic. A version with no drop of its own drops where the base does, at
+  // its difficulty, and the base stops dropping at that difficulty.
+  if (archive.has('coa_dungeon_loot_variant')) {
+    let count = 0
+    await archive.readTable('coa_dungeon_loot_variant', (r) => {
+      const base = num(r.base_item)
+      const variants = [
+        { item: num(r.heroic_item), difficulty: 1 },
+        { item: num(r.mythic_item), difficulty: 2 },
+      ].filter((v) => v.item > 0 && v.item !== base)
+      const baseSources = sources.get(base)
+      if (variants.length === 0 || !baseSources) return
+      // Only creatures with a template for that difficulty (dungeon mobs and bosses): a world mob
+      // that drops the base item has no Heroic.
+      const normalDrops = baseSources.filter((s) => s.type === 'drop' && !s.difficulty)
+      const swapped = new Set<number>()
+      for (const v of variants) {
+        if (sources.get(v.item)?.some((s) => s.type === 'drop')) continue
+        const drops = normalDrops.filter((s) => withDifficulty.get(s.id)?.has(v.difficulty))
+        for (const s of drops) add(v.item, { ...s, difficulty: v.difficulty })
+        if (drops.length > 0) {
+          swapped.add(v.difficulty)
+          count++
+        }
+      }
+      if (swapped.size === 0) return
+      sources.set(
+        base,
+        baseSources.filter((s) => !(s.type === 'drop' && s.difficulty && swapped.has(s.difficulty))),
+      )
+    })
+    log(`Dungeon loot variants: ${count}`)
+  }
+
+  // --- Upgrades ---
+  const upgrades = new Map<number, number[]>()
+  const addUpgrade = (from: number, to: number) => {
+    let list = upgrades.get(from)
+    if (!list) upgrades.set(from, (list = []))
+    if (!list.includes(to)) list.push(to)
+  }
+  // Worldforged: the Guardian of Time trades an item and Runes of Ascension for its next rank. A
+  // rank past the first opens once a raid's last boss is dead, so it waits for that raid.
+  if (archive.has('worldforged_upgrade')) {
+    const creatureName = new Map(creatures.map((c) => [num(c.entry), String(c.name ?? '')]))
+    let count = 0
+    await archive.readTable('worldforged_upgrade', (r) => {
+      const base = num(r.base_item)
+      const target = num(r.target_item)
+      const unlock = num(r.unlock_creature)
+      const cost = num(r.cost)
+      add(target, {
+        type: 'upgrade',
+        id: base,
+        name: 'Guardian of Time',
+        maps: unlock ? mapsOfCreature(unlock) : [],
+        ...(cost > 0 && { cost: { items: [{ id: RUNE_OF_ASCENSION, count: cost }] } }),
+        requires: cost > 0 ? [base, RUNE_OF_ASCENSION] : [base],
+        ...(unlock && { unlockedBy: creatureName.get(unlock) ?? `creature ${unlock}` }),
+      })
+      addUpgrade(base, target)
+      count++
+    })
+    log(`Worldforged upgrades: ${count}`)
+  }
+  // Crafted: a profession upgrade kit raises a crafted item a quality tier (Refined, Superior,
+  // Masterwork), up to the server's limit. Chains link the one crafted base of a look to its
+  // tiers, and are left out when the look is ambiguous (two bases, or two items of one tier).
+  if (crafting) {
+    const maxSteps = crafting.maxUpgradeSteps ?? 2
+    // The kit for a crafted item: a kit of the same profession that can be made, named after one of
+    // the item's materials ("Thorium Bar Upgrade Kit" for a Thorium Bar recipe). Failing that, the
+    // kit whose own recipe shares the most materials with the item's.
+    const craftsOf = new Map<number, NonNullable<typeof options.craftSpells>>()
+    for (const craft of options.craftSpells ?? []) {
+      let list = craftsOf.get(craft.item)
+      if (!list) craftsOf.set(craft.item, (list = []))
+      list.push(craft)
+    }
+    const kitCrafts = [...upgradeKits].flatMap((k) => craftsOf.get(k) ?? [])
+    const kitFor = (item: number): number | undefined => {
+      let best: { kit: number; named: boolean; shared: number } | undefined
+      for (const craft of craftsOf.get(item) ?? []) {
+        const materials = new Set((craft.reagents ?? []).map((r) => r.id))
+        const materialNames = new Set([...materials].map((id) => itemNames.get(id)))
+        for (const k of kitCrafts) {
+          if (k.skillLine !== craft.skillLine) continue
+          const named = materialNames.has(itemNames.get(k.item)?.replace(/ upgrade kit$/, ''))
+          const shared = (k.reagents ?? []).filter((r) => materials.has(r.id)).length
+          if (!named && shared === 0) continue
+          if (!best || (named && !best.named) || (named === best.named && shared > best.shared)) {
+            best = { kit: k.item, named, shared }
+          }
+        }
+      }
+      return best?.kit
+    }
+    let count = 0
+    for (const entries of lookalikes.values()) {
+      const tiers = entries.filter((e) => upgradeTier.has(e))
+      if (tiers.length === 0) continue
+      const bases = entries.filter(
+        (e) => !upgradeTier.has(e) && sources.get(e)?.some((s) => s.type === 'crafted') && !notUpgradable.has(e),
+      )
+      if (bases.length !== 1) continue
+      const chain = tiers.sort((a, b) => upgradeTier.get(a)! - upgradeTier.get(b)!)
+      if (new Set(chain.map((e) => upgradeTier.get(e))).size !== chain.length) continue
+      const base = bases[0]!
+      const kit = kitFor(base)
+      // Each rank is made the way its base is, then raised with kits: it also carries the base's
+      // crafted sources, so it lists as Crafted with the base's profession, its materials, and one
+      // kit per tier.
+      const baseCrafts = (sources.get(base) ?? []).filter((s) => s.type === 'crafted')
+      let previous = base
+      for (const entry of chain) {
+        const tier = upgradeTier.get(entry)!
+        if (tier + 1 > maxSteps) break
+        add(entry, {
+          type: 'upgrade',
+          id: previous,
+          name: `${UPGRADE_TIERS[tier]!.replaceAll('@', '')} upgrade kit`,
+          maps: [],
+          // The kit gates the rank: with no kit to be had (the Elementium kits need a material
+          // nothing drops yet), the rank can't be made.
+          requires: kit === undefined ? [previous] : [previous, kit],
+        })
+        for (const craft of baseCrafts) {
+          if (kit === undefined) {
+            add(entry, { ...craft })
+            continue
+          }
+          const kits = { id: kit, count: tier + 1 }
+          add(entry, {
+            ...craft,
+            reagents: [...(craft.reagents ?? []), kits],
+            requires: [...(craft.requires ?? []), kit],
+          })
+        }
+        addUpgrade(previous, entry)
+        previous = entry
+        count++
+      }
+    }
+    log(`Crafted upgrades (up to ${maxSteps} kit steps): ${count}`)
+  }
+
   // --- Disenchanting ---
   // Enchanting materials come from disenchanting gear. Gear to disenchant is always at hand, so
   // these sources count as available from the start.
@@ -726,9 +999,10 @@ export async function collectSources(
     if (added === 0) break
   }
 
+  for (const [id, list] of sources) sources.set(id, pruneNoiseDrops(list))
   // Retired items have no real source, whatever the tables still say.
   for (const id of deprecated) sources.delete(id)
-  return { sources, quests }
+  return { sources, quests, upgrades }
 }
 
 /**

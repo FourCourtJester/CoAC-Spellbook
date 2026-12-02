@@ -1,5 +1,5 @@
 /**
- * Fetches the parts of the CoA server repository the data pipeline needs into data/server:
+ * Fetches the parts of the CoAC server repository the data pipeline needs into data/server:
  * the world package (data/coa-world), the SQL updates (data/sql), the modules' SQL, and the C++
  * scripts (to place bosses that are summoned rather than spawned).
  *
@@ -27,6 +27,8 @@ const SPARSE_PATTERNS = [
   '/modules/*/data/sql/',
   // C++ scripts: used to place scripted bosses that have no spawn row.
   '/src/server/scripts/',
+  // CoAC's own systems: the release stages that open raids and difficulties.
+  '/src/server/coa/',
   '/modules/*/src/',
 ]
 

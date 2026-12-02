@@ -236,6 +236,15 @@
     ]
   },
   {
+    "material": "41511 Bolt of Imbued Frostweave",
+    "crafts": 3,
+    "examples": [
+      "41609 Wispcloak",
+      "1156755 Wispcloak",
+      "1156756 Wispcloak"
+    ]
+  },
+  {
     "material": "450006 Depleted Warglaive of Azzinoth",
     "crafts": 2,
     "examples": [
@@ -257,6 +266,14 @@
     "examples": [
       "100609 Chilled Lava Eel",
       "100626 Azerothian Schmorgus Board"
+    ]
+  },
+  {
+    "material": "36913 Saronite Bar",
+    "crafts": 2,
+    "examples": [
+      "135131 Saronite Bar Upgrade Kit",
+      "40769 Scrapbot Construction Kit"
     ]
   },
   {
@@ -2660,20 +2677,6 @@
     "crafts": 1,
     "examples": [
       "7016819 Sanguine Vambraces of Prophecy"
-    ]
-  },
-  {
-    "material": "36913 Saronite Bar",
-    "crafts": 1,
-    "examples": [
-      "40769 Scrapbot Construction Kit"
-    ]
-  },
-  {
-    "material": "41511 Bolt of Imbued Frostweave",
-    "crafts": 1,
-    "examples": [
-      "41609 Wispcloak"
     ]
   },
   {

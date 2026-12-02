@@ -15,7 +15,7 @@ export type ClientLookup = Pick<
  * reads (spell text, enchantments, random enchant rolls, item sets) for exactly the IDs the items
  * refer to.
  *
- * Mutates `items`: equip spells that are really CoA stats ("PvE Power (+38)") move into stats.
+ * Mutates `items`: equip spells that are really CoAC stats ("PvE Power (+38)") move into stats.
  * `randomGroups` is item_enchantment_template: group -> rolls with their chance.
  */
 export function enrichItems(
