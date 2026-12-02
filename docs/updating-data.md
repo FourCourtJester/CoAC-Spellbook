@@ -249,6 +249,16 @@ will change:
   does, at its difficulty.
 - **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 2`
   (a vendor), `"drop:6109": 3` (a creature's loot), `"quest:8745": 7` (a quest).
+- **`creatureMaps`**: where a creature is, for bosses summoned mid-encounter that have no spawn
+  (Sneed in the Deadmines, the Avatar of Hakkar in Sunken Temple): creature entry to maps. Without
+  it their drops have nowhere to be. The `drop:` lines of `reports/unplaced-sources.json` list
+  creatures that may need one.
+
+Drop chances follow the server's loot rolls: a row's own chance, or for a grouped row without one,
+an even share of its group. **A drop of 1% or less is left out when the same item drops somewhere
+else at more than 1%**: stray loot rows have the Stockades' prisoners "drop" many dungeon bosses'
+items at 0.01% to 1%, which would make them read as random drops across a dozen zones. Items that
+only ever drop rarely, like world drops, keep every source.
 - **`vendorLists`**: vendor lists that NPCs open through a menu (Mark of Triumph, token exchanges),
   with a name, the NPCs that open them, and a phase. `"itemLevelCap": false` lets a list sell gear
   above the loot cap: the Mark of Triumph Exchange's epics and Terrance Denman's rings (an ordinary

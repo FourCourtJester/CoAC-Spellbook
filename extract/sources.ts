@@ -192,7 +192,31 @@ async function loadSummons(archive: TableSource, creatureSpawns: Spawns, objectS
   return edges
 }
 
-/** Expands a loot entry into item IDs, following references. Chance is kept only for direct, ungrouped rows. */
+/**
+ * Each row's chance to drop, in percent, as the server rolls loot: its own chance, or for a
+ * grouped row without one, an even share of what the group's other rows leave (a group drops one
+ * of its items). Undefined for an ungrouped row without a chance.
+ */
+function rowChances(rows: LootRow[]): (number | undefined)[] {
+  const explicit = new Map<number, number>()
+  const shared = new Map<number, number>()
+  for (const r of rows) {
+    if (r.groupId <= 0) continue
+    if (r.chance > 0) explicit.set(r.groupId, (explicit.get(r.groupId) ?? 0) + r.chance)
+    else shared.set(r.groupId, (shared.get(r.groupId) ?? 0) + 1)
+  }
+  return rows.map((r) => {
+    if (r.chance > 0) return r.chance
+    if (r.groupId <= 0) return undefined
+    return Math.max(0, 100 - (explicit.get(r.groupId) ?? 0)) / shared.get(r.groupId)!
+  })
+}
+
+/**
+ * Expands a loot entry into item IDs with their chance to drop, in percent, following references
+ * (a reference's items drop at the reference's chance times their own). Undefined where a chance
+ * isn't known.
+ */
 function expandLoot(
   entry: number,
   table: Map<number, LootRow[]>,
@@ -200,24 +224,44 @@ function expandLoot(
   out: Map<number, number | undefined>,
   depth = 0,
   seen = new Set<number>(),
+  scale: number | undefined = 1,
 ): void {
   const rows = table.get(entry)
   if (!rows) return
-  for (const row of rows) {
+  const chances = rowChances(rows)
+  rows.forEach((row, i) => {
+    const rowChance = chances[i]
     if (row.reference > 0) {
-      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference)) continue
+      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference)) return
       seen.add(row.reference)
-      expandLoot(row.reference, references, references, out, depth + 1, seen)
+      const inner = scale !== undefined && rowChance !== undefined ? (scale * rowChance) / 100 : undefined
+      expandLoot(row.reference, references, references, out, depth + 1, seen, inner)
       seen.delete(row.reference)
     } else if (row.item > 0) {
-      const chance = depth === 0 && row.groupId === 0 && row.chance > 0 ? row.chance : undefined
+      const chance = scale !== undefined && rowChance !== undefined ? Math.round(scale * rowChance * 1000) / 1000 : undefined
       // Keep the highest known chance if the item appears more than once.
       const prev = out.get(row.item)
       if (!out.has(row.item) || (chance !== undefined && (prev === undefined || chance > prev))) {
         out.set(row.item, chance)
       }
     }
-  }
+  })
+}
+
+/** Drop chances at or below this, beside a better drop of the same item, are noise. */
+const NOISE_DROP_CHANCE = 1
+
+/**
+ * Leaves out drops of 1% or less when the item also drops somewhere at more than 1%. Stray loot
+ * rows make the Stockades' prisoners "drop" many dungeon bosses' items at 0.01% to 1% (Vice Grips
+ * comes from Antu'sul in Zul'Farrak, nowhere else); without this the item reads as a random
+ * drop across a dozen zones. Items that only ever drop rarely (world drops) keep every source, and
+ * so do items whose better drop is from a creature nowhere in the world (Winterfall Totemic has
+ * no spawn on CoAC: the Frostsaber Gloves pattern is a world drop there).
+ */
+export function pruneNoiseDrops<T extends { type: string; chance?: number; maps: number[] }>(list: T[]): T[] {
+  if (!list.some((s) => s.type === 'drop' && (s.chance ?? 0) > NOISE_DROP_CHANCE && s.maps.length > 0)) return list
+  return list.filter((s) => s.type !== 'drop' || s.chance === undefined || s.chance > NOISE_DROP_CHANCE)
 }
 
 /** What it takes to do a quest: where its givers are, items it needs, and quests before it. */
@@ -249,6 +293,8 @@ export interface CollectedSources {
 export interface CollectOptions {
   /** Creature script name -> instance script, from scriptInstances(). */
   scriptInstance?: Map<string, string>
+  /** Maps of creatures the data can't place (bosses summoned mid-encounter), by creature entry. */
+  creatureMaps?: Record<string, number[]>
   /** Named vendor lists and the NPCs that open them (from config/content.json). */
   vendorLists?: VendorList[]
   /** reference_loot_template entries to ignore, as if they were empty. */
@@ -335,7 +381,11 @@ export async function collectSources(
     instanceMap,
     summons: await loadSummons(archive, creatureSpawns, objectSpawns),
   })
-  log(`Placed ${inferredMaps.size} unspawned creatures by script or summoner`)
+  // Configured placements fill in what neither spawns nor scripts tell.
+  for (const [entry, maps] of Object.entries(options.creatureMaps ?? {})) {
+    if (!creatureMaps.has(Number(entry)) && !inferredMaps.has(Number(entry))) inferredMaps.set(Number(entry), new Set(maps))
+  }
+  log(`Placed ${inferredMaps.size} unspawned creatures by script, summoner or config`)
 
   const mapsOfCreature = (entry: number): number[] => {
     const base = difficultyOf.get(entry)?.base ?? entry
@@ -756,6 +806,8 @@ export async function collectSources(
     log(`Matched ${matched} of ${recipes.length} recipes to gear`)
   }
 
+  for (const [id, list] of sources) sources.set(id, pruneNoiseDrops(list))
+
   // --- Dungeon loot variants ---
   // coa_dungeon_loot_variant names each dungeon item's Heroic and Mythic versions. For most
   // dungeons the server's SQL already writes those into the Heroic and Mythic loot tables. Newer
@@ -947,6 +999,7 @@ export async function collectSources(
     if (added === 0) break
   }
 
+  for (const [id, list] of sources) sources.set(id, pruneNoiseDrops(list))
   // Retired items have no real source, whatever the tables still say.
   for (const id of deprecated) sources.delete(id)
   return { sources, quests, upgrades }

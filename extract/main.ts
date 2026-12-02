@@ -155,6 +155,7 @@ async function main() {
     extraCrafts: config.extraCrafts,
     extendedCost: client?.hasExtendedCosts() ? (id) => client.extendedCostInfo(id) : undefined,
     scriptInstance,
+    creatureMaps: config.creatureMaps,
     vendorLists: config.vendorLists,
     excludeReferences: config.excludeReferences,
     crafting: config.crafting,

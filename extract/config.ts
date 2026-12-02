@@ -74,6 +74,8 @@ export interface ContentConfig {
    * sourcePhases ("quest:8574"). Vendor lists say so with their own itemLevelCap: false.
    */
   uncappedSources: string[]
+  /** Maps of creatures the data can't place (bosses summoned mid-encounter), by creature entry. */
+  creatureMaps: Record<string, number[]>
   /** Item IDs never included. */
   excludeItems: number[]
 }
@@ -96,6 +98,11 @@ export function loadContentConfig(path: string): ContentConfig {
     excludeReferences: raw.excludeReferences ?? [],
     extraCrafts: raw.extraCrafts ?? [],
     includeItems: raw.includeItems ?? [],
+    creatureMaps: Object.fromEntries(
+      Object.entries((raw.creatureMaps ?? {}) as Record<string, unknown>).filter(
+        (e): e is [string, number[]] => !e[0].startsWith('$') && Array.isArray(e[1]),
+      ),
+    ),
     uncappedSources: (raw.uncappedSources ?? []).filter((s: unknown) => typeof s === 'string' && !s.startsWith('$')),
     excludeItems: raw.excludeItems ?? [],
   }
