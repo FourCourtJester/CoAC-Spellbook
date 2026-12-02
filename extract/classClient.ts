@@ -51,6 +51,11 @@ export interface ClassClientInfo {
    * (Player::GetMeleeCritFromAgility, GetSpellCritFromIntellect). Undefined without the files.
    */
   crit?: (classId: number, level: number) => { melee?: CritCurve; spell?: CritCurve }
+  /**
+   * Mana per second per point of Spirit, before the square root of Intellect, for a class at a level
+   * (gtRegenMPPerSpt, Player::UpdateManaRegen). Undefined without the file or the row.
+   */
+  regen?: (classId: number, level: number) => number | undefined
 }
 
 /** Reads what the client says about classes: tokens, specs, colours and icons. Missing files give empty maps. */
@@ -95,7 +100,7 @@ export function readClassClientInfo(dbcDir: string): ClassClientInfo {
   const ui = existsSync(uiFile)
     ? (JSON.parse(readFileSync(uiFile, 'utf8')) as { classColors?: Record<string, string>; classIcons?: Record<string, string> })
     : {}
-  return { tokens, specs, colors: ui.classColors ?? {}, icons: ui.classIcons ?? {}, ...readRatings(dbcDir), ...readCrit(dbcDir) }
+  return { tokens, specs, colors: ui.classColors ?? {}, icons: ui.classIcons ?? {}, ...readRatings(dbcDir), ...readCrit(dbcDir), ...readRegen(dbcDir) }
 }
 
 function readRatings(dbcDir: string): Pick<ClassClientInfo, 'ratings'> {
@@ -118,6 +123,21 @@ function readRatings(dbcDir: string): Pick<ClassClientInfo, 'ratings'> {
         if (perPercent > 0 && classScalar > 0) out[kind] = Math.round((perPercent / classScalar) * 10000) / 10000
       }
       return out
+    },
+  }
+}
+
+/** gtRegenMPPerSpt: one value per class and level, row (classId - 1) * 100 + level - 1. */
+function readRegen(dbcDir: string): Pick<ClassClientInfo, 'regen'> {
+  const file = join(dbcDir, 'gtRegenMPPerSpt.dbc')
+  if (!existsSync(file)) return {}
+  const d = DbcFile.read(file)
+  return {
+    regen: (classId, level) => {
+      const row = (classId - 1) * GT_MAX_LEVEL + Math.min(Math.max(level, 1), GT_MAX_LEVEL) - 1
+      if (row >= d.records) return undefined
+      const v = d.float(row, 0)
+      return v > 0 ? Math.round(v * 1e8) / 1e8 : undefined
     },
   }
 }

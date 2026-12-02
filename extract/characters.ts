@@ -53,19 +53,35 @@ const WEAPON_SPELLS: Record<number, number> = {
   5009: 19, // wands
 }
 const DUAL_WIELD = 674
+/** The spell effects that let a character parry and block (SPELL_EFFECT_PARRY, SPELL_EFFECT_BLOCK). */
+const EFFECT_PARRY = 22
+const EFFECT_BLOCK = 23
 
-/** Turns a class's spells into what it can wear and wield. */
-export function proficiencyFromSpells(spells: Iterable<number>): Proficiency {
+/**
+ * Turns a class's spells into what it can wear and wield, and, given each spell's effect types,
+ * whether it can parry and block.
+ */
+export function proficiencyFromSpells(spells: Iterable<number>, effectTypes?: (spell: number) => number[]): Proficiency {
   const armor = new Set<number>()
   const weapons = new Set<number>()
   let dualWield = false
+  let canParry = false
+  let canBlock = false
   for (const spell of spells) {
     if (ARMOR_SPELLS[spell] !== undefined) armor.add(ARMOR_SPELLS[spell])
     if (WEAPON_SPELLS[spell] !== undefined) weapons.add(WEAPON_SPELLS[spell])
     if (spell === DUAL_WIELD) dualWield = true
+    const effects = effectTypes?.(spell) ?? []
+    if (effects.includes(EFFECT_PARRY)) canParry = true
+    if (effects.includes(EFFECT_BLOCK)) canBlock = true
   }
   const sorted = (s: Set<number>) => [...s].sort((a, b) => a - b)
-  return { armor: sorted(armor), weapons: sorted(weapons), dualWield }
+  return {
+    armor: sorted(armor),
+    weapons: sorted(weapons),
+    dualWield,
+    ...(effectTypes && { canParry, canBlock }),
+  }
 }
 
 const num = (v: unknown) => Number(v ?? 0)
@@ -90,6 +106,8 @@ export async function readCharacters(
   archive: TableSource,
   level: number,
   client?: ClassClientInfo,
+  /** Each spell's effect types (Spell.dbc), to tell which classes can parry and block. */
+  effectTypes?: (spell: number) => number[],
 ): Promise<CharacterData | undefined> {
   if (!archive.has('player_class_stats') || !archive.has('playercreateinfo')) return undefined
   const custom = new Map<number, { name: string; power: number; fallback: number; primaryStat: string }>()
@@ -159,10 +177,11 @@ export async function readCharacters(
       fallback: info.fallback,
       ...(info.primaryStat && { primaryStat: info.primaryStat }),
       races: [...races].sort((a, b) => a - b),
-      ...(spellsByClass.has(id) && { proficiency: proficiencyFromSpells(spellsByClass.get(id)!) }),
+      ...(spellsByClass.has(id) && { proficiency: proficiencyFromSpells(spellsByClass.get(id)!, effectTypes) }),
       base: stats,
       ...(client?.ratings && { ratings: client.ratings(id, level) }),
       ...(client?.crit && { crit: client.crit(id, level) }),
+      ...(client?.regen?.(id, level) !== undefined && { regen: client.regen!(id, level) }),
     })
   }
   const used = new Set(classes.flatMap((c) => c.races))

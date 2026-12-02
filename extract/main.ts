@@ -28,6 +28,7 @@ import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
+import { readRacials } from './racials.ts'
 import { readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
@@ -282,7 +283,8 @@ async function main() {
     })
   }
   const level = capPhase?.levelCap ?? 60
-  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!))) ?? {
+  const effectTypes = client ? (spell: number) => client.spellEffects(spell).map((e) => e.effect) : undefined
+  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!), effectTypes)) ?? {
     level,
     classes: [],
     races: [],
@@ -292,6 +294,18 @@ async function main() {
   for (const cls of characters.classes) {
     const list = talents.get(cls.id)
     if (list?.length) cls.talents = list
+  }
+  // Racial passives that change stats.
+  if (client) {
+    const racials = readRacials(
+      client,
+      characters.races.map((r) => r.id),
+      characters.classes.map((c) => c.id),
+    )
+    for (const race of characters.races) {
+      const traits = racials.get(race.id)
+      if (traits?.length) race.traits = traits
+    }
   }
   if (characters.classes.length) {
     const talentCount = characters.classes.reduce((n, c) => n + (c.talents?.length ?? 0), 0)

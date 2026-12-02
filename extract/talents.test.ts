@@ -47,7 +47,9 @@ describe('talent effects', () => {
       { target: 'hitMelee', value: 2 },
       { target: 'hitSpell', value: 2 },
     ])
-    expect(effectToStats(142, 1, 10, noReq)).toEqual([{ target: 'armor', value: 10, percent: true }])
+    expect(effectToStats(142, 1, 10, noReq)).toEqual([{ target: 'armor', value: 10, percent: true, base: true }])
+    // Attack power from a share of Strength.
+    expect(effectToStats(268, 0, 10, noReq)).toEqual([{ target: 'attackPower', value: 10, from: 'strength' }])
     expect(effectToStats(30, 95, 15, noReq)).toEqual([{ target: 'defense', value: 15 }])
     // Hit rating for melee, ranged and spells is plain hit rating.
     expect(effectToStats(189, (1 << 5) | (1 << 6) | (1 << 7), 20, noReq)).toEqual([{ target: 'hitRating', value: 20 }])
@@ -58,7 +60,6 @@ describe('talent effects', () => {
     expect(effectToStats(52, 0, 3, { stances: 0, itemClass: 2, itemSubClassMask: 1 << 7 })[0]?.notCounted).toBe('weapon')
     expect(effectToStats(52, 0, 3, { stances: 0, itemClass: 2, itemSubClassMask: -1 })[0]?.notCounted).toBeUndefined()
     expect(effectToStats(71, 4, 3, noReq)[0]?.notCounted).toBe('school')
-    expect(effectToStats(268, 0, 10, noReq)).toEqual([{ target: 'other', value: 10, notCounted: 'unmodelled' }])
     expect(effectToStats(4, 0, 10, noReq)).toEqual([])
     expect(effectToStats(52, 0, 20, { ...noReq, passive: false })[0]?.notCounted).toBe('active')
     expect(effectToStats(29, 0, 0, noReq)).toEqual([])

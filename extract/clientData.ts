@@ -37,6 +37,7 @@ const SPELL = {
   itemType: [107, 108, 109],
   triggerSpell: [116, 117, 118],
   miscValue: [110, 111, 112],
+  miscValueB: [113, 114, 115],
   name: 136,
   description: 170,
 } as const
@@ -59,7 +60,7 @@ const EXTENDED_COST = { honor: 1, arena: 2, items: [4, 5, 6, 7, 8], counts: [9, 
 const FACTION_NAME = 23
 /** ItemDisplayInfo.dbc: the first inventory icon name. */
 const DISPLAY_ICON = 5
-const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2 } as const
+const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2, raceMask: 3, classMask: 4, supercededBy: 8, acquireMethod: 9 } as const
 
 /** CoAC stats that items carry as equip spells named like "PvE Power (+38)". */
 const SPELL_STATS: { pattern: RegExp; stat: StatKey }[] = [
@@ -192,8 +193,8 @@ export class ClientData {
     return row === undefined ? undefined : this.spellIcons.get(this.spell.uint(row, SPELL.iconId))
   }
 
-  /** The spell's three effects: effect type, aura type, misc value, and the value it applies. */
-  spellEffects(id: number): { effect: number; aura: number; misc: number; value: number; triggerSpell: number }[] {
+  /** The spell's three effects: effect type, aura type, misc values, and the value it applies. */
+  spellEffects(id: number): { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number }[] {
     const row = this.spellIndex.get(id)
     if (row === undefined) return []
     return [0, 1, 2]
@@ -201,6 +202,7 @@ export class ClientData {
         effect: this.spell.uint(row, SPELL.effect[i]!),
         aura: this.spell.uint(row, SPELL.aura[i]!),
         misc: this.spell.int(row, SPELL.miscValue[i]!),
+        miscB: this.spell.int(row, SPELL.miscValueB[i]!),
         // basePoints + 1, as the client shows it (dice of one side add nothing).
         value: this.spell.int(row, SPELL.basePoints[i]!) + Math.max(this.spell.int(row, SPELL.dieSides[i]!), 1),
         triggerSpell: this.spell.uint(row, SPELL.triggerSpell[i]!),
@@ -436,6 +438,19 @@ export class ClientData {
     }
     bonuses.sort((a, b) => a.pieces - b.pieces)
     return { name: this.itemSet.string(row, ITEM_SET.name), items, bonuses }
+  }
+
+  /** SkillLineAbility.dbc's rows: which spells each skill line teaches, and to whom. */
+  skillLineAbilities(): { skillLine: number; spell: number; raceMask: number; classMask: number; supercededBy: number; acquireMethod: number }[] {
+    const f = this.skillLineAbility
+    return Array.from({ length: f.records }, (_, r) => ({
+      skillLine: f.uint(r, SKILL_LINE_ABILITY.skillLine),
+      spell: f.uint(r, SKILL_LINE_ABILITY.spell),
+      raceMask: f.uint(r, SKILL_LINE_ABILITY.raceMask),
+      classMask: f.uint(r, SKILL_LINE_ABILITY.classMask),
+      supercededBy: f.uint(r, SKILL_LINE_ABILITY.supercededBy),
+      acquireMethod: f.uint(r, SKILL_LINE_ABILITY.acquireMethod),
+    }))
   }
 
   /**

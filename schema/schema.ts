@@ -5,7 +5,7 @@
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
-export const SCHEMA_VERSION = 5
+export const SCHEMA_VERSION = 6
 
 /** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
 export const STAT_KEYS = {
@@ -373,6 +373,11 @@ export interface ClassInfo {
    */
   crit?: { melee?: CritCurve; spell?: CritCurve }
   /**
+   * Mana regenerated each second per point of Spirit, before the square root of Intellect, at
+   * `CharacterData.level` (the client's gtRegenMPPerSpt). Missing in data extracted without it.
+   */
+  regen?: number
+  /**
    * The class's talents that change stats (the class tree and each spec's), from CoAC's
    * CharacterAdvancement catalog. Missing in data extracted without it.
    */
@@ -394,6 +399,8 @@ export type TalentTarget =
   | 'rangedAttackPower'
   | 'spellPower'
   | 'manaRegen'
+  /** The share of Spirit's mana regeneration that continues while casting, in percent. */
+  | 'manaRegenCasting'
   | 'spellPenetration'
   | 'blockValue'
   | 'hitMelee'
@@ -410,8 +417,11 @@ export type TalentTarget =
   | `${Resistance}Resistance`
   /** A combat rating, in rating points (hitRating, critMeleeRating...). */
   | StatKey
-  /** A stat effect the planner doesn't model (a stat from another stat): listed, never counted. */
+  /** A stat effect the planner doesn't model: listed, never counted. */
   | 'other'
+
+/** A stat another one is worked out from; `intellectMana` is the mana Intellect gives. */
+export type StatSource = keyof PrimaryStats | 'intellectMana'
 
 export interface TalentEffect {
   target: TalentTarget
@@ -419,11 +429,20 @@ export interface TalentEffect {
   /** A percentage of the stat (+10% Strength) rather than points. */
   percent?: boolean
   /**
-   * Why the planner doesn't count it: only in a form, only with some weapons or one school of
-   * magic, a buff the player casts rather than always on, or an effect it doesn't model (a stat
-   * from another stat).
+   * A percentage of the base value only (base stats and gear's stats, base health, gear's armor),
+   * applied before points from other effects are added; other percentages apply to the total.
    */
-  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'unmodelled'
+  base?: true
+  /** Points from another stat: `value` percent of it (Attack Power equal to 75% of Strength). */
+  from?: StatSource
+  /** A server script changes how it counts: Body Builder only counts while Strength is below Agility. */
+  special?: 'bodyBuilder'
+  /**
+   * Why the planner doesn't count it: only in a form, only with some weapons or one school of
+   * magic, a buff the player casts rather than always on, healing rather than damage, or an
+   * effect it doesn't model.
+   */
+  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'healing' | 'unmodelled'
 }
 
 export interface TalentRank {
@@ -482,6 +501,9 @@ export interface Proficiency {
   armor: number[]
   weapons: number[]
   dualWield: boolean
+  /** The class knows Parry and Block: it has a chance to parry and to block. */
+  canParry?: boolean
+  canBlock?: boolean
 }
 
 export interface RaceInfo {
@@ -490,6 +512,19 @@ export interface RaceInfo {
   icon?: string
   /** Added to the class's base stats. */
   stats: PrimaryStats
+  /** The race's passive abilities that change stats, always on. */
+  traits?: RaceTrait[]
+}
+
+export interface RaceTrait {
+  spell: number
+  name: string
+  icon?: string
+  /** The tooltip text. */
+  text: string
+  effects: TalentEffect[]
+  /** Only these classes have it (an allowableClass-style mask); every class when absent. */
+  classMask?: number
 }
 
 export interface CharacterData {

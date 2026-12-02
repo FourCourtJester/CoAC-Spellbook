@@ -53,8 +53,19 @@ const RATING_BITS: [number[], StatKey][] = [
   [[23], 'expertiseRating'],
   [[24], 'armorPenetrationRating'],
 ]
-/** Stat-related auras the planner lists but doesn't count: a stat from another stat, and the like. */
-const UNMODELLED = new Set([150, 174, 175, 220, 268, 327, 328])
+/** POWER_HEALTH and POWER_MANA, as aura 328's MiscValue. */
+const POWER_HEALTH = -2
+const POWER_MANA = 0
+/**
+ * Spells a server script counts its own way (src/server/coa): the Cultist's max health and mana
+ * from Intellect and the Runemaster's Wizardry swap Intellect for 25% + a quarter of the amount
+ * (health) and for the mana Intellect gives (mana); Body Builder only counts while Strength is below
+ * Agility. The Starcaller's and Xoroth's are scripted in ways the planner doesn't follow.
+ */
+const CULTIST_POWER = new Set([560080, 561335])
+const WIZARDRY = 705632
+const BODY_BUILDER = 706481
+const SCRIPTED = new Set([560634, 92104])
 
 interface Requirements {
   /** A passive spell is always on; any other is a buff the player casts. */
@@ -82,12 +93,15 @@ function ratingStats(mask: number): StatKey[] {
  * What one spell effect does to stats, if anything the planner knows. A crit or hit bonus needing
  * a kind of weapon, or one school of magic, is listed but not counted; so is anything in a form.
  */
-export function effectToStats(aura: number, misc: number, value: number, req: Requirements): TalentEffect[] {
+export function effectToStats(aura: number, misc: number, value: number, req: Requirements, miscB = 0, spell = 0): TalentEffect[] {
   const fx = (target: TalentTarget, v = value, percent?: boolean): TalentEffect => ({
     target,
     value: v,
     ...(percent && { percent }),
   })
+  /** `value` percent of a stat, as points of `target`. */
+  const from = (target: TalentTarget, stat: number): TalentEffect[] =>
+    STATS[stat] ? [{ target, value, from: STATS[stat] }] : []
   const allMagic = (mask: number) => mask === 0 || (mask & MAGIC) === MAGIC
   const weapon = req.itemClass >= 0 && req.itemSubClassMask !== -1 && req.itemSubClassMask !== 0
   let out: TalentEffect[]
@@ -96,9 +110,28 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
     case 29: // MOD_STAT
       out = misc < 0 ? [fx('allStats')] : STATS[misc] ? [fx(STATS[misc]!)] : []
       break
-    case 80: // MOD_PERCENT_STAT
+    case 80: // MOD_PERCENT_STAT: of the base stat and gear's
     case 137: // MOD_TOTAL_STAT_PERCENTAGE
       out = misc < 0 ? [fx('allStats', value, true)] : STATS[misc] ? [fx(STATS[misc]!, value, true)] : []
+      if (aura === 80) out = out.map((e) => ({ ...e, base: true }))
+      break
+    case 327: // ASCENSION_MOD_STAT_FROM_STAT: MiscValue gets a share of MiscValueB
+      out = STATS[misc] && misc !== miscB ? from(STATS[misc]!, miscB) : []
+      break
+    case 220: // MOD_RATING_FROM_STAT
+      out = ratingStats(misc).flatMap((stat) => from(stat, miscB))
+      break
+    case 282: // MOD_BASE_HEALTH_PCT
+      out = [{ ...fx('health', value, true), base: true }]
+      break
+    case 328: // ASCENSION_MOD_MAX_MANA_FROM_STAT: health or mana from a stat
+      if (misc === POWER_HEALTH) {
+        out = from('health', miscB)
+        if (CULTIST_POWER.has(spell) && miscB === 3) out = [{ target: 'health', value: 25 + value / 4, from: 'intellect' }]
+      } else if (misc === POWER_MANA) {
+        out = from('mana', miscB)
+        if ((CULTIST_POWER.has(spell) || spell === WIZARDRY) && miscB === 3) out = [{ target: 'mana', value, from: 'intellectMana' }]
+      } else out = []
       break
     case 34: // MOD_INCREASE_HEALTH
       out = [fx('health')]
@@ -119,8 +152,11 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       ]
       break
     case 101: // MOD_RESISTANCE_PCT
-    case 142: // MOD_BASE_RESISTANCE_PCT
-      out = misc & 1 ? [fx('armor', value, true)] : []
+    case 142: // MOD_BASE_RESISTANCE_PCT: of gear's armor
+      out = misc & 1 ? [{ ...fx('armor', value, true), ...(aura === 142 && { base: true as const }) }] : []
+      break
+    case 182: // MOD_RESISTANCE_OF_STAT_PERCENT
+      out = misc & 1 ? from('armor', miscB) : []
       break
     case 99: // MOD_ATTACK_POWER
     case 344: // ASCENSION_MOD_ATTACK_POWER_FLAT
@@ -131,6 +167,21 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       break
     case 166: // MOD_ATTACK_POWER_PCT
       out = [fx('attackPower', value, true)]
+      break
+    case 268: // MOD_ATTACK_POWER_OF_STAT_PERCENT
+      out = from('attackPower', misc)
+      if (spell === BODY_BUILDER) out = out.map((e) => ({ ...e, special: 'bodyBuilder' }))
+      break
+    case 212: // MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT
+      out = from('rangedAttackPower', misc)
+      break
+    case 174: // MOD_SPELL_DAMAGE_OF_STAT_PERCENT: MiscValue the schools, MiscValueB the stat
+      out = misc & MAGIC ? from('spellPower', miscB) : []
+      if (out.length && !allMagic(misc)) notCounted = 'school'
+      break
+    case 175: // MOD_SPELL_HEALING_OF_STAT_PERCENT
+      out = from('spellPower', misc >= 0 && misc < 5 ? misc : miscB)
+      notCounted = 'healing'
       break
     case 13: // MOD_DAMAGE_DONE: spell power when it covers every school of magic
       if ((misc & MAGIC) === 0) out = []
@@ -144,6 +195,18 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       break
     case 85: // MOD_POWER_REGEN (mana per 5 sec)
       out = misc === 0 ? [fx('manaRegen')] : []
+      break
+    case 219: // MOD_MANA_REGEN_FROM_STAT: per 5 sec
+      out = from('manaRegen', misc)
+      break
+    case 110: // MOD_POWER_REGEN_PERCENT: Spirit's regeneration
+      out = misc === 0 ? [fx('manaRegen', value, true)] : []
+      break
+    case 134: // MOD_MANA_REGEN_INTERRUPT: Spirit's regeneration while casting
+      out = [fx('manaRegenCasting')]
+      break
+    case 150: // MOD_SHIELD_BLOCKVALUE_PCT
+      out = [fx('blockValue', value, true)]
       break
     case 123: // MOD_TARGET_RESISTANCE: spell penetration lowers the target's resistance
       out = misc & MAGIC && value < 0 ? [fx('spellPenetration', -value)] : []
@@ -208,21 +271,22 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       out = ratingStats(misc).map((stat) => fx(stat))
       break
     default:
-      out = UNMODELLED.has(aura) ? [{ target: 'other', value, notCounted: 'unmodelled' }] : []
+      out = []
   }
   // A zero is scaled by something the data doesn't say: leave it out.
   out = out.filter((e) => e.value !== 0)
+  if (out.length && SCRIPTED.has(spell)) notCounted = 'unmodelled'
   if (out.length && req.stances) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
   return notCounted ? out.map((e) => ({ ...e, notCounted })) : out
 }
 
-/** The stat effects of a talent rank's spell, and of any spell it teaches. */
-function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
+/** The stat effects of a spell (a talent's rank, a racial), and of any spell it teaches. */
+export function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
   return client.spellEffects(spell).flatMap((e) => {
-    if (e.effect === SPELL_EFFECT_APPLY_AURA || e.aura) return effectToStats(e.aura, e.misc, e.value, req)
+    if (e.effect === SPELL_EFFECT_APPLY_AURA || e.aura) return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
     if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
     return []
   })
