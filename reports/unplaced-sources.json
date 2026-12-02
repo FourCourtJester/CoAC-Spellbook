@@ -192,54 +192,6 @@
     ]
   },
   {
-    "source": "vendor:9990211",
-    "name": "",
-    "gearItems": 6,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "292376 Band of the Three Voices",
-      "292419 Ring of Tribal Whispers",
-      "292560 Loop of the Ancient Pact",
-      "292666 Seal of Silent Temptation",
-      "297693 Forgotten Sin Ring"
-    ]
-  },
-  {
-    "source": "vendor:9990202",
-    "name": "",
-    "gearItems": 6,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "292709 Amulet of the Inner Dusk",
-      "292764 Gorget of the Broken Veil",
-      "292861 Pendant of Shattered Prayers",
-      "293563 Chain of Silent Hunger",
-      "298299 Offered Flame Necklace"
-    ]
-  },
-  {
-    "source": "vendor:9990204",
-    "name": "",
-    "gearItems": 6,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "294230 Mutated Heart Cloak",
-      "294812 Cloak of the Other Side",
-      "294920 Cape of the Last Feast",
-      "295371 Cloak of the Last Confessor",
-      "297650 Ancient Sigh Cloak"
-    ]
-  },
-  {
     "source": "container:1175636",
     "name": "Battleground Spoils",
     "gearItems": 5,
@@ -538,96 +490,6 @@
       "23081 Handwraps of Undead Slaying",
       "23082 Handguards of Undead Slaying",
       "23084 Gloves of Undead Cleansing"
-    ]
-  },
-  {
-    "source": "vendor:9990201",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "277944 Withered Faith Cowl",
-      "279032 Hood of Remorse",
-      "283110 Helm of Eternal Penance",
-      "287867 Helm of Divine Silence"
-    ]
-  },
-  {
-    "source": "vendor:9990203",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "278090 Mantle of Caged Light",
-      "279273 Shoulders of the Mad Gleam",
-      "283951 Spaulders of the Whispering Flame",
-      "289303 Hollow Ore Pauldrons"
-    ]
-  },
-  {
-    "source": "vendor:9990205",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "278150 Hollow Glow Robe",
-      "279334 Broken Thought Jerkin",
-      "283994 Vest of the Broken Horizon",
-      "290012 Breastplate of the Broken Echo"
-    ]
-  },
-  {
-    "source": "vendor:9990210",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "278210 Ancient Sandals",
-      "281805 Boots of the Rotting Throne",
-      "285268 Greaves of the Funeral Judgement",
-      "291992 Sabatons of the Lost Dominion"
-    ]
-  },
-  {
-    "source": "vendor:9990206",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "278796 Faithful Servant's Wristwraps",
-      "282126 Bindings of the Broken Promise",
-      "285341 Bracers of Reincarnation",
-      "292245 Vambraces of Innate Hunger"
-    ]
-  },
-  {
-    "source": "vendor:9990213",
-    "name": "",
-    "gearItems": 4,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "295414 Deceiver's Sigh",
-      "295635 Glaive of the Bat God",
-      "295758 Edict of the Sinister King",
-      "297225 Fang of the Chimeric Embryo"
     ]
   },
   {
@@ -1134,62 +996,6 @@
       "44217 Darkmoon Dirk",
       "44218 Darkmoon Executioner",
       "44219 Darkmoon Magestaff"
-    ]
-  },
-  {
-    "source": "vendor:9990208",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "279483 Dark Veil Girdle",
-      "284200 Slumbering Voice Belt",
-      "290556 Belt of the Earthly Echo"
-    ]
-  },
-  {
-    "source": "vendor:9990209",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "280772 Voodoo Edge Britches",
-      "285160 Legguards of Spiritual Hunger",
-      "291949 Consumed Spirit Legplates"
-    ]
-  },
-  {
-    "source": "vendor:9990207",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "282552 Gloves of the Nocturnal Breath",
-      "286460 Gauntlets of the Avid Spawn",
-      "292333 Devourer's Gauntlets"
-    ]
-  },
-  {
-    "source": "vendor:9990214",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "295457 Mace of the Dauntless Jailer",
-      "295543 Excascepter of King Darkveil",
-      "298342 Cutter of the Spawn"
     ]
   },
   {
@@ -2875,42 +2681,6 @@
     ],
     "examples": [
       "218713 Rhok'delar, Longbow of the Ancient Keepers"
-    ]
-  },
-  {
-    "source": "vendor:9990217",
-    "name": "",
-    "gearItems": 1,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "295500 Skull of the Former King"
-    ]
-  },
-  {
-    "source": "vendor:9990215",
-    "name": "",
-    "gearItems": 1,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "295586 Dark Instinct"
-    ]
-  },
-  {
-    "source": "vendor:9990216",
-    "name": "",
-    "gearItems": 1,
-    "itemLevels": [
-      61,
-      61
-    ],
-    "examples": [
-      "295801 Emblem of the Spider Goddess"
     ]
   },
   {
