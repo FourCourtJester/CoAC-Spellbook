@@ -236,15 +236,6 @@
     ]
   },
   {
-    "material": "41511 Bolt of Imbued Frostweave",
-    "crafts": 3,
-    "examples": [
-      "41609 Wispcloak",
-      "1156755 Wispcloak",
-      "1156756 Wispcloak"
-    ]
-  },
-  {
     "material": "450006 Depleted Warglaive of Azzinoth",
     "crafts": 2,
     "examples": [
@@ -2677,6 +2668,13 @@
     "crafts": 1,
     "examples": [
       "7016819 Sanguine Vambraces of Prophecy"
+    ]
+  },
+  {
+    "material": "41511 Bolt of Imbued Frostweave",
+    "crafts": 1,
+    "examples": [
+      "41609 Wispcloak"
     ]
   },
   {
