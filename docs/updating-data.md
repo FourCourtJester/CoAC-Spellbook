@@ -109,8 +109,9 @@ The files it extracts:
 | `Faction.dbc` | optional | faction names for required reputation |
 | `ItemDisplayInfo.dbc` | optional | item icon names |
 | `ChrClasses.dbc`, `ChrRaces.dbc` | optional | class and race pickers |
-| `Talent.dbc`, `TalentTab.dbc` | optional | talents |
-| `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions |
+| `ChrSpecs.dbc` | optional | specs and their icons |
+| `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
+| `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talents (the planner's Talents view: talents that change stats, with their icons) |
 
 To re-check the folder later without extracting again:
 

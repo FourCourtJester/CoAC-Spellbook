@@ -28,6 +28,7 @@ import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
+import { readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
@@ -284,8 +285,18 @@ async function main() {
     classes: [],
     races: [],
   }
+  // Talents that change stats, from the client's talent catalog.
+  const talents = client ? readTalents(args.dbc!, client, level) : new Map()
+  for (const cls of characters.classes) {
+    const list = talents.get(cls.id)
+    if (list?.length) cls.talents = list
+  }
   if (characters.classes.length) {
-    log(`Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}`)
+    const talentCount = characters.classes.reduce((n, c) => n + (c.talents?.length ?? 0), 0)
+    log(
+      `Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}` +
+        (talentCount ? `, ${talentCount} talents that change stats` : ', no talent catalog (extract the client to add talents)'),
+    )
   } else {
     log('No class data in this database build: the planner has no classes. Rebuild with npm run update -- --rebuild.')
   }

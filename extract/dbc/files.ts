@@ -1,5 +1,8 @@
-/** The client DBC files the pipeline uses, with the field count of the 3.3.5 layout. */
-export const DBC_FILES: { name: string; required: boolean; fields: number; use: string }[] = [
+/**
+ * The client DBC files the pipeline uses, with the field count of the 3.3.5 layout. CoAC's own
+ * files have `atLeast`: the count is the fields the server reads, and the client may carry more.
+ */
+export const DBC_FILES: { name: string; required: boolean; fields: number; atLeast?: boolean; use: string }[] = [
   { name: 'Spell', required: true, fields: 234, use: 'spell text, crafting' },
   { name: 'SkillLineAbility', required: true, fields: 14, use: 'crafting professions' },
   { name: 'SpellItemEnchantment', required: true, fields: 38, use: 'socket bonuses, random enchants' },
@@ -19,4 +22,9 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; use: 
   { name: 'TalentTab', required: false, fields: 24, use: 'talent trees (phase 4)' },
   { name: 'gtCombatRatings', required: false, fields: 1, use: 'rating conversions (planner)' },
   { name: 'gtOCTClassCombatRatingScalar', required: false, fields: 2, use: 'rating conversions (planner)' },
+  { name: 'SpellIcon', required: false, fields: 2, use: 'talent icons (planner)' },
+  // CoAC's talent catalog, as the server reads it (src/server/coa/AscensionCoATalentData.cpp).
+  { name: 'CharacterAdvancement', required: false, fields: 74, atLeast: true, use: 'talents (planner)' },
+  { name: 'CharacterAdvancementClassTypes', required: false, fields: 5, atLeast: true, use: 'talents (planner)' },
+  { name: 'CharacterAdvancementTabTypes', required: false, fields: 2, atLeast: true, use: 'talents (planner)' },
 ]

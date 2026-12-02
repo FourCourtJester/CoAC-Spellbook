@@ -16,7 +16,7 @@ export function checkDbcFolder(dir: string): boolean {
     }
     try {
       const dbc = DbcFile.read(path)
-      const ok = dbc.fields === f.fields
+      const ok = f.atLeast ? dbc.fields >= f.fields : dbc.fields === f.fields
       if (!ok) problems++
       console.log(
         `${ok ? 'ok      ' : 'BAD     '}  ${label} ${dbc.records} records` +

@@ -11,6 +11,11 @@ import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src
 import { DbcFile } from './dbc.ts'
 
 const SPELL = {
+  /** Shapeshift forms the spell needs (0: any). */
+  stances: 12,
+  equippedItemClass: 68,
+  equippedItemSubClassMask: 69,
+  iconId: 133,
   procChance: 35,
   procCharges: 36,
   maxLevel: 37,
@@ -106,6 +111,8 @@ export class ClientData {
   private readonly randomSuffixIndex: Map<number, number> = new Map()
   private readonly randPropPoints?: DbcFile
   private readonly randPropPointsIndex: Map<number, number> = new Map()
+  /** Optional: SpellIcon.dbc, icon ID -> icon name. */
+  private readonly spellIcons: Map<number, string> = new Map()
 
   /** Level used for level-scaled values in spell text ($PL, $ppl1): the planner's level cap. */
   playerLevel: number
@@ -147,6 +154,13 @@ export class ClientData {
         if (icon) this.displayIcons.set(d.uint(r, 0), icon)
       }
     }
+    if (existsSync(join(dir, 'SpellIcon.dbc'))) {
+      const d = read('SpellIcon')
+      for (let r = 0; r < d.records; r++) {
+        const path = d.string(r, 1)
+        if (path) this.spellIcons.set(d.uint(r, 0), path.split(/[\\/]/).pop()!)
+      }
+    }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')
       for (let r = 0; r < d.records; r++) this.radii.set(d.uint(r, 0), d.float(r, 1))
@@ -168,6 +182,39 @@ export class ClientData {
   spellName(id: number): string | undefined {
     const row = this.spellIndex.get(id)
     return row === undefined ? undefined : this.spell.string(row, SPELL.name)
+  }
+
+  /** The spell's icon name (Interface\\Icons\\<name>), when SpellIcon.dbc is there. */
+  spellIcon(id: number): string | undefined {
+    const row = this.spellIndex.get(id)
+    return row === undefined ? undefined : this.spellIcons.get(this.spell.uint(row, SPELL.iconId))
+  }
+
+  /** The spell's three effects: effect type, aura type, misc value, and the value it applies. */
+  spellEffects(id: number): { effect: number; aura: number; misc: number; value: number; triggerSpell: number }[] {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return []
+    return [0, 1, 2]
+      .map((i) => ({
+        effect: this.spell.uint(row, SPELL.effect[i]!),
+        aura: this.spell.uint(row, SPELL.aura[i]!),
+        misc: this.spell.int(row, SPELL.miscValue[i]!),
+        // basePoints + 1, as the client shows it (dice of one side add nothing).
+        value: this.spell.int(row, SPELL.basePoints[i]!) + Math.max(this.spell.int(row, SPELL.dieSides[i]!), 1),
+        triggerSpell: this.spell.uint(row, SPELL.triggerSpell[i]!),
+      }))
+      .filter((e) => e.effect !== 0)
+  }
+
+  /** What the spell needs to work: a shapeshift form, or a kind of equipped item. */
+  spellRequirements(id: number): { stances: number; itemClass: number; itemSubClassMask: number } | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    return {
+      stances: this.spell.uint(row, SPELL.stances),
+      itemClass: this.spell.int(row, SPELL.equippedItemClass),
+      itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),
+    }
   }
 
   /** A CoAC stat an equip spell represents ("PvE Power (+38)"), if any. */

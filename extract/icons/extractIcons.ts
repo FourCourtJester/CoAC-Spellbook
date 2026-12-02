@@ -35,7 +35,7 @@ export function iconPath(name: string): string {
 
 /**
  * Every icon the site shows: items, the items they refer to (materials, tokens, set pieces), and
- * the class, spec and race icons of the character creator.
+ * the class, spec and race icons of the character creator, and the planner's talent icons.
  */
 export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters'>): string[] {
   const names = new Map<string, string>()
@@ -49,6 +49,7 @@ export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'chara
   for (const cls of file.characters?.classes ?? []) {
     add(cls.icon)
     for (const spec of cls.specs ?? []) add(spec.icon)
+    for (const talent of cls.talents ?? []) add(talent.icon)
   }
   for (const race of file.characters?.races ?? []) add(race.icon)
   return [...names.values()].sort()

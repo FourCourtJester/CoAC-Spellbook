@@ -366,6 +366,76 @@ export interface ClassInfo {
    * extracted without them.
    */
   ratings?: Partial<Record<RatingKind, number>>
+  /**
+   * The class's talents that change stats (the class tree and each spec's), from CoAC's
+   * CharacterAdvancement catalog. Missing in data extracted without it.
+   */
+  talents?: TalentInfo[]
+}
+
+/** What a talent changes. Percentage-point targets (crit, hit, haste...) are always in percent. */
+export type TalentTarget =
+  | 'strength'
+  | 'agility'
+  | 'stamina'
+  | 'intellect'
+  | 'spirit'
+  | 'allStats'
+  | 'health'
+  | 'mana'
+  | 'armor'
+  | 'attackPower'
+  | 'rangedAttackPower'
+  | 'spellPower'
+  | 'manaRegen'
+  | 'spellPenetration'
+  | 'blockValue'
+  | 'hitMelee'
+  | 'hitSpell'
+  | 'critMelee'
+  | 'critSpell'
+  | 'hasteMelee'
+  | 'hasteSpell'
+  | 'dodge'
+  | 'parry'
+  | 'block'
+  | 'expertise'
+  | 'defense'
+  | `${Resistance}Resistance`
+  /** A combat rating, in rating points (hitRating, critMeleeRating...). */
+  | StatKey
+  /** A stat effect the planner doesn't model (a stat from another stat): listed, never counted. */
+  | 'other'
+
+export interface TalentEffect {
+  target: TalentTarget
+  value: number
+  /** A percentage of the stat (+10% Strength) rather than points. */
+  percent?: boolean
+  /**
+   * Why the planner doesn't count it: only in a form, only with some weapons or one school of
+   * magic, or an effect it doesn't model (a stat from another stat).
+   */
+  notCounted?: 'form' | 'weapon' | 'school' | 'unmodelled'
+}
+
+export interface TalentRank {
+  spell: number
+  /** The rank's tooltip text. */
+  text: string
+  effects: TalentEffect[]
+}
+
+export interface TalentInfo {
+  /** The CharacterAdvancement entry. */
+  id: number
+  name: string
+  icon?: string
+  /** The spec whose tree it's in; absent for the class tree. */
+  spec?: number
+  /** Granted without spending points (a spec's passives). */
+  automatic?: boolean
+  ranks: TalentRank[]
 }
 
 /** The combat ratings the planner converts. */
