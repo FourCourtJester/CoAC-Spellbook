@@ -922,6 +922,9 @@ export async function collectSources(
       if (new Set(chain.map((e) => upgradeTier.get(e))).size !== chain.length) continue
       const base = bases[0]!
       const kit = kitFor(base)
+      // No kit matches the item's materials (Engineering goggles, Dark Iron gear): the data doesn't
+      // say how it's upgraded, so its ranks are left out rather than shown without a cost.
+      if (kit === undefined) continue
       // Each rank is made the way its base is, then raised with kits: it also carries the base's
       // crafted sources, so it lists as Crafted with the base's profession, its materials, and one
       // kit per tier.
@@ -937,13 +940,9 @@ export async function collectSources(
           maps: [],
           // The kit gates the rank: with no kit to be had (the Elementium kits need a material
           // nothing drops yet), the rank can't be made.
-          requires: kit === undefined ? [previous] : [previous, kit],
+          requires: [previous, kit],
         })
         for (const craft of baseCrafts) {
-          if (kit === undefined) {
-            add(entry, { ...craft })
-            continue
-          }
           const kits = { id: kit, count: tier + 1 }
           add(entry, {
             ...craft,
