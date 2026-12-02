@@ -823,11 +823,101 @@ From the client's interface files, by the data update. The planner words its too
 ## Other lines about hit and caps
 
 - Interface\FrameXML\Constants.lua:80: -- Hit Caps
+- Interface\FrameXML\Constants.lua:81: --
+- Interface\FrameXML\Constants.lua:82: if C_Config.GetBoolConfig("CONFIG_USE_CUSTOM_BASE_MISS_CHANCE") then
+- Interface\FrameXML\Constants.lua:83: HIT_CAP_MELEE = 14
+- Interface\FrameXML\Constants.lua:84: HIT_CAP_RANGED = 14
+- Interface\FrameXML\Constants.lua:85: HIT_CAP_SPELLS = 14
+- Interface\FrameXML\Constants.lua:86: HIT_CAP_AUTO_ATTACK = 33
+- Interface\FrameXML\Constants.lua:87: HIT_CAP_AUTO_ATTACK_PVP = 29
+- Interface\FrameXML\Constants.lua:88: else
+- Interface\FrameXML\Constants.lua:89: HIT_CAP_MELEE = 8
+- Interface\FrameXML\Constants.lua:90: HIT_CAP_RANGED = 8
+- Interface\FrameXML\Constants.lua:91: HIT_CAP_SPELLS = 17
+- Interface\FrameXML\Constants.lua:92: HIT_CAP_AUTO_ATTACK = 27
+- Interface\FrameXML\Constants.lua:93: HIT_CAP_AUTO_ATTACK_PVP = 23
+- Interface\FrameXML\Constants.lua:94: end
+- Interface\FrameXML\Constants.lua:95: HIT_CAP_TITANS_GRIP_REDUCTION = 6
+- Interface\FrameXML\Constants.lua:97: HIT_CAP_MELEE_PVP = 5
+- Interface\FrameXML\Constants.lua:98: HIT_CAP_RANGED_PVP = 5
+- Interface\FrameXML\Constants.lua:99: HIT_CAP_SPELLS_PVP = 4
+- Interface\FrameXML\Constants.lua:100: --
+- Interface\FrameXML\GlobalStrings.lua:721: BATTLENET_UNAVAILABLE_ALERT = "The Battle.net service is currently unavailable.|n|nYour Real ID friends will not show up. You will also not be able to send or receive new Real ID friend requests. A game restart may be required to re-enable functionality.";
 - Interface\FrameXML\GlobalStrings.lua:1508: CHAT_MSG_RAID_BOSS_EMOTE = "Raid Boss Emote";
 - Interface\FrameXML\GlobalStrings.lua:5945: RAID_BOSS_MESSAGE = "Raid Boss";
+- Interface\FrameXML\PaperDollFrame.lua:469: local hitCap = HIT_CAP_MELEE
+- Interface\FrameXML\PaperDollFrame.lua:470: local playerHitCap = HIT_CAP_MELEE_PVP
+- Interface\FrameXML\PaperDollFrame.lua:471: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus,  hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:472: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:473: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:474: statFrame.tooltip2 = format(CR_HIT_MELEE_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:475: elseif ( ratingIndex == CR_HIT_RANGED ) then
+- Interface\FrameXML\PaperDollFrame.lua:476: local bonus = CR_DYNAMIC_STATS[Enum.StatQueryGroup.RangedHit]
+- Interface\FrameXML\PaperDollFrame.lua:477: local hitCap = HIT_CAP_RANGED
+- Interface\FrameXML\PaperDollFrame.lua:478: local playerHitCap = HIT_CAP_RANGED_PVP
+- Interface\FrameXML\PaperDollFrame.lua:479: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus, hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:480: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:481: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:482: statFrame.tooltip2 = format(CR_HIT_RANGED_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:483: elseif ( ratingIndex == CR_DODGE ) then
+- Interface\FrameXML\PaperDollFrame.lua:484: statFrame.tooltip2 = format(CR_DODGE_TOOLTIP, ratingBonus);
+- Interface\FrameXML\PaperDollFrame.lua:485: elseif ( ratingIndex == CR_PARRY ) then
+- Interface\FrameXML\PaperDollFrame.lua:486: statFrame.tooltip2 = format(CR_PARRY_TOOLTIP, ratingBonus);
+- Interface\FrameXML\PaperDollFrame.lua:487: elseif ( ratingIndex == CR_BLOCK ) then
+- Interface\FrameXML\PaperDollFrame.lua:488: statFrame.tooltip2 = format(CR_PARRY_TOOLTIP, ratingBonus);
+- Interface\FrameXML\PaperDollFrame.lua:489: elseif ( ratingIndex == CR_HIT_SPELL ) then
+- Interface\FrameXML\PaperDollFrame.lua:491: local hitCap = HIT_CAP_SPELLS
+- Interface\FrameXML\PaperDollFrame.lua:492: local playerHitCap = HIT_CAP_SPELLS_PVP
+- Interface\FrameXML\PaperDollFrame.lua:493: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus, hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:494: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:495: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:496: statFrame.tooltip2 = format(CR_HIT_SPELL_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:497: elseif ( ratingIndex == CR_CRIT_SPELL ) then
+- Interface\FrameXML\PaperDollFrame.lua:498: local holySchool = 2;
+- Interface\FrameXML\PaperDollFrame.lua:499: local minCrit = GetSpellCritChance(holySchool);
+- Interface\FrameXML\PaperDollFrame.lua:500: statFrame.spellCrit = {};
+- Interface\FrameXML\PaperDollFrame.lua:501: statFrame.spellCrit[holySchool] = minCrit;
+- Interface\FrameXML\PaperDollFrame.lua:502: local spellCrit;
+- Interface\FrameXML\PaperDollFrame.lua:503: for i=(holySchool+1), MAX_SPELL_SCHOOLS do
+- Interface\FrameXML\PaperDollFrame.lua:504: spellCrit = GetSpellCritChance(i);
+- Interface\FrameXML\PaperDollFrame.lua:505: minCrit = min(minCrit, spellCrit);
+- Interface\FrameXML\PaperDollFrame.lua:506: statFrame.spellCrit[i] = spellCrit;
+- Interface\FrameXML\PaperDollFrame.lua:507: end
+- Interface\FrameXML\PaperDollFrame.lua:508: minCrit = format("%.2f%%", minCrit);
+- Interface\FrameXML\PaperDollFrame.lua:509: statFrame.minCrit = minCrit;
+- Interface\FrameXML\PaperDollFrame.lua:510: statFrame.tooltip2 = HIGHLIGHT_FONT_COLOR_CODE.._G["COMBAT_RATING_NAME"..ratingIndex].." "..rating;
+- Interface\FrameXML\PaperDollFrame.lua:511: elseif ( ratingIndex == CR_EXPERTISE ) then
+- Interface\FrameXML\PaperDollFrame.lua:1355: local hitCap = HIT_CAP_AUTO_ATTACK
+- Interface\FrameXML\PaperDollFrame.lua:1356: local playerHitCap = HIT_CAP_AUTO_ATTACK_PVP
+- Interface\FrameXML\PaperDollFrame.lua:1357: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus,  hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:1358: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:1359: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:1360: statFrame.tooltip2 = format(CR_HIT_MELEE_OFF_HAND_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:1361: end
+- Interface\FrameXML\PaperDollFrame.lua:1363: function PaperDollFrame_SetRangedCritChance(statFrame)
+- Interface\FrameXML\PaperDollFrame.lua:1364: _G[statFrame:GetName().."Label"]:SetText(format(STAT_FORMAT, RANGED_CRIT_CHANCE));
+- Interface\FrameXML\PaperDollFrame.lua:1365: local text = _G[statFrame:GetName().."StatText"];
+- Interface\FrameXML\PaperDollFrame.lua:1366: local critChance = GetRangedCritChance();-- + GetCritChanceFromAgility();
+- Interface\FrameXML\PaperDollFrame.lua:1367: critChance = format("%.2f%%", critChance);
+- Interface\FrameXML\PaperDollFrame.lua:1368: text:SetText(critChance);
+- Interface\FrameXML\PaperDollFrame.lua:1369: statFrame.tooltip = HIGHLIGHT_FONT_COLOR_CODE..format(PAPERDOLLFRAME_TOOLTIP_FORMAT, RANGED_CRIT_CHANCE).." "..critChance..FONT_COLOR_CODE_CLOSE;
+- Interface\FrameXML\PaperDollFrame.lua:1370: local tooltip = CR_CRIT_RANGED_TOOLTIP;
+- Interface\FrameXML\PaperDollFrame.lua:1371: if select(2, UnitClass(statFrame.unit or "player")) ~= "HERO" then
+- Interface\FrameXML\PaperDollFrame.lua:1372: tooltip = CR_CRIT_RANGED_TOOLTIP_ALT;
+- Interface\FrameXML\PaperDollFrame.lua:1373: end
+- Interface\FrameXML\PaperDollFrame.lua:1374: statFrame.tooltip2 = format(tooltip, GetCombatRating(CR_CRIT_RANGED), GetCombatRatingBonus(CR_CRIT_RANGED));
+- Interface\FrameXML\PaperDollFrame.lua:1375: end
+- Interface\GlueXML\GlueExtensionError.lua:4: body = "Your game installation is missing critical files required to play!|n|nThis likely has occurred due to a |cffffd100false-positive|r from your antivirus software|n|cff00d1ffWindows Defender also counts!|r|n|nPlease follow the steps provided to resolve this issue!",
 - Interface\GlueXML\GlueStrings.lua:9: ABILITY_INFO_DRAENEI3 = "- Party members' chance to hit with melee and spells increased.";
+- Interface\GlueXML\GlueStrings.lua:647: PATCH_FAILED_DISK_FULL = "There is not enough disk space available to download the patch.  Please make %d megabytes available and then try again.  Please note that additional space will be required to apply the patch.";
+- Interface\LibraryXML\LibSerialize\LibSerialize.lua:352: -- Returns the number of bytes required to store the value,
+- Interface\LibraryXML\LibSerialize\LibSerialize.lua:361: -- Returns the number of bytes required to store the value,
 - Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6468: Apply Aura: Reduces Attacker Chance to Hit with Melee
 - Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6469: Apply Aura: Reduces Attacker Chance to Hit with Ranged
 - Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6470: Apply Aura: Reduces Attacker Chance to Hit with Spells (Spells)
 - Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6969: --        Increases your chance to hit with all spells by 2%/4% and reduces the damage taken by all spells by 3%/6%.
 - Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:7170: --        Increases your chance to hit with all spells by 2%/4% and reduces the damage taken by all spells by 3%/6%.
+- Interface\SharedXML\Util\C_Serialize.lua:284: -- Returns the number of bytes required to store the value,
+- Interface\SharedXML\Util\C_Serialize.lua:293: -- Returns the number of bytes required to store the value,
+- Interface\SharedXML\Util\EventUtil.lua:61: -- ... are optional event arguments that are required to match before the callback is invoked.
+- Interface\SharedXML\Util\GridLayoutUtil.lua:24: -- GridLayoutManagerMixin is used to house all the different specifications required to described different layouts.
