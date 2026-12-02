@@ -141,10 +141,12 @@ function readCrit(dbcDir: string): Pick<ClassClientInfo, 'crit'> {
     if (!files) return undefined
     const row = (classId - 1) * GT_MAX_LEVEL + Math.min(Math.max(level, 1), GT_MAX_LEVEL) - 1
     if (classId - 1 >= files.base.records || row >= files.ratio.records) return undefined
-    const perPoint = files.ratio.float(row, 0)
-    if (!(perPoint > 0)) return undefined
+    // A class without the stat's ratio (a rage class's intellect) still has the base chance.
+    const perPoint = Math.max(files.ratio.float(row, 0), 0)
+    const base = files.base.float(classId - 1, 0)
+    if (!perPoint && !base) return undefined
     const round = (n: number) => Math.round(n * 1e6) / 1e6
-    return { base: round(files.base.float(classId - 1, 0) * 100), perPoint: round(perPoint * 100) }
+    return { base: round(base * 100), perPoint: round(perPoint * 100) }
   }
   return {
     crit: (classId, level) => {

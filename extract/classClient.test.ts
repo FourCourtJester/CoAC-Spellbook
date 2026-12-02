@@ -31,6 +31,13 @@ describe('crit tables', () => {
     expect(crit(3, 60)).toEqual({})
   })
 
+  it('keeps the base chance of a class without a ratio for the stat', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'crit-'))
+    writeFileSync(join(dir, 'gtChanceToSpellCrit.dbc'), floatDbc(Array.from({ length: 100 }, () => 0)))
+    writeFileSync(join(dir, 'gtChanceToSpellCritBase.dbc'), floatDbc([0.02]))
+    expect(readClassClientInfo(dir).crit!(1, 60)).toEqual({ spell: { base: 2, perPoint: 0 } })
+  })
+
   it('leaves crit out without the files', () => {
     expect(readClassClientInfo(mkdtempSync(join(tmpdir(), 'none-'))).crit).toBeUndefined()
   })
