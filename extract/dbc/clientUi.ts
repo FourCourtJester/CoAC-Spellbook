@@ -6,6 +6,41 @@ export interface ClientUi {
   classColors: Record<string, string>
   /** Icon of each class (an Interface\Icons name), by class token. */
   classIcons: Record<string, string>
+  /**
+   * The game's own texts for the character sheet's stat tooltips: global strings such as
+   * CR_HIT_MELEE_TOOLTIP, by name, as format strings ("%.2f%%").
+   */
+  tooltipStrings?: Record<string, string>
+  /** Other interface lines about hit and caps ("file:line: text"), for writing tooltips like the game's. */
+  tooltipSnippets?: string[]
+}
+
+/** Names of the global strings the stat tooltips use. */
+const TOOLTIP_STRING =
+  /TOOLTIP|^CR_|^STAT_|RATING|PAPERDOLL|^RESILIENCE|^MANA_REGEN|^SPELL_PENETRATION|^ARMOR_PEN|^EXPERTISE|^DEFENSE|^WEAPON_SKILL|^PLAYERSTAT/
+/** Lines worth a look elsewhere: CoAC's own additions to those tooltips. */
+const TOOLTIP_SNIPPET = /never miss|chance to hit|off-hand hit|raid boss|hit cap/i
+
+/**
+ * Reads the stat tooltip texts from the client's Lua files: global string assignments
+ * (`CR_HIT_MELEE_TOOLTIP = "...";`) with a matching name, and any other line mentioning hit or
+ * caps, with where it was found.
+ */
+export function parseTooltipStrings(files: { name: string; text: string }[]): {
+  tooltipStrings: Record<string, string>
+  tooltipSnippets: string[]
+} {
+  const tooltipStrings: Record<string, string> = {}
+  const tooltipSnippets: string[] = []
+  const assignment = /^\s*([A-Z][A-Z0-9_]*)\s*=\s*"((?:[^"\\]|\\.)*)"\s*;?\s*$/
+  for (const { name, text } of files) {
+    text.split(/\r?\n/).forEach((line, i) => {
+      const m = assignment.exec(line)
+      if (m && TOOLTIP_STRING.test(m[1]!)) tooltipStrings[m[1]!] ??= m[2]!.replace(/\\n/g, '\n').replace(/\\"/g, '"')
+      else if (TOOLTIP_SNIPPET.test(line)) tooltipSnippets.push(`${name}:${i + 1}: ${line.trim().slice(0, 400)}`)
+    })
+  }
+  return { tooltipStrings, tooltipSnippets }
 }
 
 const hex = (v: number) =>
@@ -45,16 +80,16 @@ export function classIconToken(iconName: string): string {
 
 /** Scans the client's archives for class colours and class icons. */
 export function scanClientUi(client: ClientArchives): ClientUi {
-  const lua = client
+  const allLua = client
     .search('Interface\\*.lua')
     .map((name) => ({ name, data: client.read(name)?.data }))
     .filter((f): f is { name: string; data: Uint8Array } => f.data !== undefined)
     .map(({ name, data }) => ({ name, text: Buffer.from(data).toString('utf8') }))
-    .filter((f) => /CLASS_COLORS|CreateColor|\br\s*=\s*[\d.]+\s*,\s*g\s*=/.test(f.text))
+  const lua = allLua.filter((f) => /CLASS_COLORS|CreateColor|\br\s*=\s*[\d.]+\s*,\s*g\s*=/.test(f.text))
   const classIcons: Record<string, string> = {}
   for (const path of client.search('Interface\\Icons\\ClassIcon_*')) {
     const name = path.split('\\').at(-1)!.replace(/\.blp$/i, '')
     classIcons[classIconToken(name)] ??= name
   }
-  return { classColors: parseClassColors(lua), classIcons }
+  return { classColors: parseClassColors(lua), classIcons, ...parseTooltipStrings(allLua) }
 }

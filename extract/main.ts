@@ -455,6 +455,32 @@ async function main() {
   writeFileSync('reports/unplaced-sources.json', JSON.stringify(report, null, 2) + '\n')
   log(`${report.length} sources could not be placed; see reports/unplaced-sources.json`)
 
+  // The game's own stat tooltip texts, to word the planner's tooltips like the game's.
+  const uiFile = join(args.dbc!, 'client-ui.json')
+  const ui = existsSync(uiFile)
+    ? (JSON.parse(readFileSync(uiFile, 'utf8')) as { tooltipStrings?: Record<string, string>; tooltipSnippets?: string[] })
+    : {}
+  if (ui.tooltipStrings) {
+    const lines = [
+      '# The game\'s stat tooltip texts',
+      '',
+      'From the client\'s interface files, by the data update. The planner words its tooltips like these.',
+      '',
+      '## Global strings',
+      '',
+      ...Object.entries(ui.tooltipStrings)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([name, text]) => `- \`${name}\`: ${text.replace(/\n/g, ' ⏎ ')}`),
+      '',
+      '## Other lines about hit and caps',
+      '',
+      ...(ui.tooltipSnippets ?? []).map((s) => `- ${s}`),
+      '',
+    ]
+    writeFileSync('reports/client-tooltips.md', lines.join('\n'))
+    log(`${Object.keys(ui.tooltipStrings).length} tooltip texts from the client; see reports/client-tooltips.md`)
+  }
+
   if (unknownStats.length) {
     log(`Skipped stat types the server does not define (item:type): ${unknownStats.join(', ')}`)
   }
