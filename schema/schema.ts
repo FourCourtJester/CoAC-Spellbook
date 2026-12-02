@@ -472,7 +472,13 @@ export interface TalentEffect {
   /** A server script changes how it counts: Body Builder only counts while Strength is below Agility. */
   special?: 'bodyBuilder'
   /**
-   * Why the planner doesn't count it: only in a form, only with some weapons or one school of
+   * Only with these weapons (bits 1 << weapon subclass): counted for the attacks made with a fitting
+   * weapon, as the server does (Mace Specialization's expertise for a mace in the main hand, Gun
+   * Specialization's crit for a gun in the ranged slot).
+   */
+  weapons?: number
+  /**
+   * Why the planner doesn't count it: only in a form, only with some armor (a shield) or one school of
    * magic, a buff the player casts rather than always on, healing rather than damage, or an
    * effect it doesn't model.
    */
@@ -502,7 +508,26 @@ export interface TalentInfo {
   choiceGroup?: number
   /** The level a choice opens at: orders a track's tiers. */
   level?: number
+  /** What the talent lets the character wield; kept for this even when it changes no stats. */
+  wield?: Wield
   ranks: TalentRank[]
+}
+
+/**
+ * Weapons a talent lets a character wield, by the server's rules (`Player::CanTitanGrip`,
+ * `Player::CanUseTwoHandWithShield`).
+ */
+export interface Wield {
+  /**
+   * A two-hander in each hand (Titan's Grip, Burning Commander, Valkyr's Grip): any two-handed
+   * weapon but a staff or a fishing pole, and a polearm only with `polearms`.
+   */
+  titanGrip?: boolean
+  polearms?: boolean
+  /** Dual wield, for a class that otherwise can't. */
+  dualWield?: boolean
+  /** Two-handed weapons (bits 1 << weapon subclass) that may go with a shield. */
+  shield?: number
 }
 
 /** A crit chance from a stat: `base` plus `perPoint` for each point of the stat, in percent. */

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
-import { effectToStats, readTalents } from './talents.ts'
+import { effectToStats, readTalents, wieldOf } from './talents.ts'
 import { makeDbc } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
@@ -25,14 +25,33 @@ describe('talent effects', () => {
     expect(effectToStats(189, (1 << 5) | (1 << 6) | (1 << 7), 20, noReq)).toEqual([{ target: 'hitRating', value: 20 }])
   })
 
-  it('lists but does not count bonuses needing a form, a weapon type or one school', () => {
+  it('keeps the weapons a crit, hit or expertise bonus needs', () => {
+    const swords = { stances: 0, itemClass: 2, itemSubClassMask: (1 << 7) | (1 << 8) }
+    expect(effectToStats(240, 0, 3, swords)).toEqual([{ target: 'expertise', value: 3, weapons: 0x180 }])
+    expect(effectToStats(52, 0, 1, swords)).toEqual([{ target: 'critMelee', value: 1, weapons: 0x180 }])
+    expect(effectToStats(54, 0, 1, swords)).toEqual([{ target: 'hitMelee', value: 1, weapons: 0x180 }])
+  })
+
+  it('lists but does not count bonuses needing a form, a shield or one school', () => {
     expect(effectToStats(52, 0, 3, { ...noReq, stances: 1 })[0]?.notCounted).toBe('form')
-    expect(effectToStats(52, 0, 3, { stances: 0, itemClass: 2, itemSubClassMask: 1 << 7 })[0]?.notCounted).toBe('weapon')
+    expect(effectToStats(52, 0, 3, { stances: 0, itemClass: 4, itemSubClassMask: 1 << 6 })[0]?.notCounted).toBe('weapon')
     expect(effectToStats(52, 0, 3, { stances: 0, itemClass: 2, itemSubClassMask: -1 })[0]?.notCounted).toBeUndefined()
     expect(effectToStats(71, 4, 3, noReq)[0]?.notCounted).toBe('school')
     expect(effectToStats(4, 0, 10, noReq)).toEqual([])
     expect(effectToStats(52, 0, 20, { ...noReq, passive: false })[0]?.notCounted).toBe('active')
     expect(effectToStats(29, 0, 0, noReq)).toEqual([])
+  })
+})
+
+describe('wieldOf', () => {
+  it('reads titan grip, dual wield and two-handers with a shield from the spells', () => {
+    const effects: Record<number, number[]> = { 803798: [155], 707072: [155, 40, 6], 92089: [155], 803738: [6], 1: [6] }
+    const client = { spellEffects: (id: number) => (effects[id] ?? []).map((effect) => ({ effect })) } as unknown as ClientData
+    expect(wieldOf(client, [803798])).toEqual({ titanGrip: true })
+    expect(wieldOf(client, [707072])).toEqual({ titanGrip: true, polearms: true, dualWield: true })
+    expect(wieldOf(client, [92089])).toEqual({ titanGrip: true, polearms: true })
+    expect(wieldOf(client, [803738])).toEqual({ shield: 1 << 5 })
+    expect(wieldOf(client, [1])).toBeUndefined()
   })
 })
 
@@ -59,6 +78,8 @@ describe('readTalents', () => {
       // A free choice where no option changes stats: left out.
       { 0: 1007, 1: 'Talent', 5: 504, 26: 30, 29: 4, 32: 7, 33: 90 },
       { 0: 1008, 1: 'Talent', 5: 504, 26: 30, 29: 4, 32: 7, 33: 90 },
+      // No stat effect, but titan grip: kept.
+      { 0: 1009, 1: 'Talent', 5: 506, 14: 1, 26: 30, 32: 7, 33: 87 },
       // No stat effect: left out.
       { 0: 1003, 1: 'Talent', 5: 504, 14: 1, 26: 10, 32: 7, 33: 87 },
       // Above the level cap: left out.
@@ -70,18 +91,20 @@ describe('readTalents', () => {
       503: [{ effect: 6, aura: 137, misc: 2, value: 10, triggerSpell: 0 }],
       504: [{ effect: 6, aura: 4, misc: 0, value: 1, triggerSpell: 0 }],
       505: [{ effect: 6, aura: 333, misc: 0, value: 1, triggerSpell: 0 }],
+      506: [{ effect: 155, aura: 0, misc: 0, value: 0, triggerSpell: 0 }],
     }
     const client = {
       hasSpell: (id: number) => id in effects,
-      spellName: (id: number) => ({ 501: 'Savagery', 502: 'Savagery', 503: 'Thick Hide', 504: 'Dummy', 505: 'Presence' })[id],
+      spellName: (id: number) => ({ 501: 'Savagery', 502: 'Savagery', 503: 'Thick Hide', 504: 'Dummy', 505: 'Presence', 506: 'Grip' })[id],
       spellText: (id: number) => `text ${id}`,
       spellIcon: (id: number) => (id === 501 ? 'Ability_Savagery' : undefined),
       spellEffects: (id: number) => effects[id] ?? [],
       spellRequirements: () => noReq,
     } as unknown as ClientData
     const talents = readTalents(dir, client, 60).get(12)!
-    expect(talents.map((t) => t.name)).toEqual(['Savagery', 'Presence', 'Thick Hide'])
-    expect(talents[0]).toEqual({
+    expect(talents.map((t) => t.name)).toEqual(['Grip', 'Savagery', 'Presence', 'Thick Hide'])
+    expect(talents[0]).toMatchObject({ id: 1009, wield: { titanGrip: true }, ranks: [{ spell: 506, effects: [] }] })
+    expect(talents[1]).toEqual({
       id: 1001,
       name: 'Savagery',
       icon: 'Ability_Savagery',
