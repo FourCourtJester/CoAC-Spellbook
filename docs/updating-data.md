@@ -44,7 +44,7 @@ npm run update
 It runs every step below in order, skipping what isn't needed: it re-extracts the DBC files from
 your client, fetches the newest live server data, rebuilds the database **only if the server
 changed** since the last build (that saves 10+ minutes), extracts the items, and then extracts the
-icons those items use. Then, **only if the item data or icons changed**, it commits `public/data`,
+icons those items use. Then, **only if the item data, icons or the game's tooltip texts changed**, it commits `public/data`,
 `public/icons`, `reports` and `config` as "Refresh item data" (with the item count and server
 version in the message) and pushes. Nothing else you have in progress is included. Close the game
 first, since the DBC and icon steps read its archives. Options:
