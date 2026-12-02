@@ -109,6 +109,7 @@ async function main() {
   const phaseOf = mapPhaseLookup(config)
   const levelPhase = levelPhaseLookup(config)
   const itemLevelPhase = itemLevelPhaseLookup(config)
+  const uncappedSources = new Set(config.uncappedSources)
   const packageOnly = args['package-only']
 
   let archive: TableSource
@@ -212,7 +213,7 @@ async function main() {
     const crafted = (s: RawSource) => s.type === 'crafted' || (s.type === 'upgrade' && s.name?.endsWith('upgrade kit'))
     const uncappedVendor = (s: RawSource) =>
       s.type === 'vendor' && config.vendorLists.some((l) => l.itemLevelCap === false && s.id >= l.entries[0] && s.id <= l.entries[1])
-    const uncapped = (s: RawSource) => crafted(s) || uncappedVendor(s)
+    const uncapped = (s: RawSource) => crafted(s) || uncappedVendor(s) || uncappedSources.has(`${s.type}:${s.id}`)
     const phaseOfSource = (s: RawSource) => {
       let phase = sourcePhase(s)
       if (pvpPhase !== undefined && s.type !== 'crafted') phase = Math.max(phase, pvpPhase)

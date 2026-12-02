@@ -123,6 +123,8 @@
   "$extraCraftsComment": "Crafts learned in ways the server data doesn't record (scripted objects), so their products and anything made from them aren't held back. 14891: Smelt Dark Iron, learned by giving gems to the Spectral Chalice in Blackrock Depths.",
   "excludeReferences": [24003],
   "$excludeReferencesComment": "24003: AzerothCore's stock pool of level 60-61 Outland greens (Laughing Skull, Vindicator and similar), which level 58-60 world mobs reference. Not seen dropping on CoAC, so excluded to be safe.",
+  "uncappedSources": ["quest:8574"],
+  "$uncappedSourcesComment": "Sources whose gear is above the item level cap and still live. quest:8574 is Stalwart's Battlegear in Silithus (Deeprock and Rockfury Bracers, epic item level 62). Vendor lists use their own itemLevelCap: false.",
   "includeItems": [],
   "excludeItems": []
 }

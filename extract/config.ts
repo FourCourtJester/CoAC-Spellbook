@@ -69,6 +69,11 @@ export interface ContentConfig {
   excludeReferences: number[]
   /** Item IDs always included, regardless of sources. */
   includeItems: number[]
+  /**
+   * Sources whose gear is above the item level cap on purpose, written "type:id" like
+   * sourcePhases ("quest:8574"). Vendor lists say so with their own itemLevelCap: false.
+   */
+  uncappedSources: string[]
   /** Item IDs never included. */
   excludeItems: number[]
 }
@@ -91,6 +96,7 @@ export function loadContentConfig(path: string): ContentConfig {
     excludeReferences: raw.excludeReferences ?? [],
     extraCrafts: raw.extraCrafts ?? [],
     includeItems: raw.includeItems ?? [],
+    uncappedSources: (raw.uncappedSources ?? []).filter((s: unknown) => typeof s === 'string' && !s.startsWith('$')),
     excludeItems: raw.excludeItems ?? [],
   }
   if (config.unplacedSources !== 'exclude' && config.unplacedSources !== 'include') {
