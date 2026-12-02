@@ -294,11 +294,10 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     candidates.push({ classId: type.classId, talent, stats: ranks.some((rank) => rank.effects.length) })
   }
 
-  // Keep talents that change stats, and every option of a choice where any option does, so the
-  // choice shows whole.
-  const groupsWithStats = new Set(candidates.filter((c) => c.stats && c.talent.choiceGroup).map((c) => `${c.classId}|${c.talent.choiceGroup}`))
+  // Keep only talents that change stats, choices included: a track's tier lists just its options
+  // that do.
   for (const { classId, talent, stats } of candidates) {
-    if (!stats && !(talent.choiceGroup && groupsWithStats.has(`${classId}|${talent.choiceGroup}`))) continue
+    if (!stats) continue
     let list = out.get(classId)
     if (!list) out.set(classId, (list = []))
     list.push(talent)

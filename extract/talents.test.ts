@@ -109,7 +109,7 @@ describe('readTalents', () => {
       spellRequirements: () => noReq,
     } as unknown as ClientData
     const talents = readTalents(dir, client, 60).get(12)!
-    expect(talents.map((t) => t.name)).toEqual(['Savagery', 'Dummy', 'Presence', 'Thick Hide'])
+    expect(talents.map((t) => t.name)).toEqual(['Savagery', 'Presence', 'Thick Hide'])
     expect(talents[0]).toEqual({
       id: 1001,
       name: 'Savagery',
@@ -123,8 +123,8 @@ describe('readTalents', () => {
     expect(talents.find((t) => t.id === 1002)?.choiceGroup).toBeUndefined()
     expect(talents.find((t) => t.id === 1005)).toMatchObject({ choiceGroup: 3, level: 20 })
     expect(talents.find((t) => t.id === 1005)?.automatic).toBeUndefined()
-    // The option without a stat effect stays, so the choice shows whole.
-    expect(talents.find((t) => t.id === 1006)).toMatchObject({ choiceGroup: 3, ranks: [{ effects: [] }] })
+    // Options without a stat effect are left out, choices included.
+    expect(talents.find((t) => t.id === 1006)).toBeUndefined()
   })
 
   it('is empty without the catalog', () => {
