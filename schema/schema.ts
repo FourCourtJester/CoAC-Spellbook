@@ -5,7 +5,7 @@
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
-export const SCHEMA_VERSION = 6
+export const SCHEMA_VERSION = 7
 
 /** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
 export const STAT_KEYS = {
@@ -324,6 +324,40 @@ export interface ItemDataFile {
   factions: Record<number, string>
   /** Playable classes and races, for the planner. Missing from data extracted before it existed. */
   characters?: CharacterData
+  /** Enchants players can put on gear. Missing from data extracted before they were. */
+  enchants?: Enchant[]
+}
+
+/**
+ * A permanent enchant: an enchanting formula, an armor kit, an arcanum. The items it takes are
+ * `itemClass` (2 weapons, 4 armor), narrowed by the subclasses in `subclassMask` (bits 1 << subclass)
+ * and the inventory types in `inventoryTypeMask` (bits 1 << inventory type); a missing mask means any.
+ */
+export interface Enchant {
+  /** The spell that applies it. */
+  id: number
+  /** The spell's name ("Enchant Bracer - Superior Strength", "Lesser Arcanum of Voracity"). */
+  name: string
+  icon?: string
+  /** The enchantment's own text ("+9 Strength"); level-scaled values in it are those at level 70. */
+  text: string
+  itemClass: number
+  subclassMask?: number
+  inventoryTypeMask?: number
+  /** What it gives at `CharacterData.level`, counted in the planner's totals. */
+  stats: Partial<Record<StatKey, number>>
+  armor?: number
+  resistances?: Partial<Record<Resistance, number>>
+  /** Spells it adds that aren't stats (a chance on hit); their text is in ItemDataFile.spells. */
+  spells?: number[]
+  /** Part of what it does isn't in `stats` (a proc, weapon damage, a percentage). */
+  partial?: true
+  /** Only characters with this profession at `rank` can use it (ring enchants: enchanters). */
+  requiredSkill?: { profession: string; rank: number }
+  requiredLevel?: number
+  sources: ItemSource[]
+  /** Earliest content phase in which it can be had. */
+  phase: number
 }
 
 /** The five primary stats. */

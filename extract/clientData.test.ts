@@ -1,5 +1,9 @@
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { formatDuration, formatSpellText } from './clientData.ts'
+import { ClientData, formatDuration, formatSpellText } from './clientData.ts'
+import { floatBits, makeDbc } from './testDbc.ts'
 
 // Values for a fake spell 1 (s1 = 80, s2 = 5 to 10, h = 15) and another spell 2 (s1 = 300).
 const lookup = (spellId: number | undefined, token: string, index: number) => {
@@ -63,5 +67,38 @@ describe('formatDuration', () => {
     expect(formatDuration(15000)).toBe('15 sec')
     expect(formatDuration(120000)).toBe('2 min')
     expect(formatDuration(3600000)).toBe('1 hour')
+  })
+})
+
+describe('enchant spells', () => {
+  // Spell 10 enchants bracers with enchantment 5; its equip spell 11 gives 15 at level 70, 0.2 a level.
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  const spells: Record<number, number | string>[] = [
+    { 0: 10, 68: 4, 69: 0x1e, 70: 1 << 9, 71: 53, 110: 5, 52: 700, 60: 2, 136: 'Enchant Bracer - Hit' },
+    { 0: 11, 39: 70, 71: 6, 95: 189, 110: 1 << 5, 74: 1, 80: 14, 77: floatBits(0.2), 136: 'Hit' },
+  ]
+  writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
+  writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, [{ 0: 5, 2: 3, 11: 11, 14: '+15 Hit Rating', 35: 333, 36: 250, 37: 40 }]))
+  for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  writeFileSync(join(dir, 'SkillLineAbility.dbc'), makeDbc(14, [{ 0: 1, 1: 333, 2: 10 }]))
+  const client = new ClientData(dir)
+
+  it('finds the spells that enchant items, with what they take and cost', () => {
+    expect(client.enchantSpells()).toEqual([
+      { spell: 10, enchantment: 5, itemClass: 4, itemSubClassMask: 0x1e, inventoryTypeMask: 1 << 9, skillLine: 333, reagents: [{ id: 700, count: 2 }] },
+    ])
+    expect(client.enchantmentEffects(5)).toEqual({
+      name: '+15 Hit Rating',
+      effects: [{ type: 3, amount: 0, arg: 11 }],
+      requiredSkill: 333,
+      requiredSkillRank: 250,
+      requiredLevel: 40,
+    })
+  })
+
+  it("scales a spell's values with the level only when asked", () => {
+    expect(client.spellEffects(11)[0]?.value).toBe(15)
+    expect(client.spellEffects(11, 70)[0]?.value).toBe(15)
+    expect(client.spellEffects(11, 60)[0]?.value).toBe(13)
   })
 })

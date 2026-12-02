@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto'
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { SCHEMA_VERSION, STAT_KEYS, type Item, type ItemDataFile } from '../../src/data/schema.ts'
+import { SCHEMA_VERSION, STAT_KEYS, type Enchant, type Item, type ItemDataFile } from '../../src/data/schema.ts'
 import {
   type ContentConfig,
   itemLevelPhaseLookup,
@@ -33,6 +33,7 @@ import { readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
+import { enchantCrafts, enchantEffects, enchantTarget, enchantText, enchantsGear } from './enchants.ts'
 
 interface Baseline {
   archive: string
@@ -150,8 +151,11 @@ async function main() {
   } else {
     log(`${scriptsDir} is missing; scripted bosses can't be placed. Re-run npm run data:fetch.`)
   }
+  // Enchant spells go through the crafting sources as crafts of a stand-in item (minus the spell
+  // ID): recipes, trainers, quests and "Use:" items (armor kits, arcanums) all apply.
+  const enchantSpells = client?.enchantSpells() ?? []
   const { sources: rawSources, quests, upgrades } = await collectSources(archive, {
-    craftSpells: client?.craftSpells(),
+    craftSpells: client ? [...client.craftSpells(), ...enchantCrafts(enchantSpells)] : undefined,
     taughtBy: client ? (spell) => client.taughtBy(spell) : undefined,
     extraCrafts: config.extraCrafts,
     extendedCost: client?.hasExtendedCosts() ? (id) => client.extendedCostInfo(id) : undefined,
@@ -332,6 +336,43 @@ async function main() {
     ? enrichItems(items, client, randomGroups)
     : { spells: {}, enchantments: {}, randomEnchants: {}, randomSuffixes: {}, itemSets: {} }
 
+  // Enchants: those with a source open in this phase, at the level cap's values.
+  const enchants: Enchant[] = []
+  for (const spell of enchantSpells) {
+    if (!enchantsGear(spell)) continue
+    const raw = rawSources.get(-spell.spell) ?? []
+    const available = raw.filter((s) => sourcePhase(s) <= config.currentPhase)
+    if (!available.length || !client) continue
+    const info = client.enchantmentEffects(spell.enchantment)
+    const effects = enchantEffects(client, spell.enchantment, level)
+    if (!info || !effects) continue
+    const requiredLevel = info.requiredLevel
+    const levelGate = levelPhase(requiredLevel)
+    if (levelGate > config.currentPhase) continue
+    const profession = config.crafting?.skills[String(info.requiredSkill)]
+    const icon = client.spellIcon(spell.spell)
+    for (const id of effects.spells ?? []) tables.spells[id] ??= client.spellText(id)
+    // An enchant only an item applies goes by the item's name (Light Armor Kit, not "Armor (Light)").
+    const users = new Set(available.map((s) => (s.type === 'crafted' && s.name?.startsWith('Use: ') ? s.name.slice(5) : '')))
+    const user = users.size === 1 ? [...users][0] : undefined
+    enchants.push({
+      id: spell.spell,
+      name: user || (client.spellName(spell.spell) ?? info.name),
+      ...(icon && { icon }),
+      text: enchantText(info.name),
+      ...enchantTarget(spell),
+      ...effects,
+      ...(profession && info.requiredSkillRank > 0 && { requiredSkill: { profession, rank: info.requiredSkillRank } }),
+      ...(requiredLevel > 0 && { requiredLevel }),
+      sources: collapseSources(
+        available.map((s) => ({ ...s, maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase) })),
+      ),
+      phase: Math.max(levelGate, Math.min(...available.map((s) => sourcePhase(s)))),
+    })
+  }
+  enchants.sort((a, b) => a.id - b.id)
+  log(`Enchants: ${enchants.length} of ${enchantSpells.length} enchant spells can be had`)
+
   // Names for items the data refers to: set pieces, crafting materials, tokens in prices.
   // Each item's best next rank that is in this phase: the planner lists only the top of a chain.
   const byId = new Map(items.map((i) => [i.id, i]))
@@ -350,8 +391,10 @@ async function main() {
 
   const refIds = new Set<number>()
   for (const set of Object.values(tables.itemSets)) set.items.forEach((id) => refIds.add(id))
-  for (const item of items) {
+  for (const item of [...items, ...enchants]) {
     for (const s of item.sources) {
+      // The item an enchant comes from (an armor kit, an arcanum).
+      if (s.type === 'crafted' && s.name?.startsWith('Use: ') && s.id !== undefined) refIds.add(s.id)
       s.reagents?.forEach((r) => refIds.add(r.id))
       s.cost?.items?.forEach((i) => refIds.add(i.id))
       // An upgrade names the item it upgrades.
@@ -384,7 +427,7 @@ async function main() {
   }
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
-    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions, characters }))
+    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions, characters, enchants }))
     .digest('hex')
     .slice(0, 16)
 
@@ -405,6 +448,7 @@ async function main() {
     itemRefs,
     factions,
     characters,
+    enchants,
   }
 
   mkdirSync(args.out!, { recursive: true })
@@ -419,7 +463,7 @@ async function main() {
         phase: config.currentPhase,
         source: file.source,
         files: { items: 'items.json' },
-        counts: { items: items.length },
+        counts: { items: items.length, enchants: enchants.length },
       },
       null,
       2,

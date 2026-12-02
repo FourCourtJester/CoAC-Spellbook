@@ -16,6 +16,8 @@ const SPELL = {
   stances: 12,
   equippedItemClass: 68,
   equippedItemSubClassMask: 69,
+  /** Inventory types the spell needs, as bits 1 << type (0: any). */
+  equippedItemInventoryTypeMask: 70,
   iconId: 133,
   procChance: 35,
   procCharges: 36,
@@ -43,8 +45,17 @@ const SPELL = {
 } as const
 const SPELL_EFFECT_CREATE_ITEM = 24
 const SPELL_EFFECT_LEARN_SPELL = 36
+const SPELL_EFFECT_ENCHANT_ITEM = 53
 
-const ENCHANT = { type: [2, 3, 4], amount: [5, 6, 7], arg: [11, 12, 13], name: 14 } as const
+const ENCHANT = {
+  type: [2, 3, 4],
+  amount: [5, 6, 7],
+  arg: [11, 12, 13],
+  name: 14,
+  requiredSkill: 35,
+  requiredSkillRank: 36,
+  requiredLevel: 37,
+} as const
 const ENCHANT_TYPE_EQUIP_SPELL = 3
 const ENCHANT_TYPE_RESISTANCE = 4
 const ENCHANT_TYPE_STAT = 5
@@ -79,6 +90,17 @@ export interface EnchantmentInfo {
 export interface CraftSpell {
   spell: number
   item: number
+  skillLine?: number
+  reagents: { id: number; count: number }[]
+}
+
+export interface EnchantSpell {
+  spell: number
+  /** The SpellItemEnchantment it applies. */
+  enchantment: number
+  itemClass: number
+  itemSubClassMask: number
+  inventoryTypeMask: number
   skillLine?: number
   reagents: { id: number; count: number }[]
 }
@@ -193,20 +215,39 @@ export class ClientData {
     return row === undefined ? undefined : this.spellIcons.get(this.spell.uint(row, SPELL.iconId))
   }
 
-  /** The spell's three effects: effect type, aura type, misc values, and the value it applies. */
-  spellEffects(id: number): { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number }[] {
+  /**
+   * The spell's three effects: effect type, aura type, misc values, and the value it applies. With
+   * `level`, values that grow with the caster's level are worked out for it, as the server does
+   * (SpellInfo::CalcValue): the level, held between the spell's base and max levels, less its
+   * spell level, times the points per level, truncated, added to the base points.
+   */
+  spellEffects(
+    id: number,
+    level?: number,
+  ): { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number }[] {
     const row = this.spellIndex.get(id)
     if (row === undefined) return []
     return [0, 1, 2]
-      .map((i) => ({
-        effect: this.spell.uint(row, SPELL.effect[i]!),
-        aura: this.spell.uint(row, SPELL.aura[i]!),
-        misc: this.spell.int(row, SPELL.miscValue[i]!),
-        miscB: this.spell.int(row, SPELL.miscValueB[i]!),
-        // basePoints + 1, as the client shows it (dice of one side add nothing).
-        value: this.spell.int(row, SPELL.basePoints[i]!) + Math.max(this.spell.int(row, SPELL.dieSides[i]!), 1),
-        triggerSpell: this.spell.uint(row, SPELL.triggerSpell[i]!),
-      }))
+      .map((i) => {
+        let base = this.spell.int(row, SPELL.basePoints[i]!)
+        const perLevel = this.spell.float(row, SPELL.pointsPerLevel[i]!)
+        if (level !== undefined && perLevel !== 0) {
+          const maxLevel = this.spell.uint(row, SPELL.maxLevel)
+          let l = Math.max(level, this.spell.uint(row, SPELL.baseLevel))
+          if (maxLevel > 0) l = Math.min(l, maxLevel)
+          l -= this.spell.uint(row, SPELL.spellLevel)
+          base += Math.trunc(l * perLevel)
+        }
+        return {
+          effect: this.spell.uint(row, SPELL.effect[i]!),
+          aura: this.spell.uint(row, SPELL.aura[i]!),
+          misc: this.spell.int(row, SPELL.miscValue[i]!),
+          miscB: this.spell.int(row, SPELL.miscValueB[i]!),
+          // basePoints + 1, as the client shows it (dice of one side add nothing).
+          value: base + Math.max(this.spell.int(row, SPELL.dieSides[i]!), 1),
+          triggerSpell: this.spell.uint(row, SPELL.triggerSpell[i]!),
+        }
+      })
       .filter((e) => e.effect !== 0)
   }
 
@@ -333,6 +374,71 @@ export class ClientData {
       }
     }
     return info
+  }
+
+  /**
+   * An enchantment's raw effects (type, amount, argument) and what it needs: a profession's skill
+   * (ring enchants are for enchanters only) and a character level.
+   */
+  enchantmentEffects(id: number):
+    | {
+        name: string
+        effects: { type: number; amount: number; arg: number }[]
+        requiredSkill: number
+        requiredSkillRank: number
+        requiredLevel: number
+      }
+    | undefined {
+    const row = this.enchantIndex.get(id)
+    if (row === undefined) return undefined
+    return {
+      name: this.enchant.string(row, ENCHANT.name),
+      effects: [0, 1, 2]
+        .map((i) => ({
+          type: this.enchant.uint(row, ENCHANT.type[i]!),
+          amount: this.enchant.int(row, ENCHANT.amount[i]!),
+          arg: this.enchant.uint(row, ENCHANT.arg[i]!),
+        }))
+        .filter((e) => e.type !== 0),
+      requiredSkill: this.enchant.uint(row, ENCHANT.requiredSkill),
+      requiredSkillRank: this.enchant.uint(row, ENCHANT.requiredSkillRank),
+      requiredLevel: this.enchant.uint(row, ENCHANT.requiredLevel),
+    }
+  }
+
+  /**
+   * Every spell that enchants an item permanently: the enchantment it applies, the items it takes
+   * (item class, subclass mask and inventory type mask; -1 or 0 for any), its profession (skill
+   * line) and the materials one cast uses.
+   */
+  enchantSpells(): EnchantSpell[] {
+    const skillOf = new Map<number, number>()
+    for (let r = 0; r < this.skillLineAbility.records; r++) {
+      skillOf.set(this.skillLineAbility.uint(r, SKILL_LINE_ABILITY.spell), this.skillLineAbility.uint(r, SKILL_LINE_ABILITY.skillLine))
+    }
+    const out: EnchantSpell[] = []
+    for (let row = 0; row < this.spell.records; row++) {
+      for (let i = 0; i < 3; i++) {
+        if (this.spell.uint(row, SPELL.effect[i]!) !== SPELL_EFFECT_ENCHANT_ITEM) continue
+        const enchantment = this.spell.int(row, SPELL.miscValue[i]!)
+        if (enchantment <= 0) continue
+        const spell = this.spell.uint(row, 0)
+        const reagents = SPELL.reagent
+          .map((f, k) => ({ id: this.spell.int(row, f), count: this.spell.uint(row, SPELL.reagentCount[k]!) }))
+          .filter((r) => r.id > 0 && r.count > 0)
+        out.push({
+          spell,
+          enchantment,
+          itemClass: this.spell.int(row, SPELL.equippedItemClass),
+          itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),
+          inventoryTypeMask: this.spell.int(row, SPELL.equippedItemInventoryTypeMask),
+          skillLine: skillOf.get(spell),
+          reagents,
+        })
+        break
+      }
+    }
+    return out
   }
 
   /** A random property ("of the Bear"): its suffix and the enchantments it applies. */

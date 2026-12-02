@@ -4,37 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
 import { effectToStats, readTalents } from './talents.ts'
-
-/** A DBC file of `fields` columns: numbers as they are, strings into the string block. */
-function makeDbc(fields: number, rows: Record<number, number | string>[]): Buffer {
-  const strings = ['']
-  let size = 1
-  const offsets = new Map<string, number>()
-  const offset = (s: string) => {
-    if (!s) return 0
-    if (!offsets.has(s)) {
-      offsets.set(s, size)
-      strings.push(s)
-      size += Buffer.byteLength(s) + 1
-    }
-    return offsets.get(s)!
-  }
-  const body = Buffer.alloc(rows.length * fields * 4)
-  rows.forEach((row, r) => {
-    for (let f = 0; f < fields; f++) {
-      const v = row[f] ?? 0
-      body.writeInt32LE(typeof v === 'string' ? offset(v) : v, (r * fields + f) * 4)
-    }
-  })
-  const block = Buffer.from(strings.map((s) => s + '\0').join(''))
-  const header = Buffer.alloc(20)
-  header.write('WDBC', 0)
-  header.writeUInt32LE(rows.length, 4)
-  header.writeUInt32LE(fields, 8)
-  header.writeUInt32LE(fields * 4, 12)
-  header.writeUInt32LE(block.length, 16)
-  return Buffer.concat([header, body, block])
-}
+import { makeDbc } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
 

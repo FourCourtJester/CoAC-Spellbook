@@ -35,9 +35,9 @@ export function iconPath(name: string): string {
 
 /**
  * Every icon the site shows: items, the items they refer to (materials, tokens, set pieces), and
- * the class, spec and race icons of the character creator, and the planner's talent icons.
+ * the class, spec and race icons of the character creator, the planner's talent icons, and enchants.
  */
-export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters'>): string[] {
+export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters' | 'enchants'>): string[] {
   const names = new Map<string, string>()
   const add = (icon: string | undefined) => {
     if (icon && !names.has(icon.toLowerCase())) names.set(icon.toLowerCase(), icon)
@@ -52,6 +52,7 @@ export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'chara
     for (const talent of cls.talents ?? []) add(talent.icon)
   }
   for (const race of file.characters?.races ?? []) add(race.icon)
+  for (const enchant of file.enchants ?? []) add(enchant.icon)
   return [...names.values()].sort()
 }
 
