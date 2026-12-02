@@ -11,6 +11,7 @@ import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src
 import { DbcFile } from './dbc.ts'
 
 const SPELL = {
+  attributes: 4,
   /** Shapeshift forms the spell needs (0: any). */
   stances: 12,
   equippedItemClass: 68,
@@ -207,10 +208,14 @@ export class ClientData {
   }
 
   /** What the spell needs to work: a shapeshift form, or a kind of equipped item. */
-  spellRequirements(id: number): { stances: number; itemClass: number; itemSubClassMask: number } | undefined {
+  spellRequirements(
+    id: number,
+  ): { passive: boolean; stances: number; itemClass: number; itemSubClassMask: number } | undefined {
     const row = this.spellIndex.get(id)
     if (row === undefined) return undefined
     return {
+      // SPELL_ATTR0_PASSIVE: always on, rather than a buff the player casts.
+      passive: (this.spell.uint(row, SPELL.attributes) & 0x40) !== 0,
       stances: this.spell.uint(row, SPELL.stances),
       itemClass: this.spell.int(row, SPELL.equippedItemClass),
       itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),

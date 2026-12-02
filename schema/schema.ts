@@ -414,9 +414,10 @@ export interface TalentEffect {
   percent?: boolean
   /**
    * Why the planner doesn't count it: only in a form, only with some weapons or one school of
-   * magic, or an effect it doesn't model (a stat from another stat).
+   * magic, a buff the player casts rather than always on, or an effect it doesn't model (a stat
+   * from another stat).
    */
-  notCounted?: 'form' | 'weapon' | 'school' | 'unmodelled'
+  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'unmodelled'
 }
 
 export interface TalentRank {

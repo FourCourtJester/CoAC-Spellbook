@@ -36,7 +36,7 @@ function makeDbc(fields: number, rows: Record<number, number | string>[]): Buffe
   return Buffer.concat([header, body, block])
 }
 
-const noReq = { stances: 0, itemClass: -1, itemSubClassMask: 0 }
+const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
 
 describe('talent effects', () => {
   it('turns stat auras into planner stats', () => {
@@ -60,6 +60,8 @@ describe('talent effects', () => {
     expect(effectToStats(71, 4, 3, noReq)[0]?.notCounted).toBe('school')
     expect(effectToStats(268, 0, 10, noReq)).toEqual([{ target: 'other', value: 10, notCounted: 'unmodelled' }])
     expect(effectToStats(4, 0, 10, noReq)).toEqual([])
+    expect(effectToStats(52, 0, 20, { ...noReq, passive: false })[0]?.notCounted).toBe('active')
+    expect(effectToStats(29, 0, 0, noReq)).toEqual([])
   })
 })
 

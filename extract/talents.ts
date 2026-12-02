@@ -56,6 +56,8 @@ const RATING_BITS: [number[], StatKey][] = [
 const UNMODELLED = new Set([150, 174, 175, 220, 268, 327, 328])
 
 interface Requirements {
+  /** A passive spell is always on; any other is a buff the player casts. */
+  passive?: boolean
   stances: number
   itemClass: number
   itemSubClassMask: number
@@ -207,7 +209,10 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
     default:
       out = UNMODELLED.has(aura) ? [{ target: 'other', value, notCounted: 'unmodelled' }] : []
   }
+  // A zero is scaled by something the data doesn't say: leave it out.
+  out = out.filter((e) => e.value !== 0)
   if (out.length && req.stances) notCounted = 'form'
+  if (out.length && req.passive === false) notCounted = 'active'
   return notCounted ? out.map((e) => ({ ...e, notCounted })) : out
 }
 
