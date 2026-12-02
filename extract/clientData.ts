@@ -151,7 +151,8 @@ export class ClientData {
     if (existsSync(join(dir, 'ItemDisplayInfo.dbc'))) {
       const d = read('ItemDisplayInfo')
       for (let r = 0; r < d.records; r++) {
-        const icon = d.string(r, DISPLAY_ICON)
+        // A few names carry the file's extension ("inv_bow_1h_sid.blp"): the icon is the name.
+        const icon = d.string(r, DISPLAY_ICON).replace(/\.blp$/i, '')
         if (icon) this.displayIcons.set(d.uint(r, 0), icon)
       }
     }
@@ -159,7 +160,7 @@ export class ClientData {
       const d = read('SpellIcon')
       for (let r = 0; r < d.records; r++) {
         const path = d.string(r, 1)
-        if (path) this.spellIcons.set(d.uint(r, 0), path.split(/[\\/]/).pop()!)
+        if (path) this.spellIcons.set(d.uint(r, 0), path.split(/[\\/]/).pop()!.replace(/\.blp$/i, ''))
       }
     }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
