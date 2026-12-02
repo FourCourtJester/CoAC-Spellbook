@@ -161,6 +161,7 @@ export async function readCharacters(
       races: [...races].sort((a, b) => a - b),
       ...(spellsByClass.has(id) && { proficiency: proficiencyFromSpells(spellsByClass.get(id)!) }),
       base: stats,
+      ...(client?.ratings && { ratings: client.ratings(id, level) }),
     })
   }
   const used = new Set(classes.flatMap((c) => c.races))

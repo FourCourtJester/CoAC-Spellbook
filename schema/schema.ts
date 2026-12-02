@@ -360,7 +360,32 @@ export interface ClassInfo {
   proficiency?: Proficiency
   /** Base health, mana and primary stats at `CharacterData.level`. */
   base: PrimaryStats & { health: number; mana: number }
+  /**
+   * Rating for 1% (1 point of skill for defense, 1 expertise) at `CharacterData.level`, from the
+   * client's gtCombatRatings and the class's gtOCTClassCombatRatingScalar. Missing in data
+   * extracted without them.
+   */
+  ratings?: Partial<Record<RatingKind, number>>
 }
+
+/** The combat ratings the planner converts. */
+export type RatingKind =
+  | 'defense'
+  | 'dodge'
+  | 'parry'
+  | 'block'
+  | 'hitMelee'
+  | 'hitRanged'
+  | 'hitSpell'
+  | 'critMelee'
+  | 'critRanged'
+  | 'critSpell'
+  | 'resilience'
+  | 'hasteMelee'
+  | 'hasteRanged'
+  | 'hasteSpell'
+  | 'expertise'
+  | 'armorPenetration'
 
 /** Armor and weapon subclasses a class may use (item class 4 and 2), and whether it can dual wield. */
 export interface Proficiency {
