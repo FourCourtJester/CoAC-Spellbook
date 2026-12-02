@@ -23,6 +23,9 @@ describe('parseTooltipStrings', () => {
       CR_HIT_MELEE_TOOLTIP: 'Increases your melee chance to hit a target of level %d by %.2f%%.',
       DEFENSE_TOOLTIP: 'Defense Rating %d\nIncreases defense by %.2f',
     })
+    expect(
+      parseTooltipStrings([{ name: 'Constants.lua', text: '-- Hit Caps\nHIT_CAPS = {\n  melee = 8,\n}' }]).tooltipSnippets,
+    ).toEqual(['Constants.lua:1: -- Hit Caps', 'Constants.lua:2: HIT_CAPS = {', 'Constants.lua:3: melee = 8,', 'Constants.lua:4: }'])
     expect(tooltipSnippets).toEqual([
       'Interface\\AddOns\\Sheet.lua:2: tip:AddLine(format("%.2f%% chance to hit is required to never miss a raid boss.", cap))',
     ])

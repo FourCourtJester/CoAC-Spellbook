@@ -19,7 +19,10 @@ export interface ClientUi {
 const TOOLTIP_STRING =
   /TOOLTIP|^CR_|^STAT_|RATING|PAPERDOLL|^RESILIENCE|^MANA_REGEN|^SPELL_PENETRATION|^ARMOR_PEN|^EXPERTISE|^DEFENSE|^WEAPON_SKILL|^PLAYERSTAT/
 /** Lines worth a look elsewhere: CoAC's own additions to those tooltips. */
-const TOOLTIP_SNIPPET = /never miss|chance to hit|off-hand hit|raid boss|hit cap/i
+const TOOLTIP_SNIPPET = /never miss|chance to hit|off-hand hit|raid boss|hit ?cap|required to/i
+/** Where the client sets out its caps: the lines after are kept too. */
+const CAP_BLOCK = /hit ?caps?\b|HIT_CAP/i
+const CAP_BLOCK_LINES = 20
 
 /**
  * Reads the stat tooltip texts from the client's Lua files: global string assignments
@@ -34,10 +37,15 @@ export function parseTooltipStrings(files: { name: string; text: string }[]): {
   const tooltipSnippets: string[] = []
   const assignment = /^\s*([A-Z][A-Z0-9_]*)\s*=\s*"((?:[^"\\]|\\.)*)"\s*;?\s*$/
   for (const { name, text } of files) {
-    text.split(/\r?\n/).forEach((line, i) => {
+    const lines = text.split(/\r?\n/)
+    let keepUntil = -1
+    lines.forEach((line, i) => {
       const m = assignment.exec(line)
       if (m && TOOLTIP_STRING.test(m[1]!)) tooltipStrings[m[1]!] ??= m[2]!.replace(/\\n/g, '\n').replace(/\\"/g, '"')
-      else if (TOOLTIP_SNIPPET.test(line)) tooltipSnippets.push(`${name}:${i + 1}: ${line.trim().slice(0, 400)}`)
+      else if (i <= keepUntil || TOOLTIP_SNIPPET.test(line)) {
+        if (line.trim()) tooltipSnippets.push(`${name}:${i + 1}: ${line.trim().slice(0, 400)}`)
+        if (CAP_BLOCK.test(line) && i > keepUntil) keepUntil = i + CAP_BLOCK_LINES
+      }
     })
   }
   return { tooltipStrings, tooltipSnippets }
