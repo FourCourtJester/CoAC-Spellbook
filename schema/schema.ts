@@ -367,6 +367,12 @@ export interface ClassInfo {
    */
   ratings?: Partial<Record<RatingKind, number>>
   /**
+   * Crit chance from agility (melee and ranged) and from intellect (spells) at
+   * `CharacterData.level`, from the client's gtChanceTo*Crit tables. Missing in data extracted
+   * without them.
+   */
+  crit?: { melee?: CritCurve; spell?: CritCurve }
+  /**
    * The class's talents that change stats (the class tree and each spec's), from CoAC's
    * CharacterAdvancement catalog. Missing in data extracted without it.
    */
@@ -444,6 +450,12 @@ export interface TalentInfo {
   /** The level a choice opens at: orders a track's tiers. */
   level?: number
   ranks: TalentRank[]
+}
+
+/** A crit chance from a stat: `base` plus `perPoint` for each point of the stat, in percent. */
+export interface CritCurve {
+  base: number
+  perPoint: number
 }
 
 /** The combat ratings the planner converts. */

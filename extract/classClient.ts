@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { RatingKind, SpecInfo } from '../../src/data/schema.ts'
+import type { CritCurve, RatingKind, SpecInfo } from '../../src/data/schema.ts'
 import { DbcFile } from './dbc.ts'
 
 /** ChrClasses.dbc: ID, and the class token ("BARBARIAN") the specs and colours use. */
@@ -46,6 +46,11 @@ export interface ClassClientInfo {
    * the level's gtCombatRatings value over the class's scalar. Undefined without the files.
    */
   ratings?: (classId: number, level: number) => Partial<Record<RatingKind, number>>
+  /**
+   * Crit chance from agility and from intellect for a class at a level, as the server works it out
+   * (Player::GetMeleeCritFromAgility, GetSpellCritFromIntellect). Undefined without the files.
+   */
+  crit?: (classId: number, level: number) => { melee?: CritCurve; spell?: CritCurve }
 }
 
 /** Reads what the client says about classes: tokens, specs, colours and icons. Missing files give empty maps. */
@@ -90,7 +95,7 @@ export function readClassClientInfo(dbcDir: string): ClassClientInfo {
   const ui = existsSync(uiFile)
     ? (JSON.parse(readFileSync(uiFile, 'utf8')) as { classColors?: Record<string, string>; classIcons?: Record<string, string> })
     : {}
-  return { tokens, specs, colors: ui.classColors ?? {}, icons: ui.classIcons ?? {}, ...readRatings(dbcDir) }
+  return { tokens, specs, colors: ui.classColors ?? {}, icons: ui.classIcons ?? {}, ...readRatings(dbcDir), ...readCrit(dbcDir) }
 }
 
 function readRatings(dbcDir: string): Pick<ClassClientInfo, 'ratings'> {
@@ -113,6 +118,39 @@ function readRatings(dbcDir: string): Pick<ClassClientInfo, 'ratings'> {
         if (perPercent > 0 && classScalar > 0) out[kind] = Math.round((perPercent / classScalar) * 10000) / 10000
       }
       return out
+    },
+  }
+}
+
+/**
+ * The gtChanceTo*Crit tables: a base chance per class (row classId - 1) and a chance per point of
+ * the stat per class and level (row (classId - 1) * 100 + level - 1), both as fractions. CoAC's
+ * ClassicPlus formulas replace them only for the original classes (ClassicPlusStats.h), which
+ * aren't playable, so the client's values are the server's.
+ */
+function readCrit(dbcDir: string): Pick<ClassClientInfo, 'crit'> {
+  const pair = (kind: 'Melee' | 'Spell') => {
+    const ratio = join(dbcDir, `gtChanceTo${kind}Crit.dbc`)
+    const base = join(dbcDir, `gtChanceTo${kind}CritBase.dbc`)
+    return existsSync(ratio) && existsSync(base) ? { ratio: DbcFile.read(ratio), base: DbcFile.read(base) } : undefined
+  }
+  const melee = pair('Melee')
+  const spell = pair('Spell')
+  if (!melee && !spell) return {}
+  const curve = (files: { ratio: DbcFile; base: DbcFile } | undefined, classId: number, level: number): CritCurve | undefined => {
+    if (!files) return undefined
+    const row = (classId - 1) * GT_MAX_LEVEL + Math.min(Math.max(level, 1), GT_MAX_LEVEL) - 1
+    if (classId - 1 >= files.base.records || row >= files.ratio.records) return undefined
+    const perPoint = files.ratio.float(row, 0)
+    if (!(perPoint > 0)) return undefined
+    const round = (n: number) => Math.round(n * 1e6) / 1e6
+    return { base: round(files.base.float(classId - 1, 0) * 100), perPoint: round(perPoint * 100) }
+  }
+  return {
+    crit: (classId, level) => {
+      const m = curve(melee, classId, level)
+      const s = curve(spell, classId, level)
+      return { ...(m && { melee: m }), ...(s && { spell: s }) }
     },
   }
 }

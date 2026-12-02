@@ -22,6 +22,10 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'TalentTab', required: false, fields: 24, use: 'talent trees (phase 4)' },
   { name: 'gtCombatRatings', required: false, fields: 1, use: 'rating conversions (planner)' },
   { name: 'gtOCTClassCombatRatingScalar', required: false, fields: 2, use: 'rating conversions (planner)' },
+  { name: 'gtChanceToMeleeCrit', required: false, fields: 1, use: 'crit from agility (planner)' },
+  { name: 'gtChanceToMeleeCritBase', required: false, fields: 1, use: 'crit from agility (planner)' },
+  { name: 'gtChanceToSpellCrit', required: false, fields: 1, use: 'spell crit from intellect (planner)' },
+  { name: 'gtChanceToSpellCritBase', required: false, fields: 1, use: 'spell crit from intellect (planner)' },
   { name: 'SpellIcon', required: false, fields: 2, use: 'talent icons (planner)' },
   // CoAC's talent catalog, as the server reads it (src/server/coa/AscensionCoATalentData.cpp).
   { name: 'CharacterAdvancement', required: false, fields: 74, atLeast: true, use: 'talents (planner)' },
