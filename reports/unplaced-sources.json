@@ -529,20 +529,6 @@
     ]
   },
   {
-    "source": "crafted:18655",
-    "name": "Schematic: Major Recombobulator",
-    "gearItems": 3,
-    "itemLevels": [
-      55,
-      59
-    ],
-    "examples": [
-      "18637 Major Recombobulator",
-      "1157886 Major Recombobulator",
-      "1157887 Major Recombobulator"
-    ]
-  },
-  {
     "source": "quest:8232",
     "name": "The Green Drake",
     "gearItems": 3,
@@ -680,90 +666,6 @@
       "20692 Multicolored Band",
       "20693 Weighted Cloak",
       "20694 Glowing Black Orb"
-    ]
-  },
-  {
-    "source": "crafted:22221",
-    "name": "Plans: Obsidian Mail Tunic",
-    "gearItems": 3,
-    "itemLevels": [
-      76,
-      82
-    ],
-    "examples": [
-      "22191 Obsidian Mail Tunic",
-      "1153170 Obsidian Mail Tunic",
-      "1153171 Obsidian Mail Tunic"
-    ]
-  },
-  {
-    "source": "crafted:22220",
-    "name": "Plans: Black Grasp of the Destroyer",
-    "gearItems": 3,
-    "itemLevels": [
-      76,
-      82
-    ],
-    "examples": [
-      "22194 Black Grasp of the Destroyer",
-      "1153167 Black Grasp of the Destroyer",
-      "1153168 Black Grasp of the Destroyer"
-    ]
-  },
-  {
-    "source": "crafted:22214",
-    "name": "Plans: Light Obsidian Belt",
-    "gearItems": 3,
-    "itemLevels": [
-      68,
-      74
-    ],
-    "examples": [
-      "22195 Light Obsidian Belt",
-      "1153164 Light Obsidian Belt",
-      "1153165 Light Obsidian Belt"
-    ]
-  },
-  {
-    "source": "crafted:22222",
-    "name": "Plans: Thick Obsidian Breastplate",
-    "gearItems": 3,
-    "itemLevels": [
-      70,
-      76
-    ],
-    "examples": [
-      "22196 Thick Obsidian Breastplate",
-      "1153161 Thick Obsidian Breastplate",
-      "1153162 Thick Obsidian Breastplate"
-    ]
-  },
-  {
-    "source": "crafted:22209",
-    "name": "Plans: Heavy Obsidian Belt",
-    "gearItems": 3,
-    "itemLevels": [
-      68,
-      74
-    ],
-    "examples": [
-      "22197 Heavy Obsidian Belt",
-      "1153155 Heavy Obsidian Belt",
-      "1153156 Heavy Obsidian Belt"
-    ]
-  },
-  {
-    "source": "crafted:22219",
-    "name": "Plans: Jagged Obsidian Shield",
-    "gearItems": 3,
-    "itemLevels": [
-      76,
-      82
-    ],
-    "examples": [
-      "22198 Jagged Obsidian Shield",
-      "1153158 Jagged Obsidian Shield",
-      "1153159 Jagged Obsidian Shield"
     ]
   },
   {
@@ -1745,6 +1647,18 @@
     ]
   },
   {
+    "source": "crafted:18655",
+    "name": "Schematic: Major Recombobulator",
+    "gearItems": 1,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "18637 Major Recombobulator"
+    ]
+  },
+  {
     "source": "quest:7908",
     "name": "Arena Master",
     "gearItems": 1,
@@ -1850,6 +1764,78 @@
     ],
     "examples": [
       "20695 Abyssal War Beads"
+    ]
+  },
+  {
+    "source": "crafted:22221",
+    "name": "Plans: Obsidian Mail Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "22191 Obsidian Mail Tunic"
+    ]
+  },
+  {
+    "source": "crafted:22220",
+    "name": "Plans: Black Grasp of the Destroyer",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "22194 Black Grasp of the Destroyer"
+    ]
+  },
+  {
+    "source": "crafted:22214",
+    "name": "Plans: Light Obsidian Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "22195 Light Obsidian Belt"
+    ]
+  },
+  {
+    "source": "crafted:22222",
+    "name": "Plans: Thick Obsidian Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "22196 Thick Obsidian Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:22209",
+    "name": "Plans: Heavy Obsidian Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "22197 Heavy Obsidian Belt"
+    ]
+  },
+  {
+    "source": "crafted:22219",
+    "name": "Plans: Jagged Obsidian Shield",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "22198 Jagged Obsidian Shield"
     ]
   },
   {
@@ -3182,174 +3168,6 @@
     ],
     "examples": [
       "875729 Tome of Hex of Weakness"
-    ]
-  },
-  {
-    "source": "upgrade:22197",
-    "name": "Refined upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      71,
-      71
-    ],
-    "examples": [
-      "1153155 Heavy Obsidian Belt"
-    ]
-  },
-  {
-    "source": "upgrade:1153155",
-    "name": "Superior upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "1153156 Heavy Obsidian Belt"
-    ]
-  },
-  {
-    "source": "upgrade:22198",
-    "name": "Refined upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      79,
-      79
-    ],
-    "examples": [
-      "1153158 Jagged Obsidian Shield"
-    ]
-  },
-  {
-    "source": "upgrade:1153158",
-    "name": "Superior upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      82,
-      82
-    ],
-    "examples": [
-      "1153159 Jagged Obsidian Shield"
-    ]
-  },
-  {
-    "source": "upgrade:22196",
-    "name": "Refined upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      73,
-      73
-    ],
-    "examples": [
-      "1153161 Thick Obsidian Breastplate"
-    ]
-  },
-  {
-    "source": "upgrade:1153161",
-    "name": "Superior upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      76,
-      76
-    ],
-    "examples": [
-      "1153162 Thick Obsidian Breastplate"
-    ]
-  },
-  {
-    "source": "upgrade:22195",
-    "name": "Refined upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      71,
-      71
-    ],
-    "examples": [
-      "1153164 Light Obsidian Belt"
-    ]
-  },
-  {
-    "source": "upgrade:1153164",
-    "name": "Superior upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      74,
-      74
-    ],
-    "examples": [
-      "1153165 Light Obsidian Belt"
-    ]
-  },
-  {
-    "source": "upgrade:22194",
-    "name": "Refined upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      79,
-      79
-    ],
-    "examples": [
-      "1153167 Black Grasp of the Destroyer"
-    ]
-  },
-  {
-    "source": "upgrade:1153167",
-    "name": "Superior upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      82,
-      82
-    ],
-    "examples": [
-      "1153168 Black Grasp of the Destroyer"
-    ]
-  },
-  {
-    "source": "upgrade:22191",
-    "name": "Refined upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      79,
-      79
-    ],
-    "examples": [
-      "1153170 Obsidian Mail Tunic"
-    ]
-  },
-  {
-    "source": "upgrade:1153170",
-    "name": "Superior upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      82,
-      82
-    ],
-    "examples": [
-      "1153171 Obsidian Mail Tunic"
-    ]
-  },
-  {
-    "source": "upgrade:18637",
-    "name": "Refined upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "1157886 Major Recombobulator"
-    ]
-  },
-  {
-    "source": "upgrade:1157886",
-    "name": "Superior upgrade kit",
-    "gearItems": 1,
-    "itemLevels": [
-      59,
-      59
-    ],
-    "examples": [
-      "1157887 Major Recombobulator"
     ]
   },
   {
