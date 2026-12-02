@@ -434,8 +434,15 @@ export interface TalentInfo {
   icon?: string
   /** The spec whose tree it's in; absent for the class tree. */
   spec?: number
-  /** Granted without spending points (a spec's passives). */
+  /** Granted without spending points (the spec's identity passive, and level grants). */
   automatic?: boolean
+  /**
+   * A free choice: talents sharing a group are options of one pick (a support's track, one per
+   * tier); the player picks at most one.
+   */
+  choiceGroup?: number
+  /** The level a choice opens at: orders a track's tiers. */
+  level?: number
   ranks: TalentRank[]
 }
 

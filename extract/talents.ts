@@ -11,11 +11,12 @@ import type { Resistance, StatKey, TalentEffect, TalentInfo, TalentRank, TalentT
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
 
-const ADVANCEMENT = { id: 0, spells: 5, rankCount: 5, aeCost: 14, teCost: 15, level: 26, classType: 32, tab: 33 } as const
+const ADVANCEMENT = { id: 0, spells: 5, rankCount: 5, aeCost: 14, teCost: 15, level: 26, group: 29, classType: 32, tab: 33 } as const
 /** The shared class tree; every other tab is a spec's. */
 const CLASS_TAB = 87
 const CHR_CLASSES_TOKEN = 55
-const CHR_SPECS = { id: 0, classToken: 1, tabToken: 2 } as const
+/** ChrSpecs.dbc: the spec's identity entry is its defining passive, granted with the spec. */
+const CHR_SPECS = { id: 0, classToken: 1, tabToken: 2, identityEntry: 28 } as const
 
 const SPELL_EFFECT_APPLY_AURA = 6
 const SPELL_EFFECT_LEARN_SPELL = 36
@@ -247,10 +248,16 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
   const cc = DbcFile.read(file('ChrClasses'))
   for (let r = 0; r < cc.records; r++) classTokens.set(cc.uint(r, 0), cc.string(r, CHR_CLASSES_TOKEN))
   const specByClassAndTab = new Map<string, number>()
+  const identityEntries = new Set<number>()
   const cs = DbcFile.read(file('ChrSpecs'))
   for (let r = 0; r < cs.records; r++) {
     specByClassAndTab.set(`${cs.string(r, CHR_SPECS.classToken)}|${cs.string(r, CHR_SPECS.tabToken)}`, cs.uint(r, CHR_SPECS.id))
+    if (cs.fields > CHR_SPECS.identityEntry && cs.uint(r, CHR_SPECS.identityEntry)) identityEntries.add(cs.uint(r, CHR_SPECS.identityEntry))
   }
+
+  // Entries with no cost: the spec's identity passive is granted; one in a group is a free choice
+  // (a support's track: one option per tier, made by the player); any other is granted.
+  const candidates: { classId: number; talent: TalentInfo; stats: boolean }[] = []
 
   const adv = DbcFile.read(file('CharacterAdvancement'))
   for (let r = 0; r < adv.records; r++) {
@@ -270,18 +277,30 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     }
     if (!spells.length) continue
     const ranks: TalentRank[] = spells.map((spell) => ({ spell, text: client.spellText(spell), effects: rankEffects(client, spell) }))
-    if (!ranks.some((rank) => rank.effects.length)) continue
+    const id = adv.uint(r, ADVANCEMENT.id)
+    const free = !adv.uint(r, ADVANCEMENT.aeCost) && !adv.uint(r, ADVANCEMENT.teCost)
+    const group = adv.uint(r, ADVANCEMENT.group)
+    const choice = free && group > 0 && !identityEntries.has(id)
     const icon = client.spellIcon(spells[0]!)
     const talent: TalentInfo = {
-      id: adv.uint(r, ADVANCEMENT.id),
-      name: client.spellName(spells[0]!) ?? `Talent ${adv.uint(r, ADVANCEMENT.id)}`,
+      id,
+      name: client.spellName(spells[0]!) ?? `Talent ${id}`,
       ...(icon && { icon }),
       ...(spec !== undefined && { spec }),
-      ...(!adv.uint(r, ADVANCEMENT.aeCost) && !adv.uint(r, ADVANCEMENT.teCost) && { automatic: true }),
+      ...(free && !choice && { automatic: true }),
+      ...(choice && { choiceGroup: group, level: adv.uint(r, ADVANCEMENT.level) }),
       ranks,
     }
-    let list = out.get(type.classId)
-    if (!list) out.set(type.classId, (list = []))
+    candidates.push({ classId: type.classId, talent, stats: ranks.some((rank) => rank.effects.length) })
+  }
+
+  // Keep talents that change stats, and every option of a choice where any option does, so the
+  // choice shows whole.
+  const groupsWithStats = new Set(candidates.filter((c) => c.stats && c.talent.choiceGroup).map((c) => `${c.classId}|${c.talent.choiceGroup}`))
+  for (const { classId, talent, stats } of candidates) {
+    if (!stats && !(talent.choiceGroup && groupsWithStats.has(`${classId}|${talent.choiceGroup}`))) continue
+    let list = out.get(classId)
+    if (!list) out.set(classId, (list = []))
     list.push(talent)
   }
   for (const list of out.values()) list.sort((a, b) => (a.spec ?? 0) - (b.spec ?? 0) || a.name.localeCompare(b.name))
