@@ -195,8 +195,10 @@ export interface ItemSource {
   via?: 'skinning' | 'pickpocketing' | 'disenchanting'
   /** For crafted items: the materials one craft uses. */
   reagents?: { id: number; count: number }[]
-  /** For vendors: the price. */
+  /** For vendors: the price. For an enchant's quest: what it asks for (a libram, tokens, gold). */
   cost?: ItemCost
+  /** For an enchant's quest: the reputation needed to pick it up. */
+  reputation?: { faction: number; rank: number }
   /** When many sources of one type share an item (world drops), they are collapsed into one entry. */
   count?: number
   /** For upgrades: the raid boss whose defeat opens the rank, when one is needed. */

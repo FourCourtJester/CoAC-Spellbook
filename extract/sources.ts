@@ -29,6 +29,8 @@ export interface RawSource {
   skillRank?: number
   reagents?: { id: number; count: number }[]
   cost?: ItemCost
+  /** For an enchant's quest: the reputation needed to pick it up. */
+  reputation?: { faction: number; rank: number }
   via?: 'skinning' | 'pickpocketing' | 'disenchanting'
   /** A quest that must be done first (a craft the quest teaches). */
   quest?: number
@@ -281,6 +283,22 @@ export interface QuestInfo {
   loot?: number[]
   /** Quests that must be completed first. */
   prerequisites: number[]
+  /** What the quest takes: the items it asks for, with counts, and the money it charges. */
+  cost?: ItemCost
+  /** The reputation needed to pick it up (quest_template_addon.RequiredMinRep*). */
+  reputation?: { faction: number; rank: number }
+}
+
+/** Reputation points at the start of each rank, Hated to Exalted (REPUTATION_RANKS order). */
+const REPUTATION_THRESHOLDS = [-42000, -6000, -3000, 0, 3000, 9000, 21000, 42000]
+
+/** The rank (REPUTATION_RANKS index) that a reputation value falls in. */
+export function reputationRank(value: number): number {
+  let rank = 0
+  REPUTATION_THRESHOLDS.forEach((start, i) => {
+    if (value >= start) rank = i
+  })
+  return rank
 }
 
 export interface CollectedSources {
@@ -603,8 +621,13 @@ export async function collectSources(
     set.add(prev)
   }
   const addPrerequisite = (quest: number, prev: number) => link(prerequisites, quest, prev)
+  const questReputation = new Map<number, { faction: number; rank: number }>()
   if (archive.has('quest_template_addon')) {
-    await archive.readTable('quest_template_addon', (r) => addPrerequisite(num(r.ID), num(r.PrevQuestID)))
+    await archive.readTable('quest_template_addon', (r) => {
+      addPrerequisite(num(r.ID), num(r.PrevQuestID))
+      const faction = num(r.RequiredMinRepFaction)
+      if (faction > 0) questReputation.set(num(r.ID), { faction, rank: reputationRank(num(r.RequiredMinRepValue)) })
+    })
   }
   const rewardsByQuest = new Map<number, { name: string; rewards: Set<number> }>()
   const givenByQuest: { item: number; quest: number; name: string }[] = []
@@ -625,6 +648,17 @@ export async function collectSources(
     }
     requires.delete(startItem)
     requires.delete(0)
+    // A quest that charges money has a negative RewardMoney.
+    const counts = new Map<number, number>()
+    for (let i = 1; i <= 6; i++) {
+      const item = num(q[`RequiredItemId${i}`])
+      if (requires.has(item)) counts.set(item, (counts.get(item) ?? 0) + Math.max(1, num(q[`RequiredItemCount${i}`])))
+    }
+    const money = -Math.min(0, num(q.RewardMoney))
+    const cost: ItemCost = {
+      ...(counts.size && { items: [...counts].map(([id, count]) => ({ id, count })) }),
+      ...(money > 0 && { money }),
+    }
     const starters = questStarters.get(id)
     const level = num(q.QuestLevel)
     const loot = [...requires].filter((i) => {
@@ -638,6 +672,8 @@ export async function collectSources(
       ...(loot.length && { loot }),
       requires: [...requires],
       prerequisites: [],
+      ...((cost.items || cost.money) && { cost }),
+      ...(questReputation.has(id) && { reputation: questReputation.get(id)! }),
     })
     for (const spell of [num(q.RewardSpell), num(q.RewardDisplaySpell)]) {
       if (spell <= 0) continue

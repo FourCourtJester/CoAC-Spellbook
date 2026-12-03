@@ -345,6 +345,14 @@ async function main() {
     const money = refs.get(s.id)?.[3] ?? 0
     return own.length ? own.map((o) => (o.type === 'vendor' && money > 0 ? { ...o, cost: { money, ...o.cost } } : o)) : [s]
   }
+  // An enchant's quest that sells it (charging gold, or for a reputation rank: a libram, the
+  // Zandalar signets) costs what it asks for. A story quest's turn-ins (a toolbox, a book's
+  // chapters) aren't a price: item classes can't tell them apart (Black Diamond is a quest item).
+  const withQuestCost = (s: RawSource): RawSource => {
+    const quest = s.type === 'quest' ? quests.get(s.id) : undefined
+    if (!quest || s.given || !(quest.cost?.money || quest.reputation)) return s
+    return { ...s, ...(quest.cost && { cost: quest.cost }), ...(quest.reputation && { reputation: quest.reputation }) }
+  }
   const enchants: Enchant[] = []
   for (const spell of enchantSpells) {
     if (!enchantsGear(spell)) continue
@@ -373,7 +381,7 @@ async function main() {
       ...(profession && info.requiredSkillRank > 0 && { requiredSkill: { profession, rank: info.requiredSkillRank } }),
       ...(requiredLevel > 0 && { requiredLevel }),
       sources: collapseSources(
-        available.flatMap(fromItem).map((s) => ({ ...s, maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase) })),
+        available.flatMap(fromItem).map(withQuestCost).map((s) => ({ ...s, maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase) })),
       ),
       phase: Math.max(levelGate, Math.min(...available.map((s) => sourcePhase(s)))),
     })
@@ -417,8 +425,9 @@ async function main() {
     itemRefs[id] = { name: ref[0], quality: ref[1], ...(icon && { icon }) }
   }
   const factions: ItemDataFile['factions'] = {}
-  for (const item of items) {
-    const id = item.reputation?.faction
+  const reputations = [...items.map((i) => i.reputation), ...enchants.flatMap((e) => e.sources.map((s) => s.reputation))]
+  for (const reputation of reputations) {
+    const id = reputation?.faction
     if (id === undefined || factions[id] !== undefined) continue
     const name = client?.factionName(id)
     if (name) factions[id] = name
