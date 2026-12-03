@@ -7,7 +7,7 @@
  */
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Resistance, StatKey, TalentEffect, TalentInfo, TalentRank, TalentTarget } from '../../src/data/schema.ts'
+import type { Resistance, StatKey, TalentEffect, TalentInfo, TalentRank, TalentTarget, Wield } from '../../src/data/schema.ts'
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
 
@@ -89,9 +89,14 @@ function ratingStats(mask: number): StatKey[] {
   return out
 }
 
+/** Item class 2: weapons. */
+const ITEM_CLASS_WEAPON = 2
+
 /**
- * What one spell effect does to stats, if anything the planner knows. A crit or hit bonus needing
- * a kind of weapon, or one school of magic, is listed but not counted; so is anything in a form.
+ * What one spell effect does to stats, if anything the planner knows. A crit, hit or expertise
+ * bonus needing a kind of weapon keeps the weapons, for the planner to count when one fits; one
+ * needing other gear (a shield), or one school of magic, is listed but not counted; so is anything
+ * in a form.
  */
 export function effectToStats(aura: number, misc: number, value: number, req: Requirements, miscB = 0, spell = 0): TalentEffect[] {
   const fx = (target: TalentTarget, v = value, percent?: boolean): TalentEffect => ({
@@ -103,7 +108,10 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   const from = (target: TalentTarget, stat: number): TalentEffect[] =>
     STATS[stat] ? [{ target, value, from: STATS[stat] }] : []
   const allMagic = (mask: number) => mask === 0 || (mask & MAGIC) === MAGIC
-  const weapon = req.itemClass >= 0 && req.itemSubClassMask !== -1 && req.itemSubClassMask !== 0
+  const needsItem = req.itemClass >= 0 && req.itemSubClassMask !== -1 && req.itemSubClassMask !== 0
+  // A weapon the planner can check for: counted when one fits. Anything else (a shield) isn't.
+  const weapons = needsItem && req.itemClass === ITEM_CLASS_WEAPON ? req.itemSubClassMask >>> 0 : undefined
+  const weapon = needsItem && weapons === undefined
   let out: TalentEffect[]
   let notCounted: TalentEffect['notCounted']
   switch (aura) {
@@ -278,6 +286,7 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   if (out.length && SCRIPTED.has(spell)) notCounted = 'unmodelled'
   if (out.length && req.stances) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
+  if (weapons !== undefined && [52, 54, 240].includes(aura)) out = out.map((e) => ({ ...e, weapons }))
   return notCounted ? out.map((e) => ({ ...e, notCounted })) : out
 }
 
@@ -296,6 +305,30 @@ export function rankEffects(client: ClientData, spell: number, depth = 0): Talen
  * Each class's talents that change stats, at or below `level`: the class tree and every spec's,
  * by class ID. Empty when the catalog isn't in `dbcDir`.
  */
+/** Spell effects: SPELL_EFFECT_DUAL_WIELD and SPELL_EFFECT_TITAN_GRIP. */
+const EFFECT_DUAL_WIELD = 40
+const EFFECT_TITAN_GRIP = 155
+/** Titan grips that also allow polearms (the server's Burning Commander and Valkyr's Grip). */
+const COMMANDER_SPELLS = new Set([92089, 707072])
+/**
+ * The Guardian's spells pairing a two-hander with a shield (`Player::CanUseTwoHandWithShield`):
+ * polearms with Polearm Training, two-handed maces with Shieldlord's Strength.
+ */
+const SHIELD_SPELLS: Record<number, number> = { 802299: 1 << 6, 803832: 1 << 6, 807892: 1 << 6, 803738: 1 << 5 }
+
+/** What a talent's spells let the character wield, if anything. */
+export function wieldOf(client: ClientData, spells: number[]): Wield | undefined {
+  const wield: Wield = {}
+  for (const spell of spells) {
+    const effects = client.spellEffects(spell).map((e) => e.effect)
+    if (effects.includes(EFFECT_TITAN_GRIP)) wield.titanGrip = true
+    if (effects.includes(EFFECT_TITAN_GRIP) && COMMANDER_SPELLS.has(spell)) wield.polearms = true
+    if (effects.includes(EFFECT_DUAL_WIELD)) wield.dualWield = true
+    if (SHIELD_SPELLS[spell]) wield.shield = (wield.shield ?? 0) | SHIELD_SPELLS[spell]!
+  }
+  return Object.keys(wield).length ? wield : undefined
+}
+
 export function readTalents(dbcDir: string, client: ClientData, level: number): Map<number, TalentInfo[]> {
   const out = new Map<number, TalentInfo[]>()
   const file = (name: string) => join(dbcDir, `${name}.dbc`)
@@ -321,7 +354,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
 
   // Entries with no cost: the spec's identity passive is granted; one in a group is a free choice
   // (a support's track: one option per tier, made by the player); any other is granted.
-  const candidates: { classId: number; talent: TalentInfo; stats: boolean }[] = []
+  const candidates: { classId: number; talent: TalentInfo; keep: boolean }[] = []
 
   const adv = DbcFile.read(file('CharacterAdvancement'))
   for (let r = 0; r < adv.records; r++) {
@@ -346,6 +379,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     const group = adv.uint(r, ADVANCEMENT.group)
     const choice = free && group > 0 && !identityEntries.has(id)
     const icon = client.spellIcon(spells[0]!)
+    const wield = wieldOf(client, spells)
     const talent: TalentInfo = {
       id,
       name: client.spellName(spells[0]!) ?? `Talent ${id}`,
@@ -353,15 +387,16 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       ...(spec !== undefined && { spec }),
       ...(free && !choice && { automatic: true }),
       ...(choice && { choiceGroup: group, level: adv.uint(r, ADVANCEMENT.level) }),
+      ...(wield && { wield }),
       ranks,
     }
-    candidates.push({ classId: type.classId, talent, stats: ranks.some((rank) => rank.effects.length) })
+    candidates.push({ classId: type.classId, talent, keep: !!wield || ranks.some((rank) => rank.effects.length) })
   }
 
-  // Keep only talents that change stats, choices included: a track's tier lists just its options
-  // that do.
-  for (const { classId, talent, stats } of candidates) {
-    if (!stats) continue
+  // Keep only talents that change stats or what the character can wield, choices included: a
+  // track's tier lists just its options that do.
+  for (const { classId, talent, keep } of candidates) {
+    if (!keep) continue
     let list = out.get(classId)
     if (!list) out.set(classId, (list = []))
     list.push(talent)

@@ -28,6 +28,9 @@ export const PAPERDOLL_ICONS = [
   'INV_Misc_Cape_02',
 ]
 
+/** Enchanting's icon: the gear slots' enchant buttons, and enchants without an icon of their own. */
+export const ENCHANTING_ICON = 'Trade_Engraving'
+
 /** Where an icon is in the client: the icons folder, or the character sheet's folder. */
 export function iconPath(name: string): string {
   return name.startsWith('UI-PaperDoll-') ? `Interface\\PaperDoll\\${name}.blp` : `Interface\\Icons\\${name}.blp`
@@ -35,15 +38,16 @@ export function iconPath(name: string): string {
 
 /**
  * Every icon the site shows: items, the items they refer to (materials, tokens, set pieces), and
- * the class, spec and race icons of the character creator, and the planner's talent icons.
+ * the class, spec and race icons of the character creator, the planner's talent icons, and enchants.
  */
-export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters'>): string[] {
+export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters' | 'enchants'>): string[] {
   const names = new Map<string, string>()
   const add = (icon: string | undefined) => {
     if (icon && !names.has(icon.toLowerCase())) names.set(icon.toLowerCase(), icon)
   }
   add(FALLBACK_ICON)
   for (const name of PAPERDOLL_ICONS) add(name)
+  add(ENCHANTING_ICON)
   for (const item of file.items) add(item.icon)
   for (const ref of Object.values(file.itemRefs ?? {})) add(ref.icon)
   for (const cls of file.characters?.classes ?? []) {
@@ -52,6 +56,7 @@ export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'chara
     for (const talent of cls.talents ?? []) add(talent.icon)
   }
   for (const race of file.characters?.races ?? []) add(race.icon)
+  for (const enchant of file.enchants ?? []) add(enchant.icon)
   return [...names.values()].sort()
 }
 

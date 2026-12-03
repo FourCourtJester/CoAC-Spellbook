@@ -5,7 +5,7 @@
  */
 
 /** Bump when the JSON shape changes in a way the app must know about. */
-export const SCHEMA_VERSION = 6
+export const SCHEMA_VERSION = 7
 
 /** item_template.stat_typeN values (ItemModType), mapped to the keys used in the JSON. */
 export const STAT_KEYS = {
@@ -195,8 +195,10 @@ export interface ItemSource {
   via?: 'skinning' | 'pickpocketing' | 'disenchanting'
   /** For crafted items: the materials one craft uses. */
   reagents?: { id: number; count: number }[]
-  /** For vendors: the price. */
+  /** For vendors: the price. For an enchant's quest: what it asks for (a libram, tokens, gold). */
   cost?: ItemCost
+  /** For an enchant's quest: the reputation needed to pick it up. */
+  reputation?: { faction: number; rank: number }
   /** When many sources of one type share an item (world drops), they are collapsed into one entry. */
   count?: number
   /** For upgrades: the raid boss whose defeat opens the rank, when one is needed. */
@@ -324,6 +326,40 @@ export interface ItemDataFile {
   factions: Record<number, string>
   /** Playable classes and races, for the planner. Missing from data extracted before it existed. */
   characters?: CharacterData
+  /** Enchants players can put on gear. Missing from data extracted before they were. */
+  enchants?: Enchant[]
+}
+
+/**
+ * A permanent enchant: an enchanting formula, an armor kit, an arcanum. The items it takes are
+ * `itemClass` (2 weapons, 4 armor), narrowed by the subclasses in `subclassMask` (bits 1 << subclass)
+ * and the inventory types in `inventoryTypeMask` (bits 1 << inventory type); a missing mask means any.
+ */
+export interface Enchant {
+  /** The spell that applies it. */
+  id: number
+  /** The spell's name ("Enchant Bracer - Superior Strength", "Lesser Arcanum of Voracity"). */
+  name: string
+  icon?: string
+  /** The enchantment's own text ("+9 Strength"); level-scaled values in it are those at level 70. */
+  text: string
+  itemClass: number
+  subclassMask?: number
+  inventoryTypeMask?: number
+  /** What it gives at `CharacterData.level`, counted in the planner's totals. */
+  stats: Partial<Record<StatKey, number>>
+  armor?: number
+  resistances?: Partial<Record<Resistance, number>>
+  /** Spells it adds that aren't stats (a chance on hit); their text is in ItemDataFile.spells. */
+  spells?: number[]
+  /** Part of what it does isn't in `stats` (a proc, weapon damage, a percentage). */
+  partial?: true
+  /** Only characters with this profession at `rank` can use it (ring enchants: enchanters). */
+  requiredSkill?: { profession: string; rank: number }
+  requiredLevel?: number
+  sources: ItemSource[]
+  /** Earliest content phase in which it can be had. */
+  phase: number
 }
 
 /** The five primary stats. */
@@ -438,7 +474,13 @@ export interface TalentEffect {
   /** A server script changes how it counts: Body Builder only counts while Strength is below Agility. */
   special?: 'bodyBuilder'
   /**
-   * Why the planner doesn't count it: only in a form, only with some weapons or one school of
+   * Only with these weapons (bits 1 << weapon subclass): counted for the attacks made with a fitting
+   * weapon, as the server does (Mace Specialization's expertise for a mace in the main hand, Gun
+   * Specialization's crit for a gun in the ranged slot).
+   */
+  weapons?: number
+  /**
+   * Why the planner doesn't count it: only in a form, only with some armor (a shield) or one school of
    * magic, a buff the player casts rather than always on, healing rather than damage, or an
    * effect it doesn't model.
    */
@@ -468,7 +510,26 @@ export interface TalentInfo {
   choiceGroup?: number
   /** The level a choice opens at: orders a track's tiers. */
   level?: number
+  /** What the talent lets the character wield; kept for this even when it changes no stats. */
+  wield?: Wield
   ranks: TalentRank[]
+}
+
+/**
+ * Weapons a talent lets a character wield, by the server's rules (`Player::CanTitanGrip`,
+ * `Player::CanUseTwoHandWithShield`).
+ */
+export interface Wield {
+  /**
+   * A two-hander in each hand (Titan's Grip, Burning Commander, Valkyr's Grip): any two-handed
+   * weapon but a staff or a fishing pole, and a polearm only with `polearms`.
+   */
+  titanGrip?: boolean
+  polearms?: boolean
+  /** Dual wield, for a class that otherwise can't. */
+  dualWield?: boolean
+  /** Two-handed weapons (bits 1 << weapon subclass) that may go with a shield. */
+  shield?: number
 }
 
 /** A crit chance from a stat: `base` plus `perPoint` for each point of the stat, in percent. */

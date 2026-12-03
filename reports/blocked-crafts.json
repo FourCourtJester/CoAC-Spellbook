@@ -66,6 +66,11 @@
     ]
   },
   {
+    "material": "23571 Primal Might",
+    "crafts": 21,
+    "examples": []
+  },
+  {
     "material": "1303725 Homicite Bar",
     "crafts": 14,
     "examples": [
@@ -86,6 +91,16 @@
       "967453 Distilled Flask of Butchery",
       "967459 Distilled Flask of Unrelenting Power"
     ]
+  },
+  {
+    "material": "1203149 Malicious Nether Shard",
+    "crafts": 10,
+    "examples": []
+  },
+  {
+    "material": "1203150 Forbidding Nether Shard",
+    "crafts": 10,
+    "examples": []
   },
   {
     "material": "1303723 Shadowcharred Animated Meat",
@@ -176,6 +191,11 @@
     ]
   },
   {
+    "material": "1303707 Profane Shard",
+    "crafts": 6,
+    "examples": []
+  },
+  {
     "material": "1303728 Wintersteel",
     "crafts": 5,
     "examples": [
@@ -198,6 +218,26 @@
     ]
   },
   {
+    "material": "1203164 Malicious Void Dust",
+    "crafts": 5,
+    "examples": []
+  },
+  {
+    "material": "1203165 Forbidding Void Dust",
+    "crafts": 5,
+    "examples": []
+  },
+  {
+    "material": "1203160 Malicious Twisted Dust",
+    "crafts": 5,
+    "examples": []
+  },
+  {
+    "material": "1203161 Forbidding Twisted Dust",
+    "crafts": 5,
+    "examples": []
+  },
+  {
     "material": "13759 Raw Nightfin Snapper",
     "crafts": 4,
     "examples": [
@@ -218,12 +258,25 @@
     ]
   },
   {
+    "material": "1303149 Malicious Sanguine Shard (Deprecated)",
+    "crafts": 4,
+    "examples": []
+  },
+  {
     "material": "1303715 Spectral Rose",
     "crafts": 3,
     "examples": [
       "967444 Distilled Flask of Manifesting Power",
       "967450 Distilled Flask of the Kirin Tor",
       "967468 Distilled Flask of the Executioner"
+    ]
+  },
+  {
+    "material": "36913 Saronite Bar",
+    "crafts": 3,
+    "examples": [
+      "135131 Saronite Bar Upgrade Kit",
+      "40769 Scrapbot Construction Kit"
     ]
   },
   {
@@ -234,6 +287,11 @@
       "14342 Mooncloth",
       "15409 Refined Deeprock Salt"
     ]
+  },
+  {
+    "material": "1303164 Malicious Demon Dust (Deprecated)",
+    "crafts": 3,
+    "examples": []
   },
   {
     "material": "450006 Depleted Warglaive of Azzinoth",
@@ -257,14 +315,6 @@
     "examples": [
       "100609 Chilled Lava Eel",
       "100626 Azerothian Schmorgus Board"
-    ]
-  },
-  {
-    "material": "36913 Saronite Bar",
-    "crafts": 2,
-    "examples": [
-      "135131 Saronite Bar Upgrade Kit",
-      "40769 Scrapbot Construction Kit"
     ]
   },
   {
@@ -316,6 +366,16 @@
     ]
   },
   {
+    "material": "37663 Titansteel Bar",
+    "crafts": 2,
+    "examples": []
+  },
+  {
+    "material": "17019 Arcane Dust",
+    "crafts": 2,
+    "examples": []
+  },
+  {
     "material": "450007 Depleted Warglaive of Azzinoth",
     "crafts": 2,
     "examples": [
@@ -330,6 +390,21 @@
       "232838 Vengeance, Warglaive of Azzinoth",
       "232837 Havoc, Warglaive of Azzinoth"
     ]
+  },
+  {
+    "material": "1303708 Hell Dust",
+    "crafts": 2,
+    "examples": []
+  },
+  {
+    "material": "1303709 Animated Bone Dust",
+    "crafts": 2,
+    "examples": []
+  },
+  {
+    "material": "1303710 Essence of Twilight",
+    "crafts": 2,
+    "examples": []
   },
   {
     "material": "1450007 Depleted Warglaive of Azzinoth",
@@ -2909,6 +2984,11 @@
     ]
   },
   {
+    "material": "41163 Titanium Bar",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "42977 Two of Lords",
     "crafts": 1,
     "examples": [
@@ -3294,6 +3374,11 @@
     ]
   },
   {
+    "material": "44958 Ethereal Oil",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "54738 Fel Core Fragment",
     "crafts": 1,
     "examples": [
@@ -3649,6 +3734,11 @@
     "examples": [
       "200370 Mystic Scroll: Hammerstorm"
     ]
+  },
+  {
+    "material": "1303160 Malicious Core Dust (Deprecated)",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "1002017 Abyssal Spark",
