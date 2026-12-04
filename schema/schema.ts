@@ -274,6 +274,11 @@ export interface EnchantmentData {
 
 /** One possible roll of a random enchant group. */
 export interface RandomEnchantOption {
+  /**
+   * The game's ID for this roll (ItemRandomProperties or ItemRandomSuffix): the same on every item
+   * that can roll it, and what share links write. Missing from data extracted before 2026-12-04.
+   */
+  id?: number
   /** Name suffix, for example "of the Bear". */
   suffix: string
   /** Chance of this roll, in percent. */
