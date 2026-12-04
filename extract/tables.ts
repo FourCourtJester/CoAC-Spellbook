@@ -36,4 +36,6 @@ export const EXTRACT_TABLES = [
   // Worldforged upgrades: base item -> next rank, its price and the boss that opens it.
   'worldforged_upgrade',
   'coa_dungeon_loot_variant',
+  // Which buffs stack: battle and guardian elixirs, flasks, Well Fed.
+  'spell_group',
 ]

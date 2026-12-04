@@ -333,6 +333,36 @@ export interface ItemDataFile {
   characters?: CharacterData
   /** Enchants players can put on gear. Missing from data extracted before they were. */
   enchants?: Enchant[]
+  /** Flasks, elixirs, food and weapon oils whose buffs change stats. Missing from data extracted before they were. */
+  consumables?: Consumable[]
+}
+
+/**
+ * How a consumable stacks, as the server's spell groups say: one battle and one guardian elixir, or
+ * a flask in place of both; one Well Fed; one oil or stone on each weapon.
+ */
+export type ConsumableKind = 'flask' | 'battleElixir' | 'guardianElixir' | 'food' | 'weapon'
+
+/** A consumable item whose buff changes stats while it lasts. */
+export interface Consumable {
+  /** The item. */
+  id: number
+  name: string
+  quality: number
+  icon?: string
+  kind: ConsumableKind
+  /** The game's text for what it does ("Increases Strength by 25 for 1 hour."). */
+  text: string
+  /** What it gives at `CharacterData.level`, counted in the planner's totals while it's chosen. */
+  effects: TalentEffect[]
+  /** Weapon oils and stones: the weapons they go on (bits 1 << weapon subclass); any when missing. */
+  weapons?: number
+  /** Only these classes can use it (an allowableClass mask: Firestones, Spellstones); any when missing. */
+  classMask?: number
+  requiredLevel?: number
+  sources: ItemSource[]
+  /** Earliest content phase in which it can be had. */
+  phase: number
 }
 
 /**
