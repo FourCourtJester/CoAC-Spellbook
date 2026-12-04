@@ -366,6 +366,21 @@
     ]
   },
   {
+    "material": "1303708 Hell Dust",
+    "crafts": 2,
+    "examples": []
+  },
+  {
+    "material": "1303709 Animated Bone Dust",
+    "crafts": 2,
+    "examples": []
+  },
+  {
+    "material": "1303710 Essence of Twilight",
+    "crafts": 2,
+    "examples": []
+  },
+  {
     "material": "37663 Titansteel Bar",
     "crafts": 2,
     "examples": []
@@ -390,21 +405,6 @@
       "232838 Vengeance, Warglaive of Azzinoth",
       "232837 Havoc, Warglaive of Azzinoth"
     ]
-  },
-  {
-    "material": "1303708 Hell Dust",
-    "crafts": 2,
-    "examples": []
-  },
-  {
-    "material": "1303709 Animated Bone Dust",
-    "crafts": 2,
-    "examples": []
-  },
-  {
-    "material": "1303710 Essence of Twilight",
-    "crafts": 2,
-    "examples": []
   },
   {
     "material": "1450007 Depleted Warglaive of Azzinoth",
@@ -2746,6 +2746,11 @@
     ]
   },
   {
+    "material": "1303160 Malicious Core Dust (Deprecated)",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "41511 Bolt of Imbued Frostweave",
     "crafts": 1,
     "examples": [
@@ -3734,11 +3739,6 @@
     "examples": [
       "200370 Mystic Scroll: Hammerstorm"
     ]
-  },
-  {
-    "material": "1303160 Malicious Core Dust (Deprecated)",
-    "crafts": 1,
-    "examples": []
   },
   {
     "material": "1002017 Abyssal Spark",
