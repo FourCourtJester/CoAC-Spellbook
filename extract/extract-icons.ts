@@ -1,6 +1,7 @@
 /**
  * Extracts the icons the item data uses from a CoAC client's MPQ archives into public/icons, as
- * PNGs. Run it after the item extraction, which decides which icons are needed.
+ * PNGs, and the talent trees' backgrounds into public/talent-backgrounds. Run it after the item
+ * extraction, which decides which icons are needed.
  *
  *   npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
  *
@@ -8,18 +9,20 @@
  * replaced are the ones the game shows. The game must be closed.
  */
 import './dbc/production.ts'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import type { ItemDataFile } from '../src/data/schema.ts'
 import { openClient } from './dbc/clientArchives.ts'
 import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
 import { iconNames, writeIcons } from './icons/extractIcons.ts'
+import { backgroundReport, writeTreeBackgrounds } from './icons/treeBackgrounds.ts'
 
 const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
     data: { type: 'string', default: 'public/data/items.json' },
     out: { type: 'string', default: 'public/icons' },
+    backgrounds: { type: 'string', default: 'public/talent-backgrounds' },
   },
   allowPositionals: true,
 })
@@ -46,6 +49,20 @@ async function main() {
       console.log(`Not in any archive (the site shows a question mark): ${result.missing.join(', ')}`)
     }
     for (const f of result.failed) console.log(`Could not decode ${f.name}: ${f.error}`)
+
+    const overridesFile = 'config/talent-backgrounds.json'
+    const overrides = existsSync(overridesFile) ? (JSON.parse(readFileSync(overridesFile, 'utf8')) as Record<string, string>) : {}
+    const trees = writeTreeBackgrounds(
+      file,
+      { search: (mask) => client.search(mask), read: (inner) => client.read(inner)?.data },
+      args.backgrounds!,
+      overrides,
+    )
+    writeFileSync('reports/talent-backgrounds.md', backgroundReport(trees))
+    const found = trees.picked.filter((p) => p.source).length
+    console.log(
+      `Talent tree backgrounds: ${found} of ${trees.picked.length} found (${trees.written} written, ${trees.unchanged} unchanged, ${trees.removed} removed); see reports/talent-backgrounds.md`,
+    )
   } finally {
     client.close()
   }

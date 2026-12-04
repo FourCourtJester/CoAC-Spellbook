@@ -407,6 +407,8 @@ export type PrimaryStats = Record<'strength' | 'agility' | 'stamina' | 'intellec
 export interface SpecInfo {
   id: number
   name: string
+  /** The client's spec token ("TACTICS"): the talent tree backgrounds are found by it. */
+  token?: string
   icon?: string
   primaryStat?: string
   description?: string
