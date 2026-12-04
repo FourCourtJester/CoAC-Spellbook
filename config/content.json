@@ -120,6 +120,11 @@
   "extraCrafts": [
     { "spell": 14891, "name": "Spectral Chalice, Blackrock Depths", "maps": [230] }
   ],
+  "extraSources": [
+    { "item": 1303752, "type": "object", "name": "Mining in High-Risk zones", "maps": [0, 1] },
+    { "item": 1303754, "type": "drop", "name": "Abominations in the Plaguelands (High-Risk)", "maps": [0] }
+  ],
+  "$extraSourcesComment": "Materials the server hands out in code, with no loot row to find them by, so what's made from them (Homicite Bar, Plague Iron, the belt buckles) isn't held back. type is \"object\" (gathered) or \"drop\". 1303752 Homicite Ore: \"Found when mining in dangerous zones while in War Mode or High-Risk.\" 1303754 Abomination Hook: \"Drops from abominations in the Plaguelands while in War Mode or High-Risk.\"",
   "$extraCraftsComment": "Crafts learned in ways the server data doesn't record (scripted objects), so their products and anything made from them aren't held back. 14891: Smelt Dark Iron, learned by giving gems to the Spectral Chalice in Blackrock Depths.",
   "excludeReferences": [24003],
   "$excludeReferencesComment": "24003: AzerothCore's stock pool of level 60-61 Outland greens (Laughing Skull, Vindicator and similar), which level 58-60 world mobs reference. Not seen dropping on CoAC, so excluded to be safe.",

@@ -331,6 +331,17 @@ export interface CollectedSources {
   upgrades: Map<number, number[]>
 }
 
+/**
+ * A source the server data doesn't hold (High-Risk materials the core hands out in code), from
+ * config/content.json: gathered from nodes ("object") or dropped by creatures ("drop").
+ */
+export interface ExtraSource {
+  item: number
+  type: 'object' | 'drop'
+  name: string
+  maps?: number[]
+}
+
 export interface CollectOptions {
   /** Creature script name -> instance script, from scriptInstances(). */
   scriptInstance?: Map<string, string>
@@ -344,6 +355,8 @@ export interface CollectOptions {
   craftSpells?: { spell: number; item: number; skillLine?: number; reagents?: { id: number; count: number }[] }[]
   /** Crafts learned in ways the data doesn't record (config/content.json extraCrafts). */
   extraCrafts?: { spell: number; name: string; maps?: number[] }[]
+  /** Sources the data doesn't hold at all (config/content.json extraSources). */
+  extraSources?: ExtraSource[]
   /** The spells a spell teaches, for recipes, trainers and quests that teach a craft (ClientData.taughtBy). */
   taughtBy?: (spellId: number) => number[]
   /** Vendor prices from ItemExtendedCost.dbc (ClientData.extendedCostInfo). */
@@ -364,6 +377,10 @@ export async function collectSources(
     let list = sources.get(item)
     if (!list) sources.set(item, (list = []))
     list.push(src)
+  }
+
+  for (const extra of options.extraSources ?? []) {
+    add(extra.item, { type: extra.type, id: 0, name: extra.name, maps: extra.maps ?? [] })
   }
 
   log('Loading loot tables')
@@ -830,23 +847,30 @@ export async function collectSources(
     }
     // Items whose "Use:" makes another item (a Salt Shaker refining salt): need the item itself
     // and any materials.
-    const craftBySpell = new Map<number, (typeof options.craftSpells)[number]>()
-    for (const craft of options.craftSpells) craftBySpell.set(craft.spell, craft)
+    // A spell can make several items (refining Wintersteel also makes a Bronze Mark of War), so
+    // each of them gets the source.
+    const craftsBySpell = new Map<number, (typeof options.craftSpells)[number][]>()
+    for (const craft of options.craftSpells) {
+      const list = craftsBySpell.get(craft.spell)
+      if (list) list.push(craft)
+      else craftsBySpell.set(craft.spell, [craft])
+    }
     let fromUse = 0
     for (const use of useSpells) {
-      const craft = craftBySpell.get(use.spell)
-      if (!craft || craft.item === use.item) continue
-      const reagents = craft.reagents ?? []
-      add(craft.item, {
-        type: 'crafted',
-        id: use.item,
-        name: `Use: ${use.name}`,
-        maps: [],
-        tool: use.item,
-        requires: [use.item, ...reagents.map((r) => r.id)],
-        ...(reagents.length > 0 && { reagents }),
-      })
-      fromUse++
+      for (const craft of craftsBySpell.get(use.spell) ?? []) {
+        if (craft.item === use.item) continue
+        const reagents = craft.reagents ?? []
+        add(craft.item, {
+          type: 'crafted',
+          id: use.item,
+          name: `Use: ${use.name}`,
+          maps: [],
+          tool: use.item,
+          requires: [use.item, ...reagents.map((r) => r.id)],
+          ...(reagents.length > 0 && { reagents }),
+        })
+        fromUse++
+      }
     }
     log(
       `Crafted items: ${fromRecipes} from recipes, ${fromTrainers} from trainers, ${fromQuests} taught by quests, ` +

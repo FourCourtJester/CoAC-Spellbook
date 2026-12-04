@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { collapseSources, type RawSource } from './sources.ts'
+import type { Row, TableSource } from './dumpArchive.ts'
+import { collapseSources, collectSources, type RawSource } from './sources.ts'
 
 const drop = (id: number, maps: number[]): RawSource => ({ type: 'drop', id, name: `c${id}`, maps })
 
@@ -18,3 +19,50 @@ describe('collapseSources', () => {
   })
 })
 
+
+function tables(data: Record<string, Row[]>): TableSource {
+  return {
+    has: (t) => t in data,
+    readTable: async (t, onRow) => {
+      const rows = data[t] ?? []
+      rows.forEach(onRow)
+      return { columns: Object.keys(rows[0] ?? {}), rows: rows.length }
+    },
+    loadTable: async (t) => data[t] ?? [],
+    close: () => {},
+  }
+}
+
+describe('collectSources', () => {
+  it('gives every item a "Use:" spell makes its source, not just the last', async () => {
+    // Refining Wintersteel also makes a Bronze Mark of War.
+    const archive = tables({
+      item_template: [
+        { entry: 1, name: 'Frostmaul Heart', class: 7, InventoryType: 0, spellid_1: 900, spelltrigger_1: 0 },
+        { entry: 2, name: 'Wintersteel', class: 7, InventoryType: 0 },
+        { entry: 3, name: 'Bronze Mark of War', class: 7, InventoryType: 0 },
+      ],
+    })
+    const { sources } = await collectSources(archive, {
+      log: () => {},
+      crafting: { skills: { '164': 'Blacksmithing' }, maxSkillRank: 300 },
+      craftSpells: [
+        { spell: 900, item: 2 },
+        { spell: 900, item: 3 },
+      ],
+    })
+    for (const item of [2, 3]) {
+      expect(sources.get(item)).toEqual([
+        { type: 'crafted', id: 1, name: 'Use: Frostmaul Heart', maps: [], tool: 1, requires: [1] },
+      ])
+    }
+  })
+
+  it('takes sources the data lacks from the config', async () => {
+    const { sources } = await collectSources(tables({}), {
+      log: () => {},
+      extraSources: [{ item: 5, type: 'object', name: 'Mining in High-Risk zones', maps: [0, 1] }],
+    })
+    expect(sources.get(5)).toEqual([{ type: 'object', id: 0, name: 'Mining in High-Risk zones', maps: [0, 1] }])
+  })
+})

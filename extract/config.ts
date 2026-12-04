@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { MapInfo } from '../../src/data/schema.ts'
+import type { ExtraSource } from './sources.ts'
 
 export interface VendorList {
   /** First and last npc_vendor entry of the range. */
@@ -65,6 +66,11 @@ export interface ContentConfig {
    * where: for example Smelt Dark Iron at the Spectral Chalice in Blackrock Depths.
    */
   extraCrafts: { spell: number; name: string; maps?: number[] }[]
+  /**
+   * Sources the server data doesn't hold, for materials the core hands out in code (High-Risk
+   * mining and drops), so what's made from them isn't held back.
+   */
+  extraSources: ExtraSource[]
   /** reference_loot_template entries to ignore, for shared loot pools that don't drop on the realm. */
   excludeReferences: number[]
   /** Item IDs always included, regardless of sources. */
@@ -97,6 +103,7 @@ export function loadContentConfig(path: string): ContentConfig {
     vendorLists: raw.vendorLists ?? [],
     excludeReferences: raw.excludeReferences ?? [],
     extraCrafts: raw.extraCrafts ?? [],
+    extraSources: raw.extraSources ?? [],
     includeItems: raw.includeItems ?? [],
     creatureMaps: Object.fromEntries(
       Object.entries((raw.creatureMaps ?? {}) as Record<string, unknown>).filter(
@@ -105,6 +112,11 @@ export function loadContentConfig(path: string): ContentConfig {
     ),
     uncappedSources: (raw.uncappedSources ?? []).filter((s: unknown) => typeof s === 'string' && !s.startsWith('$')),
     excludeItems: raw.excludeItems ?? [],
+  }
+  for (const extra of config.extraSources) {
+    if (typeof extra.item !== 'number' || (extra.type !== 'object' && extra.type !== 'drop') || !extra.name) {
+      throw new Error(`${path}: extraSources entries need an item, a type of "object" or "drop", and a name`)
+    }
   }
   if (config.unplacedSources !== 'exclude' && config.unplacedSources !== 'include') {
     throw new Error(`${path}: unplacedSources must be "exclude" or "include"`)

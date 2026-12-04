@@ -158,6 +158,7 @@ async function main() {
     craftSpells: client ? [...client.craftSpells(), ...enchantCrafts(enchantSpells)] : undefined,
     taughtBy: client ? (spell) => client.taughtBy(spell) : undefined,
     extraCrafts: config.extraCrafts,
+    extraSources: config.extraSources,
     extendedCost: client?.hasExtendedCosts() ? (id) => client.extendedCostInfo(id) : undefined,
     scriptInstance,
     creatureMaps: config.creatureMaps,
