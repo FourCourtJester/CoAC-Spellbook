@@ -73,6 +73,11 @@ export interface ContentConfig {
   extraSources: ExtraSource[]
   /** reference_loot_template entries to ignore, for shared loot pools that don't drop on the realm. */
   excludeReferences: number[]
+  /**
+   * Items a vendor's npc_vendor list holds that it doesn't sell on the realm, by vendor entry:
+   * Lhara's Outland and Northrend materials at the Darkmoon Faire.
+   */
+  excludeVendorItems: Record<string, number[]>
   /** Item IDs always included, regardless of sources. */
   includeItems: number[]
   /**
@@ -102,6 +107,11 @@ export function loadContentConfig(path: string): ContentConfig {
     crafting: raw.crafting && { ...raw.crafting, skills: withoutComments(raw.crafting.skills) },
     vendorLists: raw.vendorLists ?? [],
     excludeReferences: raw.excludeReferences ?? [],
+    excludeVendorItems: Object.fromEntries(
+      Object.entries((raw.excludeVendorItems ?? {}) as Record<string, unknown>).filter(
+        (e): e is [string, number[]] => !e[0].startsWith('$') && Array.isArray(e[1]),
+      ),
+    ),
     extraCrafts: raw.extraCrafts ?? [],
     extraSources: raw.extraSources ?? [],
     includeItems: raw.includeItems ?? [],

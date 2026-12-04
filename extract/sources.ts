@@ -351,6 +351,8 @@ export interface CollectOptions {
   vendorLists?: VendorList[]
   /** reference_loot_template entries to ignore, as if they were empty. */
   excludeReferences?: number[]
+  /** Items a vendor doesn't sell on the realm though its list holds them, by vendor entry. */
+  excludeVendorItems?: Record<string, number[]>
   /** Spells that create items, with their materials, from Spell.dbc (ClientData.craftSpells). */
   craftSpells?: { spell: number; item: number; skillLine?: number; reagents?: { id: number; count: number }[] }[]
   /** Crafts learned in ways the data doesn't record (config/content.json extraCrafts). */
@@ -540,7 +542,7 @@ export async function collectSources(
       ? [...new Set(list.npcs.flatMap(mapsOfCreature))].sort((a, b) => a - b)
       : mapsOfCreature(entry)
     const name = list?.name ?? creatureNames.get(entry) ?? ''
-    const seenItems = new Set<number>()
+    const seenItems = new Set<number>(options.excludeVendorItems?.[entry] ?? [])
     for (const { item, extendedCost } of expandVendor(entry)) {
       if (seenItems.has(item)) continue
       seenItems.add(item)

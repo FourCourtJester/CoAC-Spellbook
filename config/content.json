@@ -128,6 +128,10 @@
   "$extraCraftsComment": "Crafts learned in ways the server data doesn't record (scripted objects), so their products and anything made from them aren't held back. 14891: Smelt Dark Iron, learned by giving gems to the Spectral Chalice in Blackrock Depths.",
   "excludeReferences": [24003],
   "$excludeReferencesComment": "24003: AzerothCore's stock pool of level 60-61 Outland greens (Laughing Skull, Vindicator and similar), which level 58-60 world mobs reference. Not seen dropping on CoAC, so excluded to be safe.",
+  "excludeVendorItems": {
+    "$comment": "Items a vendor's list holds that it doesn't sell on CoAC, by vendor entry. 14846 Lhara (Darkmoon Faire): AzerothCore stocks her with Outland and Northrend materials too (Knothide Leather, Motes, Fel Lotus, Borean Leather, Frost Lotus and the like), which made recipes such as Knothide Armor Kit look available. Her classic herbs and leathers and the Darkmoon Ring and Necklace stay.",
+    "14846": [21887, 22572, 22573, 22574, 22575, 22576, 22577, 22578, 22787, 22789, 22790, 22791, 22792, 22793, 22794, 23436, 23437, 23438, 23439, 23440, 23441, 23793, 25707, 25708, 33568, 36901, 36903, 36904, 36905, 36906, 36907, 36908, 37700, 37701, 37702, 37703, 37704, 37705, 37921, 38425, 44128, 46812]
+  },
   "creatureMaps": {
     "$comment": "Bosses summoned mid-encounter have no spawn for the data to place them by. Creature entry: maps.",
     "643": [36],
