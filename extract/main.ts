@@ -33,7 +33,7 @@ import { readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
-import { enchantCrafts, enchantEffects, enchantTarget, enchantText, enchantsGear } from './enchants.ts'
+import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
 
 interface Baseline {
   archive: string
@@ -158,6 +158,7 @@ async function main() {
     craftSpells: client ? [...client.craftSpells(), ...enchantCrafts(enchantSpells)] : undefined,
     taughtBy: client ? (spell) => client.taughtBy(spell) : undefined,
     extraCrafts: config.extraCrafts,
+    extraSources: config.extraSources,
     extendedCost: client?.hasExtendedCosts() ? (id) => client.extendedCostInfo(id) : undefined,
     scriptInstance,
     creatureMaps: config.creatureMaps,
@@ -367,15 +368,23 @@ async function main() {
     if (levelGate > config.currentPhase) continue
     const profession = config.crafting?.skills[String(info.requiredSkill)]
     const icon = client.spellIcon(spell.spell)
+    const description = client.spellText(spell.spell)
     for (const id of effects.spells ?? []) tables.spells[id] ??= client.spellText(id)
     // An enchant only an item applies goes by the item's name (Light Armor Kit, not "Armor (Light)").
     const users = new Set(available.map((s) => (s.type === 'crafted' && s.name?.startsWith('Use: ') ? s.name.slice(5) : '')))
     const user = users.size === 1 ? [...users][0] : undefined
+    const userIds = new Set(available.filter((s) => s.type === 'crafted' && s.name?.startsWith('Use: ')).map((s) => s.id))
+    const userId = userIds.size === 1 ? [...userIds][0] : undefined
     enchants.push({
       id: spell.spell,
       name: user || (client.spellName(spell.spell) ?? info.name),
       ...(icon && { icon }),
-      text: enchantText(info.name),
+      text: enchantShownText(
+        info.name,
+        info.effects.filter((e) => e.type === ENCHANT_TYPE_EQUIP_SPELL && e.arg).map((e) => client.spellName(e.arg)),
+      ),
+      ...(description && description !== info.name && { description }),
+      ...(userId !== undefined && { item: userId }),
       ...enchantTarget(spell),
       ...effects,
       ...(profession && info.requiredSkillRank > 0 && { requiredSkill: { profession, rank: info.requiredSkillRank } }),

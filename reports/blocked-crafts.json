@@ -55,96 +55,14 @@
     ]
   },
   {
-    "material": "1303720 Cured Savage Meat",
-    "crafts": 34,
-    "examples": [
-      "967510 Fused Living Soup",
-      "967513 Fused Charred Steak",
-      "967516 Fused Steamed Wontons",
-      "967519 Fused Air Fried Chops",
-      "967522 Fused Rock's Stew"
-    ]
-  },
-  {
     "material": "23571 Primal Might",
     "crafts": 21,
-    "examples": []
-  },
-  {
-    "material": "1303725 Homicite Bar",
-    "crafts": 14,
-    "examples": [
-      "967173 Mountainous Belt Buckle",
-      "967176 Deflecting Belt Buckle",
-      "967179 Roguish Belt Buckle",
-      "967182 Dancing Belt Buckle",
-      "967185 Magus Belt Buckle"
-    ]
-  },
-  {
-    "material": "1303711 Blightroot Extract",
-    "crafts": 11,
-    "examples": [
-      "967444 Distilled Flask of Manifesting Power",
-      "967447 Distilled Flask of the Warsong",
-      "967450 Distilled Flask of the Kirin Tor",
-      "967453 Distilled Flask of Butchery",
-      "967459 Distilled Flask of Unrelenting Power"
-    ]
-  },
-  {
-    "material": "1203149 Malicious Nether Shard",
-    "crafts": 10,
     "examples": []
   },
   {
     "material": "1203150 Forbidding Nether Shard",
     "crafts": 10,
     "examples": []
-  },
-  {
-    "material": "1303723 Shadowcharred Animated Meat",
-    "crafts": 9,
-    "examples": [
-      "967510 Fused Living Soup",
-      "967522 Fused Rock's Stew",
-      "967531 Fused Clear-Cut Steak",
-      "967570 Fused Simmered Stew",
-      "967576 Fused Wizard Soup"
-    ]
-  },
-  {
-    "material": "1303721 Seared Savage Chimaera Meat",
-    "crafts": 9,
-    "examples": [
-      "967513 Fused Charred Steak",
-      "967528 Fused Clear-Cut Wontons",
-      "967534 Fused Piercing Chops",
-      "967558 Fused Red-Hot Stew",
-      "967582 Fused Hearty Living Soup"
-    ]
-  },
-  {
-    "material": "1303722 Salted Naga Tail",
-    "crafts": 8,
-    "examples": [
-      "967516 Fused Steamed Wontons",
-      "967525 Fused Clear-Cut Chops",
-      "967537 Fused Piercing Steak",
-      "967564 Fused Duck Stew",
-      "967573 Fused Wizard Wontons"
-    ]
-  },
-  {
-    "material": "1303724 Scorched Silithid Meat",
-    "crafts": 8,
-    "examples": [
-      "967519 Fused Air Fried Chops",
-      "967540 Fused Seared Wontons",
-      "967543 Fused Seared Chops",
-      "967567 Fused Chunky Stew",
-      "967585 Fused Hearty Air Fried Chops"
-    ]
   },
   {
     "material": "1303470 Cured Sanguine Infused Meat (Deprecated)",
@@ -166,55 +84,6 @@
       "967552 Fused Savory Steak",
       "967555 Fused Savory Wontons",
       "967561 Fused Blazing Stew"
-    ]
-  },
-  {
-    "material": "1303716 Cured Feralhide",
-    "crafts": 6,
-    "examples": [
-      "967155 Flamescale Gambeson",
-      "967158 Devilsaur Gambeson",
-      "967161 Magescale Gambeson",
-      "967164 Scorpion Strike Gambeson",
-      "967167 Earth Warder Gambeson"
-    ]
-  },
-  {
-    "material": "1303702 Profane Cloth",
-    "crafts": 6,
-    "examples": [
-      "967215 Chain Cloak Lining",
-      "967218 Sustaining Cloak Lining",
-      "967221 Flowing Cloak Lining",
-      "967224 Rampager's Cloak Lining",
-      "967227 Absorptive Cloak Lining"
-    ]
-  },
-  {
-    "material": "1303707 Profane Shard",
-    "crafts": 6,
-    "examples": []
-  },
-  {
-    "material": "1303728 Wintersteel",
-    "crafts": 5,
-    "examples": [
-      "967173 Mountainous Belt Buckle",
-      "967182 Dancing Belt Buckle",
-      "967185 Magus Belt Buckle",
-      "967203 Silver Prismatic Polish",
-      "967206 Iron Sights Scope"
-    ]
-  },
-  {
-    "material": "1303727 Plague Iron",
-    "crafts": 5,
-    "examples": [
-      "967176 Deflecting Belt Buckle",
-      "967179 Roguish Belt Buckle",
-      "967188 Cleric's Belt Buckle",
-      "967200 Mithril Sharpening Polish",
-      "967212 Reflex Scope"
     ]
   },
   {
@@ -245,16 +114,6 @@
       "967528 Fused Clear-Cut Wontons",
       "967588 Fused Hearty Charred Steak",
       "967594 Fused Vibrant Chops"
-    ]
-  },
-  {
-    "material": "1303726 Ebon Dragonsteel",
-    "crafts": 4,
-    "examples": [
-      "967191 Warlord's Belt Buckle",
-      "967194 Guardman's Belt Buckle",
-      "967197 Gold Magnification Polish",
-      "967209 Focused Precision Scope"
     ]
   },
   {
@@ -294,6 +153,39 @@
     "examples": []
   },
   {
+    "material": "590053 Blessed Hammer of the Third War",
+    "crafts": 3,
+    "examples": [
+      "1234973 Worldforged Scroll: Hammerstorm",
+      "2216161 Skill Card - Hammerstorm",
+      "200370 Mystic Scroll: Hammerstorm"
+    ]
+  },
+  {
+    "material": "1303768 Stegodon Hide Scraps",
+    "crafts": 2,
+    "examples": [
+      "1303745 Raw Stegodon Hide",
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303778 Broken Frostmaul Heart",
+    "crafts": 2,
+    "examples": [
+      "1303755 Frozen Frostmaul Heart",
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303769 Yeti Hide Scraps",
+    "crafts": 2,
+    "examples": [
+      "1303746 Icecrusted Yeti Hide",
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
     "material": "450006 Depleted Warglaive of Azzinoth",
     "crafts": 2,
     "examples": [
@@ -318,62 +210,86 @@
     ]
   },
   {
-    "material": "1303719 Firewater Cured Yeti Hide",
-    "crafts": 2,
-    "examples": [
-      "967155 Flamescale Gambeson",
-      "967170 Riverscale Gambeson"
-    ]
-  },
-  {
-    "material": "1303718 Sulfur-Tanned Stegodon Hide",
-    "crafts": 2,
-    "examples": [
-      "967158 Devilsaur Gambeson",
-      "967167 Earth Warder Gambeson"
-    ]
-  },
-  {
-    "material": "1303717 Cleansed Plague Leather",
-    "crafts": 2,
-    "examples": [
-      "967161 Magescale Gambeson",
-      "967164 Scorpion Strike Gambeson"
-    ]
-  },
-  {
-    "material": "1303703 Dragonweave",
-    "crafts": 2,
-    "examples": [
-      "967215 Chain Cloak Lining",
-      "967227 Absorptive Cloak Lining"
-    ]
-  },
-  {
-    "material": "1303705 Ghostweave",
-    "crafts": 2,
-    "examples": [
-      "967218 Sustaining Cloak Lining",
-      "967230 Nimble Cloak Lining"
-    ]
-  },
-  {
-    "material": "1303704 Blackrock Fireweave",
-    "crafts": 2,
-    "examples": [
-      "967221 Flowing Cloak Lining",
-      "967224 Rampager's Cloak Lining"
-    ]
-  },
-  {
     "material": "37663 Titansteel Bar",
     "crafts": 2,
     "examples": []
   },
   {
+    "material": "54740 Fel Core",
+    "crafts": 2,
+    "examples": [
+      "1234971 Worldforged Scroll: Fel Shock",
+      "2202788 Skill Card - Fel Core"
+    ]
+  },
+  {
+    "material": "97722 Fractured Earth Totem",
+    "crafts": 2,
+    "examples": [
+      "131045 Worldforged Scroll: Totemic Shatter",
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
+    "material": "97771 Fractured Fire Totem",
+    "crafts": 2,
+    "examples": [
+      "131045 Worldforged Scroll: Totemic Shatter",
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
+    "material": "97891 Fractured Water Totem",
+    "crafts": 2,
+    "examples": [
+      "131045 Worldforged Scroll: Totemic Shatter",
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
+    "material": "97911 Fractured Air Totem",
+    "crafts": 2,
+    "examples": [
+      "131045 Worldforged Scroll: Totemic Shatter",
+      "2013438 Golden Skill Card - Storm Talon"
+    ]
+  },
+  {
     "material": "17019 Arcane Dust",
     "crafts": 2,
     "examples": []
+  },
+  {
+    "material": "254033 Shard of Despair",
+    "crafts": 2,
+    "examples": [
+      "1234984 Worldforged Scroll: Wave of Despair",
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "254034 Shard of Despair",
+    "crafts": 2,
+    "examples": [
+      "1234984 Worldforged Scroll: Wave of Despair",
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "254035 Shard of Despair",
+    "crafts": 2,
+    "examples": [
+      "1234984 Worldforged Scroll: Wave of Despair",
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "254036 Shard of Despair",
+    "crafts": 2,
+    "examples": [
+      "1234984 Worldforged Scroll: Wave of Despair",
+      "2013338 Golden Skill Card - Frost Maul"
+    ]
   },
   {
     "material": "450007 Depleted Warglaive of Azzinoth",
@@ -392,19 +308,676 @@
     ]
   },
   {
-    "material": "1303708 Hell Dust",
+    "material": "1203100 Nether Spore",
     "crafts": 2,
-    "examples": []
+    "examples": [
+      "1203101 Nether Spore Sac",
+      "1201002 Silver Mark of War"
+    ]
   },
   {
-    "material": "1303709 Animated Bone Dust",
+    "material": "1203103 Twisted Spore",
     "crafts": 2,
-    "examples": []
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203104 Twisted Spore Sac"
+    ]
   },
   {
-    "material": "1303710 Essence of Twilight",
+    "material": "1203109 Void Spore",
     "crafts": 2,
-    "examples": []
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203110 Void Spore Sac"
+    ]
+  },
+  {
+    "material": "1203118 Fragmented Nether Lode",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203119 Tainted Nether Lode"
+    ]
+  },
+  {
+    "material": "1203121 Fragmented Twisted Lode",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203122 Tainted Twisted Lode"
+    ]
+  },
+  {
+    "material": "1203127 Fragmented Void Lode",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203128 Tainted Void Lode"
+    ]
+  },
+  {
+    "material": "1203136 Nether Hide Scraps",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203137 Scored Nether Leather"
+    ]
+  },
+  {
+    "material": "1203139 Twisted Leather Scraps",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203140 Scored Twisted Leather"
+    ]
+  },
+  {
+    "material": "1203145 Void Leather Scraps",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203146 Scored Void Leather"
+    ]
+  },
+  {
+    "material": "1203148 Shattered Nether Shard",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203149 Malicious Nether Shard"
+    ]
+  },
+  {
+    "material": "1203151 Impotent Twisted Effigy",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203152 Potent Twisted Effigy"
+    ]
+  },
+  {
+    "material": "1203157 Impotent Void Effigy",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203158 Potent Void Effigy"
+    ]
+  },
+  {
+    "material": "1203166 Frayed Nether Weave",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203167 Sturdy Nether Weave"
+    ]
+  },
+  {
+    "material": "1203169 Frayed Twisted Weave",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203170 Sturdy Twisted Weave"
+    ]
+  },
+  {
+    "material": "1203175 Frayed Void Weave",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203176 Sturdy Void Weave"
+    ]
+  },
+  {
+    "material": "1203178 Nether Tinged Meat Chunks",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203179 Nether Infused Meat"
+    ]
+  },
+  {
+    "material": "1203181 Twisted Tinged Meat Chunks",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203182 Twisted Infused Meat"
+    ]
+  },
+  {
+    "material": "1203187 Void Tinged Meat Chunks",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203188 Void Infused Meat"
+    ]
+  },
+  {
+    "material": "1203190 Twisted Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203104 Twisted Spore Sac"
+    ]
+  },
+  {
+    "material": "1203192 Void Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203110 Void Spore Sac"
+    ]
+  },
+  {
+    "material": "1203193 Twisted Geode",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203122 Tainted Twisted Lode"
+    ]
+  },
+  {
+    "material": "1203195 Void Geode",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203128 Tainted Void Lode"
+    ]
+  },
+  {
+    "material": "1203196 Twisted Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203140 Scored Twisted Leather"
+    ]
+  },
+  {
+    "material": "1203198 Void Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203146 Scored Void Leather"
+    ]
+  },
+  {
+    "material": "1203199 Twisted Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203152 Potent Twisted Effigy"
+    ]
+  },
+  {
+    "material": "1203201 Void Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203158 Potent Void Effigy"
+    ]
+  },
+  {
+    "material": "1203202 Bloody Twisted Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203170 Sturdy Twisted Weave"
+    ]
+  },
+  {
+    "material": "1203204 Bloody Void Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203176 Sturdy Void Weave"
+    ]
+  },
+  {
+    "material": "1203205 Twisted Tinged Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203182 Twisted Infused Meat"
+    ]
+  },
+  {
+    "material": "1203207 Void Tinged Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203188 Void Infused Meat"
+    ]
+  },
+  {
+    "material": "1203498 Blooming Twisted Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203105 Twisted Seed"
+    ]
+  },
+  {
+    "material": "1203500 Blooming Void Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203111 Void Seed"
+    ]
+  },
+  {
+    "material": "1203501 Large Twisted Geode",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203123 Pure Twisted Lode"
+    ]
+  },
+  {
+    "material": "1203503 Large Void Geode",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203129 Pure Void Lode"
+    ]
+  },
+  {
+    "material": "1203504 Thick Twisted Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203141 Perfect Twisted Leather"
+    ]
+  },
+  {
+    "material": "1203506 Thick Void Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203147 Perfect Void Leather"
+    ]
+  },
+  {
+    "material": "1203507 Shiny Twisted Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203153 Overwhelming Twisted Effigy"
+    ]
+  },
+  {
+    "material": "1203509 Shiny Void Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203159 Overwhelming Void Effigy"
+    ]
+  },
+  {
+    "material": "1203510 Intact Twisted Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203171 Interlaced Twisted Weave"
+    ]
+  },
+  {
+    "material": "1203512 Intact Void Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203177 Interlaced Void Weave"
+    ]
+  },
+  {
+    "material": "1203513 Twisted Infused Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203183 Twisted Charged Steak"
+    ]
+  },
+  {
+    "material": "1203515 Void Infused Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203189 Void Charged Steak"
+    ]
+  },
+  {
+    "material": "1203106 Dread Spore",
+    "crafts": 2,
+    "examples": [
+      "1203107 Dread Spore Sac",
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203191 Dread Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1203107 Dread Spore Sac",
+      "1201001 Copper Mark of War"
+    ]
+  },
+  {
+    "material": "1203124 Fragmented Dread Lode",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203125 Tainted Dread Lode"
+    ]
+  },
+  {
+    "material": "1203142 Dread Leather Scraps",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203143 Scored Dread Leather"
+    ]
+  },
+  {
+    "material": "1203154 Impotent Dread Effigy",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203155 Potent Dread Effigy"
+    ]
+  },
+  {
+    "material": "1203172 Frayed Dread Weave",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203173 Sturdy Dread Weave"
+    ]
+  },
+  {
+    "material": "1203184 Dread Tinged Meat Chunks",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203185 Dread Infused Meat"
+    ]
+  },
+  {
+    "material": "1203194 Dread Geode",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203125 Tainted Dread Lode"
+    ]
+  },
+  {
+    "material": "1203197 Dread Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203143 Scored Dread Leather"
+    ]
+  },
+  {
+    "material": "1203200 Dread Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203155 Potent Dread Effigy"
+    ]
+  },
+  {
+    "material": "1203203 Bloody Dread Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203173 Sturdy Dread Weave"
+    ]
+  },
+  {
+    "material": "1203206 Dread Tinged Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203185 Dread Infused Meat"
+    ]
+  },
+  {
+    "material": "1203499 Blooming Dread Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203108 Dread Seed"
+    ]
+  },
+  {
+    "material": "1203502 Large Dread Geode",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203126 Pure Dread Lode"
+    ]
+  },
+  {
+    "material": "1203505 Thick Dread Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203144 Perfect Dread Leather"
+    ]
+  },
+  {
+    "material": "1203508 Shiny Dread Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203156 Overwhelming Dread Effigy"
+    ]
+  },
+  {
+    "material": "1203511 Intact Dread Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203174 Interlaced Dread Weave"
+    ]
+  },
+  {
+    "material": "1203514 Dread Infused Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1203186 Dread Charged Steak"
+    ]
+  },
+  {
+    "material": "1303106 Scourge Spore",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303107 Scourge Spore Sac"
+    ]
+  },
+  {
+    "material": "1303124 Fragmented Scourge Lode",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303125 Tainted Scourge Lode"
+    ]
+  },
+  {
+    "material": "1303142 Scourge Leather Scraps",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303143 Scored Scourge Leather"
+    ]
+  },
+  {
+    "material": "1303154 Impotent Scourge Effigy",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303155 Potent Scourge Effigy"
+    ]
+  },
+  {
+    "material": "1303172 Frayed Scourge Weave",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303173 Sturdy Scourge Weave"
+    ]
+  },
+  {
+    "material": "1303184 Scourge Tinged Meat Chunks",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303185 Scourge Infused Meat"
+    ]
+  },
+  {
+    "material": "1303191 Scourge Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303107 Scourge Spore Sac"
+    ]
+  },
+  {
+    "material": "1303194 Scourge Geode",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303125 Tainted Scourge Lode"
+    ]
+  },
+  {
+    "material": "1303197 Scourge Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303143 Scored Scourge Leather"
+    ]
+  },
+  {
+    "material": "1303200 Scourge Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303155 Potent Scourge Effigy"
+    ]
+  },
+  {
+    "material": "1303203 Bloody Scourge Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303173 Sturdy Scourge Weave"
+    ]
+  },
+  {
+    "material": "1303206 Scourge Tinged Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1201001 Copper Mark of War",
+      "1303185 Scourge Infused Meat"
+    ]
+  },
+  {
+    "material": "1303100 Sanguine Spore",
+    "crafts": 2,
+    "examples": [
+      "1303101 Sanguine Spore Sac",
+      "1303551 Bronze Mark of War"
+    ]
+  },
+  {
+    "material": "1303118 Fragmented Sanguine Lode",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303119 Tainted Sanguine Lode"
+    ]
+  },
+  {
+    "material": "1303136 Sanguine Hide Scraps",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303137 Scored Sanguine Leather"
+    ]
+  },
+  {
+    "material": "1303166 Frayed Sanguine Weave",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303167 Sturdy Sanguine Weave"
+    ]
+  },
+  {
+    "material": "1303178 Sanguine Tinged Meat Chunks",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303179 Sanguine Infused Meat"
+    ]
+  },
+  {
+    "material": "1303499 Blooming Scourge Plant Parts",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303108 Scourge Seed"
+    ]
+  },
+  {
+    "material": "1303502 Large Scourge Geode",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303126 Pure Scourge Lode"
+    ]
+  },
+  {
+    "material": "1303505 Thick Scourge Hided Limb",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303144 Perfect Scourge Leather"
+    ]
+  },
+  {
+    "material": "1303508 Shiny Scourge Tinged Trinket",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303156 Overwhelming Scourge Effigy"
+    ]
+  },
+  {
+    "material": "1303511 Intact Scourge Weave Garmets",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303174 Interlaced Scourge Weave"
+    ]
+  },
+  {
+    "material": "1303514 Scourge Infused Meaty Limb",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303186 Scourge Imbued Steak"
+    ]
+  },
+  {
+    "material": "1303734 Echoes of Blood",
+    "crafts": 2,
+    "examples": [
+      "1303551 Bronze Mark of War",
+      "1303707 Profane Shard"
+    ]
   },
   {
     "material": "1450007 Depleted Warglaive of Azzinoth",
@@ -412,6 +985,166 @@
     "examples": [
       "1332838 Vengeance, Warglaive of Azzinoth",
       "1332837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "1703101 Occulus's Time Lost Formula",
+    "crafts": 2,
+    "examples": [
+      "132434 Worldforged Scroll: Time Bomb",
+      "2216277 Skill Card - Time Bomb"
+    ]
+  },
+  {
+    "material": "1703102 Chronalis's Time Lost Formula",
+    "crafts": 2,
+    "examples": [
+      "132434 Worldforged Scroll: Time Bomb",
+      "2216277 Skill Card - Time Bomb"
+    ]
+  },
+  {
+    "material": "1703105 Ancient Magram Tablet",
+    "crafts": 2,
+    "examples": [
+      "132680 Worldforged Scroll: Desolate Wind Bolt",
+      "2013374 Golden Skill Card - Thunderlizard Bite"
+    ]
+  },
+  {
+    "material": "1703104 Ancient Gelkis Tablet",
+    "crafts": 2,
+    "examples": [
+      "132680 Worldforged Scroll: Desolate Wind Bolt",
+      "2013374 Golden Skill Card - Thunderlizard Bite"
+    ]
+  },
+  {
+    "material": "1703106 Ectoplasm",
+    "crafts": 2,
+    "examples": [
+      "132687 Worldforged Scroll: Warden of Demonreach",
+      "2202924 Golden Skill Card - Moonlit Slumber"
+    ]
+  },
+  {
+    "material": "1703107 Evaporating Elemental Water",
+    "crafts": 2,
+    "examples": [
+      "132654 Worldforged Scroll: Elemental Equilibrium",
+      "2217077 Skill Card - Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703108 Crumbling Elemental Earth",
+    "crafts": 2,
+    "examples": [
+      "132654 Worldforged Scroll: Elemental Equilibrium",
+      "2217077 Skill Card - Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703109 Faltering Elemental Fire",
+    "crafts": 2,
+    "examples": [
+      "132654 Worldforged Scroll: Elemental Equilibrium",
+      "2217077 Skill Card - Elemental Equilibrium"
+    ]
+  },
+  {
+    "material": "1703110 Prophet's Decipher",
+    "crafts": 2,
+    "examples": [
+      "132678 Worldforged Scroll: Arcane Thunder Seer",
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703111 Prophecy of Thunder",
+    "crafts": 2,
+    "examples": [
+      "132678 Worldforged Scroll: Arcane Thunder Seer",
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703112 Prophecy of the Arcanist",
+    "crafts": 2,
+    "examples": [
+      "132678 Worldforged Scroll: Arcane Thunder Seer",
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703113 Prophecy of Lightning",
+    "crafts": 2,
+    "examples": [
+      "132678 Worldforged Scroll: Arcane Thunder Seer",
+      "2202910 Skill Card - Thunder Seer"
+    ]
+  },
+  {
+    "material": "1703114 Fragment of a Holy Hammer",
+    "crafts": 2,
+    "examples": [
+      "134853 Worldforged Scroll: Holy Hammer Nova",
+      "2013386 Skill Card - Holy Hammer Nova"
+    ]
+  },
+  {
+    "material": "1703115 Living Shrapnel",
+    "crafts": 2,
+    "examples": [
+      "134855 Worldforged Scroll: Shrouded in Shrapnel",
+      "2217111 Skill Card - Shrouded in Shrapnel"
+    ]
+  },
+  {
+    "material": "1703116 Whispering Blood",
+    "crafts": 2,
+    "examples": [
+      "134876 Worldforged Scroll: Vampire Lord",
+      "2202950 Skill Card - Vampire Lord"
+    ]
+  },
+  {
+    "material": "1703117 Terror Blood",
+    "crafts": 2,
+    "examples": [
+      "134876 Worldforged Scroll: Vampire Lord",
+      "2202950 Skill Card - Vampire Lord"
+    ]
+  },
+  {
+    "material": "1703118 Dread Blood",
+    "crafts": 2,
+    "examples": [
+      "134876 Worldforged Scroll: Vampire Lord",
+      "2202950 Skill Card - Vampire Lord"
+    ]
+  },
+  {
+    "material": "1703120 Holy Water",
+    "crafts": 2,
+    "examples": [
+      "134879 Worldforged Scroll: Cryotherapist",
+      "2202022 Skill Card - Lesser Frozen Light"
+    ]
+  },
+  {
+    "material": "1703124 Time Crystal",
+    "crafts": 2,
+    "examples": [
+      "134881 Worldforged Scroll: Steward of Eternity",
+      "2202844 Skill Card - Eternity"
+    ]
+  },
+  {
+    "material": "1703125 Prototype Holster Design",
+    "crafts": 2,
+    "examples": [
+      "134891 Worldforged Scroll: Quick Draw",
+      "2216133 Skill Card - Exploit Weakness"
     ]
   },
   {
@@ -2746,6 +3479,11 @@
     ]
   },
   {
+    "material": "1303160 Malicious Core Dust (Deprecated)",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "41511 Bolt of Imbued Frostweave",
     "crafts": 1,
     "examples": [
@@ -3386,13 +4124,6 @@
     ]
   },
   {
-    "material": "54740 Fel Core",
-    "crafts": 1,
-    "examples": [
-      "2202788 Skill Card - Fel Core"
-    ]
-  },
-  {
     "material": "54800 Head of Slaag",
     "crafts": 1,
     "examples": [
@@ -3425,34 +4156,6 @@
     "crafts": 1,
     "examples": [
       "54753 Sack of Heads"
-    ]
-  },
-  {
-    "material": "97722 Fractured Earth Totem",
-    "crafts": 1,
-    "examples": [
-      "2013438 Golden Skill Card - Storm Talon"
-    ]
-  },
-  {
-    "material": "97771 Fractured Fire Totem",
-    "crafts": 1,
-    "examples": [
-      "2013438 Golden Skill Card - Storm Talon"
-    ]
-  },
-  {
-    "material": "97891 Fractured Water Totem",
-    "crafts": 1,
-    "examples": [
-      "2013438 Golden Skill Card - Storm Talon"
-    ]
-  },
-  {
-    "material": "97911 Fractured Air Totem",
-    "crafts": 1,
-    "examples": [
-      "2013438 Golden Skill Card - Storm Talon"
     ]
   },
   {
@@ -3495,34 +4198,6 @@
     "crafts": 1,
     "examples": [
       "222727 Frame of Atiesh"
-    ]
-  },
-  {
-    "material": "254033 Shard of Despair",
-    "crafts": 1,
-    "examples": [
-      "2013338 Golden Skill Card - Frost Maul"
-    ]
-  },
-  {
-    "material": "254034 Shard of Despair",
-    "crafts": 1,
-    "examples": [
-      "2013338 Golden Skill Card - Frost Maul"
-    ]
-  },
-  {
-    "material": "254035 Shard of Despair",
-    "crafts": 1,
-    "examples": [
-      "2013338 Golden Skill Card - Frost Maul"
-    ]
-  },
-  {
-    "material": "254036 Shard of Despair",
-    "crafts": 1,
-    "examples": [
-      "2013338 Golden Skill Card - Frost Maul"
     ]
   },
   {
@@ -3729,18 +4404,6 @@
     ]
   },
   {
-    "material": "590053 Blessed Hammer of the Third War",
-    "crafts": 1,
-    "examples": [
-      "200370 Mystic Scroll: Hammerstorm"
-    ]
-  },
-  {
-    "material": "1303160 Malicious Core Dust (Deprecated)",
-    "crafts": 1,
-    "examples": []
-  },
-  {
     "material": "1002017 Abyssal Spark",
     "crafts": 1,
     "examples": [
@@ -3769,616 +4432,7 @@
     ]
   },
   {
-    "material": "1203100 Nether Spore",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203103 Twisted Spore",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203109 Void Spore",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203118 Fragmented Nether Lode",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203121 Fragmented Twisted Lode",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203127 Fragmented Void Lode",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203136 Nether Hide Scraps",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203139 Twisted Leather Scraps",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203145 Void Leather Scraps",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203148 Shattered Nether Shard",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203151 Impotent Twisted Effigy",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203157 Impotent Void Effigy",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203166 Frayed Nether Weave",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203169 Frayed Twisted Weave",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203175 Frayed Void Weave",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203178 Nether Tinged Meat Chunks",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203181 Twisted Tinged Meat Chunks",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203187 Void Tinged Meat Chunks",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203190 Twisted Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203192 Void Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203193 Twisted Geode",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203195 Void Geode",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203196 Twisted Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203198 Void Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203199 Twisted Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203201 Void Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203202 Bloody Twisted Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203204 Bloody Void Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203205 Twisted Tinged Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203207 Void Tinged Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203498 Blooming Twisted Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203500 Blooming Void Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203501 Large Twisted Geode",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203503 Large Void Geode",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203504 Thick Twisted Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203506 Thick Void Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203507 Shiny Twisted Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203509 Shiny Void Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203510 Intact Twisted Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203512 Intact Void Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203513 Twisted Infused Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203515 Void Infused Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1201002 Silver Mark of War"
-    ]
-  },
-  {
-    "material": "1203106 Dread Spore",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203124 Fragmented Dread Lode",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203142 Dread Leather Scraps",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203154 Impotent Dread Effigy",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203172 Frayed Dread Weave",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203184 Dread Tinged Meat Chunks",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203191 Dread Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203194 Dread Geode",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203197 Dread Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203200 Dread Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203203 Bloody Dread Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203206 Dread Tinged Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203499 Blooming Dread Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203502 Large Dread Geode",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203505 Thick Dread Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203508 Shiny Dread Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203511 Intact Dread Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1203514 Dread Infused Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303106 Scourge Spore",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303124 Fragmented Scourge Lode",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303142 Scourge Leather Scraps",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303154 Impotent Scourge Effigy",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303172 Frayed Scourge Weave",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303184 Scourge Tinged Meat Chunks",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303191 Scourge Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303194 Scourge Geode",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303197 Scourge Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303200 Scourge Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303203 Bloody Scourge Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303206 Scourge Tinged Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1201001 Copper Mark of War"
-    ]
-  },
-  {
-    "material": "1303100 Sanguine Spore",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303118 Fragmented Sanguine Lode",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303136 Sanguine Hide Scraps",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
     "material": "1303148 Shattered Sanguine Shard",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303166 Frayed Sanguine Weave",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303178 Sanguine Tinged Meat Chunks",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303499 Blooming Scourge Plant Parts",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303502 Large Scourge Geode",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303505 Thick Scourge Hided Limb",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303508 Shiny Scourge Tinged Trinket",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303511 Intact Scourge Weave Garmets",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303514 Scourge Infused Meaty Limb",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303734 Echoes of Blood",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303768 Stegodon Hide Scraps",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303769 Yeti Hide Scraps",
-    "crafts": 1,
-    "examples": [
-      "1303551 Bronze Mark of War"
-    ]
-  },
-  {
-    "material": "1303778 Broken Frostmaul Heart",
     "crafts": 1,
     "examples": [
       "1303551 Bronze Mark of War"
@@ -4434,150 +4488,10 @@
     ]
   },
   {
-    "material": "1703101 Occulus's Time Lost Formula",
-    "crafts": 1,
-    "examples": [
-      "2216277 Skill Card - Time Bomb"
-    ]
-  },
-  {
-    "material": "1703102 Chronalis's Time Lost Formula",
-    "crafts": 1,
-    "examples": [
-      "2216277 Skill Card - Time Bomb"
-    ]
-  },
-  {
-    "material": "1703105 Ancient Magram Tablet",
-    "crafts": 1,
-    "examples": [
-      "2013374 Golden Skill Card - Thunderlizard Bite"
-    ]
-  },
-  {
-    "material": "1703104 Ancient Gelkis Tablet",
-    "crafts": 1,
-    "examples": [
-      "2013374 Golden Skill Card - Thunderlizard Bite"
-    ]
-  },
-  {
-    "material": "1703106 Ectoplasm",
-    "crafts": 1,
-    "examples": [
-      "2202924 Golden Skill Card - Moonlit Slumber"
-    ]
-  },
-  {
-    "material": "1703107 Evaporating Elemental Water",
-    "crafts": 1,
-    "examples": [
-      "2217077 Skill Card - Elemental Equilibrium"
-    ]
-  },
-  {
-    "material": "1703108 Crumbling Elemental Earth",
-    "crafts": 1,
-    "examples": [
-      "2217077 Skill Card - Elemental Equilibrium"
-    ]
-  },
-  {
-    "material": "1703109 Faltering Elemental Fire",
-    "crafts": 1,
-    "examples": [
-      "2217077 Skill Card - Elemental Equilibrium"
-    ]
-  },
-  {
-    "material": "1703110 Prophet's Decipher",
-    "crafts": 1,
-    "examples": [
-      "2202910 Skill Card - Thunder Seer"
-    ]
-  },
-  {
-    "material": "1703111 Prophecy of Thunder",
-    "crafts": 1,
-    "examples": [
-      "2202910 Skill Card - Thunder Seer"
-    ]
-  },
-  {
-    "material": "1703112 Prophecy of the Arcanist",
-    "crafts": 1,
-    "examples": [
-      "2202910 Skill Card - Thunder Seer"
-    ]
-  },
-  {
-    "material": "1703113 Prophecy of Lightning",
-    "crafts": 1,
-    "examples": [
-      "2202910 Skill Card - Thunder Seer"
-    ]
-  },
-  {
-    "material": "1703114 Fragment of a Holy Hammer",
-    "crafts": 1,
-    "examples": [
-      "2013386 Skill Card - Holy Hammer Nova"
-    ]
-  },
-  {
-    "material": "1703115 Living Shrapnel",
-    "crafts": 1,
-    "examples": [
-      "2217111 Skill Card - Shrouded in Shrapnel"
-    ]
-  },
-  {
-    "material": "1703116 Whispering Blood",
-    "crafts": 1,
-    "examples": [
-      "2202950 Skill Card - Vampire Lord"
-    ]
-  },
-  {
-    "material": "1703117 Terror Blood",
-    "crafts": 1,
-    "examples": [
-      "2202950 Skill Card - Vampire Lord"
-    ]
-  },
-  {
-    "material": "1703118 Dread Blood",
-    "crafts": 1,
-    "examples": [
-      "2202950 Skill Card - Vampire Lord"
-    ]
-  },
-  {
     "material": "1703122 Frozen Giant's Tears",
     "crafts": 1,
     "examples": [
       "1703121 Frozen Light"
-    ]
-  },
-  {
-    "material": "1703120 Holy Water",
-    "crafts": 1,
-    "examples": [
-      "2202022 Skill Card - Lesser Frozen Light"
-    ]
-  },
-  {
-    "material": "1703124 Time Crystal",
-    "crafts": 1,
-    "examples": [
-      "2202844 Skill Card - Eternity"
-    ]
-  },
-  {
-    "material": "1703125 Prototype Holster Design",
-    "crafts": 1,
-    "examples": [
-      "2216133 Skill Card - Exploit Weakness"
     ]
   },
   {

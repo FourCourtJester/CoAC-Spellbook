@@ -274,6 +274,11 @@ export interface EnchantmentData {
 
 /** One possible roll of a random enchant group. */
 export interface RandomEnchantOption {
+  /**
+   * The game's ID for this roll (ItemRandomProperties or ItemRandomSuffix): the same on every item
+   * that can roll it, and what share links write. Missing from data extracted before 2026-12-04.
+   */
+  id?: number
   /** Name suffix, for example "of the Bear". */
   suffix: string
   /** Chance of this roll, in percent. */
@@ -343,6 +348,10 @@ export interface Enchant {
   icon?: string
   /** The enchantment's own text ("+9 Strength"); level-scaled values in it are those at level 70. */
   text: string
+  /** The game's text for the spell that applies it ("Permanently enchant a melee weapon to increase Agility by 15."). */
+  description?: string
+  /** The item that applies it, for enchants an item puts on (armor kits, arcanums, signets). */
+  item?: number
   itemClass: number
   subclassMask?: number
   inventoryTypeMask?: number
@@ -479,6 +488,11 @@ export interface TalentEffect {
    * Specialization's crit for a gun in the ranged slot).
    */
   weapons?: number
+  /**
+   * A debuff the character puts on enemies (+3% chance to hit them with spells): counted while the
+   * player says it's kept up on the target.
+   */
+  debuff?: true
   /**
    * Why the planner doesn't count it: only in a form, only with some armor (a shield) or one school of
    * magic, a buff the player casts rather than always on, healing rather than damage, or an

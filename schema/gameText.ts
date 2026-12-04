@@ -9,10 +9,10 @@ export interface TextSegment {
   color?: string
 }
 
-/** Splits text with |c colour codes into plain and coloured segments. */
+/** Splits text with |c colour codes (either case: CoAC's text has both) into plain and coloured segments. */
 export function parseColorCodes(text: string): TextSegment[] {
   const segments: TextSegment[] = []
-  const re = /\|c[0-9a-fA-F]{2}([0-9a-fA-F]{6})(.*?)(?:\|r|$)/gs
+  const re = /\|c[0-9a-fA-F]{2}([0-9a-fA-F]{6})(.*?)(?:\|r|$)/gis
   let last = 0
   for (const m of text.matchAll(re)) {
     if (m.index > last) segments.push({ text: text.slice(last, m.index) })
@@ -21,6 +21,20 @@ export function parseColorCodes(text: string): TextSegment[] {
   }
   if (last < text.length) segments.push({ text: text.slice(last) })
   return segments
+}
+
+/**
+ * Removes the spell text markup the client works out itself: a condition on a known spell
+ * (`$?s123[if known][otherwise]`, read as not known, since the planner can't tell), a reference to
+ * another spell's tooltip (`@s:123:0@`), and the extended tooltip (`@ext:text:ext@`, kept as text).
+ */
+export function stripSpellTags(text: string): string {
+  return text
+    .replace(/\$\?!?[a-zA-Z]\d+\[[^\]]*\](?:\?!?[a-zA-Z]\d+\[[^\]]*\])*\[([^\]]*)\]/g, '$1')
+    .replace(/@s:\d+:\d+@/g, '')
+    .replace(/@ext:(.*?):ext@/gs, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
 }
 
 /** Removes colour codes, leaving the text. */

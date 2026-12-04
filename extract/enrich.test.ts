@@ -31,7 +31,7 @@ describe('enrichItems suffixes', () => {
     const tables = enrichItems(items, client, new Map([[900, [{ ench: 5, chance: 4 }]]]))
     expect(items[0]!.randomEnchant).toEqual({ kind: 'suffix', group: 900, factor: 38 })
     expect(tables.randomSuffixes[900]).toEqual([
-      { suffix: 'of the Monkey', chance: 4, enchantments: [2802, 2803], allocation: [5263, 3509] },
+      { id: 5, suffix: 'of the Monkey', chance: 4, enchantments: [2802, 2803], allocation: [5263, 3509] },
     ])
   })
 })
@@ -56,7 +56,7 @@ describe('enrichItems', () => {
     const tables = enrichItems(items, client, new Map([[16200, [{ ench: 13257, chance: 1.5 }, { ench: 99999, chance: 1 }]]]))
     expect(tables.enchantments[3312]).toEqual({ text: '+8 Strength', stats: { strength: 8 } })
     expect(tables.enchantments[790257]).toEqual({ text: '+10 Stamina', stats: { stamina: 10 } })
-    expect(tables.randomEnchants[16200]).toEqual([{ suffix: 'of the Steadfast', chance: 1.5, enchantments: [790257] }])
+    expect(tables.randomEnchants[16200]).toEqual([{ id: 13257, suffix: 'of the Steadfast', chance: 1.5, enchantments: [790257] }])
     expect(tables.itemSets[1]).toEqual({ name: 'The Gladiator', items: [11729], bonuses: [{ pieces: 2, spell: 500 }] })
     expect(tables.spells[500]).toBe('Set bonus.')
   })

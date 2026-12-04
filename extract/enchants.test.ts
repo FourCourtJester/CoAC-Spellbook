@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ClientData, EnchantSpell } from './clientData.ts'
-import { enchantEffects, enchantsGear, enchantTarget, enchantText } from './enchants.ts'
+import { enchantEffects, enchantShownText, enchantsGear, enchantTarget, enchantText } from './enchants.ts'
 
 type Effect = { type: number; amount: number; arg: number }
 type SpellEffect = ReturnType<ClientData['spellEffects']>[number]
@@ -15,7 +15,7 @@ function fakeClient(enchantments: Record<number, Effect[]>, spells: Record<numbe
   } as unknown as ClientData
 }
 
-const aura = (aura: number, misc: number, value: number): SpellEffect => ({ effect: 6, aura, misc, miscB: 0, value, triggerSpell: 0 })
+const aura = (aura: number, misc: number, value: number): SpellEffect => ({ effect: 6, aura, misc, miscB: 0, value, triggerSpell: 0, target: 1 })
 
 describe('enchant effects', () => {
   it('counts plain stats, armor and resistances, skipping zeros', () => {
@@ -80,5 +80,15 @@ describe('enchant targets', () => {
 
   it('strips colour codes from the text', () => {
     expect(enchantText('|cff0066ff+3 Spirit|r')).toBe('+3 Spirit')
+  })
+
+  it('shows what the equip spell gives when the enchantment names another stat', () => {
+    // Draconic Might: the enchantment says Agility, its spell (and recipe) Strength.
+    expect(enchantShownText('+6 Agility', ['+5 Strength'])).toBe('+5 Strength')
+    // The same stat with a note, or no stat line at all: the enchantment's own text.
+    expect(enchantShownText('+5 Spirit', ['+5 Spirit(Scaling, 20)'])).toBe('+5 Spirit')
+    expect(enchantShownText('|cff0066ff+3 Intellect|r', ['|cff0066ff+3 Intellect|r'])).toBe('+3 Intellect')
+    expect(enchantShownText('+1 All Stats', ['Minor Stats'])).toBe('+1 All Stats')
+    expect(enchantShownText('Crusader', ['Crusader QA aura'])).toBe('Crusader')
   })
 })

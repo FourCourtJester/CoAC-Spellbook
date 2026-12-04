@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseColorCodes, splitDescription, stripColorCodes } from './gameText.ts'
+import { parseColorCodes, splitDescription, stripColorCodes, stripSpellTags } from './gameText.ts'
 
 describe('parseColorCodes', () => {
   it('splits coloured and plain text', () => {
@@ -13,6 +13,21 @@ describe('parseColorCodes', () => {
   it('handles an unterminated colour and plain text', () => {
     expect(parseColorCodes('|cff00ff00green')).toEqual([{ text: 'green', color: '#00ff00' }])
     expect(stripColorCodes('plain')).toBe('plain')
+  })
+
+  it('reads colour codes in either case', () => {
+    expect(parseColorCodes('|CFFFFFFFFwhite|R')).toEqual([{ text: 'white', color: '#ffffff' }])
+  })
+})
+
+describe('stripSpellTags', () => {
+  it('keeps the text a player sees and drops the markup around it', () => {
+    // A choice by known spell: the last branch is what a player without it reads.
+    expect(stripSpellTags('Deals $?s12345[more][less] damage.')).toBe('Deals less damage.')
+    expect(stripSpellTags('Heals $?!a1[x]?s2[y][z] health.')).toBe('Heals z health.')
+    expect(stripSpellTags('Grants @s:555:1@ armor.')).toBe('Grants armor.')
+    expect(stripSpellTags('@ext:Extra detail:ext@')).toBe('Extra detail')
+    expect(stripSpellTags('Plain text.')).toBe('Plain text.')
   })
 })
 

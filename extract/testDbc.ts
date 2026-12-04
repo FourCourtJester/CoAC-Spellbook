@@ -37,3 +37,13 @@ export function floatBits(f: number): number {
   b.writeFloatLE(f)
   return b.readInt32LE()
 }
+
+/**
+ * CharacterAdvancement's tree position for makeDbc: two floats, column then row, starting two bytes
+ * into field 99, so they straddle fields 99 to 101.
+ */
+export function treePositionFields(row: number, column: number): Record<number, number> {
+  const c = floatBits(column) >>> 0
+  const r = floatBits(row) >>> 0
+  return { 99: ((c & 0xffff) << 16) | 0, 100: (((r & 0xffff) << 16) | (c >>> 16)) | 0, 101: r >>> 16 }
+}

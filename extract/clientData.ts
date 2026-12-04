@@ -8,6 +8,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src/data/schema.ts'
+import { stripSpellTags } from '../../src/data/gameText.ts'
 import { DbcFile } from './dbc.ts'
 
 const SPELL = {
@@ -34,6 +35,7 @@ const SPELL = {
   dieSides: [74, 75, 76],
   basePoints: [80, 81, 82],
   aura: [95, 96, 97],
+  implicitTargetA: [86, 87, 88],
   amplitude: [98, 99, 100],
   chainTarget: [104, 105, 106],
   itemType: [107, 108, 109],
@@ -224,7 +226,7 @@ export class ClientData {
   spellEffects(
     id: number,
     level?: number,
-  ): { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number }[] {
+  ): { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }[] {
     const row = this.spellIndex.get(id)
     if (row === undefined) return []
     return [0, 1, 2]
@@ -246,6 +248,8 @@ export class ClientData {
           // basePoints + 1, as the client shows it (dice of one side add nothing).
           value: base + Math.max(this.spell.int(row, SPELL.dieSides[i]!), 1),
           triggerSpell: this.spell.uint(row, SPELL.triggerSpell[i]!),
+          /** Who the effect lands on (ImplicitTargetA): 6 is the enemy targeted. */
+          target: this.spell.uint(row, SPELL.implicitTargetA[i]!),
         }
       })
       .filter((e) => e.effect !== 0)
@@ -297,12 +301,15 @@ export class ClientData {
     const i = Math.min(Math.max(index, 1), 3) - 1
     const base = this.spell.int(row, SPELL.basePoints[i]!)
     const dice = this.spell.int(row, SPELL.dieSides[i]!)
-    switch (token) {
+    // The client reads most variables in either case ($61731S1 is $61731s1); $M (the top of the
+    // range) and $PL are the exceptions.
+    const t = token === 'M' || token === 'PL' ? token : token.toLowerCase()
+    switch (t) {
       case 's':
       case 'm': {
         const min = Math.abs(base + 1)
         const max = Math.abs(base + dice)
-        return token === 's' && dice > 1 && max !== min ? `${min} to ${max}` : min
+        return t === 's' && dice > 1 && max !== min ? `${min} to ${max}` : min
       }
       case 'M':
         return Math.abs(base + Math.max(dice, 1))
@@ -625,7 +632,7 @@ export function formatSpellText(
     return v
   }
 
-  let text = raw
+  let text = stripSpellTags(raw)
     // $@spelldesc12345: another spell's description.
     .replace(/\$@spelldesc(\d+)/g, (_, id: string) => otherSpellText(Number(id)))
     // ${expression}: arithmetic over variables.

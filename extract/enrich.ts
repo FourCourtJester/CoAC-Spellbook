@@ -61,7 +61,7 @@ export function enrichItems(
       const info = client.randomSuffixInfo(ench)
       if (!info) continue
       info.enchantments.forEach((e) => enchantIds.add(e))
-      options.push({ suffix: info.suffix, chance, enchantments: info.enchantments, allocation: info.allocation })
+      options.push({ id: ench, suffix: info.suffix, chance, enchantments: info.enchantments, allocation: info.allocation })
     }
     if (options.length) randomSuffixes[group] = options.sort((a, b) => b.chance - a.chance || a.suffix.localeCompare(b.suffix))
   }
@@ -73,7 +73,7 @@ export function enrichItems(
       const info = client.randomPropertyInfo(ench)
       if (!info) continue
       info.enchantments.forEach((e) => enchantIds.add(e))
-      options.push({ suffix: info.suffix, chance, enchantments: info.enchantments })
+      options.push({ id: ench, suffix: info.suffix, chance, enchantments: info.enchantments })
     }
     if (options.length) randomEnchants[group] = options.sort((a, b) => b.chance - a.chance || a.suffix.localeCompare(b.suffix))
   }

@@ -74,7 +74,7 @@ describe('enchant spells', () => {
   // Spell 10 enchants bracers with enchantment 5; its equip spell 11 gives 15 at level 70, 0.2 a level.
   const dir = mkdtempSync(join(tmpdir(), 'client-'))
   const spells: Record<number, number | string>[] = [
-    { 0: 10, 68: 4, 69: 0x1e, 70: 1 << 9, 71: 53, 110: 5, 52: 700, 60: 2, 136: 'Enchant Bracer - Hit' },
+    { 0: 10, 68: 4, 69: 0x1e, 70: 1 << 9, 71: 53, 110: 5, 52: 700, 60: 2, 136: 'Enchant Bracer - Hit', 170: 'Increases hit rating by $11S1.' },
     { 0: 11, 39: 70, 71: 6, 95: 189, 110: 1 << 5, 74: 1, 80: 14, 77: floatBits(0.2), 136: 'Hit' },
   ]
   writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
@@ -94,6 +94,10 @@ describe('enchant spells', () => {
       requiredSkillRank: 250,
       requiredLevel: 40,
     })
+  })
+
+  it('reads a variable in capitals as in lower case', () => {
+    expect(client.spellText(10)).toBe('Increases hit rating by 15.')
   })
 
   it("scales a spell's values with the level only when asked", () => {

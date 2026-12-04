@@ -227,6 +227,7 @@ function expandLoot(
   depth = 0,
   seen = new Set<number>(),
   scale: number | undefined = 1,
+  pools: ReadonlySet<number> = NO_POOLS,
 ): void {
   const rows = table.get(entry)
   if (!rows) return
@@ -234,10 +235,10 @@ function expandLoot(
   rows.forEach((row, i) => {
     const rowChance = chances[i]
     if (row.reference > 0) {
-      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference)) return
+      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference) || pools.has(row.reference)) return
       seen.add(row.reference)
       const inner = scale !== undefined && rowChance !== undefined ? (scale * rowChance) / 100 : undefined
-      expandLoot(row.reference, references, references, out, depth + 1, seen, inner)
+      expandLoot(row.reference, references, references, out, depth + 1, seen, inner, pools)
       seen.delete(row.reference)
     } else if (row.item > 0) {
       const chance = scale !== undefined && rowChance !== undefined ? Math.round(scale * rowChance * 1000) / 1000 : undefined
@@ -248,6 +249,28 @@ function expandLoot(
       }
     }
   })
+}
+
+const NO_POOLS: ReadonlySet<number> = new Set()
+
+/** A reference table with this many items is a random pool, not a boss's loot. */
+export const POOL_MIN_ITEMS = 500
+
+/**
+ * Reference tables that are random pools: CoAC's "Dungeon Spoils (Heroic)" and "(Mythic)" hold
+ * about a thousand dungeon items each, and the Heroic copies of a few bosses (the Stockade's,
+ * Obsidian Sentinel, Malor the Zealous) roll one of them per kill. Expanded into the bosses'
+ * drops, every item in the pool would read as dropping from all of them (Avenger's Armor from
+ * Razorfen Kraul "dropped" in the Stockade, Uldaman and Stratholme). Creatures and objects skip
+ * these tables; the pool's own container item (Dungeon Spoils) still lists its contents. The
+ * next biggest table a creature references holds under 200 items.
+ */
+function poolReferences(references: Map<number, LootRow[]>): Set<number> {
+  const pools = new Set<number>()
+  for (const [entry, rows] of references) {
+    if (new Set(rows.filter((r) => r.reference <= 0).map((r) => r.item)).size >= POOL_MIN_ITEMS) pools.add(entry)
+  }
+  return pools
 }
 
 /** Drop chances at or below this, beside a better drop of the same item, are noise. */
@@ -308,6 +331,17 @@ export interface CollectedSources {
   upgrades: Map<number, number[]>
 }
 
+/**
+ * A source the server data doesn't hold (High-Risk materials the core hands out in code), from
+ * config/content.json: gathered from nodes ("object") or dropped by creatures ("drop").
+ */
+export interface ExtraSource {
+  item: number
+  type: 'object' | 'drop'
+  name: string
+  maps?: number[]
+}
+
 export interface CollectOptions {
   /** Creature script name -> instance script, from scriptInstances(). */
   scriptInstance?: Map<string, string>
@@ -321,7 +355,9 @@ export interface CollectOptions {
   craftSpells?: { spell: number; item: number; skillLine?: number; reagents?: { id: number; count: number }[] }[]
   /** Crafts learned in ways the data doesn't record (config/content.json extraCrafts). */
   extraCrafts?: { spell: number; name: string; maps?: number[] }[]
-  /** The spells a spell teaches, for quests that reward a craft (ClientData.taughtBy). */
+  /** Sources the data doesn't hold at all (config/content.json extraSources). */
+  extraSources?: ExtraSource[]
+  /** The spells a spell teaches, for recipes, trainers and quests that teach a craft (ClientData.taughtBy). */
   taughtBy?: (spellId: number) => number[]
   /** Vendor prices from ItemExtendedCost.dbc (ClientData.extendedCostInfo). */
   extendedCost?: (id: number) => ItemCost | undefined
@@ -343,9 +379,15 @@ export async function collectSources(
     list.push(src)
   }
 
+  for (const extra of options.extraSources ?? []) {
+    add(extra.item, { type: extra.type, id: 0, name: extra.name, maps: extra.maps ?? [] })
+  }
+
   log('Loading loot tables')
   const references = await loadLoot(archive, 'reference_loot_template')
   for (const ref of options.excludeReferences ?? []) references.delete(ref)
+  const pools = poolReferences(references)
+  if (pools.size) log(`Skipping ${pools.size} random pool tables in creature and object loot: ${[...pools].join(', ')}`)
   const creatureLoot = await loadLoot(archive, 'creature_loot_template')
   const objectLoot = await loadLoot(archive, 'gameobject_loot_template')
   const itemLoot = await loadLoot(archive, 'item_loot_template')
@@ -415,7 +457,7 @@ export async function collectSources(
     if (lootId <= 0) continue
     const entry = num(c.entry)
     const items = new Map<number, number | undefined>()
-    expandLoot(lootId, creatureLoot, references, items)
+    expandLoot(lootId, creatureLoot, references, items, 0, new Set(), 1, pools)
     if (items.size === 0) continue
     const diff = difficultyOf.get(entry)
     const maps = mapsOfCreature(entry)
@@ -458,7 +500,7 @@ export async function collectSources(
     const lootId = num(o.Data1)
     if (lootId <= 0) continue
     const items = new Map<number, number | undefined>()
-    expandLoot(lootId, objectLoot, references, items)
+    expandLoot(lootId, objectLoot, references, items, 0, new Set(), 1, pools)
     const entry = num(o.entry)
     const maps = [...(objectMaps.get(entry) ?? [])].sort((a, b) => a - b)
     for (const [item, chance] of items) {
@@ -704,8 +746,14 @@ export async function collectSources(
     // item that teaches its spell, or from a trainer (npc_trainer).
     log('Resolving crafted items from Spell.dbc')
     const recipesBySpell = new Map<number, typeof recipes>()
+    // A recipe names the spell it casts, which on CoAC is often a learning spell that teaches the
+    // craft (Formula: Enchant Weapon - Crusader casts 113065, which teaches 20034).
+    const teaches = (spell: number) => {
+      const taught = options.taughtBy?.(spell) ?? []
+      return taught.length ? taught : [spell]
+    }
     for (const recipe of recipes) {
-      for (const spell of recipe.spells) {
+      for (const spell of new Set(recipe.spells.flatMap(teaches))) {
         let list = recipesBySpell.get(spell)
         if (!list) recipesBySpell.set(spell, (list = []))
         list.push(recipe)
@@ -714,16 +762,17 @@ export async function collectSources(
     const trained = new Map<number, { skill: number; rank: number }>()
     if (archive.has('npc_trainer')) {
       await archive.readTable('npc_trainer', (r) => {
-        trained.set(num(r.SpellID), { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
+        for (const spell of teaches(num(r.SpellID))) trained.set(spell, { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
       })
     }
     // The newer trainer table, which CoAC uses for its own recipes (profession upgrade kits).
     if (archive.has('trainer_spell')) {
       await archive.readTable('trainer_spell', (r) => {
-        const spell = num(r.SpellId)
         const rank = num(r.ReqSkillRank)
-        const known = trained.get(spell)
-        if (!known || rank < known.rank) trained.set(spell, { skill: num(r.ReqSkillLine), rank })
+        for (const spell of teaches(num(r.SpellId))) {
+          const known = trained.get(spell)
+          if (!known || rank < known.rank) trained.set(spell, { skill: num(r.ReqSkillLine), rank })
+        }
       })
     }
     let fromRecipes = 0
@@ -798,23 +847,30 @@ export async function collectSources(
     }
     // Items whose "Use:" makes another item (a Salt Shaker refining salt): need the item itself
     // and any materials.
-    const craftBySpell = new Map<number, (typeof options.craftSpells)[number]>()
-    for (const craft of options.craftSpells) craftBySpell.set(craft.spell, craft)
+    // A spell can make several items (refining Wintersteel also makes a Bronze Mark of War), so
+    // each of them gets the source.
+    const craftsBySpell = new Map<number, (typeof options.craftSpells)[number][]>()
+    for (const craft of options.craftSpells) {
+      const list = craftsBySpell.get(craft.spell)
+      if (list) list.push(craft)
+      else craftsBySpell.set(craft.spell, [craft])
+    }
     let fromUse = 0
     for (const use of useSpells) {
-      const craft = craftBySpell.get(use.spell)
-      if (!craft || craft.item === use.item) continue
-      const reagents = craft.reagents ?? []
-      add(craft.item, {
-        type: 'crafted',
-        id: use.item,
-        name: `Use: ${use.name}`,
-        maps: [],
-        tool: use.item,
-        requires: [use.item, ...reagents.map((r) => r.id)],
-        ...(reagents.length > 0 && { reagents }),
-      })
-      fromUse++
+      for (const craft of craftsBySpell.get(use.spell) ?? []) {
+        if (craft.item === use.item) continue
+        const reagents = craft.reagents ?? []
+        add(craft.item, {
+          type: 'crafted',
+          id: use.item,
+          name: `Use: ${use.name}`,
+          maps: [],
+          tool: use.item,
+          requires: [use.item, ...reagents.map((r) => r.id)],
+          ...(reagents.length > 0 && { reagents }),
+        })
+        fromUse++
+      }
     }
     log(
       `Crafted items: ${fromRecipes} from recipes, ${fromTrainers} from trainers, ${fromQuests} taught by quests, ` +
