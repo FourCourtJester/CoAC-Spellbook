@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
-import { effectToStats, readTalents, wieldOf } from './talents.ts'
+import { debuffToStats, effectToStats, rankEffects, readTalents, wieldOf } from './talents.ts'
 import { makeDbc } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
@@ -40,6 +40,54 @@ describe('talent effects', () => {
     expect(effectToStats(4, 0, 10, noReq)).toEqual([])
     expect(effectToStats(52, 0, 20, { ...noReq, passive: false })[0]?.notCounted).toBe('active')
     expect(effectToStats(29, 0, 0, noReq)).toEqual([])
+  })
+
+  it('leaves out health and armor from a buff you cast: it only lasts a short while', () => {
+    const cast = { ...noReq, passive: false }
+    expect(effectToStats(133, 0, 10, cast)).toEqual([])
+    expect(effectToStats(22, 1, 100, cast)).toEqual([])
+    expect(effectToStats(101, 1, 50, cast)).toEqual([])
+    expect(effectToStats(133, 0, 10, noReq)).toEqual([{ target: 'health', value: 10, percent: true }])
+  })
+})
+
+describe('debuffs on enemies', () => {
+  it('turns a better chance to hit or crit the enemy into a debuff the planner can count', () => {
+    expect(debuffToStats(186, 126, 3)).toEqual([{ target: 'hitSpell', value: 3, debuff: true }])
+    expect(debuffToStats(184, 0, 1)).toEqual([{ target: 'hitMelee', value: 1, debuff: true }])
+    expect(debuffToStats(179, 126, 5)).toEqual([{ target: 'critSpell', value: 5, debuff: true }])
+    expect(debuffToStats(197, 0, 3)).toEqual([
+      { target: 'critMelee', value: 3, debuff: true },
+      { target: 'critSpell', value: 3, debuff: true },
+    ])
+    expect(debuffToStats(197, 126, 3)).toEqual([{ target: 'critSpell', value: 3, debuff: true }])
+    // Harder to hit is a defence, not a debuff; ranged hit isn't a planner stat.
+    expect(debuffToStats(184, 0, -3)).toEqual([])
+    expect(debuffToStats(185, 0, 3)).toEqual([])
+  })
+
+  it("follows a proc to the debuff it puts on the enemy, and nothing else it does", () => {
+    type Effect = { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }
+    const aura = (aura: number, misc: number, value: number, target = 1, triggerSpell = 0): Effect => ({
+      effect: 6, aura, misc, miscB: 0, value, triggerSpell, target,
+    })
+    const effects: Record<number, Effect[]> = {
+      // Earthmother's Precision: Seismic Crash procs +3% chance for spells to hit the enemy.
+      1: [aura(42, 0, 0, 1, 2)],
+      2: [aura(186, 126, 3, 6), aura(29, 0, 10, 1)],
+      // A proc that crits more for the pet (on the pet, not an enemy): not a debuff.
+      3: [aura(42, 0, 0, 1, 4)],
+      4: [aura(187, 0, 30, 5)],
+      // A cast spell that marks the enemy directly.
+      5: [aura(179, 126, 5, 6)],
+    }
+    const client = {
+      spellEffects: (id: number) => effects[id] ?? [],
+      spellRequirements: (id: number) => ({ ...noReq, passive: id !== 5 && id !== 2 }),
+    } as unknown as ClientData
+    expect(rankEffects(client, 1)).toEqual([{ target: 'hitSpell', value: 3, debuff: true }])
+    expect(rankEffects(client, 3)).toEqual([])
+    expect(rankEffects(client, 5)).toEqual([{ target: 'critSpell', value: 5, debuff: true }])
   })
 })
 
@@ -78,8 +126,8 @@ describe('readTalents', () => {
       // A free choice where no option changes stats: left out.
       { 0: 1007, 1: 'Talent', 5: 504, 26: 30, 29: 4, 32: 7, 33: 90 },
       { 0: 1008, 1: 'Talent', 5: 504, 26: 30, 29: 4, 32: 7, 33: 90 },
-      // No stat effect, but titan grip: kept.
-      { 0: 1009, 1: 'Talent', 5: 506, 14: 1, 26: 30, 32: 7, 33: 87 },
+      // No stat effect, but titan grip: kept, low in the tree (10 points spent in it first).
+      { 0: 1009, 1: 'Talent', 5: 506, 14: 1, 26: 10, 32: 7, 33: 87, 38: 10 },
       // No stat effect: left out.
       { 0: 1003, 1: 'Talent', 5: 504, 14: 1, 26: 10, 32: 7, 33: 87 },
       // Above the level cap: left out.
@@ -102,9 +150,10 @@ describe('readTalents', () => {
       spellRequirements: () => noReq,
     } as unknown as ClientData
     const talents = readTalents(dir, client, 60).get(12)!
-    expect(talents.map((t) => t.name)).toEqual(['Grip', 'Savagery', 'Presence', 'Thick Hide'])
-    expect(talents[0]).toMatchObject({ id: 1009, wield: { titanGrip: true }, ranks: [{ spell: 506, effects: [] }] })
-    expect(talents[1]).toEqual({
+    // Each tree top to bottom: by the points spent in it to unlock, then by level.
+    expect(talents.map((t) => t.name)).toEqual(['Savagery', 'Grip', 'Thick Hide', 'Presence'])
+    expect(talents[1]).toMatchObject({ id: 1009, wield: { titanGrip: true }, ranks: [{ spell: 506, effects: [] }] })
+    expect(talents[0]).toEqual({
       id: 1001,
       name: 'Savagery',
       icon: 'Ability_Savagery',

@@ -485,6 +485,11 @@ export interface TalentEffect {
    */
   weapons?: number
   /**
+   * A debuff the character puts on enemies (+3% chance to hit them with spells): counted while the
+   * player says it's kept up on the target.
+   */
+  debuff?: true
+  /**
    * Why the planner doesn't count it: only in a form, only with some armor (a shield) or one school of
    * magic, a buff the player casts rather than always on, healing rather than damage, or an
    * effect it doesn't model.

@@ -11,7 +11,20 @@ import type { Resistance, StatKey, TalentEffect, TalentInfo, TalentRank, TalentT
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
 
-const ADVANCEMENT = { id: 0, spells: 5, rankCount: 5, aeCost: 14, teCost: 15, level: 26, group: 29, classType: 32, tab: 33 } as const
+const ADVANCEMENT = {
+  id: 0,
+  spells: 5,
+  rankCount: 5,
+  aeCost: 14,
+  teCost: 15,
+  level: 26,
+  group: 29,
+  classType: 32,
+  tab: 33,
+  // Points spent in the tree before the entry unlocks: its row, top to bottom.
+  tabAeInvestment: 38,
+  tabTeInvestment: 39,
+} as const
 /** The shared class tree; every other tab is a spec's. */
 const CLASS_TAB = 87
 const CHR_CLASSES_TOKEN = 55
@@ -20,6 +33,10 @@ const CHR_SPECS = { id: 0, classToken: 1, tabToken: 2, identityEntry: 28 } as co
 
 const SPELL_EFFECT_APPLY_AURA = 6
 const SPELL_EFFECT_LEARN_SPELL = 36
+/** SPELL_AURA_PROC_TRIGGER_SPELL: the aura casts its trigger spell when it procs. */
+const AURA_PROC_TRIGGER_SPELL = 42
+/** Implicit targets that are enemies (Targets in SharedDefines.h): the target, an area or cone of them. */
+const ENEMY_TARGETS = new Set([6, 15, 16, 24, 53, 104])
 
 const STATS = ['strength', 'agility', 'stamina', 'intellect', 'spirit'] as const
 const SCHOOLS: [number, Resistance][] = [
@@ -287,18 +304,64 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   if (out.length && req.stances) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
   if (weapons !== undefined && [52, 54, 240].includes(aura)) out = out.map((e) => ({ ...e, weapons }))
+  // Health and armor from a buff you cast only last a short while (Protective Roar, Rock Barrier,
+  // Golem Form): not worth listing.
+  if (req.passive === false) out = out.filter((e) => e.target !== 'health' && e.target !== 'armor')
   return notCounted ? out.map((e) => ({ ...e, notCounted })) : out
 }
 
-/** The stat effects of a spell (a talent's rank, a racial), and of any spell it teaches. */
+/**
+ * What a debuff on enemies does for the character and its allies: a higher chance to hit or
+ * critically strike them (the attacker auras). The planner counts it while the player says it's up.
+ * Negative values (harder to hit) are the character's own defences, not a debuff.
+ */
+export function debuffToStats(aura: number, misc: number, value: number): TalentEffect[] {
+  if (value <= 0) return []
+  const spells = misc === 0 || (misc & MAGIC) !== 0
+  const melee = misc === 0 || (misc & 1) !== 0
+  let targets: TalentTarget[]
+  switch (aura) {
+    case 179: // MOD_ATTACKER_SPELL_CRIT_CHANCE
+      targets = ['critSpell']
+      break
+    case 184: // MOD_ATTACKER_MELEE_HIT_CHANCE
+      targets = ['hitMelee']
+      break
+    case 186: // MOD_ATTACKER_SPELL_HIT_CHANCE
+      targets = ['hitSpell']
+      break
+    case 187: // MOD_ATTACKER_MELEE_CRIT_CHANCE
+      targets = ['critMelee']
+      break
+    case 197: // MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE: by school, 0 for all
+      targets = [...(melee ? (['critMelee'] as const) : []), ...(spells ? (['critSpell'] as const) : [])]
+      break
+    default:
+      targets = []
+  }
+  return targets.map((target) => ({ target, value, debuff: true }))
+}
+
+/**
+ * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches, and the debuffs
+ * it puts on enemies, directly or through a proc (Earthmother's Precision: Seismic Crash lowers the
+ * enemy's resistance to spell hits).
+ */
 export function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
   return client.spellEffects(spell).flatMap((e) => {
+    if (e.aura && ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
+    if (e.aura === AURA_PROC_TRIGGER_SPELL && e.triggerSpell && depth < 2) return procDebuffs(client, e.triggerSpell)
     if (e.effect === SPELL_EFFECT_APPLY_AURA || e.aura) return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
     if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
     return []
   })
+}
+
+/** The debuffs a proc's spell puts on enemies. Anything else it does (a buff, damage) isn't counted. */
+function procDebuffs(client: ClientData, spell: number): TalentEffect[] {
+  return client.spellEffects(spell).flatMap((e) => (e.aura && ENEMY_TARGETS.has(e.target) ? debuffToStats(e.aura, e.misc, e.value) : []))
 }
 
 /**
@@ -354,7 +417,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
 
   // Entries with no cost: the spec's identity passive is granted; one in a group is a free choice
   // (a support's track: one option per tier, made by the player); any other is granted.
-  const candidates: { classId: number; talent: TalentInfo; keep: boolean }[] = []
+  const candidates: { classId: number; talent: TalentInfo; keep: boolean; place: number[] }[] = []
 
   const adv = DbcFile.read(file('CharacterAdvancement'))
   for (let r = 0; r < adv.records; r++) {
@@ -390,17 +453,27 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       ...(wield && { wield }),
       ranks,
     }
-    candidates.push({ classId: type.classId, talent, keep: !!wield || ranks.some((rank) => rank.effects.length) })
+    // Where it sits in its tree: the row (points spent in the tree to unlock it), then the level.
+    const place = [adv.uint(r, ADVANCEMENT.tabAeInvestment) + adv.uint(r, ADVANCEMENT.tabTeInvestment), adv.uint(r, ADVANCEMENT.level)]
+    candidates.push({ classId: type.classId, talent, keep: !!wield || ranks.some((rank) => rank.effects.length), place })
   }
 
   // Keep only talents that change stats or what the character can wield, choices included: a
   // track's tier lists just its options that do.
-  for (const { classId, talent, keep } of candidates) {
-    if (!keep) continue
+  // Each tree in the order it shows in the game, top to bottom.
+  const kept = candidates
+    .filter((c) => c.keep)
+    .sort(
+      (a, b) =>
+        (a.talent.spec ?? 0) - (b.talent.spec ?? 0) ||
+        a.place[0]! - b.place[0]! ||
+        a.place[1]! - b.place[1]! ||
+        a.talent.name.localeCompare(b.talent.name),
+    )
+  for (const { classId, talent } of kept) {
     let list = out.get(classId)
     if (!list) out.set(classId, (list = []))
     list.push(talent)
   }
-  for (const list of out.values()) list.sort((a, b) => (a.spec ?? 0) - (b.spec ?? 0) || a.name.localeCompare(b.name))
   return out
 }
