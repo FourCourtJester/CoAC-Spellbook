@@ -348,6 +348,10 @@ export interface Enchant {
   icon?: string
   /** The enchantment's own text ("+9 Strength"); level-scaled values in it are those at level 70. */
   text: string
+  /** The game's text for the spell that applies it ("Permanently enchant a melee weapon to increase Agility by 15."). */
+  description?: string
+  /** The item that applies it, for enchants an item puts on (armor kits, arcanums, signets). */
+  item?: number
   itemClass: number
   subclassMask?: number
   inventoryTypeMask?: number
