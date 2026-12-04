@@ -184,3 +184,29 @@ describe('dungeon loot variants', () => {
     expect(sources.get(1550871)).toEqual([expect.objectContaining({ id: 500, difficulty: 1 })])
   })
 })
+
+describe('learning spells', () => {
+  it('link a recipe or trainer to the craft its spell teaches', async () => {
+    // Formula: Enchant Weapon - Crusader casts 113065, which teaches the enchant 20034.
+    const archive = tables({
+      item_template: [
+        { entry: 16252, name: 'Formula: Enchant Weapon - Crusader', class: 9, RequiredSkill: 333, RequiredSkillRank: 300, spellid_1: 113065 },
+      ],
+      npc_trainer: [{ SpellID: 113066, ReqSkillLine: 333, ReqSkillRank: 250 }],
+    })
+    const taught: Record<number, number[]> = { 113065: [113065, 20034], 113066: [113066, 20035] }
+    const { sources } = await collectSources(archive, {
+      log: () => {},
+      crafting: { skills: { '333': 'Enchanting' }, maxSkillRank: 300, maxUpgradeSteps: 2 },
+      taughtBy: (spell) => taught[spell] ?? [],
+      craftSpells: [
+        { spell: 20034, item: -20034, skillLine: 333 },
+        { spell: 20035, item: -20035, skillLine: 333 },
+      ],
+    })
+    expect(sources.get(-20034)).toEqual([
+      expect.objectContaining({ type: 'crafted', id: 16252, profession: 'Enchanting', skillRank: 300 }),
+    ])
+    expect(sources.get(-20035)).toEqual([expect.objectContaining({ type: 'crafted', name: 'Trainer', skillRank: 250 })])
+  })
+})

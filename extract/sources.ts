@@ -321,7 +321,7 @@ export interface CollectOptions {
   craftSpells?: { spell: number; item: number; skillLine?: number; reagents?: { id: number; count: number }[] }[]
   /** Crafts learned in ways the data doesn't record (config/content.json extraCrafts). */
   extraCrafts?: { spell: number; name: string; maps?: number[] }[]
-  /** The spells a spell teaches, for quests that reward a craft (ClientData.taughtBy). */
+  /** The spells a spell teaches, for recipes, trainers and quests that teach a craft (ClientData.taughtBy). */
   taughtBy?: (spellId: number) => number[]
   /** Vendor prices from ItemExtendedCost.dbc (ClientData.extendedCostInfo). */
   extendedCost?: (id: number) => ItemCost | undefined
@@ -704,8 +704,14 @@ export async function collectSources(
     // item that teaches its spell, or from a trainer (npc_trainer).
     log('Resolving crafted items from Spell.dbc')
     const recipesBySpell = new Map<number, typeof recipes>()
+    // A recipe names the spell it casts, which on CoAC is often a learning spell that teaches the
+    // craft (Formula: Enchant Weapon - Crusader casts 113065, which teaches 20034).
+    const teaches = (spell: number) => {
+      const taught = options.taughtBy?.(spell) ?? []
+      return taught.length ? taught : [spell]
+    }
     for (const recipe of recipes) {
-      for (const spell of recipe.spells) {
+      for (const spell of new Set(recipe.spells.flatMap(teaches))) {
         let list = recipesBySpell.get(spell)
         if (!list) recipesBySpell.set(spell, (list = []))
         list.push(recipe)
@@ -714,16 +720,17 @@ export async function collectSources(
     const trained = new Map<number, { skill: number; rank: number }>()
     if (archive.has('npc_trainer')) {
       await archive.readTable('npc_trainer', (r) => {
-        trained.set(num(r.SpellID), { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
+        for (const spell of teaches(num(r.SpellID))) trained.set(spell, { skill: num(r.ReqSkillLine), rank: num(r.ReqSkillRank) })
       })
     }
     // The newer trainer table, which CoAC uses for its own recipes (profession upgrade kits).
     if (archive.has('trainer_spell')) {
       await archive.readTable('trainer_spell', (r) => {
-        const spell = num(r.SpellId)
         const rank = num(r.ReqSkillRank)
-        const known = trained.get(spell)
-        if (!known || rank < known.rank) trained.set(spell, { skill: num(r.ReqSkillLine), rank })
+        for (const spell of teaches(num(r.SpellId))) {
+          const known = trained.get(spell)
+          if (!known || rank < known.rank) trained.set(spell, { skill: num(r.ReqSkillLine), rank })
+        }
       })
     }
     let fromRecipes = 0
