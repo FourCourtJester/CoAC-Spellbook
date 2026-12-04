@@ -109,6 +109,9 @@ function ratingStats(mask: number): StatKey[] {
   return out
 }
 
+/** Chances in percent: a cast buff giving 100% of one guarantees the next few attacks, it isn't a stat buff. */
+const CHANCES = new Set<TalentTarget>(['critMelee', 'critSpell', 'hitMelee', 'hitSpell', 'dodge', 'parry', 'block'])
+
 /** Item class 2: weapons. */
 const ITEM_CLASS_WEAPON = 2
 
@@ -307,9 +310,10 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   if (out.length && req.stances) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
   if (weapons !== undefined && [52, 54, 240].includes(aura)) out = out.map((e) => ({ ...e, weapons }))
-  // Health and armor from a buff you cast only last a short while (Protective Roar, Rock Barrier,
-  // Golem Form): not worth listing.
-  if (req.passive === false) out = out.filter((e) => e.target !== 'health' && e.target !== 'armor')
+  // A buff you cast is a conditional buff the player can switch on, health and armor included
+  // (Protective Roar, Rock Barrier, Golem Form). Not a buff: a penalty (enemies' haste or hit in an
+  // area, read as the caster's), or a guaranteed crit, parry or block for the next few attacks.
+  if (req.passive === false) out = out.filter((e) => e.value > 0 && !(CHANCES.has(e.target) && e.value >= 100))
   return notCounted ? out.map((e) => ({ ...e, notCounted })) : out
 }
 

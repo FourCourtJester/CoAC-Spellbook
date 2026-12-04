@@ -43,12 +43,19 @@ describe('talent effects', () => {
     expect(effectToStats(29, 0, 0, noReq)).toEqual([])
   })
 
-  it('leaves out health and armor from a buff you cast: it only lasts a short while', () => {
+  it('keeps a buff you cast as a conditional buff, health and armor included', () => {
     const cast = { ...noReq, passive: false }
-    expect(effectToStats(133, 0, 10, cast)).toEqual([])
-    expect(effectToStats(22, 1, 100, cast)).toEqual([])
-    expect(effectToStats(101, 1, 50, cast)).toEqual([])
+    expect(effectToStats(133, 0, 10, cast)).toEqual([{ target: 'health', value: 10, percent: true, notCounted: 'active' }])
+    expect(effectToStats(22, 1, 100, cast)).toEqual([{ target: 'armor', value: 100, notCounted: 'active' }])
     expect(effectToStats(133, 0, 10, noReq)).toEqual([{ target: 'health', value: 10, percent: true }])
+  })
+
+  it('leaves out what a cast spell does that is no buff: a penalty, a guaranteed crit or parry', () => {
+    const cast = { ...noReq, passive: false }
+    expect(effectToStats(138, 0, -20, cast)).toEqual([])
+    expect(effectToStats(290, 0, 100, cast)).toEqual([])
+    expect(effectToStats(47, 0, 100, cast)).toEqual([])
+    expect(effectToStats(49, 0, 50, cast)).toEqual([{ target: 'dodge', value: 50, notCounted: 'active' }])
   })
 })
 
