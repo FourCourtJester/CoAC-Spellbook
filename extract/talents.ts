@@ -21,9 +21,12 @@ const ADVANCEMENT = {
   group: 29,
   classType: 32,
   tab: 33,
-  // Points spent in the tree before the entry unlocks: its row, top to bottom.
+  // Points spent in the tree before the entry unlocks.
   tabAeInvestment: 38,
   tabTeInvestment: 39,
+  // Its place in the tree: two floats, column then row, that start two bytes into field 99 (the
+  // fields around them aren't all 4 bytes wide).
+  layoutByte: 99 * 4 + 2,
 } as const
 /** The shared class tree; every other tab is a spec's. */
 const CLASS_TAB = 87
@@ -453,8 +456,13 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       ...(wield && { wield }),
       ranks,
     }
-    // Where it sits in its tree: the row (points spent in the tree to unlock it), then the level.
-    const place = [adv.uint(r, ADVANCEMENT.tabAeInvestment) + adv.uint(r, ADVANCEMENT.tabTeInvestment), adv.uint(r, ADVANCEMENT.level)]
+    // Where it sits in its tree: its row and column, then the points spent in the tree to unlock
+    // it and its level.
+    const place = [
+      ...treePosition(adv, r),
+      adv.uint(r, ADVANCEMENT.tabAeInvestment) + adv.uint(r, ADVANCEMENT.tabTeInvestment),
+      adv.uint(r, ADVANCEMENT.level),
+    ]
     candidates.push({ classId: type.classId, talent, keep: !!wield || ranks.some((rank) => rank.effects.length), place })
   }
 
@@ -466,8 +474,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     .sort(
       (a, b) =>
         (a.talent.spec ?? 0) - (b.talent.spec ?? 0) ||
-        a.place[0]! - b.place[0]! ||
-        a.place[1]! - b.place[1]! ||
+        comparePlaces(a.place, b.place) ||
         a.talent.name.localeCompare(b.talent.name),
     )
   for (const { classId, talent } of kept) {
@@ -476,4 +483,17 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     list.push(talent)
   }
   return out
+}
+
+/** A CharacterAdvancement entry's row and column in its tree; 0, 0 when the file doesn't say. */
+export function treePosition(adv: DbcFile, r: number): [row: number, column: number] {
+  const column = adv.floatAt(r, ADVANCEMENT.layoutByte)
+  const row = adv.floatAt(r, ADVANCEMENT.layoutByte + 4)
+  const ok = (v: number | undefined): v is number => v !== undefined && Number.isFinite(v) && v >= 0 && v < 100
+  return ok(row) && ok(column) ? [Math.round(row), Math.round(column)] : [0, 0]
+}
+
+function comparePlaces(a: number[], b: number[]): number {
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! - b[i]!
+  return 0
 }

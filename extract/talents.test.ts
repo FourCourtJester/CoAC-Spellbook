@@ -3,8 +3,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
-import { debuffToStats, effectToStats, rankEffects, readTalents, wieldOf } from './talents.ts'
-import { makeDbc } from './testDbc.ts'
+import { DbcFile } from './dbc.ts'
+import { debuffToStats, effectToStats, rankEffects, readTalents, treePosition, wieldOf } from './talents.ts'
+import { makeDbc, treePositionFields } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
 
@@ -168,6 +169,31 @@ describe('readTalents', () => {
     expect(talents.find((t) => t.id === 1005)?.automatic).toBeUndefined()
     // Options without a stat effect are left out, choices included.
     expect(talents.find((t) => t.id === 1006)).toBeUndefined()
+  })
+
+  it('lists each tree by row, then column, where the client places its talents', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'layout-'))
+    const write = (name: string, fields: number, rows: Record<number, number | string>[]) =>
+      writeFileSync(join(dir, `${name}.dbc`), makeDbc(fields, rows))
+    write('ChrClasses', 60, [{ 0: 12, 55: 'BARBARIAN' }])
+    write('ChrSpecs', 65, [])
+    write('CharacterAdvancementClassTypes', 5, [{ 0: 7, 2: 12, 4: 1 }])
+    write('CharacterAdvancementTabTypes', 2, [{ 0: 87, 1: 'Class' }])
+    const entry = (id: number, spell: number, row: number, column: number) => ({
+      0: id, 1: 'Talent', 5: spell, 14: 1, 26: 10, 32: 7, 33: 87, ...treePositionFields(row, column),
+    })
+    write('CharacterAdvancement', 179, [entry(1, 501, 3, 1), entry(2, 502, 1, 4), entry(3, 503, 1, 2)])
+    const adv = DbcFile.read(join(dir, 'CharacterAdvancement.dbc'))
+    expect(treePosition(adv, 0)).toEqual([3, 1])
+    const client = {
+      hasSpell: () => true,
+      spellName: (id: number) => ({ 501: 'Low', 502: 'Top right', 503: 'Top left' })[id],
+      spellText: () => '',
+      spellIcon: () => undefined,
+      spellEffects: () => [{ effect: 6, aura: 52, misc: 0, value: 1, triggerSpell: 0 }],
+      spellRequirements: () => noReq,
+    } as unknown as ClientData
+    expect(readTalents(dir, client, 60).get(12)!.map((t) => t.name)).toEqual(['Top left', 'Top right', 'Low'])
   })
 
   it('is empty without the catalog', () => {

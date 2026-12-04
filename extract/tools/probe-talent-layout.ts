@@ -5,6 +5,8 @@
  *   npm run data:probe-layout                      (uses the client path saved by npm run update)
  *   npm run data:probe-layout -- --client "C:\path\to\client"
  *
+ * It also prints each tab in the order the planner lists it, from the row and column it reads.
+ *
  * It looks in two places:
  *   1. the client's talent node data (CoATalentNodeData.lua in the Ascension_Collections addon),
  *      in the archives or on disk: the start of the file and the nodes of one class;
@@ -21,6 +23,7 @@ import { openClient } from './dbc/clientArchives.ts'
 import { toLocalPath } from './dbc/paths.ts'
 import { ClientData } from './extract/clientData.ts'
 import { DbcFile } from './extract/dbc.ts'
+import { treePosition } from './extract/talents.ts'
 
 const { values: args, positionals } = parseArgs({
   options: {
@@ -75,6 +78,16 @@ function probeDbc(client: ClientData | undefined) {
   for (const e of entries.sort((a, b) => a.tab - b.tab || a.id - b.id)) {
     const name = client?.spellName(e.spell) ?? ''
     log([e.id, e.tab, e.spell, name, ...small.map((f) => adv.int(e.row, f))].join('\t'))
+  }
+  log()
+  log('=== Tree positions (the floats two bytes into field 99: row, column) ===')
+  log('Each tab in the order the planner lists it. Check a tree against the game.')
+  let tab = -1
+  const placed = entries.map((e) => ({ ...e, pos: treePosition(adv, e.row) }))
+  placed.sort((a, b) => a.tab - b.tab || a.pos[0] - b.pos[0] || a.pos[1] - b.pos[1] || a.id - b.id)
+  for (const e of placed) {
+    if (e.tab !== tab) log(`--- tab ${(tab = e.tab)}`)
+    log(`row ${e.pos[0]}\tcol ${e.pos[1]}\t${client?.spellName(e.spell) ?? e.spell}`)
   }
   log()
   log('Every field of the first three entries:')
