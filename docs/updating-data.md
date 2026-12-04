@@ -379,6 +379,17 @@ in `config/talent-backgrounds.json`:
 { "spec-12": "Interface\\TalentFrame\\BarbarianTactics" }
 ```
 
+## Conditional talents
+
+After each extract, `reports/talent-conditionals.md` lists, by class and tree, the talents that
+count only while switched on under Conditionals (a buff cast, a proc's buff at its most stacks, a
+bonus in a form) or while their debuff is kept up, with their top rank's effects. Under "Worth a
+look" are talents whose text reads like a temporary effect ("for 10 sec", "stacking 5 times", "a
+25% chance to", "while in Beetle Form") but which the extraction found nothing conditional in:
+procs a server script casts, forms named only in the text, effects the planner doesn't model. To
+rebuild the report from `public/data/items.json` without a full update, run
+`npm run data:talent-report`.
+
 ## Troubleshooting
 
 | Problem | Fix |

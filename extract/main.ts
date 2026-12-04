@@ -26,6 +26,7 @@ import { DumpArchive, DumpDirectory, type Row, type TableSource } from './dumpAr
 import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
+import { talentConditionalsReport } from './talentReport.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { readRacials } from './racials.ts'
@@ -616,6 +617,12 @@ async function main() {
     ]
     writeFileSync('reports/client-tooltips.md', lines.join('\n'))
     log(`${Object.keys(ui.tooltipStrings).length} tooltip texts from the client; see reports/client-tooltips.md`)
+  }
+
+  // The talents that count only some of the time, to check by hand.
+  if (characters.classes.some((c) => c.talents?.length)) {
+    writeFileSync('reports/talent-conditionals.md', talentConditionalsReport(characters.classes))
+    log('Conditional talents listed in reports/talent-conditionals.md')
   }
 
   if (unknownStats.length) {
