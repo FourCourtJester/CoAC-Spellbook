@@ -271,6 +271,10 @@ only ever drop rarely, like world drops, keep every source.
   include all PvP gear.
 - **`excludeReferences`**: shared loot tables to ignore (for example 24003, the stock Outland
   greens).
+- **`excludeVendorItems`**: items a vendor's list holds that it doesn't sell on the realm, by vendor
+  entry. For example Lhara (14846) at the Darkmoon Faire, whose stock AzerothCore fills out with
+  Outland and Northrend materials (Knothide Leather, Motes, Fel Lotus), which would make recipes
+  like Knothide Armor Kit look available.
 - **`extraCrafts`**: crafts learned in ways the server data doesn't record (scripted objects), with
   where they're learned. For example Smelt Dark Iron at the Spectral Chalice in Blackrock Depths.
   Without an entry, a material only that craft makes counts as unobtainable.

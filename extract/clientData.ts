@@ -45,6 +45,8 @@ const SPELL = {
   name: 136,
   description: 170,
 } as const
+/** How far from a whole number a level-scaled value can be from float error and still count as it. */
+const FLOAT_SLACK = 0.005
 const SPELL_EFFECT_CREATE_ITEM = 24
 const SPELL_EFFECT_LEARN_SPELL = 36
 const SPELL_EFFECT_ENCHANT_ITEM = 53
@@ -222,6 +224,11 @@ export class ClientData {
    * `level`, values that grow with the caster's level are worked out for it, as the server does
    * (SpellInfo::CalcValue): the level, held between the spell's base and max levels, less its
    * spell level, times the points per level, truncated, added to the base points.
+   *
+   * One difference, for now: a product within a hair of a whole number counts as that number. The
+   * points per level are 32-bit floats (0.1333 for 2 in 15 levels), so 30 levels of them come to
+   * 3.999, which the server truncates to 3 and so gives "+9 Spirit" 8. Enchants show the value
+   * their name says until we know what the realm really gives (PLAN.md).
    */
   spellEffects(
     id: number,
@@ -238,7 +245,9 @@ export class ClientData {
           let l = Math.max(level, this.spell.uint(row, SPELL.baseLevel))
           if (maxLevel > 0) l = Math.min(l, maxLevel)
           l -= this.spell.uint(row, SPELL.spellLevel)
-          base += Math.trunc(l * perLevel)
+          const points = l * perLevel
+          const whole = Math.round(points)
+          base += Math.abs(points - whole) < FLOAT_SLACK ? whole : Math.trunc(points)
         }
         return {
           effect: this.spell.uint(row, SPELL.effect[i]!),

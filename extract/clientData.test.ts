@@ -76,6 +76,8 @@ describe('enchant spells', () => {
   const spells: Record<number, number | string>[] = [
     { 0: 10, 68: 4, 69: 0x1e, 70: 1 << 9, 71: 53, 110: 5, 52: 700, 60: 2, 136: 'Enchant Bracer - Hit', 170: 'Increases hit rating by $11S1.' },
     { 0: 11, 39: 70, 71: 6, 95: 189, 110: 1 << 5, 74: 1, 80: 14, 77: floatBits(0.2), 136: 'Hit' },
+    // "+9 Spirit": 5 at level 30 and 0.1333 a level to 60, which as a float comes to 3.999.
+    { 0: 12, 37: 60, 38: 30, 39: 30, 71: 6, 95: 29, 110: 4, 74: 1, 80: 4, 77: floatBits(0.1333), 136: 'Spirit' },
   ]
   writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
   writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, [{ 0: 5, 2: 3, 11: 11, 14: '+15 Hit Rating', 35: 333, 36: 250, 37: 40 }]))
@@ -104,5 +106,10 @@ describe('enchant spells', () => {
     expect(client.spellEffects(11)[0]?.value).toBe(15)
     expect(client.spellEffects(11, 70)[0]?.value).toBe(15)
     expect(client.spellEffects(11, 60)[0]?.value).toBe(13)
+  })
+
+  it('counts a level-scaled value a hair under a whole number as that number', () => {
+    expect(client.spellEffects(12, 60)[0]?.value).toBe(9)
+    expect(client.spellEffects(12, 45)[0]?.value).toBe(7)
   })
 })

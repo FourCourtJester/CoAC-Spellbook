@@ -164,6 +164,7 @@ async function main() {
     creatureMaps: config.creatureMaps,
     vendorLists: config.vendorLists,
     excludeReferences: config.excludeReferences,
+    excludeVendorItems: config.excludeVendorItems,
     crafting: config.crafting,
     log,
   })

@@ -65,4 +65,18 @@ describe('collectSources', () => {
     })
     expect(sources.get(5)).toEqual([{ type: 'object', id: 0, name: 'Mining in High-Risk zones', maps: [0, 1] }])
   })
+
+  it("drops the items a vendor's list holds that the config says it doesn't sell", async () => {
+    // Lhara's list holds Knothide Leather, an Outland material, beside her classic stock.
+    const archive = tables({
+      npc_vendor: [
+        { entry: 14846, item: 4304, ExtendedCost: 0 },
+        { entry: 14846, item: 21887, ExtendedCost: 0 },
+        { entry: 99, item: 21887, ExtendedCost: 0 },
+      ],
+    })
+    const { sources } = await collectSources(archive, { log: () => {}, excludeVendorItems: { '14846': [21887] } })
+    expect(sources.get(4304)?.map((s) => s.id)).toEqual([14846])
+    expect(sources.get(21887)?.map((s) => s.id)).toEqual([99])
+  })
 })
