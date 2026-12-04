@@ -333,6 +333,36 @@ export interface ItemDataFile {
   characters?: CharacterData
   /** Enchants players can put on gear. Missing from data extracted before they were. */
   enchants?: Enchant[]
+  /** Flasks, elixirs, food and weapon oils whose buffs change stats. Missing from data extracted before they were. */
+  consumables?: Consumable[]
+}
+
+/**
+ * How a consumable stacks, as the server's spell groups say: one battle and one guardian elixir, or
+ * a flask in place of both; one Well Fed; one oil or stone on each weapon.
+ */
+export type ConsumableKind = 'flask' | 'battleElixir' | 'guardianElixir' | 'food' | 'weapon'
+
+/** A consumable item whose buff changes stats while it lasts. */
+export interface Consumable {
+  /** The item. */
+  id: number
+  name: string
+  quality: number
+  icon?: string
+  kind: ConsumableKind
+  /** The game's text for what it does ("Increases Strength by 25 for 1 hour."). */
+  text: string
+  /** What it gives at `CharacterData.level`, counted in the planner's totals while it's chosen. */
+  effects: TalentEffect[]
+  /** Weapon oils and stones: the weapons they go on (bits 1 << weapon subclass); any when missing. */
+  weapons?: number
+  /** Only these classes can use it (an allowableClass mask: Firestones, Spellstones); any when missing. */
+  classMask?: number
+  requiredLevel?: number
+  sources: ItemSource[]
+  /** Earliest content phase in which it can be had. */
+  phase: number
 }
 
 /**
@@ -377,6 +407,8 @@ export type PrimaryStats = Record<'strength' | 'agility' | 'stamina' | 'intellec
 export interface SpecInfo {
   id: number
   name: string
+  /** The client's spec token ("TACTICS"): the talent tree backgrounds are found by it. */
+  token?: string
   icon?: string
   primaryStat?: string
   description?: string
@@ -423,10 +455,16 @@ export interface ClassInfo {
    */
   regen?: number
   /**
-   * The class's talents that change stats (the class tree and each spec's), from CoAC's
-   * CharacterAdvancement catalog. Missing in data extracted without it.
+   * The class's talent trees (the class tree and each spec's), from CoAC's CharacterAdvancement
+   * catalog, each in the order it shows. Missing in data extracted without it.
    */
   talents?: TalentInfo[]
+  /**
+   * The points to spend at `CharacterData.level`: in the class tree, and in the active spec's tree
+   * (CharacterAdvancementEssence). Missing in data extracted without it: the planner then assumes
+   * 26 and 25, the level 60 budget.
+   */
+  talentPoints?: { class: number; spec: number }
 }
 
 /** What a talent changes. Percentage-point targets (crit, hit, haste...) are always in percent. */
@@ -495,10 +533,13 @@ export interface TalentEffect {
   debuff?: true
   /**
    * Why the planner doesn't count it: only in a form, only with some armor (a shield) or one school of
-   * magic, a buff the player casts rather than always on, healing rather than damage, or an
-   * effect it doesn't model.
+   * magic, a buff the player casts rather than always on, a buff from a proc, healing rather than
+   * damage, or an effect it doesn't model. In a form, a cast buff or a proc's buff is a conditional:
+   * counted while the player switches it on.
    */
-  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'healing' | 'unmodelled'
+  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'proc' | 'healing' | 'unmodelled'
+  /** A proc's buff stacking this many times, counted at its most (the value is for all of them). */
+  stacks?: number
 }
 
 export interface TalentRank {
@@ -515,7 +556,10 @@ export interface TalentInfo {
   icon?: string
   /** The spec whose tree it's in; absent for the class tree. */
   spec?: number
-  /** Granted without spending points (the spec's identity passive, and level grants). */
+  /**
+   * Granted without spending points (the spec's identity passive, and level grants, once what it
+   * `requires` is learned).
+   */
   automatic?: boolean
   /**
    * A free choice: talents sharing a group are options of one pick (a support's track, one per
@@ -524,7 +568,24 @@ export interface TalentInfo {
   choiceGroup?: number
   /** The level a choice opens at: orders a track's tiers. */
   level?: number
-  /** What the talent lets the character wield; kept for this even when it changes no stats. */
+  /** Its row and column in its tree, from 0 at the top left. */
+  row?: number
+  column?: number
+  /** Points each rank costs in its tree; absent for a free talent (granted, or a choice). */
+  cost?: number
+  /** Points spent in its tree, on talents that unlock sooner, before it unlocks. */
+  unlock?: number
+  /**
+   * Talents to learn first, at any rank. A granted talent is granted only when each is learned; a
+   * spec talent granted with the spec doesn't wait for class tree talents the player buys.
+   */
+  requires?: number[]
+  /**
+   * The specs that learn it with the spec, at rank 1 in the class tree: its points come out of the
+   * class tree's, and it can't be unlearned while the spec is active.
+   */
+  signature?: number[]
+  /** What the talent lets the character wield. */
   wield?: Wield
   ranks: TalentRank[]
 }

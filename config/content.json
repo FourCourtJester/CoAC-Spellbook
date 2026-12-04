@@ -68,7 +68,6 @@
   "maps": [
     { "id": 0, "name": "Eastern Kingdoms", "type": "world", "phase": 0 },
     { "id": 1, "name": "Kalimdor", "type": "world", "phase": 0 },
-    { "id": 369, "name": "Deeprun Tram", "type": "world", "phase": 0 },
 
     { "id": 33, "name": "Shadowfang Keep", "type": "dungeon", "phase": 0 },
     { "id": 34, "name": "The Stockade", "type": "dungeon", "phase": 0 },

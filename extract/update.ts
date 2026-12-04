@@ -10,7 +10,8 @@
  *   3. Rebuild the world database in MySQL (Docker), unless the server commit is unchanged since the
  *      last build. --rebuild forces it.
  *   4. Extract the items into public/data.
- *   5. Extract the icons those items use into public/icons (when a client path is known).
+ *   5. Extract the icons those items use into public/icons, and the talent trees' backgrounds into
+ *      public/talent-backgrounds (when a client path is known).
  *
  * Options:
  *   --client <path>   Game client folder. Saved to data/local.json for next time.
@@ -22,7 +23,8 @@
  *   --no-commit       Leave the regenerated data uncommitted.
  *   --no-push         Commit, but don't push.
  *
- * When the item data or icons changed, it commits public/data, public/icons, reports and config
+ * When the item data or icons changed, it commits public/data, public/icons,
+ * public/talent-backgrounds, reports and config
  * (only those paths, so other work in progress is untouched) as "Refresh item data" and pushes. When nothing changed it
  * says so and commits nothing.
  */
@@ -167,7 +169,7 @@ function main() {
 }
 
 /** Paths a data refresh commits. */
-const DATA_PATHS = ['public/data', 'public/icons', 'reports', 'config']
+const DATA_PATHS = ['public/data', 'public/icons', 'public/talent-backgrounds', 'reports', 'config']
 
 function git(gitArgs: string[]): { ok: boolean; out: string } {
   const result = spawnSync('git', gitArgs, { encoding: 'utf8' })
@@ -182,7 +184,7 @@ function commitData() {
   }
   // The item data, icons and the game's tooltip texts decide whether there is anything worth
   // committing; the other reports change with them.
-  const changed = git(['status', '--porcelain', '--', 'public/data', 'public/icons', 'reports/client-tooltips.md']).out
+  const changed = git(['status', '--porcelain', '--', 'public/data', 'public/icons', 'public/talent-backgrounds', 'reports/client-tooltips.md']).out
   if (!changed) {
     console.log('The item data, icons and tooltip texts are unchanged: nothing to commit.')
     return
@@ -201,13 +203,14 @@ function commitData() {
     return
   }
 
-  // Stage first so new files are included, then commit only these paths.
-  const add = git(['add', '--', ...DATA_PATHS])
+  // Stage first so new files are included, then commit only these paths (git refuses missing ones).
+  const paths = DATA_PATHS.filter((p) => existsSync(p))
+  const add = git(['add', '--', ...paths])
   if (!add.ok) {
     console.error(`git add failed:\n${add.out}`)
     process.exit(1)
   }
-  const commit = git(['commit', '-m', 'Refresh item data', '-m', summary, '--', ...DATA_PATHS])
+  const commit = git(['commit', '-m', 'Refresh item data', '-m', summary, '--', ...paths])
   if (!commit.ok) {
     console.error(`git commit failed:\n${commit.out}`)
     process.exit(1)

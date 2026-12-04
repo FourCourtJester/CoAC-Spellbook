@@ -42,7 +42,7 @@ export function readRacials(client: ClientData, races: number[], classes: number
     if (row.raceMask && !(row.raceMask & (1 << (race - 1)))) continue
     const classMask = row.classMask ? (row.classMask & playable) >>> 0 : playable
     if (!classMask || !client.hasSpell(row.spell)) continue
-    const effects = rankEffects(client, row.spell).filter((e) => e.notCounted !== 'active')
+    const effects = rankEffects(client, row.spell).filter((e) => e.notCounted !== 'active' && e.notCounted !== 'proc')
     if (!effects.length) continue
     const name = client.spellName(row.spell) ?? `Spell ${row.spell}`
     const icon = client.spellIcon(row.spell)

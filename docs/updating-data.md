@@ -45,7 +45,7 @@ It runs every step below in order, skipping what isn't needed: it re-extracts th
 your client, fetches the newest live server data, rebuilds the database **only if the server
 changed** since the last build (that saves 10+ minutes), extracts the items, and then extracts the
 icons those items use. Then, **only if the item data, icons or the game's tooltip texts changed**, it commits `public/data`,
-`public/icons`, `reports` and `config` as "Refresh item data" (with the item count and server
+`public/icons`, `public/talent-backgrounds`, `reports` and `config` as "Refresh item data" (with the item count and server
 version in the message) and pushes. Nothing else you have in progress is included. Close the game
 first, since the DBC and icon steps read its archives. Options:
 
@@ -112,7 +112,8 @@ The files it extracts:
 | `ChrSpecs.dbc` | optional | specs and their icons |
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
 | `gtChanceToMeleeCrit.dbc`, `gtChanceToMeleeCritBase.dbc`, `gtChanceToSpellCrit.dbc`, `gtChanceToSpellCritBase.dbc` | optional | crit chance from agility and intellect (spell crit in the stats) |
-| `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talents (the planner's Talents view: talents that change stats, with their icons) |
+| `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
+| `CharacterAdvancementEssence.dbc` | optional | the talent points at the level cap (otherwise the planner assumes 26 class and 25 spec points) |
 
 To re-check the folder later without extracting again:
 
@@ -357,6 +358,26 @@ npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
 ```
 
 Icons it can't find are listed at the end; the site shows the game's question mark for them.
+
+### Talent tree backgrounds
+
+The same step writes each talent tree's background to `public/talent-backgrounds/<key>.jpg`
+(`class-<id>` for a class tree, `spec-<id>` for a spec's) with an `index.json` the planner reads.
+Nothing in the data names these textures, so the step guesses: it looks through the client's
+`Interface\` textures for one whose path sounds like a talent screen and whose file name holds the
+spec's name or token (with the class in the path when two classes share a spec name), or the
+class alone for a class tree. Textures the talent UI's own `.lua` and `.xml` files name are
+preferred; textures split into four tiles (`-TopLeft`, `-TopRight`, ...) are stitched back together.
+Each is shrunk to at most 640 pixels wide and saved as a JPEG. Trees with no match have a plain
+background.
+
+`reports/talent-backgrounds.md` lists each tree's pick, the other candidates and the texture paths
+the talent UI names. If a pick is wrong, name the right texture (its path without the extension)
+in `config/talent-backgrounds.json`:
+
+```json
+{ "spec-12": "Interface\\TalentFrame\\BarbarianTactics" }
+```
 
 ## Troubleshooting
 
