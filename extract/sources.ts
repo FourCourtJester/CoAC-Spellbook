@@ -227,6 +227,7 @@ function expandLoot(
   depth = 0,
   seen = new Set<number>(),
   scale: number | undefined = 1,
+  pools: ReadonlySet<number> = NO_POOLS,
 ): void {
   const rows = table.get(entry)
   if (!rows) return
@@ -234,10 +235,10 @@ function expandLoot(
   rows.forEach((row, i) => {
     const rowChance = chances[i]
     if (row.reference > 0) {
-      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference)) return
+      if (depth >= MAX_REFERENCE_DEPTH || seen.has(row.reference) || pools.has(row.reference)) return
       seen.add(row.reference)
       const inner = scale !== undefined && rowChance !== undefined ? (scale * rowChance) / 100 : undefined
-      expandLoot(row.reference, references, references, out, depth + 1, seen, inner)
+      expandLoot(row.reference, references, references, out, depth + 1, seen, inner, pools)
       seen.delete(row.reference)
     } else if (row.item > 0) {
       const chance = scale !== undefined && rowChance !== undefined ? Math.round(scale * rowChance * 1000) / 1000 : undefined
@@ -248,6 +249,28 @@ function expandLoot(
       }
     }
   })
+}
+
+const NO_POOLS: ReadonlySet<number> = new Set()
+
+/** A reference table with this many items is a random pool, not a boss's loot. */
+export const POOL_MIN_ITEMS = 500
+
+/**
+ * Reference tables that are random pools: CoAC's "Dungeon Spoils (Heroic)" and "(Mythic)" hold
+ * about a thousand dungeon items each, and the Heroic copies of a few bosses (the Stockade's,
+ * Obsidian Sentinel, Malor the Zealous) roll one of them per kill. Expanded into the bosses'
+ * drops, every item in the pool would read as dropping from all of them (Avenger's Armor from
+ * Razorfen Kraul "dropped" in the Stockade, Uldaman and Stratholme). Creatures and objects skip
+ * these tables; the pool's own container item (Dungeon Spoils) still lists its contents. The
+ * next biggest table a creature references holds under 200 items.
+ */
+function poolReferences(references: Map<number, LootRow[]>): Set<number> {
+  const pools = new Set<number>()
+  for (const [entry, rows] of references) {
+    if (new Set(rows.filter((r) => r.reference <= 0).map((r) => r.item)).size >= POOL_MIN_ITEMS) pools.add(entry)
+  }
+  return pools
 }
 
 /** Drop chances at or below this, beside a better drop of the same item, are noise. */
@@ -346,6 +369,8 @@ export async function collectSources(
   log('Loading loot tables')
   const references = await loadLoot(archive, 'reference_loot_template')
   for (const ref of options.excludeReferences ?? []) references.delete(ref)
+  const pools = poolReferences(references)
+  if (pools.size) log(`Skipping ${pools.size} random pool tables in creature and object loot: ${[...pools].join(', ')}`)
   const creatureLoot = await loadLoot(archive, 'creature_loot_template')
   const objectLoot = await loadLoot(archive, 'gameobject_loot_template')
   const itemLoot = await loadLoot(archive, 'item_loot_template')
@@ -415,7 +440,7 @@ export async function collectSources(
     if (lootId <= 0) continue
     const entry = num(c.entry)
     const items = new Map<number, number | undefined>()
-    expandLoot(lootId, creatureLoot, references, items)
+    expandLoot(lootId, creatureLoot, references, items, 0, new Set(), 1, pools)
     if (items.size === 0) continue
     const diff = difficultyOf.get(entry)
     const maps = mapsOfCreature(entry)
@@ -458,7 +483,7 @@ export async function collectSources(
     const lootId = num(o.Data1)
     if (lootId <= 0) continue
     const items = new Map<number, number | undefined>()
-    expandLoot(lootId, objectLoot, references, items)
+    expandLoot(lootId, objectLoot, references, items, 0, new Set(), 1, pools)
     const entry = num(o.entry)
     const maps = [...(objectMaps.get(entry) ?? [])].sort((a, b) => a - b)
     for (const [item, chance] of items) {

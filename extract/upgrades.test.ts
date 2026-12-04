@@ -183,6 +183,42 @@ describe('dungeon loot variants', () => {
     // A version the loot tables already drop is left as the server built it.
     expect(sources.get(1550871)).toEqual([expect.objectContaining({ id: 500, difficulty: 1 })])
   })
+
+  it("doesn't count a random pool a boss rolls as that boss's drops", async () => {
+    // Avenger's Armor drops in Razorfen Kraul. Its Heroic version is one of ~1,000 items in
+    // "Dungeon Spoils (Heroic)", which Bazil Thredd's Heroic copy (the Stockade) rolls per kill.
+    const pool = Array.from({ length: 999 }, (_, i) => ({ Entry: 1202039, Item: 3_000_000 + i, Reference: 0, Chance: 0, GroupId: 1 }))
+    const archive = tables({
+      item_template: [
+        gear(1488, "Avenger's Armor"),
+        gear(1551488, "Avenger's Armor"),
+      ],
+      creature_template: [
+        { entry: 6168, lootid: 6168, name: 'Roogug', difficulty_entry_1: 106168 },
+        { entry: 106168, lootid: 106168, name: 'Roogug' },
+        { entry: 1716, lootid: 1716, name: 'Bazil Thredd', difficulty_entry_1: 101716 },
+        { entry: 101716, lootid: 101716, name: 'Bazil Thredd' },
+      ],
+      creature: [
+        { guid: 1, id: 6168, map: 47 },
+        { guid: 2, id: 1716, map: 34 },
+      ],
+      creature_loot_template: [
+        { Entry: 6168, Item: 1488, Reference: 0, Chance: 0.08, GroupId: 0 },
+        { Entry: 106168, Item: 1488, Reference: 0, Chance: 0.08, GroupId: 0 },
+        { Entry: 101716, Item: 1202039, Reference: 1202039, Chance: 100, GroupId: 0 },
+      ],
+      reference_loot_template: [...pool, { Entry: 1202039, Item: 1551488, Reference: 0, Chance: 0, GroupId: 1 }],
+      coa_dungeon_loot_variant: [{ base_item: 1488, heroic_item: 1551488, mythic_item: 0 }],
+    })
+    const { sources } = await collectSources(archive, { log: () => {} })
+    const heroic = sources.get(1551488) ?? []
+    expect(heroic.filter((s) => s.type === 'drop')).toEqual([
+      expect.objectContaining({ id: 6168, maps: [47], difficulty: 1 }),
+    ])
+    // Nor does the rest of the pool read as Bazil Thredd's loot.
+    expect(sources.get(3_000_000)).toBeUndefined()
+  })
 })
 
 describe('learning spells', () => {
