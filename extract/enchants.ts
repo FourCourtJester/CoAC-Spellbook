@@ -9,7 +9,7 @@ import type { ClientData, EnchantSpell } from './clientData.ts'
 import { effectToStats } from './talents.ts'
 
 const ENCHANT_TYPE_COMBAT_SPELL = 1
-const ENCHANT_TYPE_EQUIP_SPELL = 3
+export const ENCHANT_TYPE_EQUIP_SPELL = 3
 const ENCHANT_TYPE_RESISTANCE = 4
 const ENCHANT_TYPE_STAT = 5
 const ENCHANT_TYPE_USE_SPELL = 7
@@ -127,6 +127,23 @@ export function enchantsGear(s: EnchantSpell): boolean {
 /** An enchantment's text without the client's colour codes (|cff0066ff+3 Spirit|r). */
 export function enchantText(name: string): string {
   return name.replace(/\|c[0-9a-f]{8}/gi, '').replace(/\|r/g, '').trim()
+}
+
+/**
+ * The text an enchant shows: its enchantment's name, unless that names a different stat than the
+ * equip spell doing the work. CoAC's data swaps two: Draconic Might's enchantment reads "+6 Agility"
+ * though its spell, like its recipe, gives +5 Strength, and Blazing's the other way round. Then the
+ * spell's name ("+5 Strength") is what the enchant gives.
+ */
+export function enchantShownText(name: string, equipSpellNames: (string | undefined)[]): string {
+  const text = enchantText(name)
+  const statLine = (s: string) => /^\+\d+ ([a-z ]+?)\.?$/i.exec(s)?.[1]?.toLowerCase()
+  const said = statLine(text)
+  if (!said || equipSpellNames.length !== 1 || !equipSpellNames[0]) return text
+  // "+5 Spirit (Scaling, 20)", "+3 Stamina (base)": the same line with a note.
+  const spell = enchantText(equipSpellNames[0]).replace(/\s*\([^)]*\)$/, '')
+  const does = statLine(spell)
+  return does && does !== said ? spell : text
 }
 
 /** The items an enchant takes, as Enchant keeps them: armor (4) or weapons (2) and the masks that narrow them. */

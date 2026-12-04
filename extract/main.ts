@@ -33,7 +33,7 @@ import { readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
-import { enchantCrafts, enchantEffects, enchantTarget, enchantText, enchantsGear } from './enchants.ts'
+import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
 
 interface Baseline {
   archive: string
@@ -375,7 +375,10 @@ async function main() {
       id: spell.spell,
       name: user || (client.spellName(spell.spell) ?? info.name),
       ...(icon && { icon }),
-      text: enchantText(info.name),
+      text: enchantShownText(
+        info.name,
+        info.effects.filter((e) => e.type === ENCHANT_TYPE_EQUIP_SPELL && e.arg).map((e) => client.spellName(e.arg)),
+      ),
       ...enchantTarget(spell),
       ...effects,
       ...(profession && info.requiredSkillRank > 0 && { requiredSkill: { profession, rank: info.requiredSkillRank } }),
