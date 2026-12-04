@@ -1,6 +1,6 @@
 {
   "schemaVersion": 7,
-  "dataVersion": "146b636db300a4fd",
+  "dataVersion": "6a1806cd075060ee",
   "phase": 1,
   "source": {
     "archive": "coa-world-20260912.zip",
@@ -14,6 +14,7 @@
   },
   "counts": {
     "items": 11317,
-    "enchants": 200
+    "enchants": 200,
+    "consumables": 126
   }
 }
