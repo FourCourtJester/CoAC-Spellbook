@@ -52,6 +52,13 @@ const SPELL_EFFECT_APPLY_AURA = 6
 const SPELL_EFFECT_LEARN_SPELL = 36
 /** SPELL_AURA_PROC_TRIGGER_SPELL: the aura casts its trigger spell when it procs. */
 const AURA_PROC_TRIGGER_SPELL = 42
+/** SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE: the same, with its own value. */
+const AURA_PROC_TRIGGER_SPELL_WITH_VALUE = 231
+/**
+ * Who a proc's buff lands on that includes the character: itself, or the allies around it
+ * (TARGET_UNIT_CASTER, the caster's party or raid, allies around it).
+ */
+const SELF_TARGETS = new Set([1, 20, 30, 31, 56])
 /** Implicit targets that are enemies (Targets in SharedDefines.h): the target, an area or cone of them. */
 const ENEMY_TARGETS = new Set([6, 15, 16, 24, 53, 104])
 
@@ -105,6 +112,8 @@ interface Requirements {
   /** A passive spell is always on; any other is a buff the player casts. */
   passive?: boolean
   stances: number
+  /** Works out of a form too: the forms it names only add to where it works. */
+  allowUnshifted?: boolean
   itemClass: number
   itemSubClassMask: number
 }
@@ -321,7 +330,7 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   // A zero is scaled by something the data doesn't say: leave it out.
   out = out.filter((e) => e.value !== 0)
   if (out.length && SCRIPTED.has(spell)) notCounted = 'unmodelled'
-  if (out.length && req.stances) notCounted = 'form'
+  if (out.length && req.stances && !req.allowUnshifted) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
   if (weapons !== undefined && [52, 54, 240].includes(aura)) out = out.map((e) => ({ ...e, weapons }))
   // A buff you cast is a conditional buff the player can switch on, health and armor included
@@ -364,25 +373,43 @@ export function debuffToStats(aura: number, misc: number, value: number): Talent
 }
 
 /**
- * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches, and the debuffs
- * it puts on enemies, directly or through a proc (Earthmother's Precision: Seismic Crash lowers the
- * enemy's resistance to spell hits).
+ * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches, the debuffs it
+ * puts on enemies, directly or through a proc (Earthmother's Precision: Seismic Crash lowers the
+ * enemy's resistance to spell hits), and the buffs its procs give the character (Parry Dance).
  */
 export function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
   return client.spellEffects(spell).flatMap((e) => {
     if (e.aura && ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
-    if (e.aura === AURA_PROC_TRIGGER_SPELL && e.triggerSpell && depth < 2) return procDebuffs(client, e.triggerSpell)
+    if ((e.aura === AURA_PROC_TRIGGER_SPELL || e.aura === AURA_PROC_TRIGGER_SPELL_WITH_VALUE) && e.triggerSpell && depth < 2)
+      return procEffects(client, e.triggerSpell)
     if (e.effect === SPELL_EFFECT_APPLY_AURA || e.aura) return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
     if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
     return []
   })
 }
 
-/** The debuffs a proc's spell puts on enemies. Anything else it does (a buff, damage) isn't counted. */
-function procDebuffs(client: ClientData, spell: number): TalentEffect[] {
-  return client.spellEffects(spell).flatMap((e) => (e.aura && ENEMY_TARGETS.has(e.target) ? debuffToStats(e.aura, e.misc, e.value) : []))
+/**
+ * What a proc's spell does: the debuffs it puts on enemies, and the buff it gives the character,
+ * a conditional at its most stacks (Parry Dance: 3% parry, five times). Anything else (damage, a
+ * buff on someone else) isn't counted.
+ */
+function procEffects(client: ClientData, spell: number): TalentEffect[] {
+  const req = client.spellRequirements(spell)
+  if (!req) return []
+  const stacks = client.spellStacks(spell)
+  return client.spellEffects(spell).flatMap((e): TalentEffect[] => {
+    if (!e.aura) return []
+    if (ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
+    if (!SELF_TARGETS.has(e.target) || e.aura === AURA_PROC_TRIGGER_SPELL) return []
+    // Read as a buff the player casts, it leaves out what's no buff (a guaranteed crit).
+    return effectToStats(e.aura, e.misc, e.value, { ...req, passive: false }, e.miscB, spell).map((fx) =>
+      fx.notCounted === 'active'
+        ? { ...fx, value: fx.value * stacks, notCounted: 'proc', ...(stacks > 1 && { stacks }) }
+        : fx,
+    )
+  })
 }
 
 /** Spell effects: SPELL_EFFECT_DUAL_WIELD and SPELL_EFFECT_TITAN_GRIP. */

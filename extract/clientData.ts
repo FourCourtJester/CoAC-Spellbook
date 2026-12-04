@@ -13,6 +13,8 @@ import { DbcFile } from './dbc.ts'
 
 const SPELL = {
   attributes: 4,
+  /** AttributesEx2. */
+  attributesEx2: 6,
   /** Shapeshift forms the spell needs (0: any). */
   stances: 12,
   equippedItemClass: 68,
@@ -267,16 +269,26 @@ export class ClientData {
   /** What the spell needs to work: a shapeshift form, or a kind of equipped item. */
   spellRequirements(
     id: number,
-  ): { passive: boolean; stances: number; itemClass: number; itemSubClassMask: number } | undefined {
+  ):
+    | { passive: boolean; stances: number; allowUnshifted: boolean; itemClass: number; itemSubClassMask: number }
+    | undefined {
     const row = this.spellIndex.get(id)
     if (row === undefined) return undefined
     return {
       // SPELL_ATTR0_PASSIVE: always on, rather than a buff the player casts.
       passive: (this.spell.uint(row, SPELL.attributes) & 0x40) !== 0,
       stances: this.spell.uint(row, SPELL.stances),
+      // SPELL_ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED: on out of a form too, so the forms only add to where it works.
+      allowUnshifted: (this.spell.uint(row, SPELL.attributesEx2) & 0x80000) !== 0,
       itemClass: this.spell.int(row, SPELL.equippedItemClass),
       itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),
     }
+  }
+
+  /** How many times the spell's aura stacks: 1 when it doesn't. */
+  spellStacks(id: number): number {
+    const row = this.spellIndex.get(id)
+    return row === undefined ? 1 : Math.max(this.spell.uint(row, SPELL.stackAmount), 1)
   }
 
   /** A CoAC stat an equip spell represents ("PvE Power (+38)"), if any. */

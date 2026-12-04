@@ -533,10 +533,13 @@ export interface TalentEffect {
   debuff?: true
   /**
    * Why the planner doesn't count it: only in a form, only with some armor (a shield) or one school of
-   * magic, a buff the player casts rather than always on, healing rather than damage, or an
-   * effect it doesn't model.
+   * magic, a buff the player casts rather than always on, a buff from a proc, healing rather than
+   * damage, or an effect it doesn't model. In a form, a cast buff or a proc's buff is a conditional:
+   * counted while the player switches it on.
    */
-  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'healing' | 'unmodelled'
+  notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'proc' | 'healing' | 'unmodelled'
+  /** A proc's buff stacking this many times, counted at its most (the value is for all of them). */
+  stacks?: number
 }
 
 export interface TalentRank {

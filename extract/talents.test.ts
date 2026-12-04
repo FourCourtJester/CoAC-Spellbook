@@ -35,6 +35,8 @@ describe('talent effects', () => {
 
   it('lists but does not count bonuses needing a form, a shield or one school', () => {
     expect(effectToStats(52, 0, 3, { ...noReq, stances: 1 })[0]?.notCounted).toBe('form')
+    // Naming a form but working out of one too (SPELL_ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED): always on.
+    expect(effectToStats(52, 0, 3, { ...noReq, stances: 1 << 27, allowUnshifted: true })[0]?.notCounted).toBeUndefined()
     expect(effectToStats(52, 0, 3, { stances: 0, itemClass: 4, itemSubClassMask: 1 << 6 })[0]?.notCounted).toBe('weapon')
     expect(effectToStats(52, 0, 3, { stances: 0, itemClass: 2, itemSubClassMask: -1 })[0]?.notCounted).toBeUndefined()
     expect(effectToStats(71, 4, 3, noReq)[0]?.notCounted).toBe('school')
@@ -74,7 +76,7 @@ describe('debuffs on enemies', () => {
     expect(debuffToStats(185, 0, 3)).toEqual([])
   })
 
-  it("follows a proc to the debuff it puts on the enemy, and nothing else it does", () => {
+  it("follows a proc to the debuff it puts on the enemy and the buff it gives the character, at its most stacks", () => {
     type Effect = { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }
     const aura = (aura: number, misc: number, value: number, target = 1, triggerSpell = 0): Effect => ({
       effect: 6, aura, misc, miscB: 0, value, triggerSpell, target,
@@ -88,14 +90,26 @@ describe('debuffs on enemies', () => {
       4: [aura(187, 0, 30, 5)],
       // A cast spell that marks the enemy directly.
       5: [aura(179, 126, 5, 6)],
+      // Parry Dance: a parry proc stacking five times, and a guaranteed crit that's no buff.
+      6: [aura(42, 0, 0, 1, 7)],
+      7: [aura(47, 0, 3, 1), aura(52, 0, 100, 1)],
+      // A proc buffing the ally healed, not the character.
+      8: [aura(231, 0, 0, 1, 9)],
+      9: [aura(29, 0, 10, 21)],
     }
     const client = {
       spellEffects: (id: number) => effects[id] ?? [],
-      spellRequirements: (id: number) => ({ ...noReq, passive: id !== 5 && id !== 2 }),
+      spellRequirements: (id: number) => ({ ...noReq, passive: id !== 5 && id !== 2 && id !== 7 }),
+      spellStacks: (id: number) => (id === 7 ? 5 : 1),
     } as unknown as ClientData
-    expect(rankEffects(client, 1)).toEqual([{ target: 'hitSpell', value: 3, debuff: true }])
+    expect(rankEffects(client, 1)).toEqual([
+      { target: 'hitSpell', value: 3, debuff: true },
+      { target: 'strength', value: 10, notCounted: 'proc' },
+    ])
     expect(rankEffects(client, 3)).toEqual([])
     expect(rankEffects(client, 5)).toEqual([{ target: 'critSpell', value: 5, debuff: true }])
+    expect(rankEffects(client, 6)).toEqual([{ target: 'parry', value: 15, notCounted: 'proc', stacks: 5 }])
+    expect(rankEffects(client, 8)).toEqual([])
   })
 })
 
