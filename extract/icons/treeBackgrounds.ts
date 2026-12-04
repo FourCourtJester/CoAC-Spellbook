@@ -208,8 +208,60 @@ export function shrink(img: Image, maxWidth: number): Image {
   return { width, height, rgba }
 }
 
-/** The widest a background is kept: the trees are shown about 300–400 pixels wide. */
-export const MAX_WIDTH = 640
+/** A pixel this dark (each of red, green, blue) counts as the black around a texture's art. */
+const BLACK = 12
+
+/** The part of an image inside its black border, or the image when it has no art at all. */
+export function trimBlack(img: Image): Image {
+  const lit = (x: number, y: number) => {
+    const p = (y * img.width + x) * 4
+    return img.rgba[p]! > BLACK || img.rgba[p + 1]! > BLACK || img.rgba[p + 2]! > BLACK
+  }
+  let top = img.height
+  let bottom = -1
+  let left = img.width
+  let right = -1
+  for (let y = 0; y < img.height; y++) {
+    for (let x = 0; x < img.width; x++) {
+      if (!lit(x, y)) continue
+      if (y < top) top = y
+      if (y > bottom) bottom = y
+      if (x < left) left = x
+      if (x > right) right = x
+    }
+  }
+  if (bottom < 0) return img
+  return crop(img, left, top, right - left + 1, bottom - top + 1)
+}
+
+/** A rectangle of an image. */
+export function crop(img: Image, x0: number, y0: number, width: number, height: number): Image {
+  const rgba = new Uint8Array(width * height * 4)
+  for (let y = 0; y < height; y++) rgba.set(img.rgba.subarray(((y0 + y) * img.width + x0) * 4, ((y0 + y) * img.width + x0 + width) * 4), y * width * 4)
+  return { width, height, rgba }
+}
+
+/** How much the top and bottom halves of an image differ: the mean difference of a colour, 0–255. */
+function halvesDiffer(img: Image): number {
+  const half = Math.floor(img.height / 2)
+  const offset = (img.height - half) * img.width * 4
+  let sum = 0
+  for (let i = 0; i < half * img.width * 4; i++) if (i % 4 !== 3) sum += Math.abs(img.rgba[i]! - img.rgba[offset + i]!)
+  return sum / (half * img.width * 3)
+}
+
+/**
+ * The art of a background texture. The class textures (<Class>TalentBackground1) are atlases: the
+ * scene drawn twice, bright over dim, in the top left of a black square. This keeps the first.
+ */
+export function backgroundPanel(img: Image): Image {
+  const art = trimBlack(img)
+  if (art.height >= 4 && halvesDiffer(art) < 16) return crop(art, 0, 0, art.width, Math.floor(art.height / 2))
+  return art
+}
+
+/** The widest a background is kept: a scene is shown about 1,100 pixels wide, half of it behind each tree. */
+export const MAX_WIDTH = 1024
 /** Smaller than this, a texture is a decoration, not a tree's background. */
 const MIN_WIDTH = 192
 
@@ -277,7 +329,11 @@ export function writeTreeBackgrounds(
   for (const target of targets) {
     const candidates = ranked.get(target.key) ?? []
     const override = overrides[target.key]?.replace(/\.blp$/i, '')
-    const tryOrder = override ? [byBase.get(override.toLowerCase()) ?? { base: override, files: { whole: `${override}.blp` } }] : candidates.map((c) => c.group)
+    // A spec tree's background is named in config only: the spec textures found by name were other
+    // games' art (dungeon finder pictures, old talent frames), and the planner shows the class's
+    // scene behind both trees when a spec has none.
+    const guesses = target.specKeys ? [] : candidates.map((c) => c.group)
+    const tryOrder = override ? [byBase.get(override.toLowerCase()) ?? { base: override, files: { whole: `${override}.blp` } }] : guesses
     let image: Image | undefined
     let source: TextureGroup | undefined
     for (const group of tryOrder) {
@@ -292,7 +348,8 @@ export function writeTreeBackgrounds(
       result.picked.push({ target, candidates })
       continue
     }
-    const jpg = encodeJpeg(shrink(image, MAX_WIDTH), 82)
+    const art = backgroundPanel(image)
+    const jpg = encodeJpeg(shrink(art, MAX_WIDTH), 82)
     const name = `${target.key}.jpg`
     index[target.key] = name
     const path = join(outDir, name)
@@ -301,7 +358,7 @@ export function writeTreeBackgrounds(
       writeFileSync(path, jpg)
       result.written++
     }
-    result.picked.push({ target, source: source.base, size: `${image.width}×${image.height}`, candidates })
+    result.picked.push({ target, source: source.base, size: `${art.width}×${art.height}`, candidates })
   }
   const indexText = `${JSON.stringify(index, null, 2)}\n`
   const indexPath = join(outDir, 'index.json')

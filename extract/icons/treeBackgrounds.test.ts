@@ -6,6 +6,7 @@ import type { ItemDataFile } from '../../src/data/schema.ts'
 import type { Image } from './blp.ts'
 import { encodeJpeg } from './jpeg.ts'
 import {
+  backgroundPanel,
   backgroundReport,
   backgroundTargets,
   groupTextures,
@@ -138,13 +139,33 @@ describe('putting a background together', () => {
   })
 })
 
+describe('a background texture’s art', () => {
+  it('keeps the first of an atlas’s two scenes and leaves out the black around them', () => {
+    // A 10×10 black square, the scene (6×2, its bright copy over its dim one) in the top left.
+    const img = solid(10, 10, [0, 0, 0, 255])
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) img.rgba.set(y < 2 ? [200, 100, 50, 255] : [190, 95, 45, 255], (y * 10 + x) * 4)
+    const art = backgroundPanel(img)
+    expect([art.width, art.height]).toEqual([6, 2])
+    expect([...art.rgba.subarray(0, 4)]).toEqual([200, 100, 50, 255])
+  })
+
+  it('keeps a texture that is one scene whole', () => {
+    const img = solid(8, 8, [0, 0, 0, 255])
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) img.rgba.set(y < 4 ? [200, 200, 200, 255] : [20, 40, 160, 255], (y * 8 + x) * 4)
+    expect(backgroundPanel(img)).toMatchObject({ width: 8, height: 8 })
+  })
+})
+
 describe('writeTreeBackgrounds', () => {
   it('writes the trees it finds, an index and a report, and removes stale ones', () => {
     const out = mkdtempSync(join(tmpdir(), 'trees-'))
     writeFileSync(join(out, 'spec-99.jpg'), 'old')
     const files: Record<string, Uint8Array> = {
+      'Interface\\TalentFrame\\Backgrounds\\BarbarianTalentBackground1.blp': blp(256, 256, [0, 0, 200, 255]),
+      // A spec's texture is used only when config names it.
       'Interface\\TalentFrame\\BarbarianTactics-TopLeft.blp': blp(256, 256, [0, 0, 200, 255]),
       'Interface\\TalentFrame\\BarbarianTactics-TopRight.blp': blp(64, 256, [0, 0, 200, 255]),
+      'Interface\\TalentFrame\\BarbarianTactics-BottomLeft.blp': blp(256, 64, [200, 0, 0, 255]),
       // Too small to be a tree's background.
       'Interface\\TalentFrame\\Barbarian-Background.blp': blp(32, 32, [0, 0, 200, 255]),
     }
@@ -153,14 +174,19 @@ describe('writeTreeBackgrounds', () => {
       read: (inner: string) => files[inner],
     }
     const result = writeTreeBackgrounds(file, client, out)
-    expect(readdirSync(out).sort()).toEqual(['index.json', 'spec-10.jpg'])
-    expect(JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'))).toEqual({ 'spec-10': 'spec-10.jpg' })
+    expect(readdirSync(out).sort()).toEqual(['class-1.jpg', 'index.json'])
+    expect(JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'))).toEqual({ 'class-1': 'class-1.jpg' })
     expect(result).toMatchObject({ written: 1, removed: 1 })
-    expect(result.picked.find((p) => p.target.key === 'spec-10')).toMatchObject({ size: '320×256' })
-    expect(backgroundReport(result)).toContain('| Barbarian: Tactics | spec-10 | `Interface\\TalentFrame\\BarbarianTactics` | 320×256 |')
+    // The texture's top half: its two halves are the same.
+    expect(backgroundReport(result)).toContain(
+      '| Barbarian | class-1 | `Interface\\TalentFrame\\Backgrounds\\BarbarianTalentBackground1` | 256×128 |',
+    )
+    expect(result.picked.find((p) => p.target.key === 'spec-10')?.source).toBeUndefined()
     expect(writeTreeBackgrounds(file, client, out)).toMatchObject({ written: 0, unchanged: 1 })
-    // A texture named for a tree is used whatever the guess.
-    const named = writeTreeBackgrounds(file, client, out, { 'class-1': 'Interface\\TalentFrame\\BarbarianTactics' })
-    expect(named.picked.find((p) => p.target.key === 'class-1')?.source).toBe('Interface\\TalentFrame\\BarbarianTactics')
+    const named = writeTreeBackgrounds(file, client, out, { 'spec-10': 'Interface\\TalentFrame\\BarbarianTactics' })
+    expect(named.picked.find((p) => p.target.key === 'spec-10')).toMatchObject({
+      source: 'Interface\\TalentFrame\\BarbarianTactics',
+      size: '320×320',
+    })
   })
 })

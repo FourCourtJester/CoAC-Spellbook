@@ -363,13 +363,17 @@ Icons it can't find are listed at the end; the site shows the game's question ma
 
 The same step writes each talent tree's background to `public/talent-backgrounds/<key>.jpg`
 (`class-<id>` for a class tree, `spec-<id>` for a spec's) with an `index.json` the planner reads.
-Nothing in the data names these textures, so the step guesses: it looks through the client's
-`Interface\` textures for one whose path sounds like a talent screen and whose file name holds the
-spec's name or token (with the class in the path when two classes share a spec name), or the
-class alone for a class tree. Textures the talent UI's own `.lua` and `.xml` files name are
-preferred; textures split into four tiles (`-TopLeft`, `-TopRight`, ...) are stitched back together.
-Each is shrunk to at most 640 pixels wide and saved as a JPEG. Trees with no match have a plain
-background.
+Nothing in the data names these textures, so the step guesses for each class: it looks through the
+client's `Interface\` textures for one whose path sounds like a talent screen and whose file name
+holds the class's name or token (the game's is `<Class>TalentBackground1`). Textures the talent
+UI's own `.lua` and `.xml` files name are preferred; textures split into four tiles (`-TopLeft`,
+`-TopRight`, ...) are stitched back together.
+
+The game's texture is an atlas: one wide scene drawn twice, a bright copy over a dim one, in the
+top left of a black square. The step keeps the bright copy and leaves out the black, shrinks it to
+at most 1,024 pixels wide and saves it as a JPEG. The planner shows the scene across both trees,
+as the game does: the class tree its left side, the spec tree its right. A spec tree gets its own
+background only when config names one (below). Trees with no match have a plain background.
 
 `reports/talent-backgrounds.md` lists each tree's pick, the other candidates and the texture paths
 the talent UI names. If a pick is wrong, name the right texture (its path without the extension)

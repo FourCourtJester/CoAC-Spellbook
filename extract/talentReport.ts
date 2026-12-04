@@ -16,6 +16,13 @@ const KINDS: Partial<Record<NonNullable<TalentEffect['notCounted']>, string>> = 
 const TEMPORARY =
   /\bfor (the next )?\d+(\.\d+)? ?(sec|min)|\bstacks? up to\b|\bup to \d+ times\b|% chance (to|on|when)\b|\bafter (you|being)\b|\bwhen you\b|\bwhile (you|in (?!combat)|active|shapeshifted)/i
 
+/**
+ * A stat the planner counts, raised for the character ("increases your critical strike chance",
+ * "grants you 5% increased armor penetration"): text naming none is left out of "Worth a look".
+ */
+const STAT =
+  /\b(increas\w*|grant\w*|gain\w*)\b[^.]{0,60}\b(critical strike (chance|rating)|chance to (hit|critically strike|dodge|parry|block)|(melee|ranged|spell|attack|casting) (speed|haste)|haste|hit (chance|rating)|attack power|spell power|spell damage|strength|agility|stamina|intellect|spirit|all (primary )?(attributes|stats)|armor|dodge|parry|block (chance|value|rating)|expertise|armor penetration|mana regeneration|maximum (health|mana))\b/i
+
 /** One effect, as "+15 parry", "+10% strength", "+75% of strength as attackPower". */
 export function effectText(e: TalentEffect): string {
   const sign = e.value < 0 ? '' : '+'
@@ -70,7 +77,7 @@ export function talentConditionalsReport(classes: ClassInfo[]): string {
           found++
           const shown = top.effects.filter((e) => (e.notCounted && KINDS[e.notCounted]) || e.debuff)
           rows.push(`| ${cell(t.name)} | ${t.ranks.length} | ${tags.join('; ')} | ${shown.map(effectText).join(', ')} |`)
-        } else if (TEMPORARY.test(top.text)) {
+        } else if (TEMPORARY.test(top.text) && STAT.test(top.text)) {
           review++
           unsure.push(`- ${t.name} (${t.id}): ${cell(top.text)}`)
         }
