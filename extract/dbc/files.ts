@@ -32,4 +32,5 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'CharacterAdvancement', required: false, fields: 74, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementClassTypes', required: false, fields: 5, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementTabTypes', required: false, fields: 2, atLeast: true, use: 'talents (planner)' },
+  { name: 'CharacterAdvancementEssence', required: false, fields: 9, atLeast: true, use: 'talent points (planner)' },
 ]

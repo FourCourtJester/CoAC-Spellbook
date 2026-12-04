@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
-import { debuffToStats, effectToStats, rankEffects, readTalents, treePosition, wieldOf } from './talents.ts'
+import { debuffToStats, effectToStats, rankEffects, readTalentPoints, readTalents, treePosition, wieldOf } from './talents.ts'
 import { makeDbc, treePositionFields } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
@@ -112,34 +112,42 @@ describe('wieldOf', () => {
 })
 
 describe('readTalents', () => {
-  it('reads each class tree and spec tree, keeping talents that change stats', () => {
+  it('reads each class tree and spec tree whole, with costs, locks and what each needs first', () => {
     const dir = mkdtempSync(join(tmpdir(), 'talents-'))
     const write = (name: string, fields: number, rows: Record<number, number | string>[]) =>
       writeFileSync(join(dir, `${name}.dbc`), makeDbc(fields, rows))
     write('ChrClasses', 60, [{ 0: 12, 55: 'BARBARIAN' }])
-    write('ChrSpecs', 65, [{ 0: 40, 1: 'BARBARIAN', 2: 'BRUTE', 28: 1002 }])
+    write('ChrSpecs', 65, [{ 0: 40, 1: 'BARBARIAN', 2: 'BRUTE', 24: 507, 28: 1002 }])
     write('CharacterAdvancementClassTypes', 5, [{ 0: 7, 2: 12, 4: 1 }])
     write('CharacterAdvancementTabTypes', 2, [
       { 0: 87, 1: 'Class' },
       { 0: 90, 1: 'Brute' },
     ])
     write('CharacterAdvancement', 74, [
-      // Class tree: two ranks of +1% crit.
+      // Class tree: two ranks of +1% crit, a class point each.
       { 0: 1001, 1: 'Talent', 5: 501, 6: 502, 14: 1, 26: 10, 32: 7, 33: 87 },
-      // Brute: its identity passive, +10% stamina (free, in a group, but granted with the spec).
-      { 0: 1002, 1: 'Talent', 5: 503, 26: 10, 29: 5, 32: 7, 33: 90 },
+      // Brute: its identity passive, +10% stamina (free, in a group, but granted with the spec,
+      // needing nothing first).
+      { 0: 1002, 1: 'Talent', 2: 1001, 5: 503, 26: 10, 29: 5, 32: 7, 33: 90 },
       // Brute's track: a free choice of two at level 20, one with a stat effect and one without.
-      { 0: 1005, 1: 'Talent', 5: 505, 26: 20, 29: 3, 32: 7, 33: 90 },
+      { 0: 1005, 1: 'Talent', 2: 1001, 5: 505, 26: 20, 29: 3, 32: 7, 33: 90 },
       { 0: 1006, 1: 'Talent', 5: 504, 26: 20, 29: 3, 32: 7, 33: 90 },
-      // A free choice where no option changes stats: left out.
       { 0: 1007, 1: 'Talent', 5: 504, 26: 30, 29: 4, 32: 7, 33: 90 },
       { 0: 1008, 1: 'Talent', 5: 504, 26: 30, 29: 4, 32: 7, 33: 90 },
-      // No stat effect, but titan grip: kept, low in the tree (10 points spent in it first).
-      { 0: 1009, 1: 'Talent', 5: 506, 14: 1, 26: 10, 32: 7, 33: 87, 38: 10 },
-      // No stat effect: left out.
+      // Titan grip, after Savagery, low in the tree (10 points spent in it first).
+      { 0: 1009, 1: 'Talent', 2: 1001, 5: 506, 14: 1, 26: 10, 32: 7, 33: 87, 38: 10 },
+      // No stat effect: kept all the same.
       { 0: 1003, 1: 'Talent', 5: 504, 14: 1, 26: 10, 32: 7, 33: 87 },
-      // Above the level cap: left out.
+      // Brute's signature: the class tree talent with the spec's signature spell.
+      { 0: 1010, 1: 'Talent', 5: 507, 14: 1, 26: 10, 32: 7, 33: 87 },
+      // Above the level cap: left out, and so is what needs it.
       { 0: 1004, 1: 'Talent', 5: 501, 14: 1, 26: 70, 32: 7, 33: 87 },
+      { 0: 1011, 1: 'Talent', 3: 1004, 5: 501, 14: 1, 26: 10, 32: 7, 33: 87 },
+      // A spec talent granted once a bought spec talent is learned: the class tree talent it lists
+      // too isn't waited for.
+      { 0: 1012, 1: 'Talent', 2: 1001, 3: 1013, 5: 508, 26: 10, 32: 7, 33: 90 },
+      // Two spec points a rank, after 5 spent in the spec's tree.
+      { 0: 1013, 1: 'Talent', 5: 509, 15: 2, 26: 10, 32: 7, 33: 90, 39: 5 },
     ])
     const effects: Record<number, { effect: number; aura: number; misc: number; value: number; triggerSpell: number }[]> = {
       501: [{ effect: 6, aura: 52, misc: 0, value: 1, triggerSpell: 0 }],
@@ -148,34 +156,59 @@ describe('readTalents', () => {
       504: [{ effect: 6, aura: 4, misc: 0, value: 1, triggerSpell: 0 }],
       505: [{ effect: 6, aura: 333, misc: 0, value: 1, triggerSpell: 0 }],
       506: [{ effect: 155, aura: 0, misc: 0, value: 0, triggerSpell: 0 }],
+      507: [],
+      508: [],
+      509: [],
+    }
+    const names: Record<number, string> = {
+      501: 'Savagery',
+      502: 'Savagery',
+      503: 'Thick Hide',
+      504: 'Dummy',
+      505: 'Presence',
+      506: 'Grip',
+      507: 'Signature',
+      508: 'Rage',
+      509: 'Fury',
     }
     const client = {
       hasSpell: (id: number) => id in effects,
-      spellName: (id: number) => ({ 501: 'Savagery', 502: 'Savagery', 503: 'Thick Hide', 504: 'Dummy', 505: 'Presence', 506: 'Grip' })[id],
+      spellName: (id: number) => names[id],
       spellText: (id: number) => `text ${id}`,
       spellIcon: (id: number) => (id === 501 ? 'Ability_Savagery' : undefined),
       spellEffects: (id: number) => effects[id] ?? [],
       spellRequirements: () => noReq,
     } as unknown as ClientData
     const talents = readTalents(dir, client, 60).get(12)!
-    // Each tree top to bottom: by the points spent in it to unlock, then by level.
-    expect(talents.map((t) => t.name)).toEqual(['Savagery', 'Grip', 'Thick Hide', 'Presence'])
-    expect(talents[1]).toMatchObject({ id: 1009, wield: { titanGrip: true }, ranks: [{ spell: 506, effects: [] }] })
-    expect(talents[0]).toEqual({
+    const byId = (id: number) => talents.find((t) => t.id === id)
+    // Each tree top to bottom: by row and column, then the points spent in it to unlock, then level.
+    expect(talents.map((t) => t.id)).toEqual([1003, 1001, 1010, 1009, 1012, 1002, 1006, 1005, 1007, 1008, 1013])
+    expect(byId(1001)).toEqual({
       id: 1001,
       name: 'Savagery',
       icon: 'Ability_Savagery',
+      cost: 1,
+      row: 0,
+      column: 0,
       ranks: [
         { spell: 501, text: 'text 501', effects: [{ target: 'critMelee', value: 1 }] },
         { spell: 502, text: 'text 502', effects: [{ target: 'critMelee', value: 2 }] },
       ],
     })
-    expect(talents.find((t) => t.id === 1002)).toMatchObject({ spec: 40, automatic: true })
-    expect(talents.find((t) => t.id === 1002)?.choiceGroup).toBeUndefined()
-    expect(talents.find((t) => t.id === 1005)).toMatchObject({ choiceGroup: 3, level: 20 })
-    expect(talents.find((t) => t.id === 1005)?.automatic).toBeUndefined()
-    // Options without a stat effect are left out, choices included.
-    expect(talents.find((t) => t.id === 1006)).toBeUndefined()
+    expect(byId(1009)).toMatchObject({ cost: 1, unlock: 10, requires: [1001], wield: { titanGrip: true }, ranks: [{ spell: 506, effects: [] }] })
+    expect(byId(1010)).toMatchObject({ cost: 1, signature: [40] })
+    expect(byId(1013)).toMatchObject({ spec: 40, cost: 2, unlock: 5 })
+    expect(byId(1012)).toMatchObject({ spec: 40, automatic: true, requires: [1013] })
+    const identity = byId(1002)!
+    expect(identity).toMatchObject({ spec: 40, automatic: true })
+    expect(identity.choiceGroup).toBeUndefined()
+    expect(identity.requires).toBeUndefined()
+    expect(identity.cost).toBeUndefined()
+    expect(byId(1005)).toMatchObject({ choiceGroup: 3, level: 20 })
+    expect(byId(1005)?.automatic).toBeUndefined()
+    expect(byId(1005)?.requires).toBeUndefined()
+    expect(byId(1004)).toBeUndefined()
+    expect(byId(1011)).toBeUndefined()
   })
 
   it('lists each tree by row, then column, where the client places its talents', () => {
@@ -205,5 +238,28 @@ describe('readTalents', () => {
 
   it('is empty without the catalog', () => {
     expect(readTalents(mkdtempSync(join(tmpdir(), 'none-')), {} as ClientData, 60).size).toBe(0)
+  })
+})
+
+describe('readTalentPoints', () => {
+  it('reads the points at the highest level row up to the level, skipping flagged rows', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'essence-'))
+    writeFileSync(
+      join(dir, 'CharacterAdvancementEssence.dbc'),
+      makeDbc(9, [
+        { 0: 1, 1: 10, 2: 12, 7: 1, 8: 0 },
+        { 0: 2, 1: 60, 2: 12, 7: 26, 8: 25 },
+        { 0: 3, 1: 80, 2: 12, 7: 36, 8: 35 },
+        // A row for some other match (a flag set): not the planner's.
+        { 0: 4, 1: 60, 2: 12, 4: 1, 7: 99, 8: 99 },
+        // Not a CoAC class.
+        { 0: 5, 1: 60, 2: 1, 7: 50, 8: 50 },
+      ]),
+    )
+    const points = readTalentPoints(dir, 60)
+    expect(points.get(12)).toEqual({ class: 26, spec: 25 })
+    expect(points.has(1)).toBe(false)
+    expect(readTalentPoints(dir, 10).get(12)).toEqual({ class: 1, spec: 0 })
+    expect(readTalentPoints(mkdtempSync(join(tmpdir(), 'none-')), 60).size).toBe(0)
   })
 })

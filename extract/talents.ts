@@ -1,9 +1,10 @@
 /**
- * CoAC's talents that change stats, from the client's talent catalog, as the server reads it
+ * CoAC's talent trees, from the client's talent catalog, as the server reads it
  * (src/server/coa/AscensionCoATalentData.cpp): CharacterAdvancement.dbc lists each class's
- * entries, with the spell of each rank; CharacterAdvancementClassTypes.dbc and
- * CharacterAdvancementTabTypes.dbc say whose class and which tree. A talent is kept when a rank's
- * spell has an effect the planner can turn into stats (Spell.dbc aura types, SpellAuraDefines.h).
+ * entries, with the spell of each rank, its cost, its place in the tree and what unlocks it;
+ * CharacterAdvancementClassTypes.dbc and CharacterAdvancementTabTypes.dbc say whose class and which
+ * tree; CharacterAdvancementEssence.dbc the points a character has to spend. Each rank keeps the
+ * effects the planner can turn into stats (Spell.dbc aura types, SpellAuraDefines.h).
  */
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -13,6 +14,9 @@ import { DbcFile } from './dbc.ts'
 
 const ADVANCEMENT = {
   id: 0,
+  // Up to three entries it needs first.
+  required: 2,
+  requiredCount: 3,
   spells: 5,
   rankCount: 5,
   aeCost: 14,
@@ -31,8 +35,18 @@ const ADVANCEMENT = {
 /** The shared class tree; every other tab is a spec's. */
 const CLASS_TAB = 87
 const CHR_CLASSES_TOKEN = 55
-/** ChrSpecs.dbc: the spec's identity entry is its defining passive, granted with the spec. */
-const CHR_SPECS = { id: 0, classToken: 1, tabToken: 2, identityEntry: 28 } as const
+/**
+ * ChrSpecs.dbc: the spec's identity entry is its defining passive, granted with the spec; its
+ * signature spell is a class tree talent's, learned with the spec.
+ */
+const CHR_SPECS = { id: 0, classToken: 1, tabToken: 2, signatureSpell: 24, identityEntry: 28 } as const
+/** Identity passives whose level and requirements the server keeps as the client has them. */
+const IDENTITY_KEEPING_GATES = new Set([4037, 4041])
+/**
+ * CharacterAdvancementEssence.dbc: the points each class has to spend at a level, cumulative, one
+ * row per level; only rows with every match flag at 0 count.
+ */
+const ESSENCE = { level: 1, key: 2, flags: 3, flagCount: 4, classPoints: 7, specPoints: 8 } as const
 
 const SPELL_EFFECT_APPLY_AURA = 6
 const SPELL_EFFECT_LEARN_SPELL = 36
@@ -371,10 +385,6 @@ function procDebuffs(client: ClientData, spell: number): TalentEffect[] {
   return client.spellEffects(spell).flatMap((e) => (e.aura && ENEMY_TARGETS.has(e.target) ? debuffToStats(e.aura, e.misc, e.value) : []))
 }
 
-/**
- * Each class's talents that change stats, at or below `level`: the class tree and every spec's,
- * by class ID. Empty when the catalog isn't in `dbcDir`.
- */
 /** Spell effects: SPELL_EFFECT_DUAL_WIELD and SPELL_EFFECT_TITAN_GRIP. */
 const EFFECT_DUAL_WIELD = 40
 const EFFECT_TITAN_GRIP = 155
@@ -399,6 +409,10 @@ export function wieldOf(client: ClientData, spells: number[]): Wield | undefined
   return Object.keys(wield).length ? wield : undefined
 }
 
+/**
+ * Each class's talent trees at or below `level`: the class tree and every spec's, by class ID, in
+ * the order they show. Empty when the catalog isn't in `dbcDir`.
+ */
 export function readTalents(dbcDir: string, client: ClientData, level: number): Map<number, TalentInfo[]> {
   const out = new Map<number, TalentInfo[]>()
   const file = (name: string) => join(dbcDir, `${name}.dbc`)
@@ -415,28 +429,36 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
   const cc = DbcFile.read(file('ChrClasses'))
   for (let r = 0; r < cc.records; r++) classTokens.set(cc.uint(r, 0), cc.string(r, CHR_CLASSES_TOKEN))
   const specByClassAndTab = new Map<string, number>()
-  const identityEntries = new Set<number>()
+  /** Each spec's identity entry and the spell of its signature talent, by spec. */
+  const identityEntries = new Map<number, number>()
+  const signatureSpells = new Map<number, number>()
   const cs = DbcFile.read(file('ChrSpecs'))
   for (let r = 0; r < cs.records; r++) {
-    specByClassAndTab.set(`${cs.string(r, CHR_SPECS.classToken)}|${cs.string(r, CHR_SPECS.tabToken)}`, cs.uint(r, CHR_SPECS.id))
-    if (cs.fields > CHR_SPECS.identityEntry && cs.uint(r, CHR_SPECS.identityEntry)) identityEntries.add(cs.uint(r, CHR_SPECS.identityEntry))
+    const specId = cs.uint(r, CHR_SPECS.id)
+    specByClassAndTab.set(`${cs.string(r, CHR_SPECS.classToken)}|${cs.string(r, CHR_SPECS.tabToken)}`, specId)
+    const identity = cs.fields > CHR_SPECS.identityEntry ? cs.uint(r, CHR_SPECS.identityEntry) : 0
+    if (identity) identityEntries.set(identity, specId)
+    const signature = cs.fields > CHR_SPECS.signatureSpell ? cs.uint(r, CHR_SPECS.signatureSpell) : 0
+    if (signature) signatureSpells.set(specId, signature)
   }
 
-  // Entries with no cost: the spec's identity passive is granted; one in a group is a free choice
-  // (a support's track: one option per tier, made by the player); any other is granted.
-  const candidates: { classId: number; talent: TalentInfo; keep: boolean; place: number[] }[] = []
+  const candidates: { classId: number; talent: TalentInfo; place: number[]; spells: number[]; free: boolean; requires: number[] }[] = []
 
   const adv = DbcFile.read(file('CharacterAdvancement'))
   for (let r = 0; r < adv.records; r++) {
     const type = classTypes.get(adv.uint(r, ADVANCEMENT.classType))
     if (!type?.custom || type.classId < 12 || type.classId > 32) continue
-    if (adv.uint(r, ADVANCEMENT.level) > level) continue
+    const id = adv.uint(r, ADVANCEMENT.id)
     const tab = adv.uint(r, ADVANCEMENT.tab)
     let spec: number | undefined
     if (tab !== CLASS_TAB) {
       spec = specByClassAndTab.get(`${classTokens.get(type.classId)}|${tabTokens.get(tab)}`)
       if (spec === undefined) continue
     }
+    // A spec's identity passive comes with the spec at level 10, needing nothing else first.
+    const identity = identityEntries.get(id) === spec && spec !== undefined && !IDENTITY_KEEPING_GATES.has(id)
+    const requiredLevel = identity ? 10 : adv.uint(r, ADVANCEMENT.level)
+    if (requiredLevel > level) continue
     const spells: number[] = []
     for (let i = 0; i < ADVANCEMENT.rankCount; i++) {
       const spell = adv.uint(r, ADVANCEMENT.spells + i)
@@ -444,10 +466,22 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     }
     if (!spells.length) continue
     const ranks: TalentRank[] = spells.map((spell) => ({ spell, text: client.spellText(spell), effects: rankEffects(client, spell) }))
-    const id = adv.uint(r, ADVANCEMENT.id)
+    const classTree = spec === undefined
+    const cost = adv.uint(r, classTree ? ADVANCEMENT.aeCost : ADVANCEMENT.teCost)
     const free = !adv.uint(r, ADVANCEMENT.aeCost) && !adv.uint(r, ADVANCEMENT.teCost)
     const group = adv.uint(r, ADVANCEMENT.group)
+    // Entries with no cost: the spec's identity passive is granted; one in a group is a free choice
+    // (a support's track: one option per tier, made by the player); any other is granted.
     const choice = free && group > 0 && !identityEntries.has(id)
+    const unlock = adv.uint(r, classTree ? ADVANCEMENT.tabAeInvestment : ADVANCEMENT.tabTeInvestment)
+    const requires: number[] = []
+    if (!identity && !choice) {
+      for (let i = 0; i < ADVANCEMENT.requiredCount; i++) {
+        const required = adv.uint(r, ADVANCEMENT.required + i)
+        if (required) requires.push(required)
+      }
+    }
+    const [row, column] = treePosition(adv, r)
     const icon = client.spellIcon(spells[0]!)
     const wield = wieldOf(client, spells)
     const talent: TalentInfo = {
@@ -456,37 +490,80 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       ...(icon && { icon }),
       ...(spec !== undefined && { spec }),
       ...(free && !choice && { automatic: true }),
-      ...(choice && { choiceGroup: group, level: adv.uint(r, ADVANCEMENT.level) }),
+      ...(choice && { choiceGroup: group, level: requiredLevel }),
+      ...(!free && cost > 0 && { cost }),
+      ...(!free && unlock > 0 && { unlock }),
+      row,
+      column,
       ...(wield && { wield }),
       ranks,
     }
     // Where it sits in its tree: its row and column, then the points spent in the tree to unlock
     // it and its level.
-    const place = [
-      ...treePosition(adv, r),
-      adv.uint(r, ADVANCEMENT.tabAeInvestment) + adv.uint(r, ADVANCEMENT.tabTeInvestment),
-      adv.uint(r, ADVANCEMENT.level),
-    ]
-    candidates.push({ classId: type.classId, talent, keep: !!wield || ranks.some((rank) => rank.effects.length), place })
+    candidates.push({ classId: type.classId, talent, place: [row, column, unlock, requiredLevel], spells, free, requires })
   }
 
-  // Keep only talents that change stats or what the character can wield, choices included: a
-  // track's tier lists just its options that do.
+  // What each entry needs first, as the server checks it: a granted spec talent doesn't wait for a
+  // class tree talent the player buys. One needing an entry missing here (above the level, or
+  // without its spells) can't be had: left out, and so is what needs it in turn.
+  const byId = new Map(candidates.map((c) => [c.talent.id, c]))
+  for (const c of candidates) {
+    const requires = c.requires.filter((id) => {
+      const required = byId.get(id)
+      return !(c.free && c.talent.spec !== undefined && required && required.talent.spec === undefined && !required.free)
+    })
+    if (requires.length) c.talent.requires = requires
+  }
+  let kept = candidates
+  for (;;) {
+    const ids = new Set(kept.map((c) => c.talent.id))
+    const next = kept.filter((c) => (c.talent.requires ?? []).every((id) => ids.has(id)))
+    if (next.length === kept.length) break
+    kept = next
+  }
+
+  // Each spec's signature: the class's talent with its signature spell, learned with the spec.
+  for (const [specId, spell] of signatureSpells) {
+    const identityClass = kept.find((c) => c.talent.spec === specId)?.classId
+    const signature = kept.find((c) => c.classId === identityClass && c.spells.includes(spell))
+    if (signature) signature.talent.signature = [...(signature.talent.signature ?? []), specId].sort((a, b) => a - b)
+  }
+
   // Each tree in the order it shows in the game, top to bottom.
-  const kept = candidates
-    .filter((c) => c.keep)
-    .sort(
-      (a, b) =>
-        (a.talent.spec ?? 0) - (b.talent.spec ?? 0) ||
-        comparePlaces(a.place, b.place) ||
-        a.talent.name.localeCompare(b.talent.name),
-    )
+  kept.sort(
+    (a, b) =>
+      (a.talent.spec ?? 0) - (b.talent.spec ?? 0) || comparePlaces(a.place, b.place) || a.talent.name.localeCompare(b.talent.name),
+  )
   for (const { classId, talent } of kept) {
     let list = out.get(classId)
     if (!list) out.set(classId, (list = []))
     list.push(talent)
   }
   return out
+}
+
+/**
+ * The points each class has to spend at `level`, by class ID: its class tree's and each spec
+ * tree's, from the budget row at or below the level, as the server reads it. Empty when the file
+ * isn't in `dbcDir`.
+ */
+export function readTalentPoints(dbcDir: string, level: number): Map<number, { class: number; spec: number }> {
+  const out = new Map<number, { class: number; spec: number; level: number }>()
+  const path = join(dbcDir, 'CharacterAdvancementEssence.dbc')
+  if (!existsSync(path)) return out
+  const dbc = DbcFile.read(path)
+  for (let r = 0; r < dbc.records; r++) {
+    const classId = dbc.uint(r, ESSENCE.key)
+    const rowLevel = dbc.uint(r, ESSENCE.level)
+    if (classId < 12 || classId > 32 || !rowLevel || rowLevel > level) continue
+    let flagged = false
+    for (let f = 0; f < ESSENCE.flagCount; f++) if (dbc.uint(r, ESSENCE.flags + f)) flagged = true
+    if (flagged) continue
+    const best = out.get(classId)
+    if (best && best.level >= rowLevel) continue
+    out.set(classId, { class: dbc.uint(r, ESSENCE.classPoints), spec: dbc.uint(r, ESSENCE.specPoints), level: rowLevel })
+  }
+  return new Map([...out].map(([id, p]) => [id, { class: p.class, spec: p.spec }]))
 }
 
 /** A CharacterAdvancement entry's row and column in its tree; 0, 0 when the file doesn't say. */

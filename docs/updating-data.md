@@ -112,7 +112,8 @@ The files it extracts:
 | `ChrSpecs.dbc` | optional | specs and their icons |
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
 | `gtChanceToMeleeCrit.dbc`, `gtChanceToMeleeCritBase.dbc`, `gtChanceToSpellCrit.dbc`, `gtChanceToSpellCritBase.dbc` | optional | crit chance from agility and intellect (spell crit in the stats) |
-| `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talents (the planner's Talents view: talents that change stats, with their icons) |
+| `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
+| `CharacterAdvancementEssence.dbc` | optional | the talent points at the level cap (otherwise the planner assumes 26 class and 25 spec points) |
 
 To re-check the folder later without extracting again:
 

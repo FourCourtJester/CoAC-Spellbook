@@ -453,10 +453,16 @@ export interface ClassInfo {
    */
   regen?: number
   /**
-   * The class's talents that change stats (the class tree and each spec's), from CoAC's
-   * CharacterAdvancement catalog. Missing in data extracted without it.
+   * The class's talent trees (the class tree and each spec's), from CoAC's CharacterAdvancement
+   * catalog, each in the order it shows. Missing in data extracted without it.
    */
   talents?: TalentInfo[]
+  /**
+   * The points to spend at `CharacterData.level`: in the class tree, and in the active spec's tree
+   * (CharacterAdvancementEssence). Missing in data extracted without it: the planner then assumes
+   * 26 and 25, the level 60 budget.
+   */
+  talentPoints?: { class: number; spec: number }
 }
 
 /** What a talent changes. Percentage-point targets (crit, hit, haste...) are always in percent. */
@@ -545,7 +551,10 @@ export interface TalentInfo {
   icon?: string
   /** The spec whose tree it's in; absent for the class tree. */
   spec?: number
-  /** Granted without spending points (the spec's identity passive, and level grants). */
+  /**
+   * Granted without spending points (the spec's identity passive, and level grants, once what it
+   * `requires` is learned).
+   */
   automatic?: boolean
   /**
    * A free choice: talents sharing a group are options of one pick (a support's track, one per
@@ -554,7 +563,24 @@ export interface TalentInfo {
   choiceGroup?: number
   /** The level a choice opens at: orders a track's tiers. */
   level?: number
-  /** What the talent lets the character wield; kept for this even when it changes no stats. */
+  /** Its row and column in its tree, from 0 at the top left. */
+  row?: number
+  column?: number
+  /** Points each rank costs in its tree; absent for a free talent (granted, or a choice). */
+  cost?: number
+  /** Points spent in its tree, on talents that unlock sooner, before it unlocks. */
+  unlock?: number
+  /**
+   * Talents to learn first, at any rank. A granted talent is granted only when each is learned; a
+   * spec talent granted with the spec doesn't wait for class tree talents the player buys.
+   */
+  requires?: number[]
+  /**
+   * The specs that learn it with the spec, at rank 1 in the class tree: its points come out of the
+   * class tree's, and it can't be unlearned while the spec is active.
+   */
+  signature?: number[]
+  /** What the talent lets the character wield. */
   wield?: Wield
   ranks: TalentRank[]
 }
