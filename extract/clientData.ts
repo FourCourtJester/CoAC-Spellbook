@@ -301,12 +301,15 @@ export class ClientData {
     const i = Math.min(Math.max(index, 1), 3) - 1
     const base = this.spell.int(row, SPELL.basePoints[i]!)
     const dice = this.spell.int(row, SPELL.dieSides[i]!)
-    switch (token) {
+    // The client reads most variables in either case ($61731S1 is $61731s1); $M (the top of the
+    // range) and $PL are the exceptions.
+    const t = token === 'M' || token === 'PL' ? token : token.toLowerCase()
+    switch (t) {
       case 's':
       case 'm': {
         const min = Math.abs(base + 1)
         const max = Math.abs(base + dice)
-        return token === 's' && dice > 1 && max !== min ? `${min} to ${max}` : min
+        return t === 's' && dice > 1 && max !== min ? `${min} to ${max}` : min
       }
       case 'M':
         return Math.abs(base + Math.max(dice, 1))
