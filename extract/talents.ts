@@ -111,6 +111,11 @@ const CULTIST_POWER = new Set([560080, 561335])
 const WIZARDRY = 705632
 const BODY_BUILDER = 706481
 const SCRIPTED = new Set([560634, 92104])
+/**
+ * The Primalist's Focus: its spell raises Stamina and Intellect, and a server script
+ * (AscensionPrimalistTalents.cpp, primalist_focus_stats) adds the Stamina percent on Strength too.
+ */
+const FOCUS = new Set([680936, 681477])
 
 interface Requirements {
   /** A passive spell is always on; any other is a buff the player casts. */
@@ -384,7 +389,7 @@ export function debuffToStats(aura: number, misc: number, value: number): Talent
 export function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
-  return client.spellEffects(spell).flatMap((e) => {
+  const effects = client.spellEffects(spell).flatMap((e) => {
     if (e.aura && ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
     if ((e.aura === AURA_PROC_TRIGGER_SPELL || e.aura === AURA_PROC_TRIGGER_SPELL_WITH_VALUE) && e.triggerSpell && depth < 2)
       return procEffects(client, e.triggerSpell)
@@ -392,6 +397,9 @@ export function rankEffects(client: ClientData, spell: number, depth = 0): Talen
     if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
     return []
   })
+  const stamina = FOCUS.has(spell) && effects.find((e) => e.target === 'stamina' && e.percent)
+  if (stamina && !effects.some((e) => e.target === 'strength')) return [{ ...stamina, target: 'strength' }, ...effects]
+  return effects
 }
 
 /**

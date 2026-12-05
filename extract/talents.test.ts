@@ -113,6 +113,22 @@ describe('debuffs on enemies', () => {
   })
 })
 
+describe('spells a server script adds to', () => {
+  it("counts the Strength the server's script gives Focus, as much as its Stamina", () => {
+    const pct = (misc: number, value: number) => ({ effect: 6, aura: 137, misc, miscB: 0, value, triggerSpell: 0, target: 1 })
+    const client = {
+      spellEffects: () => [pct(2, 10), pct(3, 10)],
+      spellRequirements: () => ({ ...noReq, passive: true }),
+    } as unknown as ClientData
+    expect(rankEffects(client, 681477)).toEqual([
+      { target: 'strength', value: 10, percent: true },
+      { target: 'stamina', value: 10, percent: true },
+      { target: 'intellect', value: 10, percent: true },
+    ])
+    expect(rankEffects(client, 1).map((e) => e.target)).toEqual(['stamina', 'intellect'])
+  })
+})
+
 describe('wieldOf', () => {
   it('reads titan grip, dual wield and two-handers with a shield from the spells', () => {
     const effects: Record<number, number[]> = { 803798: [155], 707072: [155, 40, 6], 92089: [155], 803738: [6], 1: [6] }
