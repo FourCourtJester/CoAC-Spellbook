@@ -5,7 +5,7 @@ Conditionals (cast, proc at its most stacks, in a form) or keeps their debuff up
 top rank, by class and tree. "Worth a look" lists talents whose text reads like a temporary
 effect but which were found to do nothing conditional.
 
-164 conditional talents; 91 worth a look.
+164 conditional talents; 133 worth a look.
 
 ## Barbarian
 
@@ -26,6 +26,10 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Entrails | 1 | Proc, 10 stacks | +10% agility |
+
+Worth a look:
+
+- To The Bone (5608): Increases the critical strike chance of Guts Spilled by 10% and it now applies Break to the target and critically striking with it will apply an additional stack. --- Break Break an enemy's defenses, reducing their armor by 4% for 30 sec, stacking 5 times.
 
 ### Ancestry
 
@@ -60,7 +64,8 @@ Worth a look:
 
 Worth a look:
 
-- Loa Spirits (31345): Damage dealt and healing done now has a 15% chance to collect a Spirit. In addition, each active Spirit now increases your Spirit by 4%.
+- Loa Spirits (31345): Damage dealt and healing done now has a 15% chance to collect a Spirit. In addition, each active Spirit now increases your Spirit by 4%. --- Spirit Regenerates 7 health and mana, repeating every 4 sec for 12 sec, stacking 5 times.
+- Soul Marionette (6055): Root yourself for 8 sec and create 5 clones of yourself that channel on you, applying a stack of Soul Marionette. --- Soul Marionette Increases your haste by 1% per stack. At 20 stacks, you transform into a powerful spirit, increasing the damage of Malefic Wrath and Bad Juju by 30% and guaranteeing it to critically strike for 15 sec. In addition, each Soul Marionette will explode, dealing 582 (+50% of Shadow spell power) Shadow Damage and stunning enemies within 5 yds for 4 sec.
 
 ### Brewing
 
@@ -70,7 +75,10 @@ Worth a look:
 
 Worth a look:
 
+- Mixologist (6645): You can now add an additional Ingredient to your Cauldron, enhancing your brew. Teaches you Ingredient: Fish Oil. --- Ingredient: Fish Oil Brew Fish Oil into your Cauldron. Cauldron: Increases the movement speed and swim speed of allies within 40 yds by 10%. Potion: Increases the target ally's movement speed by 20% and dodge chance by 5% for 8 sec.
+- Mojo: Frog Shrooms (6016): Your Potion Toss and Splash Potion cooldown is reset, and the next use within 5 sec now applies Frog Shrooms to affected allies. Instantly swaps your Ingredients to Jungle Shrooms and Frog Bones. --- Frog Shrooms Increases maximum health by 10%, and size by 15% for 10 sec.
 - Rage Brew (7132): Throw your Rage Brew at an ally, regenerating 50% of their maximum Rage, Energy, and Focus. Increases their attack power and ranged attack power by 15% for 10 sec.
+- Tiki Splash (7133): While a Base is active, Spirit in a Bottle will now transform into Tiki Splash. --- Tiki Splash Splash target location with healing waters, healing for 34 (+25% of spell power) every 1.3 sec for 5 sec. Gains a new effect based on your currently active Base. Scales with modifiers to Spirit in a Bottle. Beast Blood: Grants you 5% increased critical strike chance for 15 sec, stacking 2 times. Crystal Water: Grants you a shield that absorbs 422 (+75% of spell power) Magic damage for 15 sec.
 
 ### Shadowhunting
 
@@ -80,8 +88,10 @@ Worth a look:
 
 Worth a look:
 
-- Umbral Glaive (7103): Level 30 Passive Ranged attacks now have a 10% chance to transform Hex of Malice into Umbral Glaive for 10 sec. Chance increased by your ranged critical strike rating.
-- Darkspear Traditionalist (7031): Emanate a powerful aura, granting 10% increased melee and ranged haste to party and raid members. Does not stack with similar effects. Periodic damage dealt by Hex of Malice now has a 20% chance to collect a Spirit.
+- Umbral Glaive (7103): Level 30 Passive Ranged attacks now have a 10% chance to transform Hex of Malice into Umbral Glaive for 10 sec. Chance increased by your ranged critical strike rating. --- Umbral Glaive Throw a glaive that curses an enemy and up to 2 nearby enemies, leeching 3 (+10% of ranged attack power) health, repeating every 1 sec for 6 sec. Refreshes the duration of Hex of Malice. Scales with modifiers to Hex of Malice.
+- Darkspear Traditionalist (7031): Emanate a powerful aura, granting 10% increased melee and ranged haste to party and raid members. Does not stack with similar effects. Periodic damage dealt by Hex of Malice now has a 20% chance to collect a Spirit. --- Spirit Regenerates 7 health and mana, repeating every 4 sec for 12 sec, stacking 5 times.
+- Eye of Kimbul (4572): Critical strikes now apply Eye of Kimbul to enemies for 15 sec. --- Eye of Kimbul Increases your damage dealt and critical strike chance against this target by 1%, stacking 5 times. While affected, enemies cannot stealth or turn invisible.
+- Viper Ward (5235): Transforms Call of Sseratus into Viper Ward. --- Viper Ward Summons a powerful and fast-attacking Viper Ward at target location for 20 sec. Viper Wards have a 50% chance to unleash a Hexfire Blast, dealing 216 (+15% of ranged attack power) Fire damage to an enemy. Chance increased based on your ranged critical strike rating.
 - Frenzied Spirits (7355): Consumes your Spirits to increase your ranged critical strike rating by 10, critical damage by 5%, and causing you to heal for 2% of all damage dealt for each Spirit consumed. In addition, you gain 1 Spirit every 1 sec while active. Lasts for 4 sec per Spirit consumed.
 
 ## Felsworn
@@ -101,7 +111,7 @@ Worth a look:
 Worth a look:
 
 - True Self (9228): Level 20 Passive Your Inner Demon now grants 10% increased dodge chance and critical damage dealt while active.
-- Scars of Suffering (31308): Casting Azzinoth's Assault now scars the enemy, increasing your allies' attack power against them by ? for 10 sec.
+- Scars of Suffering (31308): Casting Azzinoth's Assault now scars the enemy, increasing your allies' attack power against them by 0 (+15% of Agility) for 10 sec.
 - Pit Lord's Rage (30811): Casting Chaos Rush now increases your Physical damage by 25% for 10 sec. Casting Felhoof Charge increases your critical strike chance by 15% for 15 sec.
 
 ### Infernal
@@ -121,7 +131,7 @@ Worth a look:
 Worth a look:
 
 - Betrayer (34229): Dodging attacks causes 40% off-hand Weapon Damage to attackers and enrages your party and raid members within 20 yds, increasing their critical strike chance by 2% for 10 sec.
-- Doomscarring (6339): Twin Slice now deals an additional 1 (+30% of attack power) Physical damage and scars enemies for 12 sec, increasing your allies' attack power against them by ?.
+- Doomscarring (6339): Twin Slice now deals an additional 1 (+30% of attack power) Physical damage and scars enemies for 12 sec, increasing your allies' attack power against them by 45 (+15% of Agility).
 - Fel Daze (11111): Increases the critical strike chance of Fel Fireball by 10% and it's damage dealt now reduces the enemy's chance to hit by 3% for 6 sec.
 
 ## Witch Hunter
@@ -152,6 +162,7 @@ Worth a look:
 Worth a look:
 
 - Undying (7589): While below 75% maximum health, Dawn Blade now increases the critical strike chance of Noctis Blade by 40% for 10 sec.
+- Secret of Raven Hill (7591): Drinking a Tonic will transform your Dawn Blade into powerful damaging spells with unique effects for 30 sec based on the last Tonic consumed. Does not work with Holy Water Tonic. --- Surging Blade Slash an enemy for 280% Weapon Damage and increase your haste by 15% for 10 sec. --- Witchblood Fever Curse all nearby enemies, dealing 104 (+12% of attack power) Shadow damage every 1 sec for 8 sec and increasing their Magic damage taken from you by 3%. Enemies affected by Witchblood Fever can be seen while stealthed. --- Dark Peril Crush nearby enemies, dealing 241 (+24% of attack power) Shadow damage and stunning them for 3 sec. --- Vampiric Rage Leech the life from 10 enemies within 8 yds, dealing 279 (+28% of attack power) Shadow damage and healing for 90% of the damage dealt.
 
 ### Inquisition
 
@@ -168,6 +179,10 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Charge | 1 | Cast | +30 hasteSpell |
+
+Worth a look:
+
+- Thunder King (30906): For 20 sec, your $?s707615\|s560020[][Call Lightning] strikes 3 additional nearby enemies, your movement speed is increased by 25%, and you generate 5 Static every 1 sec. While active, damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant Raging Storm. --- Raging Storm Increases spell haste by 3%, stacking 10 times.
 
 ### Lightning
 
@@ -192,6 +207,7 @@ Worth a look:
 
 Worth a look:
 
+- Gift of Air (6418): Casting Kiss of the Clouds now empowers your Air Elemental with Gift of Air for 30 sec. In addition, your critical strikes now extend the duration of your Tailwind by 1.5 sec. --- Gift of Air Increases damage dealt by 20%, spell haste by 15%, and heals for 50 every 2 sec.
 - Comforting Winds (7837): Your damage dealt now increases the haste of your Air Elemental by 2% for 10 sec, stacking 5 times. Damage dealt by your Air Elemental now increases your haste by 2% for 10 sec, stacking 5 times.
 
 ### Maelstrom
@@ -242,6 +258,7 @@ Worth a look:
 Worth a look:
 
 - Brimstone Knight (34086): Increases your Fire damage dealt by 3% and dealing Fire damage increases the enemy spell damage taken by 10% for 15 sec.
+- Curse of Xoroth (30177): Curse an enemy for 15 sec, dealing 1575 (+100% of attack power) Shadowflame Damage over 15 sec. Your next Shieldgore within 12 sec grants you Black Shield, absorbing 860 (+200% of Stamina) damage for 30 sec.
 
 ## Guardian
 
@@ -266,6 +283,7 @@ Worth a look:
 - Iron Barrier (4716): Level 30 Passive Your successful blocks now have a 50% chance to critically block for twice the normal amount. Additionally, increases the armor contribution of your shield by 50%.
 - Shield Unit (30529): Each time you take damage, you gain 5% of the damage taken as attack power for 1 min.
 - Wreck Formation (1721): Melee critical strikes now have a 50% chance to reset the cooldown of Hammer of the Law. Casting Standard of Valiance now increases your attack power by 10% for 15 sec.
+- Paragon (29969): Blocking an attack grants you a stack of Paragon for 10 sec. Can only occur once every 0.5 sec. At 10 stacks, your Heavy Blow transforms into Paragon Smash for 10 sec. Casting Heavy Blow instantly grants 3 stacks of this effect. --- Paragon Smash Deals 144 (+37% of attack power) Physical damage to all nearby enemies. Increases your chance to block by 10% and each block reduces the cooldown of Brace by 2 sec. Lasts for 5 blocks or 10 sec. Scales with modifiers to Heavy Blow.
 
 ### Inspiration
 
@@ -317,8 +335,9 @@ Worth a look:
 
 Worth a look:
 
+- Staffguard (29717): Casting Sacred Swing now grants you Staffguard, absorbing 125 (+30% of Stamina) damage, scaling with Stamina, parry and dodge rating, for 8 sec.
 - Sacred Resistance (34385): Casting Reckoning now increases your Armor by 15% for 15 sec.
-- Tome of Light (30615): Grants a shield equal to 100% of your maximum health for 30 sec, resets the cooldown of Barrier of Light and Tranquil Circle, and grants an additional effect for each.
+- Tome of Light (30615): Grants a shield equal to 100% of your maximum health for 30 sec, resets the cooldown of Barrier of Light and Tranquil Circle, and grants an additional effect for each. --- Tome of Light: Barrier of Light Your next Barrier of Light within 30 sec removes the Oathkeeper stagger debuff. --- Tome of Light: Tranquil Circle Your next Tranquil Circle within 30 sec triggers instantly.
 
 ## Bloodmage
 
@@ -348,6 +367,7 @@ Worth a look:
 
 Worth a look:
 
+- Accursed Form (29485): Transforms your Blood Curse into Accursed Form. --- Accursed Form Embrace your demonic curse for 30 sec, entering an improved Cursed Form, increasing your attack power by 50% of your Agility and causing your melee attacks to reduce all healing done to the target by 20% for 10 sec, stacking 2 times. While in a Cursed Form you are treated as if you were a Demon, and you are protected from Polymorph spells. This ability goes on cooldown upon returning to Mortal Form.
 - Sanguine Scripture (33741): Upon exiting Accursed Form, you gain 70% movement speed and spell haste for 5 sec.
 - Blood Scent (31251): While in Accursed Form, you now deal 15% increased damage to targets below 35% maximum health. Dealing direct damage to enemies below 35% maximum health now leeches health equal to 10% of the damage dealt.
 
@@ -362,7 +382,7 @@ Worth a look:
 Worth a look:
 
 - Cursed Blood (4906): Increases the damage dealt and spell power scaling of Bloodbolt, Bloodmoon Blast, and Crimson Tide by 20%. In addition, damage dealt by Bloodbolt now reduces all resistances by 35 and increases the target's Magic damage taken by 2% for 10 sec.
-- Heartbreak (11906): Unleash a powerful surge of blood, dealing ? Shadow damage to an enemy, and healing ? allies within 20 yds of the target for ?. Empowered: Increases your party and raid members attack or spell power by 95 for 20 sec, plus an additional 95 for you, scaling with level.
+- Heartbreak (11906): Unleash a powerful surge of blood, dealing 172 (+50% of Shadow spell power, +100% of Spirit) Shadow damage to an enemy, and healing 12 allies within 20 yds of the target for 162 (+30% of bonus healing, +100% of Spirit). Empowered: Increases your party and raid members attack or spell power by 95 for 20 sec, plus an additional 95 for you, scaling with level.
 - Adrenaline Boost (7679): Increases the critical strike chance of abilities that require Cursed Form on enemies above 75% or below 35% health by 20%. In addition, melee critical strikes now have a 50% chance to make your next Dark Liturgy or Bloodmoon Blast instant cast.
 
 ### Eternal
@@ -373,6 +393,7 @@ Worth a look:
 
 Worth a look:
 
+- Eternal Curse (4027): Level 10 Passive Teaches you Eternal Curse and allows you to dual wield. --- Eternal Curse Embrace your eternal curse, entering a Cursed Form, reducing your damage dealt by 10% and increasing your threat generated by 95%, plus an additional 50% from damage dealt by spells that cost health. While active your armor contribution from items is increased by 400% and your total Stamina is increased by 25%. While in a Cursed Form you are treated as if you were a Demon.
 - Vitality (6769): Increases your Stamina while in Eternal Curse by an additional 10%.
 - Feral Strength (4629): Level 30 Passive While in Eternal Curse, you now gain 50% more attack power from Agility and Strength.
 - Eternal Presence (30224): Increases the attack power of party and raid members by 5%. Does not stack with similar effects. In addition, you now gain attack power equal to 15% of the damage taken for 10 sec. Can only occur once every 10 sec.
@@ -411,6 +432,7 @@ Worth a look:
 Worth a look:
 
 - Plumes of War (30925): Increases the critical strike chance of Falconstrike and Emerald Arrow by 15%. In addition, critical strikes with Falconstrike now increase the damage of subsequent Falconstrikes by 5% for 15 sec, stacking 5 times.
+- Coordination (34182): Your War Falcons and Dragonhawks now grant you a stack of Coordination when they deal damage. --- Coordination Increases your critical strike chance and critical damage by 1% for 15 sec, stacking 10 times.
 - Thalassian Brand (34180): Mark an enemy for total destruction, increasing your allies ranged attack power against the target by 300 and dealing 2115 Nature damage over 15 sec. The marked target can always be seen by the Ranger whether it stealths or turns invisible A Branded target cannot be affected by Thalassian Brand again for 1.5 min.
 
 ## Chronomancer
@@ -440,7 +462,7 @@ Worth a look:
 
 Worth a look:
 
-- Wonders of Time (29670): Increases the spell haste of all party and raid members by 3%. Does not stack with similar effects. Additionally, all healing done now has a 10% chance to grant you Endless Sands.
+- Wonders of Time (29670): Increases the spell haste of all party and raid members by 3%. Does not stack with similar effects. Additionally, all healing done now has a 10% chance to grant you Endless Sands. --- Endless Sands Cast time of your next Reverse Wounds within 15 sec is reduced by 20%, stacking up to 5 times.
 
 ### Artificer
 
@@ -484,6 +506,7 @@ Worth a look:
 Worth a look:
 
 - Depravity (5766): Increases the melee haste of your Undead minions by 5% and gives their critical melee auto attacks a 50% chance to trigger Bone Club, dealing 40% of the damage dealt as Shadow Damage.
+- Plague Horde (4238): Damage dealt by your Undead minions now has a 10% chance to cast Plague Horde on themselves for 5 sec and emit Zombie Plague, dealing ? (+10% of spell power) Plague damage to their target. --- Plague Horde Enrage for 5 sec, increasing their critical strike chance by 10%.
 
 ## Pyromancer
 
@@ -508,6 +531,11 @@ Worth a look:
 | --- | --- | --- | --- |
 | Cauterizing Wounds | 1 | Proc, 5 stacks | +25 hasteSpell |
 
+Worth a look:
+
+- Brilliance (11185): Flamecasting can now stack 2 additional times. --- Flamecasting Increases your spell haste by 5% for 15 sec. Stacks 5 times. Additional applications do not refresh duration.
+- Emberheart (7389): Instantly gain 5 stacks of Flamecasting and then empower all nearby allies with magical fire, increasing their movement speed by 30% for 15 sec. While under the effects of Emberheart direct damage dealt by allies deals ? (+35% of Fire spell power) additional Fire damage. --- Flamecasting Increases your spell haste by 5% for 15 sec. Stacks 5 times. Additional applications do not refresh duration.
+
 ### Draconic
 
 | Talent | Ranks | Kind | Top rank |
@@ -515,6 +543,10 @@ Worth a look:
 | Flames of the Aspects | 1 | Proc, 5 stacks | +25 hasteSpell, +25 hasteSpell |
 | Draconic Tempest | 1 | Debuff | +3 hitSpell |
 | Aspect of Magic | 1 | Proc, 10 stacks | +30% intellect |
+
+Worth a look:
+
+- Draconic Aspect (29962): Level 30 Passive Teaches you Draconic Aspect. --- Draconic Aspect Unleash your Draconic Aspect, increasing your spell damage by 30% of your Intellect and your critical damage with spells by 50%. While active, dealing direct damage to an enemy inflicts the target with Dragon's Wrath.
 
 ## Cultist
 
@@ -534,7 +566,7 @@ Worth a look:
 Worth a look:
 
 - Touch of the Void (10983): Increases your Magic damage dealt by 3% and Hammer of Twilight now increases the target's spell damage taken by 10% for 15 sec.
-- Tentacle of N'Zoth (30511): Target an enemy and summon a Tentacle of N'Zoth on the ground near them that will silence them and deal ? Shadow damage every 2 sec for 8 sec. If your target runs out of range, the tentacle will seek a new target. The tentacle gains health based on your Stamina. If the tentacle dies, the silence effect will end. You may only have 1 Old God Tentacle active at a time.
+- Tentacle of N'Zoth (30511): Target an enemy and summon a Tentacle of N'Zoth on the ground near them that will silence them and deal 117 (+75% of spell power) Shadow damage every 2 sec for 8 sec. If your target runs out of range, the tentacle will seek a new target. The tentacle gains health based on your Stamina. If the tentacle dies, the silence effect will end. You may only have 1 Old God Tentacle active at a time.
 
 ### Corruption
 
@@ -561,6 +593,11 @@ Worth a look:
 | --- | --- | --- | --- |
 | Saronite Blessing | 1 | Proc | +25 hasteMelee |
 | Blessing of Yogg-Saron | 1 | Proc | +20 critMelee, +20 critSpell |
+
+Worth a look:
+
+- Hand of Yogg-Saron (33926): Tether yourself to an ally for 15 sec, increasing all damage they deal and reducing all damage they take by 15%. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power), scaling with Insanity, and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
+- Horrific Revelations (33886): Every 1 sec while Hand of Yogg-Saron is active, you now trigger a Horrific Revelation on the target and generate 5 Insanity. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power), scaling with Insanity, and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
 
 ## Starcaller
 
@@ -603,6 +640,7 @@ Worth a look:
 
 Worth a look:
 
+- Cycle of the Moon (7743): Every 10 sec, you cycle between Full Moon and New Moon. --- Full Moon Increases your critical strike chance by 10%. --- New Moon Damage dealt has a 25% chance to apply Scattered Stars.
 - Elune's Grace (33815): Critical heals with Hand of Elune now increase the target's armor by 10% for 15 sec. In addition, Moonwell Splash now always heals you when you cast it on an ally.
 
 ### Warden
@@ -619,6 +657,12 @@ Worth a look:
 
 ## Sun Cleric
 
+### Class tree
+
+Worth a look:
+
+- Nysoni's Blessing (30154): Dawn will now provide an additional effect based on your specialization. --- Seraphim's Light Grants a shield absorbing 1000 (+50% of Stamina, +75% of Intellect, +25% of Strength) health for 15 sec, scaling with Stamina, Intellect, and Strength. --- Pious Flames Increases your damage dealt by 10% for 6 sec. --- Holy Blessing Increases your critical strike chance by 10% for 8 sec. --- Power of the Val'kyr Increases melee haste by 10% and your movement speed cannot be reduced below 115% for 6 sec.
+
 ### Piety
 
 | Talent | Ranks | Kind | Top rank |
@@ -627,6 +671,7 @@ Worth a look:
 
 Worth a look:
 
+- Sunrise and Sunset (4046): Level 10 Passive After activating Dawn, casting a Holy spell grants Sunrise or casting a Fire spell grants Sunset. Entering Sunrise or Sunset prevents you from entering the other until you enter the next. --- Sunrise Increases all Holy Damage dealt by 20% for 2 min. --- Sunset Increases your critical strike chance with Fire spells by 20% and Fire Damage by 10% for 2 min.
 - Learning Light (34046): Entering Sunset or Sunrise increases your spell haste by 20%. Lasts for 10 sec or 3 casts.
 
 ### Valkyrie
@@ -658,7 +703,7 @@ Worth a look:
 
 - Dawnguard (34010): Fulfilling a Vow now increases your block chance by 2% for 15 sec, stacking 5 times.
 - The Chosen King (30674): Casting Hammer of Kings now also increases your critical strike chance by 10% for 10 sec.
-- Justicar's Wrath (30569): Bring holy wrath down upon an enemy, dealing ? High Threat Holy damage and increasing the target's spell damage taken by 10% for 15 sec.
+- Justicar's Wrath (30569): Bring holy wrath down upon an enemy, dealing 508 (+55% of spell power, +25% of attack power) High Threat Holy damage and increasing the target's spell damage taken by 10% for 15 sec.
 - Sacred Vessel (7655): Expending Angelic Presence increases your critical strike chance and healing by 1% for 20 sec, stacking up to 10 times. Additional applications do not refresh the duration.
 - Sun Strider (7651): Critical strikes with Gavels or Dawnbreak now increases the healing of your next Illumination within 20 sec by 15%, stacking up to 3 times. Consuming the stacks increases your critical block chance and movement speed by 10% for 8 sec.
 
@@ -680,6 +725,10 @@ Worth a look:
 | --- | --- | --- | --- |
 | Machine Synergy | 1 | Proc, 3 stacks | +9 hasteSpell, +9 hasteMelee |
 
+Worth a look:
+
+- Rocket Turrets (30579): Allows Machine Synergy to stack 2 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher. --- Machine Synergy Increases damage dealt by 5% and haste by 3%, stacking 3 times, for 6 sec.
+
 ### Invention
 
 | Talent | Ranks | Kind | Top rank |
@@ -695,10 +744,12 @@ Worth a look:
 
 Worth a look:
 
+- Build: Mechsuit (4051): Level 10 Passive Teaches you Build: Mechsuit. You can now generate Scrap to build your Mechsuit and Scrap Shot and Sticky Bomb now generate Scrap. --- Build: Mechsuit Activate your Mechsuit, draining 5 Scrap every sec, increasing damage dealt by 10%, your armor by 800, and your movement speed by 10%. If you run out of Scrap while active, you are ejected from the Mechsuit. While active, your Scrap Shot is transformed into Gatling Gun.
 - Combat Crafter (2426): Level 20 Passive While in your Mechsuit, damage dealt by your summons now has a 20% chance to grant you 5 Scrap and 2% of your maximum mana.
 - Junker (6491): Casting Spanner Smash and Scrap Shot now increases your pet's attack power by 5% for 15 sec, stacking 2 times.
+- Upgrade! (7395): Upgrade nearby Sentry Turrets to a Molten Grenade Turret for 1 min. --- Molten Grenade Turret Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal 133 Fire Damage in an 8 yd radius, plus an additional 95 (+15% of Fire spell power, +8.5% of attack power) Fire Damage over 1.5 sec.
 - Cogmaster (5961): Increases your critical strike chance by 2% and gives ranged critical strikes a 50% chance to generate 3 Scrap.
-- Turret Upgrade Z-15 (9474): Damage dealt by Sentry Turrets now has a 30% chance to cause ? additional Nature damage and increase critical strike chance of the turret by 1%, stacking 5 times, for 8 sec.
+- Turret Upgrade Z-15 (9474): Damage dealt by Sentry Turrets now has a 30% chance to cause ? (+20% of attack power) additional Nature damage and increase critical strike chance of the turret by 1%, stacking 5 times, for 8 sec.
 
 ## Venomancer
 
@@ -726,6 +777,7 @@ Worth a look:
 
 Worth a look:
 
+- Widow's Kiss (31201): Every 3rd Venom Fang becomes Widow's Kiss, dealing increased damage and granting you increased haste. --- Widow's Kiss Applies 1 Brood Mark Bite an enemy for 91 (+50% of Shadow spell power, +30% of attack power) Shadow damage, increasing your haste by 20% for 4 sec. Scales with modifiers to Venom Fang.
 - Vulnerability (9325): Level 40 Passive While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 sec.
 
 ### Fortitude
@@ -748,6 +800,10 @@ Worth a look:
 | Extraction | 1 | Cast | +100% spirit, +100% intellect |
 | Serpent Lord's Amulet | 1 | Cast | +20 hasteSpell |
 
+Worth a look:
+
+- Serpent Lord's Ritual (6139): Direct healing done now has a 5% chance to grant you 5 sec of Serpent Lord's Amulet. If Serpent Lord's Amulet is already active, triggering this will instead extend its duration by 5 seconds. This cannot extend it past its maximum duration. --- Serpent Lord's Amulet Draw power from the Serpent Lord's Amulet, increasing your spell haste by 20% and reduces your mana costs by 50% for 15 sec.
+
 ## Reaper
 
 ### Class tree
@@ -755,6 +811,7 @@ Worth a look:
 Worth a look:
 
 - Jailer's Bargain (9322): Beckon the jailer, gaining a shield that absorbs damage equal to 30% of your maximum health for 10 sec. While this is active you are considered Undead and are immune to fear, sleep, and charm effects.
+- Ghastly Form (6778): After using Spectre Stride, Scythe Rush, or Veilwalk you now gain a shield that absorbs 114 (+20% of attack power) damage for 6 sec.
 - From the Shadows (7945): Exiting Underwalk increases your critical strike chance by 10% for 5 sec.
 - Dominion (7271): Gaining Soul Infusion now increases your Armor by 585 for 6 sec.
 
@@ -763,6 +820,10 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Harvest Time | 1 | Cast | +15 critMelee, +15 critSpell |
+
+Worth a look:
+
+- Ruin (31368): Damage dealt by Murder now applies Ruin to enemies for 10 sec. --- Ruin Increases damage taken by Doomrend and Slaughter by 25% for 10 sec. Using Doomrend on a target afflicted by Ruin will increase your haste by 15% for 5 sec.
 
 ### Domination
 
@@ -787,6 +848,12 @@ Worth a look:
 | Protective Roar | 1 | Cast | +10% health |
 | Earthmother's Precision | 1 | Debuff | +3 hitSpell |
 
+Worth a look:
+
+- Boulder Dash (29252): Raise a boulder out of the ground and encase yourself within it, preventing you from attacking or casting spells. For 10 sec, you roll forward at 70% increased movement speed, dealing 1 (+50% of attack power, +100% of spell power) Physical damage to enemies you roll over, and you are immune to crowd control effects.
+- Stonefaced (6305): Casting Seismic abilities now also grants 2 stacks of Earth's Rage. --- Earth's Rage Increases movement speed by 4% and haste by 3% for 8 sec, stacking 5 times.
+- Grove Guardian (7108): Mark a location as your Grove for 20 sec. Allies within gain 30% movement speed and are healed for 404 (+25% of attack power) every 5 sec, removing 1 poison and disease effect. Enemies within are slowed by 30% and take 504 (+45% of attack power) Nature damage every 5 sec and are rooted for 2 sec.
+
 ### Wildwalker
 
 | Talent | Ranks | Kind | Top rank |
@@ -797,6 +864,7 @@ Worth a look:
 
 Worth a look:
 
+- Primal Weapons (9212): Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might. --- Primal Weapon: Bestial Might While wielding a one-handed weapon, your Physical critical strikes enrage you and any active pet for 8 sec, increasing the haste of your next 2 attacks by 10% and their next 2 attacks by 80%. --- Primal Weapon: Primal Might While wielding a two-handed weapon, your attack power is increased by 10%, you generate 3 Rage every 5 sec, and the damage you deal with Wildclaw is increased by 25%.
 - Sharpened Claws (7330): Your direct critical strikes now increase your and your pet's Armor penetration by 5% for 10 sec, stacking 3 times.
 - Legacy of Rexxar (29385): Critical strikes with Primal Shred grant you and your pet Misha's Rage for 12 sec, causing auto attacks to deal an additional 85 (+12.5% of attack power) Physical damage. Critical strikes with Rylak's Bite grant you and your pet Leokk's Fury, increasing melee haste by 2% for 12 sec, stacking 3 times. Critical strikes with Wildclaw grant you and your pet Huffer's Speed, increasing movement speed by 8% for 12 sec, stacking 3 times.
 
@@ -811,6 +879,10 @@ Worth a look:
 Worth a look:
 
 - Primal Guardian (7524): When Earthen Avatar, Bearskin or Rock Barrier is removed or expires, you now gain 10% melee haste and parry chance for 15 sec.
+- Resources of the Earth (7500): Increases your critical strike chance by 4% and your citical strikes now grant allies Replenishment. --- Replenishment Replenishes 5% of maximum mana per 5 sec for 15 sec.
+- Mountain Avatar (13216): Level 50 Passive Damage dealt by Geode Barrage or Geodes now has a 5% chance to grant you Earthen Avatar for 5 sec. If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec. --- Earthen Avatar Become an avatar of the earth, increasing your damage dealt and reducing your damage taken by 15%, and increasing your melee haste by 20% for 20 sec. Immune to stuns, roots, and snares for the duration. Usable while stunned.
+- Quaking Thane (11418): Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage. --- Thane's Rage Increases your attack power by 20% of your Stamina and your Stamina by 10% of your Strength for 15 sec.
+- Seismic Smash (7498): Raise the earth in a line in front of you with molten fury, dealing 94 (+22% of attack power, +50% of Stamina) Physical damage and granting you Thane's Rage and Aftershock. Shares a cooldown with other Seismic spells. --- Thane's Rage Increases your attack power by 20% of your Stamina and your Stamina by 10% of your Strength for 15 sec. --- Aftershock Your next Geode Barrage or Earthquake within 15 sec is now instant cast and costs 75% less.
 
 ### Geomancy
 
@@ -818,6 +890,11 @@ Worth a look:
 | --- | --- | --- | --- |
 | Golem Form | 1 | Cast | +50% armor |
 | Earth Pummeling | 1 | Debuff | +3 critSpell |
+
+Worth a look:
+
+- Earthshaping (4059): Level 10 Passive Casting Geode Barrage and your Seismic abilities now generate Earthshaping. --- Earthshaping Empowers some of your abilities and increases your spell haste by 1% for 20 sec, stacking 15 times. Additional applications do not refresh duration.
+- Dream (6586): Generating Earthshaping while at or above 10 stacks now grants Dream. --- Dream Increases the critical strike chance of your Seismic abilities and Lithic Lance by 10% for 3 sec.
 
 ### Grovekeeper
 
