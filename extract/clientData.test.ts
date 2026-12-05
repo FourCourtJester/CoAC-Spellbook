@@ -253,4 +253,15 @@ describe('ranges, combo points and ticks from the client', () => {
   it('reads the range, the points per combo point, and ticks every second without a period', () => {
     expect(new ClientData(dir).spellText(40)).toBe('Within 30 yds, restores 40 mana over 4 sec, 2.5 more per point.')
   })
+
+  it('totals eating and drinking as an amount every 5 sec', () => {
+    // Spell 41: Food, 17 health every 5 sec (aura 84) for 18 sec, as Tough Jerky's 61.
+    const food = mkdtempSync(join(tmpdir(), 'client-'))
+    writeFileSync(join(food, 'Spell.dbc'), makeDbc(234, [{ 0: 41, 40: 7, 80: 16, 95: 84, 136: 'Food', 170: 'Restores $o1 health over $d.' }]))
+    writeFileSync(join(food, 'SpellDuration.dbc'), makeDbc(4, [{ 0: 7, 1: 18000, 3: 18000 }]))
+    writeFileSync(join(food, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+    for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(food, `${name}.dbc`), makeDbc(2, []))
+    writeFileSync(join(food, 'SkillLineAbility.dbc'), makeDbc(14, []))
+    expect(new ClientData(food).spellText(41)).toBe('Restores 61 health over 18 sec.')
+  })
 })

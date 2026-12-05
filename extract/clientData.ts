@@ -63,6 +63,17 @@ const FLOAT_SLACK = 0.005
  * mana leech, damage percent, power burn, dummy, trigger spell with value.
  */
 const PERIODIC_AURAS = new Set([3, 8, 20, 21, 23, 24, 53, 62, 64, 89, 162, 226, 227])
+/**
+ * Health and mana regeneration (eating, drinking): an amount every 5 sec, which the server adds as
+ * it regenerates (Player::RegenerateHealth), so the client totals them as if they ticked every 5 sec.
+ */
+const REGEN_AURAS = new Set([84, 85])
+
+/** How often an aura with no period of its own in the data ticks, in milliseconds. */
+function defaultPeriod(aura: number): number {
+  if (REGEN_AURAS.has(aura)) return 5000
+  return PERIODIC_AURAS.has(aura) ? 1000 : 0
+}
 const SPELL_EFFECT_CREATE_ITEM = 24
 const SPELL_EFFECT_LEARN_SPELL = 36
 const SPELL_EFFECT_ENCHANT_ITEM = 53
@@ -391,11 +402,14 @@ export class ClientData {
       }
       case 'o': {
         // Total of a periodic effect: value per tick times the number of ticks. A periodic aura
-        // with no period ticks every second, as the server reads it (food and drink).
+        // with no period ticks every second, as the server reads it, and eating or drinking every 5.
         const ms = this.durations.get(this.spell.uint(row, SPELL.durationIndex))
         const aura = this.spell.uint(row, SPELL.aura[i]!)
-        const period = this.spell.uint(row, SPELL.amplitude[i]!) || (PERIODIC_AURAS.has(aura) ? 1000 : 0)
+        const period = this.spell.uint(row, SPELL.amplitude[i]!) || defaultPeriod(aura)
         if (ms === undefined || ms <= 0 || !period) return undefined
+        // Regeneration is not counted in whole ticks: 17 every 5 sec
+        // for 18 sec is 61 (17 * 18 / 5).
+        if (REGEN_AURAS.has(aura) && !this.spell.uint(row, SPELL.amplitude[i]!)) return Math.floor((Math.abs(base + 1) * ms) / period)
         return Math.abs(base + 1) * Math.floor(ms / period)
       }
       case 'a': {
@@ -432,7 +446,7 @@ export class ClientData {
         return this.spell.uint(row, SPELL.procCharges)
       case 't': {
         const aura = this.spell.uint(row, SPELL.aura[i]!)
-        const ms = this.spell.uint(row, SPELL.amplitude[i]!) || (PERIODIC_AURAS.has(aura) ? 1000 : 0)
+        const ms = this.spell.uint(row, SPELL.amplitude[i]!) || defaultPeriod(aura)
         if (!ms) return undefined
         return inFormula ? ms : ms / 1000
       }
