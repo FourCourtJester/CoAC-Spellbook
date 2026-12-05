@@ -35,6 +35,7 @@ import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
 import { consumableEffects, readSpellGroups } from './consumables.ts'
+import { auraProc, readEnchantProcs, readSpellProcs } from './procs.ts'
 import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
 
 interface Baseline {
@@ -201,6 +202,7 @@ async function main() {
   const counts = { gear: 0, noSource: 0, unplacedOnly: 0, laterPhase: 0, belowQuality: 0, overLevelCap: 0 }
 
   const consumableRows: Row[] = []
+  const spellProc = client ? (spell: number) => client.spellProcInfo(spell) : undefined
   const { rows, columns } = await archive.readTable('item_template', (row) => {
     // Every item's name, quality and display, for items the data refers to (set pieces,
     // crafting materials, tokens in prices) whether or not they are gear.
@@ -276,7 +278,7 @@ async function main() {
     const priced = money > 0 ? open.map((s) => (s.type === 'vendor' ? { ...s, cost: { money, ...s.cost } } : s)) : open
     const icon = client?.itemIcon(Number(row.displayid))
     items.push({
-      ...toItem(row, (item, type) => unknownStats.push(`${item}:${type}`)),
+      ...toItem(row, (item, type) => unknownStats.push(`${item}:${type}`), spellProc),
       ...(icon && { icon }),
       sources: collapseSources(priced),
       phase: Math.max(minPhase === Infinity ? 1 : minPhase, phases.length ? Math.min(...phases) : 1),
@@ -291,6 +293,12 @@ async function main() {
       if (!list) randomGroups.set(group, (list = []))
       list.push({ ench: Number(r.ench), chance: Number(r.chance) })
     })
+  }
+  // Proc rates for simulators: the server's spell_proc and spell_enchant_proc_data.
+  const spellProcs = await readSpellProcs(archive)
+  const enchantProcs = await readEnchantProcs(archive)
+  if (client && (!spellProcs || !enchantProcs)) {
+    log('Procs: no spell_proc or spell_enchant_proc_data table in the world data; rates come from Spell.dbc. Rebuild it to add them.')
   }
   const level = capPhase?.levelCap ?? 60
   const effectTypes = client ? (spell: number) => client.spellEffects(spell).map((e) => e.effect) : undefined
@@ -372,7 +380,7 @@ async function main() {
     const available = raw.filter((s) => sourcePhase(s) <= config.currentPhase)
     if (!available.length || !client) continue
     const info = client.enchantmentEffects(spell.enchantment)
-    const effects = enchantEffects(client, spell.enchantment, level)
+    const effects = enchantEffects(client, spell.enchantment, level, enchantProcs?.get(spell.enchantment))
     if (!info || !effects) continue
     const requiredLevel = info.requiredLevel
     const levelGate = levelPhase(requiredLevel)
@@ -448,6 +456,23 @@ async function main() {
   consumables.sort((a, b) => a.id - b.id)
   log(`Consumables: ${consumables.length} flasks, elixirs, food and weapon oils can be had`)
 
+  // How the auras among the spells proc: equip spells, set bonuses, enchantments' spells.
+  const procs: NonNullable<ItemDataFile['procs']> = {}
+  for (const id of client ? Object.keys(tables.spells).map(Number) : []) {
+    const info = client!.spellProcInfo(id)
+    if (!info) continue
+    const proc = auraProc(
+      info,
+      client!.spellEffects(id).map((e) => e.aura),
+      spellProcs?.get(id),
+    )
+    if (proc) procs[id] = proc
+  }
+  if (client) {
+    const onHit = items.reduce((n, i) => n + (i.spells?.filter((s) => s.proc).length ?? 0), 0)
+    log(`Procs: ${onHit} item chance-on-hit spells, ${Object.keys(procs).length} proc auras`)
+  }
+
   // Names for items the data refers to: set pieces, crafting materials, tokens in prices.
   // Each item's best next rank that is in this phase: the planner lists only the top of a chain.
   const byId = new Map(items.map((i) => [i.id, i]))
@@ -506,7 +531,7 @@ async function main() {
   }
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
-    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions, characters, enchants, consumables }))
+    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, procs, itemRefs, factions, characters, enchants, consumables }))
     .digest('hex')
     .slice(0, 16)
 
@@ -524,6 +549,7 @@ async function main() {
     maps,
     items,
     ...tables,
+    ...(client && { procs }),
     itemRefs,
     factions,
     characters,

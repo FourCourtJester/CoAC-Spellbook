@@ -205,6 +205,32 @@ export interface ItemSource {
   unlockedBy?: string
 }
 
+/**
+ * How often the server casts a proc, read from item_template, SpellItemEnchantment, Spell.dbc and
+ * the spell_proc and spell_enchant_proc_data tables. One of `ppm`, `chance` or `weapon` is set:
+ * - `ppm`: procs per minute; the chance per hit is the weapon's speed in seconds × ppm / 60 (×100
+ *   for a percentage). An aura's PPM on a spell event uses the spell's cast time, 1.5 s at least.
+ * - `chance`: a flat chance per eligible hit or event, in percent.
+ * - `weapon`: the server's normalized weapon chance: main hand speed in seconds × 1.8%, off hand
+ *   speed × 1.6% (about 1.08 and 0.96 procs per minute).
+ * Talents that change proc chances (SPELLMOD_CHANCE_OF_SUCCESS) aren't applied.
+ */
+export interface ProcRate {
+  ppm?: number
+  chance?: number
+  weapon?: true
+  /** Time after a proc before it can proc again, in milliseconds. */
+  cooldown?: number
+}
+
+/** An aura that procs: its rate and what can trigger it. */
+export interface AuraProc extends ProcRate {
+  /** The events that can trigger it: the server's PROC_FLAG_* bits (4 melee auto attack done, 0x10000 spell damage done, ...). */
+  procFlags: number
+  /** Procs before the aura is used up, when it has charges. */
+  charges?: number
+}
+
 export interface Item {
   id: number
   name: string
@@ -231,8 +257,12 @@ export interface Item {
   sockets?: number[]
   socketBonus?: number
   itemSet?: number
-  /** Spells the item applies: on equip, on use, chance on hit. */
-  spells?: { id: number; trigger: number }[]
+  /**
+   * Spells the item applies, by trigger: 0 on use, 1 on equip, 2 chance on hit. A chance on hit
+   * carries how often the server casts it (`proc`); an equip spell that procs has its rate in
+   * ItemDataFile.procs.
+   */
+  spells?: { id: number; trigger: number; proc?: ProcRate }[]
   /**
    * Set when the item rolls a random enchant ("of the Bear"). The possible rolls are in
    * ItemDataFile.randomEnchants[group] (kind "property") or randomSuffixes[group] (kind "suffix").
@@ -315,6 +345,12 @@ export interface ItemDataFile {
   items: Item[]
   /** Tooltip text of every spell an item, enchantment or set bonus refers to, by spell ID. */
   spells: Record<number, string>
+  /**
+   * For the spells in `spells` that are auras which proc (Hand of Justice's equip spell, a set
+   * bonus with a chance on hit), how often they proc, by spell ID. Missing from data extracted
+   * before 2026-12-05 or from a world database without the spell_proc table.
+   */
+  procs?: Record<number, AuraProc>
   /** Socket bonuses and random enchant effects, by enchantment ID. */
   enchantments: Record<number, EnchantmentData>
   /** Possible rolls for each random property group, by group ID. */
@@ -391,6 +427,11 @@ export interface Enchant {
   resistances?: Partial<Record<Resistance, number>>
   /** Spells it adds that aren't stats (a chance on hit); their text is in ItemDataFile.spells. */
   spells?: number[]
+  /**
+   * How often its chance-on-hit spells (Crusader's Holy Strength) are cast, by spell ID. An equip
+   * spell that procs has its rate in ItemDataFile.procs instead.
+   */
+  procs?: Record<number, ProcRate>
   /** Part of what it does isn't in `stats` (a proc, weapon damage, a percentage). */
   partial?: true
   /** Only characters with this profession at `rank` can use it (ring enchants: enchanters). */

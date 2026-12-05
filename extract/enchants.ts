@@ -6,6 +6,7 @@
  */
 import { RESISTANCES, STAT_KEYS, type Enchant, type Resistance, type StatKey, type TalentEffect } from '../../src/data/schema.ts'
 import type { ClientData, EnchantSpell } from './clientData.ts'
+import { enchantHitProc, type EnchantProcRow } from './procs.ts'
 import { effectToStats } from './talents.ts'
 
 const ENCHANT_TYPE_COMBAT_SPELL = 1
@@ -19,7 +20,7 @@ const AURA_MOD_REGEN = 84
 const PRIMARY = ['strength', 'agility', 'stamina', 'intellect', 'spirit'] as const
 
 /** What an enchant gives, before its sources and phase. */
-export type EnchantEffects = Pick<Enchant, 'stats' | 'armor' | 'resistances' | 'spells' | 'partial'>
+export type EnchantEffects = Pick<Enchant, 'stats' | 'armor' | 'resistances' | 'spells' | 'procs' | 'partial'>
 
 /**
  * An aura effect as an item would carry it: points of a stat, armor or a resistance. Percentages,
@@ -37,8 +38,16 @@ function asItemStat(e: TalentEffect): { stat: StatKey } | { armor: true } | { re
   return stats.has(e.target) ? { stat: e.target as StatKey } : undefined
 }
 
-/** The stats an enchantment gives a character at `level`. */
-export function enchantEffects(client: ClientData, enchantment: number, level: number): EnchantEffects | undefined {
+/**
+ * The stats an enchantment gives a character at `level`, and how often its chance-on-hit spells
+ * proc (`procRow` is its spell_enchant_proc_data row).
+ */
+export function enchantEffects(
+  client: ClientData,
+  enchantment: number,
+  level: number,
+  procRow?: EnchantProcRow,
+): EnchantEffects | undefined {
   const info = client.enchantmentEffects(enchantment)
   if (!info) return undefined
   const out: EnchantEffects = { stats: {} }
@@ -97,6 +106,7 @@ export function enchantEffects(client: ClientData, enchantment: number, level: n
       // A chance on hit (Crusader) or a use: listed, not counted.
       out.partial = true
       addSpell(arg)
+      if (type === ENCHANT_TYPE_COMBAT_SPELL) (out.procs ??= {})[arg] = enchantHitProc(amount, procRow)
     } else if (type) {
       // Weapon damage, totems...: in the enchant's text only.
       out.partial = true

@@ -37,6 +37,21 @@ describe('toItem', () => {
     expect(item.randomEnchant).toEqual({ kind: 'suffix', group: 5 })
   })
 
+  it('gives chance-on-hit spells their proc rate', () => {
+    const spell = { procFlags: 20, procChance: 100, procCharges: 0, recoveryTime: 0, categoryRecoveryTime: 0 }
+    const row = { ...crown, InventoryType: 21, delay: 2600, spellid_1: 18797, spelltrigger_1: 2, spellid_2: 7597, spelltrigger_2: 1 }
+    // No PPM: a chance of 100 or more becomes the weapon chance.
+    expect(toItem(row, undefined, () => spell).spells).toEqual([
+      { id: 18797, trigger: 2, proc: { weapon: true } },
+      { id: 7597, trigger: 1 },
+    ])
+    // The item's PPM and cooldown win.
+    const ppm = toItem({ ...row, spellppmRate_1: 1, spellcooldown_1: 45000, spellcategorycooldown_1: -1 }, undefined, () => spell)
+    expect(ppm.spells?.[0]).toEqual({ id: 18797, trigger: 2, proc: { ppm: 1, cooldown: 45000 } })
+    // Without a client the spells come as before.
+    expect(toItem(row).spells?.[0]).toEqual({ id: 18797, trigger: 2 })
+  })
+
   it('skips and reports stat types the server does not define', () => {
     const unknown: [number, number][] = []
     const item = toItem({ ...crown, stat_type1: 2 }, (id, type) => unknown.push([id, type]))

@@ -398,6 +398,35 @@ procs a server script casts, forms named only in the text, effects the planner d
 rebuild the report from `public/data/items.json` without a full update, run
 `npm run data:talent-report`.
 
+## Proc rates (for simulators)
+
+The planner doesn't use proc rates, but `items.json` carries them for simulators that read the same
+data (Hourglass). They follow the server's code, not the tooltips. Talents and other modifiers that
+change a proc chance aren't applied.
+
+A rate (`ProcRate` in `src/data/schema.ts`) has one of three forms:
+
+- `ppm`: procs per minute. The chance per hit is weapon speed in seconds × PPM / 60.
+- `chance`: a flat percentage.
+- `weapon: true`: the server's weapon chance, which CoAC uses for an item chance of 100 or more and
+  for an enchantment with no chance of its own. It is weapon speed in seconds × 1.8% in the main
+  hand and × 1.6% in the off hand.
+
+A rate may also have a `cooldown` in milliseconds.
+
+The rates are kept in three places:
+
+| Where | What | From |
+|---|---|---|
+| `items[].spells[].proc` | An item's chance-on-hit spell (trigger 2). | The item's `spellppmRate`, `spellcooldown` and `spellcategorycooldown`, then Spell.dbc's chance and cooldowns. |
+| `enchants[].procs` | An enchantment's chance-on-hit spells, by spell ID. | `spell_enchant_proc_data` (by enchantment), then the enchantment's own amount. |
+| `procs` | Every proc aura in `spells` (equip spells such as Hand of Justice, set bonuses, enchantment spells), by spell ID. It adds `procFlags` (what can trigger it) and `charges`. | `spell_proc`, then Spell.dbc where the row leaves a value at 0. |
+
+`spell_proc` and `spell_enchant_proc_data` arrive with the world database. Your first update after
+they were added rebuilds it on its own ("the extractor now needs more tables"). Without them, the
+extract says so and takes the rates from Spell.dbc alone. Crusader then reads as the weapon chance
+instead of its 1 PPM.
+
 ## Troubleshooting
 
 | Problem | Fix |

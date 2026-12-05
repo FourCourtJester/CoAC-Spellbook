@@ -38,4 +38,7 @@ export const EXTRACT_TABLES = [
   'coa_dungeon_loot_variant',
   // Which buffs stack: battle and guardian elixirs, flasks, Well Fed.
   'spell_group',
+  // Proc rates, for simulators: spell auras' chance, PPM and cooldown, and enchantments' overrides.
+  'spell_proc',
+  'spell_enchant_proc_data',
 ]

@@ -22,6 +22,9 @@ const SPELL = {
   /** Inventory types the spell needs, as bits 1 << type (0: any). */
   equippedItemInventoryTypeMask: 70,
   iconId: 133,
+  recoveryTime: 29,
+  categoryRecoveryTime: 30,
+  procFlags: 34,
   procChance: 35,
   procCharges: 36,
   maxLevel: 37,
@@ -116,6 +119,14 @@ export interface EnchantmentInfo {
   resistances: Partial<Record<Resistance, number>>
   /** Equip spells the enchantment applies. */
   spells: number[]
+}
+
+export interface SpellProcInfo {
+  procFlags: number
+  procChance: number
+  procCharges: number
+  recoveryTime: number
+  categoryRecoveryTime: number
 }
 
 export interface CraftSpell {
@@ -319,6 +330,19 @@ export class ClientData {
       allowUnshifted: (this.spell.uint(row, SPELL.attributesEx2) & 0x80000) !== 0,
       itemClass: this.spell.int(row, SPELL.equippedItemClass),
       itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),
+    }
+  }
+
+  /** What Spell.dbc says about the spell as a proc, and its own cooldowns (milliseconds). */
+  spellProcInfo(id: number): SpellProcInfo | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    return {
+      procFlags: this.spell.uint(row, SPELL.procFlags),
+      procChance: this.spell.uint(row, SPELL.procChance),
+      procCharges: this.spell.uint(row, SPELL.procCharges),
+      recoveryTime: this.spell.uint(row, SPELL.recoveryTime),
+      categoryRecoveryTime: this.spell.uint(row, SPELL.categoryRecoveryTime),
     }
   }
 
