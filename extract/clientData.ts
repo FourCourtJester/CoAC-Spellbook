@@ -32,6 +32,7 @@ const SPELL = {
   reagent: [52, 53, 54, 55, 56, 57, 58, 59],
   reagentCount: [60, 61, 62, 63, 64, 65, 66, 67],
   durationIndex: 40,
+  rangeIndex: 46,
   radiusIndex: [92, 93, 94],
   effect: [71, 72, 73],
   dieSides: [74, 75, 76],
@@ -43,6 +44,8 @@ const SPELL = {
   maxTargets: 212,
   /** How much each jump of a chained effect keeps ($f1). */
   chainAmplitude: [216, 217, 218],
+  /** EffectPointsPerComboPoint ($b1). */
+  pointsPerComboPoint: [119, 120, 121],
   itemType: [107, 108, 109],
   triggerSpell: [116, 117, 118],
   miscValue: [110, 111, 112],
@@ -54,6 +57,12 @@ const SPELL = {
 } as const
 /** How far from a whole number a level-scaled value can be from float error and still count as it. */
 const FLOAT_SLACK = 0.005
+/**
+ * Auras the server ticks (SpellAuraEffects.cpp, AuraEffect::CalculatePeriodic): periodic damage,
+ * heal, health and power regeneration (food, drink), trigger spell, energize, leech, health funnel,
+ * mana leech, damage percent, power burn, dummy, trigger spell with value.
+ */
+const PERIODIC_AURAS = new Set([3, 8, 20, 21, 23, 24, 53, 62, 64, 89, 162, 226, 227])
 const SPELL_EFFECT_CREATE_ITEM = 24
 const SPELL_EFFECT_LEARN_SPELL = 36
 const SPELL_EFFECT_ENCHANT_ITEM = 53
@@ -136,6 +145,8 @@ export class ClientData {
   /** Optional: SpellDuration.dbc (duration index -> milliseconds) and SpellRadius.dbc (index -> yards). */
   private readonly durations = new Map<number, number>()
   private readonly radii = new Map<number, number>()
+  /** Optional: SpellRange.dbc, range index -> the furthest it reaches, at an enemy then at a friend. */
+  private readonly ranges = new Map<number, [number, number]>()
   /** Optional: SpellDescriptionVariables.dbc, row ID -> its named values ($scalingbp=$m2*0.5). */
   private readonly descriptionVariables = new Map<number, Record<string, string>>()
   /** Optional: vendor prices, faction names and item icons. */
@@ -202,6 +213,10 @@ export class ClientData {
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')
       for (let r = 0; r < d.records; r++) this.radii.set(d.uint(r, 0), d.float(r, 1))
+    }
+    if (existsSync(join(dir, 'SpellRange.dbc'))) {
+      const d = read('SpellRange')
+      for (let r = 0; r < d.records; r++) this.ranges.set(d.uint(r, 0), [d.float(r, 3), d.float(r, 4)])
     }
     if (existsSync(join(dir, 'SpellDescriptionVariables.dbc'))) {
       const d = read('SpellDescriptionVariables')
@@ -375,9 +390,11 @@ export class ClientData {
         return inFormula ? ms / 1000 : formatDuration(ms)
       }
       case 'o': {
-        // Total of a periodic effect: value per tick times the number of ticks.
+        // Total of a periodic effect: value per tick times the number of ticks. A periodic aura
+        // with no period ticks every second, as the server reads it (food and drink).
         const ms = this.durations.get(this.spell.uint(row, SPELL.durationIndex))
-        const period = this.spell.uint(row, SPELL.amplitude[i]!)
+        const aura = this.spell.uint(row, SPELL.aura[i]!)
+        const period = this.spell.uint(row, SPELL.amplitude[i]!) || (PERIODIC_AURAS.has(aura) ? 1000 : 0)
         if (ms === undefined || ms <= 0 || !period) return undefined
         return Math.abs(base + 1) * Math.floor(ms / period)
       }
@@ -385,6 +402,14 @@ export class ClientData {
         const yards = this.radii.get(this.spell.uint(row, SPELL.radiusIndex[i]!))
         return yards === undefined ? undefined : Math.round(yards * 10) / 10
       }
+      case 'r': {
+        // How far the spell reaches, at an enemy (or a friend, for one that only reaches them).
+        const range = this.ranges.get(this.spell.uint(row, SPELL.rangeIndex))
+        if (!range) return undefined
+        return Math.round((range[0] || range[1]) * 10) / 10
+      }
+      case 'b':
+        return round2(this.spell.float(row, SPELL.pointsPerComboPoint[i]!))
       case 'PL':
       case 'pl':
         return this.playerLevel
@@ -406,7 +431,9 @@ export class ClientData {
       case 'n':
         return this.spell.uint(row, SPELL.procCharges)
       case 't': {
-        const ms = this.spell.uint(row, SPELL.amplitude[i]!)
+        const aura = this.spell.uint(row, SPELL.aura[i]!)
+        const ms = this.spell.uint(row, SPELL.amplitude[i]!) || (PERIODIC_AURAS.has(aura) ? 1000 : 0)
+        if (!ms) return undefined
         return inFormula ? ms : ms / 1000
       }
       case 'i':
@@ -691,6 +718,8 @@ const STATS: Record<string, string> = {
   sta: 'Stamina',
   int: 'Intellect',
   spi: 'Spirit',
+  // $POWER1: the most mana the player has.
+  power: 'maximum mana',
 }
 const playerStat = (token: string): string | undefined =>
   token.length > 1 && (token === token.toLowerCase() || token === token.toUpperCase()) ? STATS[token.toLowerCase()] : undefined
@@ -745,7 +774,7 @@ export function formatSpellText(
       // Player stats become {spell power}; values the data doesn't have, such as the client's
       // description variables ($<scalingbp>), become [1], [2]...
       let unknowns = 0
-      const substituted = expr
+      const substituted = tidyFormula(expr
         .replace(/\$(abs|min|max|floor|ceil|round|cond|gt|lt)\(/gi, (_m, fn: string) => `${fn.toLowerCase()}(`)
         .replace(/\$<[^>]*>/g, () => `[${++unknowns}]`)
         .replace(new RegExp(String.raw`\$(\d+)?${TOKEN}(\d)?`, 'g'), (_m, id, token: string, idx) => {
@@ -753,7 +782,7 @@ export function formatSpellText(
           if (stat) return `{${stat}}`
           const v = resolve(id, token, idx, true)
           return typeof v === 'number' ? `(${v})` : `[${++unknowns}]`
-        })
+        }))
       // $cond($gt($spfi, $spn), A, B): A when the first stat is the higher, B otherwise.
       const choice = /^\s*cond\(\s*gt\(\s*\{([^}]+)\}\s*,\s*\{([^}]+)\}\s*\)\s*,(.*)\)\s*$/.exec(substituted)
       const branches = choice ? splitArguments(choice[3]!) : undefined
@@ -773,12 +802,15 @@ export function formatSpellText(
       return v.text
     })
     // $/1000;s1 or $*2;12345s1: divide or multiply a variable.
-    .replace(new RegExp(String.raw`\$([/*])(\d+);(\d+)?${TOKEN}(\d)?`, 'g'), (_, op: string, n: string, id, token, idx) => {
-      const v = resolve(id, token, idx)
+    .replace(new RegExp(String.raw`\$([/*])(\d+);(\d+)?${TOKEN}(\d)?`, 'g'), (_, op: string, n: string, id, token: string, idx) => {
+      // A duration here is in milliseconds: $/1000;d is the duration in seconds.
+      const duration = token.toLowerCase() === 'd'
+      const v = resolve(id, token, idx, duration)
       if (typeof v !== 'number') return '?'
-      const result = op === '/' ? v / Number(n) : v * Number(n)
+      const amount = duration ? v * 1000 : v
+      const result = op === '/' ? amount / Number(n) : amount * Number(n)
       lastNumber = result
-      return String(display(result))
+      return duration && op === '/' && n === '1000' ? formatDuration(amount) : String(display(result))
     })
 
   // A named value the data doesn't define.
@@ -796,6 +828,26 @@ export function formatSpellText(
     return v === undefined ? '?' : String(typeof v === 'number' ? display(v) : v)
   })
   return text.replace(/\s+/g, ' ').trim()
+}
+
+/**
+ * Mends a formula with stats written {spell power}, as the client forgives: a stray ")" opens at the
+ * start ("$m1+$AP*0.1)*2" is "($m1+$AP*0.1)*2"), an unclosed "(" closes at the end, a stat right
+ * after a value is added to it ("$<base>$spfi*0.12"), and a number may end with a point ("*.4.").
+ */
+function tidyFormula(formula: string): string {
+  let text = formula.replace(/(\d)\.(?!\d)/g, '$1').replace(/([)\]\d])\s*(?=\{)/g, '$1+')
+  let depth = 0
+  let opens = 0
+  for (const c of text) {
+    if (c === '(') depth++
+    else if (c === ')') {
+      if (depth) depth--
+      else opens++
+    }
+  }
+  text = '('.repeat(opens) + text + ')'.repeat(depth)
+  return text
 }
 
 /**

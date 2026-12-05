@@ -93,6 +93,18 @@ describe('formatSpellText formulas', () => {
     )
   })
 
+  it('mends formulas the client forgives', () => {
+    // A stray ")", a stat straight after a value, and a number ending in a point.
+    expect(formatSpellText('Deals ${$m1+$AP*0.1)*2} damage.', value)).toBe('Deals 200 (+20% of attack power) damage.')
+    expect(formatSpellText('Deals ${($m1)$spfi*0.12} damage.', value)).toBe('Deals 100 (+12% of Fire spell power) damage.')
+    expect(formatSpellText('Deals ${$m1*.5.} damage.', value)).toBe('Deals 50 damage.')
+    expect(formatSpellText('Absorbs ${$POWER1*0.1} damage.', value)).toBe('Absorbs 0 (+10% of maximum mana) damage.')
+  })
+
+  it('reads a duration divided by 1000 as seconds', () => {
+    expect(formatSpellText('Lasts $/1000;d.', value)).toBe('Lasts 4 sec.')
+  })
+
   it("shows a stat's share of a value it can't work out", () => {
     expect(formatSpellText('Deals ${$m3*$<scalingbp>+$RAP*0.15} damage.', value)).toBe(
       'Deals ? (+15% of ranged attack power) damage.',
@@ -221,5 +233,24 @@ describe('named values from SpellDescriptionVariables.dbc', () => {
 
   it("uses the spell's row", () => {
     expect(new ClientData(dir).spellText(30)).toBe('Deals 100 (+50% of spell power) damage.')
+  })
+})
+
+describe('ranges, combo points and ticks from the client', () => {
+  // Spell 40: 4 sec (duration 5), 30 yd range (range 6), effect 1 a drink (aura 21) with no
+  // period, 2.5 more per combo point.
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  writeFileSync(
+    join(dir, 'Spell.dbc'),
+    makeDbc(234, [{ 0: 40, 40: 5, 46: 6, 80: 9, 95: 21, 119: floatBits(2.5), 136: 'Drink', 170: 'Within $r yds, restores $o1 mana over $d, $b1 more per point.' }]),
+  )
+  writeFileSync(join(dir, 'SpellDuration.dbc'), makeDbc(4, [{ 0: 5, 1: 4000, 3: 4000 }]))
+  writeFileSync(join(dir, 'SpellRange.dbc'), makeDbc(40, [{ 0: 6, 3: floatBits(30) }]))
+  writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+  for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  writeFileSync(join(dir, 'SkillLineAbility.dbc'), makeDbc(14, []))
+
+  it('reads the range, the points per combo point, and ticks every second without a period', () => {
+    expect(new ClientData(dir).spellText(40)).toBe('Within 30 yds, restores 40 mana over 4 sec, 2.5 more per point.')
   })
 })
