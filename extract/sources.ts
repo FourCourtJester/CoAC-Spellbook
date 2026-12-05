@@ -39,6 +39,11 @@ export interface RawSource {
   /** For upgrades: the raid boss whose defeat opens the rank. */
   unlockedBy?: string
   /**
+   * Maps whose phase the source waits for without being found there: the raid of the boss that
+   * opens an upgrade. Empty when that boss can't be placed, which leaves the source unplaced.
+   */
+  gateMaps?: number[]
+  /**
    * For a quest: the item is handed out on accepting the quest (StartItem), so it is available
    * once the quest can be picked up, without waiting for what the quest asks for.
    */
@@ -948,10 +953,15 @@ export async function collectSources(
     if (!list) upgrades.set(from, (list = []))
     if (!list.includes(to)) list.push(to)
   }
-  // Worldforged: the Guardian of Time trades an item and Runes of Ascension for its next rank. A
-  // rank past the first opens once a raid's last boss is dead, so it waits for that raid.
+  // Worldforged: the Guardian of Time trades an item and Runes of Ascension for its next rank. He
+  // stands in Stormwind and Orgrimmar like a vendor, so that's where a rank comes from. A rank past
+  // the first opens once a raid's last boss is dead (Hakkar for the item level 64 epics), so it
+  // waits for that raid's phase without being found there.
   if (archive.has('worldforged_upgrade')) {
     const creatureName = new Map(creatures.map((c) => [num(c.entry), String(c.name ?? '')]))
+    const guardianMaps = [
+      ...new Set(creatures.filter((c) => c.name === 'Guardian of Time').flatMap((c) => mapsOfCreature(num(c.entry)))),
+    ].sort((a, b) => a - b)
     let count = 0
     await archive.readTable('worldforged_upgrade', (r) => {
       const base = num(r.base_item)
@@ -962,7 +972,8 @@ export async function collectSources(
         type: 'upgrade',
         id: base,
         name: 'Guardian of Time',
-        maps: unlock ? mapsOfCreature(unlock) : [],
+        maps: guardianMaps,
+        ...(unlock && { gateMaps: mapsOfCreature(unlock) }),
         ...(cost > 0 && { cost: { items: [{ id: RUNE_OF_ASCENSION, count: cost }] } }),
         requires: cost > 0 ? [base, RUNE_OF_ASCENSION] : [base],
         ...(unlock && { unlockedBy: creatureName.get(unlock) ?? `creature ${unlock}` }),
@@ -1116,7 +1127,9 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
     for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}:${s.via ?? ''}`, s)
     const deduped = [...unique.values()]
     if (deduped.length <= limit) {
-      for (const { requires: _requires, quest: _quest, tool: _tool, given: _given, ...s } of deduped) out.push(s)
+      for (const { requires: _requires, quest: _quest, tool: _tool, given: _given, gateMaps: _gateMaps, ...s } of deduped) {
+        out.push(s)
+      }
     } else {
       const maps = [...new Set(deduped.flatMap((s) => s.maps))].sort((a, b) => a - b)
       // Keep a price when every collapsed source charges the same (vendors in several cities).

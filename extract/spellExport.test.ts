@@ -126,7 +126,17 @@ describe('buildSpellExport', () => {
       { group_id: 1, stack_rule: 1, description: 'a' },
       { group_id: 3, stack_rule: 1, description: 'b' },
     ],
-    overrides: [{ ID: 2, Effect_1: 0, SpellName: '', Attributes: 64 }],
+    overrides: [
+      {
+        ID: 2,
+        Effect_1: 0,
+        SpellName: '',
+        Attributes: 64,
+        Name_Lang_enUS: 'Holy Strength',
+        Name_Lang_ruRU: 'UPDATE YOUR CLIENT!',
+        Name_Lang_Mask: 16712190,
+      },
+    ],
   }
   const file = buildSpellExport([1, 32], (id) => book[id], server, 'abc')
 
@@ -140,7 +150,7 @@ describe('buildSpellExport', () => {
     expect(file.server.bonus).toEqual([{ entry: 31, direct_bonus: 0.5, dot_bonus: 0, ap_bonus: 0, ap_dot_bonus: 0 }])
     expect(file.server.proc).toEqual([{ SpellId: -31, Chance: 10 }, { SpellId: 3, Chance: 0 }])
     expect(file.server.ranks).toHaveLength(2)
-    expect(file.server.overrides).toEqual([{ ID: 2, Attributes: 64 }])
+    expect(file.server.overrides).toEqual([{ ID: 2, Attributes: 64, Name_Lang_enUS: 'Holy Strength' }])
     expect(file.server.scripts).toBeUndefined()
   })
 

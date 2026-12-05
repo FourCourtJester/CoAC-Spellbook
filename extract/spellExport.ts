@@ -51,10 +51,17 @@ function exportRow(row: Row): ServerRow {
   return out
 }
 
-/** A spell_dbc row: columns at zero or empty left out, as for client spells. */
+/**
+ * A spell_dbc row: columns at zero or empty left out, as for client spells, and of the text columns
+ * only the English ones (the others hold placeholders such as "UPDATE YOUR CLIENT!").
+ */
 function overrideRow(row: Row): ServerRow {
   const out: ServerRow = {}
-  for (const [k, v] of Object.entries(row)) if (v !== 0 && v !== '' && v !== null) out[k] = v
+  for (const [k, v] of Object.entries(row)) {
+    if (v === 0 || v === '' || v === null) continue
+    if (k.includes('_Lang_') && !k.endsWith('_Lang_enUS')) continue
+    out[k] = v
+  }
   return out
 }
 

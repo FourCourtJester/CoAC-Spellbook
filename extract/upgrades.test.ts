@@ -32,8 +32,15 @@ describe('Worldforged upgrades', () => {
   it('gives each rank an upgrade source, waiting for the boss that opens it', async () => {
     const archive = tables({
       item_template: [gear(100, 'Shadow Cowl'), gear(200, 'Shadow Cowl'), gear(300, 'Shadow Cowl'), gear(375250, 'Rune of Ascension', '', { InventoryType: 0 })],
-      creature_template: [{ entry: 14834, name: 'Hakkar' }],
-      creature: [{ guid: 1, id: 14834, map: 309 }],
+      creature_template: [
+        { entry: 14834, name: 'Hakkar' },
+        { entry: 9780012, name: 'Guardian of Time' },
+      ],
+      creature: [
+        { guid: 1, id: 14834, map: 309 },
+        { guid: 2, id: 9780012, map: 0 },
+        { guid: 3, id: 9780012, map: 1 },
+      ],
       gameobject_template: [{ entry: 9, name: 'Shadow Cowl', type: 3, Data1: 9 }],
       gameobject: [{ guid: 1, id: 9, map: 0 }],
       gameobject_loot_template: [{ Entry: 9, Item: 100, Chance: 100, Reference: 0, GroupId: 0 }],
@@ -48,18 +55,22 @@ describe('Worldforged upgrades', () => {
         type: 'upgrade',
         id: 100,
         name: 'Guardian of Time',
-        maps: [],
+        maps: [0, 1],
         cost: { items: [{ id: 375250, count: 5000 }] },
         requires: [100, 375250],
       },
     ])
-    expect(sources.get(300)?.[0]).toMatchObject({ maps: [309], unlockedBy: 'Hakkar' })
+    // Sold in the capitals, opened in Zul'Gurub.
+    expect(sources.get(300)?.[0]).toMatchObject({ maps: [0, 1], gateMaps: [309], unlockedBy: 'Hakkar' })
     expect(upgrades.get(100)).toEqual([200])
     // The Rune of Ascension needs a source for the trade to count: give it one.
     sources.set(375250, [{ type: 'drop', id: 1, name: 'Mob', maps: [0] }])
     const { itemPhase } = createPhaseResolver(sources, quests, mapPhase, { firstPhase: 0 })
     expect(itemPhase(200)).toBe(0)
     expect(itemPhase(300)).toBe(3)
+    // A rank opened by a boss that can't be placed can't be placed either.
+    sources.set(400, [{ type: 'upgrade', id: 300, name: 'Guardian of Time', maps: [0, 1], gateMaps: [], requires: [300] }])
+    expect(createPhaseResolver(sources, quests, mapPhase, { firstPhase: 0 }).itemPhase(400)).toBe(Infinity)
   })
 })
 
