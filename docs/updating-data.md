@@ -383,6 +383,9 @@ in `config/talent-backgrounds.json`:
 { "spec-12": "Interface\\TalentFrame\\BarbarianTactics" }
 ```
 
+The file names one now: the Primalist's scene is `WildwalkerTalentBackground1`, after its first
+spec, so the class name doesn't find it.
+
 ## Conditional talents
 
 After each extract, `reports/talent-conditionals.md` lists, by class and tree, the talents that
