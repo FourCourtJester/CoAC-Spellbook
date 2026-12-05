@@ -3,7 +3,7 @@
  * enchants and consumables lead to, as Spell.dbc has them, with the server's rows for them.
  * See docs/updating-data.md.
  */
-import type { ExportedSpell, ServerRow, SpellDataFile } from '../../src/data/spellSchema.ts'
+import type { ClassTables, ExportedSpell, ServerRow, SpellDataFile } from '../../src/data/spellSchema.ts'
 import { SPELL_SCHEMA_VERSION } from '../../src/data/spellSchema.ts'
 import type { Row, TableSource } from './dumpArchive.ts'
 import { spellEntryLinks } from './spellEntry.ts'
@@ -69,7 +69,7 @@ function overrideRow(row: Row): ServerRow {
  * The spells `start` leads to, by their own fields (trigger spells, required and excluded auras)
  * and spell_linked_spell both ways, with the server rows that apply to them. A negative spell ID in
  * a server table stands for every rank of the spell (spell_ranks), so a row is kept when any rank
- * is in the export. `lookup` gives a spell's client row; a spell the client lacks (one spell_dbc
+ * is in the export. The server's class tables (classTables.ts) are copied whole. `lookup` gives a spell's client row; a spell the client lacks (one spell_dbc
  * adds) is followed through the server tables only.
  */
 export function buildSpellExport(
@@ -77,6 +77,7 @@ export function buildSpellExport(
   lookup: (id: number) => ExportedSpell | undefined,
   server: SpellServerTables,
   dataVersion: string,
+  classTables: ClassTables = {},
 ): SpellDataFile {
   // Rank chains: each spell -> every rank of its spell.
   const chains = new Map<number, number[]>()
@@ -157,6 +158,10 @@ export function buildSpellExport(
   }
   set('overrides', server.overrides?.filter((r) => reached.has(num(r.ID))).map(overrideRow))
   set('ranks', keep(server.ranks, 'spell_id'))
+  // The class tables go in whole, every class's rows: start the export from classTableSpells.
+  set('classSpells', classTables.classSpells)
+  set('progression', classTables.progression)
+  set('resources', classTables.resources)
 
   return { schemaVersion: SPELL_SCHEMA_VERSION, dataVersion, spells, server: out }
 }

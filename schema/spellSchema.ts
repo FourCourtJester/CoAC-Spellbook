@@ -136,6 +136,46 @@ export interface ExportedSpell extends SpellEntry {
 /** A row of a server table, under its column names; negative spell IDs kept as the table has them. */
 export type ServerRow = Record<string, number | string | null>
 
+/**
+ * A row of one of the server's C++ tables (src/server/coa), under its struct's field names in
+ * camelCase, with the struct's default where the row leaves a field out. Enum values are their
+ * names ("Cast", "AuraStacks").
+ */
+export type CppRow = Record<string, number | string>
+
+/** The server's class tables in spells.json, every class's rows; see each key. */
+export interface ClassTables {
+  /** `ClassSpells` (AscensionCustomClassData.h): the spells a class learns by level. */
+  classSpells?: CppRow[]
+  /**
+   * `Ranks` (AscensionSpellProgressionData.h): the rank of `firstSpellId` a class has from
+   * `requiredLevel`, above level 60 too.
+   */
+  progression?: CppRow[]
+  /** AscensionCustomResourceData.h: custom resources such as the Primalist's Earthshaping. */
+  resources?: {
+    /** `ResourceDisplays`: classId, spellId, displayMaximum, name. */
+    displays?: CppRow[]
+    /** `ResourceThresholdRules`: classId, resourceSpellId, amount, thresholdSpellId. */
+    thresholds?: CppRow[]
+    /**
+     * `ResourceGainRules`: classId, firstSpellId, lastSpellId, resourceSpellId, amount, mutation,
+     * event, requiredAuraSpellId, forbiddenAuraSpellId, chancePercent.
+     */
+    gains?: CppRow[]
+    /**
+     * `NativePowerGainRules`: classId, firstSpellId, lastSpellId, powerType, internalAmount, event,
+     * requiredAuraSpellId, forbiddenAuraSpellId, amountSpellId.
+     */
+    nativePowerGains?: CppRow[]
+    /**
+     * `ResourceCostRules`: classId, firstSpellId, lastSpellId, resourceSpellId, amount,
+     * consumption, preserveCostAuraSpellId, preserveCostChancePercent.
+     */
+    costs?: CppRow[]
+  }
+}
+
 export interface SpellDataFile {
   schemaVersion: number
   /** The items.json dataVersion these spells go with. */
@@ -159,5 +199,5 @@ export interface SpellDataFile {
     overrides?: ServerRow[]
     /** spell_ranks: rank chains, which a negative spell ID in the tables above stands for. */
     ranks?: ServerRow[]
-  }
+  } & ClassTables
 }

@@ -440,7 +440,10 @@ planner doesn't read it. Its shape is `SpellDataFile` in `src/data/spellSchema.t
 **Which spells.** It starts from every rank of every talent, every racial passive and ability,
 the spells of the items in `items.json`, every spell an item, enchantment or set bonus names, the
 enchants that can be had (the enchanting spell and the enchantment's proc, equip and use spells,
-types 1, 3 and 7), and the consumables' spells. It then adds every spell those lead to:
+types 1, 3 and 7), the consumables' spells, and every spell the server's class tables name (below):
+class spells up to the level cap, every rank in the progression (above the cap too, since a
+simulator picks the rank by level), and the resource tables' spells, each ID of a
+`firstSpellId`–`lastSpellId` span included. It then adds every spell those lead to:
 
 - each effect's `effectTriggerSpell` (trigger spell effects and auras, and learn spell, which names
   its spell there rather than in `effectMiscValue`),
@@ -468,6 +471,17 @@ of its spell is in the file.
 | `groups` | `{ members, rules }`: every row of each `spell_group` with a spell here (and the groups it names with a negative ID), and their `spell_group_stack_rules` |
 | `overrides` | `spell_dbc`, columns at zero or empty left out, and of the text columns only `_Lang_enUS` |
 | `ranks` | `spell_ranks`, so negative IDs can be read |
+
+**Class tables.** Three keys come from C++ headers in the server source rather than the world
+database (`scripts/extract/classTables.ts`). Every class's rows are kept, each under its struct's
+field names in camelCase, with the struct's default where a row leaves a field out, and enum values
+as their names (`"Cast"`, `"AuraStacks"`). A header the checkout lacks leaves its key out.
+
+| Key | Header and array |
+|---|---|
+| `classSpells` | `ClassSpells` in `AscensionCustomClassData.h`: `{ classId, requiredLevel, spellId }`, the spells a class learns by level |
+| `progression` | `Ranks` in `AscensionSpellProgressionData.h`: `{ classId, firstSpellId, spellId, requiredLevel }`, each rank of a class's spell |
+| `resources` | `AscensionCustomResourceData.h`: `displays` (`ResourceDisplays`), `thresholds` (`ResourceThresholdRules`), `gains` (`ResourceGainRules`), `nativePowerGains` (`NativePowerGainRules`) and `costs` (`ResourceCostRules`) |
 
 These tables arrive with the world database: the first update after they were added rebuilds it on
 its own. SpellCastTimes.dbc is new too, so cast times need one update that reads the client
