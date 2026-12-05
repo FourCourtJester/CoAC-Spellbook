@@ -32,6 +32,7 @@ import { readClassClientInfo } from './classClient.ts'
 import { racialSpells, readRacials } from './racials.ts'
 import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
 import { classTableSpells, readClassTables } from './classTables.ts'
+import { readScriptSources, scriptSpells } from './scriptSpells.ts'
 import { readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
@@ -561,7 +562,10 @@ async function main() {
     // The server's class spells, rank progression and custom resources (src/server/coa).
     const classTables = readClassTables(args.server!)
     for (const id of classTableSpells(classTables, characters.level)) start.add(id)
-    spellFile = buildSpellExport(start, (id) => client.exportSpell(id), spellServer, '', classTables)
+    // Spells the server's C++ scripts cast, which no table or Spell.dbc field leads to.
+    const scripted = scriptSpells(readScriptSources(args.server!), (id) => client.hasSpell(id))
+    for (const r of scripted) start.add(r.spellId)
+    spellFile = buildSpellExport(start, (id) => client.exportSpell(id), spellServer, '', classTables, scripted)
     if (!classTables.classSpells || !classTables.progression || !classTables.resources) {
       log('Some of the class tables in src/server/coa are missing from the server checkout: spells.json leaves them out. Re-run npm run data:fetch.')
     }

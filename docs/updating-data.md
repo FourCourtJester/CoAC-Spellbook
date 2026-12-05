@@ -443,7 +443,8 @@ enchants that can be had (the enchanting spell and the enchantment's proc, equip
 types 1, 3 and 7), the consumables' spells, and every spell the server's class tables name (below):
 class spells up to the level cap, every rank in the progression (above the cap too, since a
 simulator picks the rank by level), and the resource tables' spells, each ID of a
-`firstSpellId`–`lastSpellId` span included. It then adds every spell those lead to:
+`firstSpellId`–`lastSpellId` span included, and the spells the server's scripts cast (below). It
+then adds every spell those lead to:
 
 - each effect's `effectTriggerSpell` (trigger spell effects and auras, and learn spell, which names
   its spell there rather than in `effectMiscValue`),
@@ -482,6 +483,18 @@ as their names (`"Cast"`, `"AuraStacks"`). A header the checkout lacks leaves it
 | `classSpells` | `ClassSpells` in `AscensionCustomClassData.h`: `{ classId, requiredLevel, spellId }`, the spells a class learns by level |
 | `progression` | `Ranks` in `AscensionSpellProgressionData.h`: `{ classId, firstSpellId, spellId, requiredLevel }`, each rank of a class's spell |
 | `resources` | `AscensionCustomResourceData.h`: `displays` (`ResourceDisplays`), `thresholds` (`ResourceThresholdRules`), `gains` (`ResourceGainRules`), `nativePowerGains` (`NativePowerGainRules`) and `costs` (`ResourceCostRules`) |
+
+**Spells the scripts cast.** The server's C++ scripts (`src/server/coa`) cast spells no table or
+Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives
+(`scripts/extract/scriptSpells.ts`). Every `.cpp` and `.h` there is read with its comments
+stripped, and every whole number of 5 to 7 digits that Spell.dbc has is kept, with the files it's
+in. Left out are the three class-table headers above, whose IDs come in through those keys, and
+the files in `NOT_COMBAT`, whose numbers are creature, display, item or checkpoint IDs, mount and
+pet spells, or the server's tests: many of them are also spell IDs, and together they would add
+about 10,000 spells no simulator casts. A spell another file names still comes in. They're listed
+under `server.scriptSpells` as `{ spellId, files }`, by spell ID, files relative to
+`src/server/coa`. Because Spell.dbc's IDs are dense, some numbers that aren't spells (a timer, a
+mask) pass the filter: the file says which spells the scripts name, not which they cast.
 
 These tables arrive with the world database: the first update after they were added rebuilds it on
 its own. SpellCastTimes.dbc is new too, so cast times need one update that reads the client

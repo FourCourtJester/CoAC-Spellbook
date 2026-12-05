@@ -176,6 +176,15 @@ export interface ClassTables {
   }
 }
 
+/**
+ * A spell the server's C++ scripts in src/server/coa name (one Spell.dbc has), with the files it's
+ * in, relative to that folder: where to look for what casts it.
+ */
+export interface ScriptSpell {
+  spellId: number
+  files: string[]
+}
+
 export interface SpellDataFile {
   schemaVersion: number
   /** The items.json dataVersion these spells go with. */
@@ -199,5 +208,7 @@ export interface SpellDataFile {
     overrides?: ServerRow[]
     /** spell_ranks: rank chains, which a negative spell ID in the tables above stands for. */
     ranks?: ServerRow[]
+    /** Spells the C++ scripts in src/server/coa name, by spell ID: see `ScriptSpell`. */
+    scriptSpells?: ScriptSpell[]
   } & ClassTables
 }
