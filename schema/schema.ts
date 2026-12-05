@@ -587,6 +587,8 @@ export interface TalentInfo {
   signature?: number[]
   /** What the talent lets the character wield. */
   wield?: Wield
+  /** An ability the player casts, rather than a passive: a square in the tree, a passive a circle. */
+  ability?: boolean
   ranks: TalentRank[]
 }
 

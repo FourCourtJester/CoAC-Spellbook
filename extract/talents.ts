@@ -511,6 +511,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     const [row, column] = treePosition(adv, r)
     const icon = client.spellIcon(spells[0]!)
     const wield = wieldOf(client, spells)
+    const ability = client.spellRequirements(spells[0]!)?.passive === false
     const talent: TalentInfo = {
       id,
       name: client.spellName(spells[0]!) ?? `Talent ${id}`,
@@ -523,6 +524,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       row,
       column,
       ...(wield && { wield }),
+      ...(ability && { ability }),
       ranks,
     }
     // Where it sits in its tree: its row and column, then the points spent in the tree to unlock
