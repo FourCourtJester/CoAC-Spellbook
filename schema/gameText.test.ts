@@ -25,6 +25,10 @@ describe('stripSpellTags', () => {
     // A choice by known spell: the last branch is what a player without it reads.
     expect(stripSpellTags('Deals $?s12345[more][less] damage.')).toBe('Deals less damage.')
     expect(stripSpellTags('Heals $?!a1[x]?s2[y][z] health.')).toBe('Heals z health.')
+    expect(stripSpellTags('Your $?s707615|s560020[][Call Lightning] strikes.')).toBe('Your Call Lightning strikes.')
+    expect(stripSpellTags('Send Nanobots$?s705804:[ and more][] to an ally.$??te(60,68)[][ Not on high items.]')).toBe(
+      'Send Nanobots to an ally. Not on high items.',
+    )
     expect(stripSpellTags('Grants @s:555:1@ armor.')).toBe('Grants armor.')
     expect(stripSpellTags('Coats a weapon.@ext:@s:7:0@~@s:7:-1@:ext@@s:8@@s:9:@')).toBe('Coats a weapon.')
     expect(stripSpellTags('@ext:Extra detail:ext@')).toBe('Extra detail')

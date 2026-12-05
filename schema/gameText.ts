@@ -31,13 +31,13 @@ export const SECTION_BREAK = '\n---\n'
 
 /**
  * Removes the spell text markup the client works out itself: a condition on a known spell
- * (`$?s123[if known][otherwise]`, read as not known, since the planner can't tell), a link to
+ * (`$?s123[if known][otherwise]`, `$?s1|s2[…][…]`, read as not known, since the planner can't tell), a link to
  * another spell's tooltip (`@s:123:0@`, `~` joining two; extraction appends their text), and the
  * extended tooltip (`@ext:text:ext@`, kept as text).
  */
 export function stripSpellTags(text: string): string {
   return text
-    .replace(/\$\?!?[a-zA-Z]\d+\[[^\]]*\](?:\?!?[a-zA-Z]\d+\[[^\]]*\])*\[([^\]]*)\]/g, '$1')
+    .replace(/\$\?[^[\]$\s]*\[[^\]]*\](?:\?[^[\]$\s]*\[[^\]]*\])*\[([^\]]*)\]/g, '$1')
     .replace(/@s:[^@]*@(?:~@s:[^@]*@)*/g, '')
     .replace(/@ext:(.*?):ext@/gs, '$1')
     .replace(/[ \t]{2,}/g, ' ')

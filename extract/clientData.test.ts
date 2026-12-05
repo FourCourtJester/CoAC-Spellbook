@@ -119,6 +119,15 @@ describe('description variables', () => {
     )
   })
 
+  it("reads a branch on a known spell as not known, as the client's own data has them", () => {
+    const client = parseDescriptionVariables(
+      '$funny=$?s48165[${$m1/10}.5]?a66109[${13}][${($m1*3)+17}]\r\n$maybe=$?s48165[${1}.5][${$m1*4/$<funny>}.2]\r\n$storm=${0.14*$AP*$<maybe>}\r\n\r\n',
+    )
+    expect(formatSpellText('Deals $<funny>, $<maybe> and $<storm> damage.', value, undefined, client)).toBe(
+      'Deals 317, 1.26 and 0 (+17.67% of attack power) damage.',
+    )
+  })
+
   it('marks a named value the data lacks', () => {
     expect(formatSpellText('Deals $<missing> damage.', value, undefined, variables)).toBe('Deals ? damage.')
   })

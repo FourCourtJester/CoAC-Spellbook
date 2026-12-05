@@ -814,30 +814,31 @@ export function parseDescriptionVariables(raw: string): Record<string, string> {
  */
 function withDescriptionVariables(text: string, variables: Record<string, string>): string {
   if (!Object.keys(variables).length) return text
-  const formula = (name: string, depth = 0): string | undefined => {
+  // A formula's inside, and the decimals it shows with ("${$m1/10}.1"); undefined when it names a value the data lacks.
+  const formula = (name: string, depth = 0): { inner: string; decimals: string } | undefined => {
     const definition = variables[name.toLowerCase()]
     if (definition === undefined || depth > 5) return undefined
-    const inner = /^\$\{([^}]*)\}$/.exec(definition)?.[1] ?? definition
+    // "$?s48165[a]?a66109[b][c]": read as not known, as the planner reads the text.
+    const plain = stripSpellTags(definition)
+    const whole = /^\$\{([^}]*)\}(\.\d)?$/.exec(plain)
     let missing = false
-    const expanded = inner
-      .replace(/\$\{([^}]*)\}/g, '($1)')
-      .replace(/\$<([^>]*)>/g, (_, other: string) => {
-        const f = formula(other, depth + 1)
-        if (f === undefined) missing = true
-        return `(${f})`
-      })
-    return missing ? undefined : expanded
+    const inner = (whole ? whole[1]! : plain).replace(/\$\{([^}]*)\}/g, '($1)').replace(/\$<([^>]*)>/g, (_, other: string) => {
+      const f = formula(other, depth + 1)
+      if (!f) missing = true
+      return `(${f?.inner})`
+    })
+    return missing ? undefined : { inner, decimals: whole?.[2] ?? '' }
   }
   return text
     .replace(/\$\{([^}]*)\}/g, (_whole, expr: string) =>
       `\${${expr.replace(/\$<([^>]*)>/g, (m, name: string) => {
         const f = formula(name)
-        return f === undefined ? m : `(${f})`
+        return f ? `(${f.inner})` : m
       })}}`,
     )
     .replace(/\$<([^>]*)>/g, (m, name: string) => {
       const f = formula(name)
-      return f === undefined ? m : `\${${f}}`
+      return f ? `\${${f.inner}}${f.decimals}` : m
     })
 }
 
