@@ -15,6 +15,8 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'RandPropPoints', required: false, fields: 16, use: 'random suffix stat values' },
   { name: 'SpellDuration', required: false, fields: 4, use: 'durations in spell text' },
   { name: 'SpellRadius', required: false, fields: 4, use: 'radii in spell text' },
+  { name: 'SpellRange', required: false, fields: 40, use: 'ranges in spell text' },
+  { name: 'SpellDescriptionVariables', required: false, fields: 2, use: 'named values in spell text ($<scalingbp>)' },
   { name: 'ChrClasses', required: false, fields: 60, use: 'class picker (planner)' },
   { name: 'ChrRaces', required: false, fields: 69, use: 'race picker (planner)' },
   { name: 'ChrSpecs', required: false, fields: 65, use: 'specs and their icons (planner)' },
@@ -32,4 +34,5 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'CharacterAdvancement', required: false, fields: 74, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementClassTypes', required: false, fields: 5, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementTabTypes', required: false, fields: 2, atLeast: true, use: 'talents (planner)' },
+  { name: 'CharacterAdvancementEssence', required: false, fields: 9, atLeast: true, use: 'talent points (planner)' },
 ]

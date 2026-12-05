@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto'
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { SCHEMA_VERSION, STAT_KEYS, type Enchant, type Item, type ItemDataFile } from '../../src/data/schema.ts'
+import { SCHEMA_VERSION, STAT_KEYS, type Consumable, type Enchant, type Item, type ItemDataFile } from '../../src/data/schema.ts'
 import {
   type ContentConfig,
   itemLevelPhaseLookup,
@@ -22,17 +22,19 @@ import {
   sourcePhaseOverrides,
 } from './config.ts'
 import { ClientData } from './clientData.ts'
-import { DumpArchive, DumpDirectory, type TableSource } from './dumpArchive.ts'
+import { DumpArchive, DumpDirectory, type Row, type TableSource } from './dumpArchive.ts'
 import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
+import { talentConditionalsReport } from './talentReport.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { readRacials } from './racials.ts'
-import { readTalents } from './talents.ts'
+import { readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
+import { consumableEffects, readSpellGroups } from './consumables.ts'
 import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
 
 interface Baseline {
@@ -198,10 +200,12 @@ async function main() {
   const unplaced = new Map<string, { name: string; items: { id: number; name: string; itemLevel: number }[] }>()
   const counts = { gear: 0, noSource: 0, unplacedOnly: 0, laterPhase: 0, belowQuality: 0, overLevelCap: 0 }
 
+  const consumableRows: Row[] = []
   const { rows, columns } = await archive.readTable('item_template', (row) => {
     // Every item's name, quality and display, for items the data refers to (set pieces,
     // crafting materials, tokens in prices) whether or not they are gear.
     refs.set(Number(row.entry), [String(row.name), Number(row.Quality), Number(row.displayid), Number(row.BuyPrice) || 0])
+    if (Number(row.class) === 0) consumableRows.push(row)
     if (!isGear(row)) return
     counts.gear++
     const id = Number(row.entry)
@@ -295,11 +299,14 @@ async function main() {
     classes: [],
     races: [],
   }
-  // Talents that change stats, from the client's talent catalog.
+  // Talent trees, from the client's talent catalog, and the points to spend in them.
   const talents = client ? readTalents(args.dbc!, client, level) : new Map()
+  const talentPoints = args.dbc ? readTalentPoints(args.dbc, level) : new Map()
   for (const cls of characters.classes) {
     const list = talents.get(cls.id)
     if (list?.length) cls.talents = list
+    const points = talentPoints.get(cls.id)
+    if (points && list?.length) cls.talentPoints = points
   }
   // Racial passives that change stats.
   if (client) {
@@ -317,7 +324,10 @@ async function main() {
     const talentCount = characters.classes.reduce((n, c) => n + (c.talents?.length ?? 0), 0)
     log(
       `Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}` +
-        (talentCount ? `, ${talentCount} talents that change stats` : ', no talent catalog (extract the client to add talents)'),
+        (talentCount
+          ? `, ${talentCount} talents` +
+            (talentPoints.size ? '' : ' (no CharacterAdvancementEssence.dbc: the planner assumes 26 class and 25 spec points)')
+          : ', no talent catalog (extract the client to add talents)'),
     )
   } else {
     log('No class data in this database build: the planner has no classes. Rebuild with npm run update -- --rebuild.')
@@ -399,6 +409,45 @@ async function main() {
   enchants.sort((a, b) => a.id - b.id)
   log(`Enchants: ${enchants.length} of ${enchantSpells.length} enchant spells can be had`)
 
+  // Consumables: flasks, elixirs, food and weapon oils with a source open in this phase.
+  const consumables: Consumable[] = []
+  const spellGroups = await readSpellGroups(archive)
+  if (client && !spellGroups.size) log('Consumables: no spell_group table in the world data; rebuild it to list them')
+  for (const row of client && spellGroups.size ? consumableRows : []) {
+    const found = consumableEffects(client!, spellGroups, row, level)
+    if (!found) continue
+    const id = Number(row.entry)
+    const requiredLevel = Number(row.RequiredLevel) || 0
+    const levelGate = levelPhase(requiredLevel)
+    if (levelGate > config.currentPhase) continue
+    const available = (rawSources.get(id) ?? []).filter((s) => sourcePhase(s) <= config.currentPhase)
+    if (!available.length) continue
+    const money = Number(row.BuyPrice)
+    const priced = available.map((s) => ({
+      ...s,
+      ...(s.type === 'vendor' && money > 0 && { cost: { money, ...s.cost } }),
+      maps: s.maps.filter((m) => phaseOf(m) <= config.currentPhase),
+    }))
+    const icon = client!.itemIcon(Number(row.displayid))
+    const classMask = Number(row.AllowableClass)
+    consumables.push({
+      id,
+      name: String(row.name),
+      quality: Number(row.Quality),
+      ...(icon && { icon }),
+      kind: found.kind,
+      text: client!.spellText(Number(row.spellid_1)) || client!.spellText(found.spell),
+      effects: found.effects,
+      ...(found.weapons !== undefined && { weapons: found.weapons }),
+      ...(classMask > 0 && { classMask }),
+      ...(requiredLevel > 0 && { requiredLevel }),
+      sources: collapseSources(priced.map(withQuestCost)),
+      phase: Math.max(levelGate, Math.min(...available.map((s) => sourcePhase(s)))),
+    })
+  }
+  consumables.sort((a, b) => a.id - b.id)
+  log(`Consumables: ${consumables.length} flasks, elixirs, food and weapon oils can be had`)
+
   // Names for items the data refers to: set pieces, crafting materials, tokens in prices.
   // Each item's best next rank that is in this phase: the planner lists only the top of a chain.
   const byId = new Map(items.map((i) => [i.id, i]))
@@ -417,7 +466,7 @@ async function main() {
 
   const refIds = new Set<number>()
   for (const set of Object.values(tables.itemSets)) set.items.forEach((id) => refIds.add(id))
-  for (const item of [...items, ...enchants]) {
+  for (const item of [...items, ...enchants, ...consumables]) {
     for (const s of item.sources) {
       // The item an enchant comes from (an armor kit, an arcanum).
       if (s.type === 'crafted' && s.name?.startsWith('Use: ') && s.id !== undefined) refIds.add(s.id)
@@ -435,7 +484,10 @@ async function main() {
     itemRefs[id] = { name: ref[0], quality: ref[1], ...(icon && { icon }) }
   }
   const factions: ItemDataFile['factions'] = {}
-  const reputations = [...items.map((i) => i.reputation), ...enchants.flatMap((e) => e.sources.map((s) => s.reputation))]
+  const reputations = [
+    ...items.map((i) => i.reputation),
+    ...[...enchants, ...consumables].flatMap((e) => e.sources.map((s) => s.reputation)),
+  ]
   for (const reputation of reputations) {
     const id = reputation?.faction
     if (id === undefined || factions[id] !== undefined) continue
@@ -454,7 +506,7 @@ async function main() {
   }
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
-    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions, characters, enchants }))
+    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions, characters, enchants, consumables }))
     .digest('hex')
     .slice(0, 16)
 
@@ -476,6 +528,7 @@ async function main() {
     factions,
     characters,
     enchants,
+    consumables,
   }
 
   mkdirSync(args.out!, { recursive: true })
@@ -490,7 +543,7 @@ async function main() {
         phase: config.currentPhase,
         source: file.source,
         files: { items: 'items.json' },
-        counts: { items: items.length, enchants: enchants.length },
+        counts: { items: items.length, enchants: enchants.length, consumables: consumables.length },
       },
       null,
       2,
@@ -564,6 +617,12 @@ async function main() {
     ]
     writeFileSync('reports/client-tooltips.md', lines.join('\n'))
     log(`${Object.keys(ui.tooltipStrings).length} tooltip texts from the client; see reports/client-tooltips.md`)
+  }
+
+  // The talents that count only some of the time, to check by hand.
+  if (characters.classes.some((c) => c.talents?.length)) {
+    writeFileSync('reports/talent-conditionals.md', talentConditionalsReport(characters.classes))
+    log('Conditional talents listed in reports/talent-conditionals.md')
   }
 
   if (unknownStats.length) {

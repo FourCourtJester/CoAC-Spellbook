@@ -45,7 +45,7 @@ It runs every step below in order, skipping what isn't needed: it re-extracts th
 your client, fetches the newest live server data, rebuilds the database **only if the server
 changed** since the last build (that saves 10+ minutes), extracts the items, and then extracts the
 icons those items use. Then, **only if the item data, icons or the game's tooltip texts changed**, it commits `public/data`,
-`public/icons`, `reports` and `config` as "Refresh item data" (with the item count and server
+`public/icons`, `public/talent-backgrounds`, `reports` and `config` as "Refresh item data" (with the item count and server
 version in the message) and pushes. Nothing else you have in progress is included. Close the game
 first, since the DBC and icon steps read its archives. Options:
 
@@ -104,7 +104,8 @@ The files it extracts:
 | `ItemRandomProperties.dbc` | yes | random enchant rolls on crafted gear |
 | `ItemSet.dbc` | yes | set bonuses |
 | `ItemRandomSuffix.dbc`, `RandPropPoints.dbc` | optional | random suffix rolls and their values |
-| `SpellDuration.dbc`, `SpellRadius.dbc` | optional | durations and radii in spell text (otherwise "?") |
+| `SpellDuration.dbc`, `SpellRadius.dbc`, `SpellRange.dbc` | optional | durations, radii and ranges in spell text (otherwise "?") |
+| `SpellDescriptionVariables.dbc` | optional | named values in spell text, such as a talent's damage before scaling (otherwise "?") |
 | `ItemExtendedCost.dbc` | optional | vendor prices in tokens, marks, honor (and phase gating of those vendor items) |
 | `Faction.dbc` | optional | faction names for required reputation |
 | `ItemDisplayInfo.dbc` | optional | item icon names |
@@ -112,7 +113,8 @@ The files it extracts:
 | `ChrSpecs.dbc` | optional | specs and their icons |
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
 | `gtChanceToMeleeCrit.dbc`, `gtChanceToMeleeCritBase.dbc`, `gtChanceToSpellCrit.dbc`, `gtChanceToSpellCritBase.dbc` | optional | crit chance from agility and intellect (spell crit in the stats) |
-| `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talents (the planner's Talents view: talents that change stats, with their icons) |
+| `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
+| `CharacterAdvancementEssence.dbc` | optional | the talent points at the level cap (otherwise the planner assumes 26 class and 25 spec points) |
 
 To re-check the folder later without extracting again:
 
@@ -357,6 +359,44 @@ npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
 ```
 
 Icons it can't find are listed at the end; the site shows the game's question mark for them.
+
+### Talent tree backgrounds
+
+The same step writes each talent tree's background to `public/talent-backgrounds/<key>.jpg`
+(`class-<id>` for a class tree, `spec-<id>` for a spec's) with an `index.json` the planner reads.
+Nothing in the data names these textures, so the step guesses for each class: it looks through the
+client's `Interface\` textures for one whose path sounds like a talent screen and whose file name
+holds the class's name or token (the game's is `<Class>TalentBackground1`). Textures the talent
+UI's own `.lua` and `.xml` files name are preferred; textures split into four tiles (`-TopLeft`,
+`-TopRight`, ...) are stitched back together.
+
+The game's texture is an atlas: one wide scene drawn twice, a bright copy over a dim one, in the
+top left of a black square. The step keeps the bright copy and leaves out the black, shrinks it to
+at most 1,024 pixels wide and saves it as a JPEG. The planner shows the scene across both trees,
+as the game does: the class tree its left side, the spec tree its right. A spec tree gets its own
+background only when config names one (below). Trees with no match have a plain background.
+
+`reports/talent-backgrounds.md` lists each tree's pick, the other candidates and the texture paths
+the talent UI names. If a pick is wrong, name the right texture (its path without the extension)
+in `config/talent-backgrounds.json`:
+
+```json
+{ "spec-12": "Interface\\TalentFrame\\BarbarianTactics" }
+```
+
+The file names one now: the Primalist's scene is `WildwalkerTalentBackground1`, after its first
+spec, so the class name doesn't find it.
+
+## Conditional talents
+
+After each extract, `reports/talent-conditionals.md` lists, by class and tree, the talents that
+count only while switched on under Conditionals (a buff cast, a proc's buff at its most stacks, a
+bonus in a form) or while their debuff is kept up, with their top rank's effects. Under "Worth a
+look" are talents whose text reads like a temporary effect ("for 10 sec", "stacking 5 times", "a
+25% chance to", "while in Beetle Form") but which the extraction found nothing conditional in:
+procs a server script casts, forms named only in the text, effects the planner doesn't model. To
+rebuild the report from `public/data/items.json` without a full update, run
+`npm run data:talent-report`.
 
 ## Troubleshooting
 

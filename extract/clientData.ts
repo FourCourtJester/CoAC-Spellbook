@@ -8,11 +8,13 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src/data/schema.ts'
-import { stripSpellTags } from '../../src/data/gameText.ts'
+import { SECTION_BREAK, stripSpellTags } from '../../src/data/gameText.ts'
 import { DbcFile } from './dbc.ts'
 
 const SPELL = {
   attributes: 4,
+  /** AttributesEx2. */
+  attributesEx2: 6,
   /** Shapeshift forms the spell needs (0: any). */
   stances: 12,
   equippedItemClass: 68,
@@ -30,6 +32,7 @@ const SPELL = {
   reagent: [52, 53, 54, 55, 56, 57, 58, 59],
   reagentCount: [60, 61, 62, 63, 64, 65, 66, 67],
   durationIndex: 40,
+  rangeIndex: 46,
   radiusIndex: [92, 93, 94],
   effect: [71, 72, 73],
   dieSides: [74, 75, 76],
@@ -38,15 +41,39 @@ const SPELL = {
   implicitTargetA: [86, 87, 88],
   amplitude: [98, 99, 100],
   chainTarget: [104, 105, 106],
+  maxTargets: 212,
+  /** How much each jump of a chained effect keeps ($f1). */
+  chainAmplitude: [216, 217, 218],
+  /** EffectPointsPerComboPoint ($b1). */
+  pointsPerComboPoint: [119, 120, 121],
   itemType: [107, 108, 109],
   triggerSpell: [116, 117, 118],
   miscValue: [110, 111, 112],
   miscValueB: [113, 114, 115],
   name: 136,
   description: 170,
+  /** The SpellDescriptionVariables.dbc row naming values its text uses ($<scalingbp>). */
+  descriptionVariables: 232,
 } as const
 /** How far from a whole number a level-scaled value can be from float error and still count as it. */
 const FLOAT_SLACK = 0.005
+/**
+ * Auras the server ticks (SpellAuraEffects.cpp, AuraEffect::CalculatePeriodic): periodic damage,
+ * heal, health and power regeneration (food, drink), trigger spell, energize, leech, health funnel,
+ * mana leech, damage percent, power burn, dummy, trigger spell with value.
+ */
+const PERIODIC_AURAS = new Set([3, 8, 20, 21, 23, 24, 53, 62, 64, 89, 162, 226, 227])
+/**
+ * Health and mana regeneration (eating, drinking): an amount every 5 sec, which the server adds as
+ * it regenerates (Player::RegenerateHealth), so the client totals them as if they ticked every 5 sec.
+ */
+const REGEN_AURAS = new Set([84, 85])
+
+/** How often an aura with no period of its own in the data ticks, in milliseconds. */
+function defaultPeriod(aura: number): number {
+  if (REGEN_AURAS.has(aura)) return 5000
+  return PERIODIC_AURAS.has(aura) ? 1000 : 0
+}
 const SPELL_EFFECT_CREATE_ITEM = 24
 const SPELL_EFFECT_LEARN_SPELL = 36
 const SPELL_EFFECT_ENCHANT_ITEM = 53
@@ -129,6 +156,10 @@ export class ClientData {
   /** Optional: SpellDuration.dbc (duration index -> milliseconds) and SpellRadius.dbc (index -> yards). */
   private readonly durations = new Map<number, number>()
   private readonly radii = new Map<number, number>()
+  /** Optional: SpellRange.dbc, range index -> the furthest it reaches, at an enemy then at a friend. */
+  private readonly ranges = new Map<number, [number, number]>()
+  /** Optional: SpellDescriptionVariables.dbc, row ID -> its named values ($scalingbp=$m2*0.5). */
+  private readonly descriptionVariables = new Map<number, Record<string, string>>()
   /** Optional: vendor prices, faction names and item icons. */
   private readonly extendedCost?: DbcFile
   private readonly extendedCostIndex: Map<number, number> = new Map()
@@ -193,6 +224,14 @@ export class ClientData {
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')
       for (let r = 0; r < d.records; r++) this.radii.set(d.uint(r, 0), d.float(r, 1))
+    }
+    if (existsSync(join(dir, 'SpellRange.dbc'))) {
+      const d = read('SpellRange')
+      for (let r = 0; r < d.records; r++) this.ranges.set(d.uint(r, 0), [d.float(r, 3), d.float(r, 4)])
+    }
+    if (existsSync(join(dir, 'SpellDescriptionVariables.dbc'))) {
+      const d = read('SpellDescriptionVariables')
+      for (let r = 0; r < d.records; r++) this.descriptionVariables.set(d.uint(r, 0), parseDescriptionVariables(d.string(r, 1)))
     }
   }
 
@@ -267,16 +306,26 @@ export class ClientData {
   /** What the spell needs to work: a shapeshift form, or a kind of equipped item. */
   spellRequirements(
     id: number,
-  ): { passive: boolean; stances: number; itemClass: number; itemSubClassMask: number } | undefined {
+  ):
+    | { passive: boolean; stances: number; allowUnshifted: boolean; itemClass: number; itemSubClassMask: number }
+    | undefined {
     const row = this.spellIndex.get(id)
     if (row === undefined) return undefined
     return {
       // SPELL_ATTR0_PASSIVE: always on, rather than a buff the player casts.
       passive: (this.spell.uint(row, SPELL.attributes) & 0x40) !== 0,
       stances: this.spell.uint(row, SPELL.stances),
+      // SPELL_ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED: on out of a form too, so the forms only add to where it works.
+      allowUnshifted: (this.spell.uint(row, SPELL.attributesEx2) & 0x80000) !== 0,
       itemClass: this.spell.int(row, SPELL.equippedItemClass),
       itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),
     }
+  }
+
+  /** How many times the spell's aura stacks: 1 when it doesn't. */
+  spellStacks(id: number): number {
+    const row = this.spellIndex.get(id)
+    return row === undefined ? 1 : Math.max(this.spell.uint(row, SPELL.stackAmount), 1)
   }
 
   /** A CoAC stat an equip spell represents ("PvE Power (+38)"), if any. */
@@ -290,21 +339,45 @@ export class ClientData {
     return undefined
   }
 
-  /** The spell's tooltip text with its $-variables filled in where the data allows. */
-  spellText(id: number, depth = 0): string {
+  /**
+   * The spell's tooltip text with its $-variables filled in where the data allows. A spell whose
+   * text links others' tooltips (`@s:503719:0@`, which the game draws below its own) gets each of
+   * them after it, past a SECTION_BREAK: the linked spell's name on a line of its own, then its text.
+   */
+  spellText(id: number): string {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return ''
+    const sections = linkedSpells(this.spell.string(row, SPELL.description))
+      .filter((linked) => linked !== id)
+      .map((linked) => {
+        const text = this.plainSpellText(linked)
+        return text ? `${SECTION_BREAK}|cFFFFFFFF${this.spellName(linked)}|r\n${text}` : ''
+      })
+    return this.plainSpellText(id) + sections.join('')
+  }
+
+  /** A spell's own tooltip text, without the tooltips it links. */
+  private plainSpellText(id: number, depth = 0): string {
     const cached = this.textCache.get(id)
     if (cached !== undefined) return cached
     const row = this.spellIndex.get(id)
     if (row === undefined) return ''
     const raw = this.spell.string(row, SPELL.description) || this.spell.string(row, SPELL.name)
-    const text = formatSpellText(raw, (spellId, token, index) => this.spellValue(spellId ?? id, token, index), (spellId) =>
-      depth < 3 ? this.spellText(spellId, depth + 1) : '',
+    const text = formatSpellText(
+      raw,
+      (spellId, token, index, inFormula) => this.spellValue(spellId ?? id, token, index, inFormula),
+      (spellId) => (depth < 3 ? this.plainSpellText(spellId, depth + 1) : ''),
+      this.descriptionVariables.get(this.spell.uint(row, SPELL.descriptionVariables)),
     )
     this.textCache.set(id, text)
     return text
   }
 
-  private spellValue(id: number, token: string, index: number): number | string | undefined {
+  /**
+   * A variable's value. Inside a ${} formula the client reads $d as seconds and $t1 as
+   * milliseconds (${$d*1000/$t1} is the number of ticks); in text they read "4 sec" and "1".
+   */
+  private spellValue(id: number, token: string, index: number, inFormula = false): number | string | undefined {
     const row = this.spellIndex.get(id)
     if (row === undefined) return undefined
     const i = Math.min(Math.max(index, 1), 3) - 1
@@ -324,19 +397,33 @@ export class ClientData {
         return Math.abs(base + Math.max(dice, 1))
       case 'd': {
         const ms = this.durations.get(this.spell.uint(row, SPELL.durationIndex))
-        return ms === undefined || ms < 0 ? undefined : formatDuration(ms)
+        if (ms === undefined || ms < 0) return undefined
+        return inFormula ? ms / 1000 : formatDuration(ms)
       }
       case 'o': {
-        // Total of a periodic effect: value per tick times the number of ticks.
+        // Total of a periodic effect: value per tick times the number of ticks. A periodic aura
+        // with no period ticks every second, as the server reads it, and eating or drinking every 5.
         const ms = this.durations.get(this.spell.uint(row, SPELL.durationIndex))
-        const period = this.spell.uint(row, SPELL.amplitude[i]!)
+        const aura = this.spell.uint(row, SPELL.aura[i]!)
+        const period = this.spell.uint(row, SPELL.amplitude[i]!) || defaultPeriod(aura)
         if (ms === undefined || ms <= 0 || !period) return undefined
+        // Regeneration is not counted in whole ticks: 17 every 5 sec
+        // for 18 sec is 61 (17 * 18 / 5).
+        if (REGEN_AURAS.has(aura) && !this.spell.uint(row, SPELL.amplitude[i]!)) return Math.floor((Math.abs(base + 1) * ms) / period)
         return Math.abs(base + 1) * Math.floor(ms / period)
       }
       case 'a': {
         const yards = this.radii.get(this.spell.uint(row, SPELL.radiusIndex[i]!))
         return yards === undefined ? undefined : Math.round(yards * 10) / 10
       }
+      case 'r': {
+        // How far the spell reaches, at an enemy (or a friend, for one that only reaches them).
+        const range = this.ranges.get(this.spell.uint(row, SPELL.rangeIndex))
+        if (!range) return undefined
+        return Math.round((range[0] || range[1]) * 10) / 10
+      }
+      case 'b':
+        return round2(this.spell.float(row, SPELL.pointsPerComboPoint[i]!))
       case 'PL':
       case 'pl':
         return this.playerLevel
@@ -357,8 +444,16 @@ export class ClientData {
         return this.spell.uint(row, SPELL.procChance)
       case 'n':
         return this.spell.uint(row, SPELL.procCharges)
-      case 't':
-        return this.spell.uint(row, SPELL.amplitude[i]!) / 1000
+      case 't': {
+        const aura = this.spell.uint(row, SPELL.aura[i]!)
+        const ms = this.spell.uint(row, SPELL.amplitude[i]!) || defaultPeriod(aura)
+        if (!ms) return undefined
+        return inFormula ? ms : ms / 1000
+      }
+      case 'i':
+        return this.spell.uint(row, SPELL.maxTargets) || undefined
+      case 'f':
+        return round2(this.spell.float(row, SPELL.chainAmplitude[i]!))
       case 'x':
         return this.spell.uint(row, SPELL.chainTarget[i]!)
       case 'q':
@@ -610,81 +705,130 @@ export function formatDuration(ms: number): string {
   return `${hours} hour${hours === 1 ? '' : 's'}`
 }
 
-type ValueLookup = (spellId: number | undefined, token: string, index: number) => number | string | undefined
+type ValueLookup = (
+  spellId: number | undefined,
+  token: string,
+  index: number,
+  inFormula: boolean,
+) => number | string | undefined
 
-/** Variable names in spell text, longest first so "$ppl1" isn't read as "$p". */
-const TOKEN = String.raw`(ppl|SPS|SP|sp|AP|ap|PL|pl|[a-zA-Z])`
-/** Character stats a formula can scale with. Shown as coefficients, since they vary per player. */
-const PLAYER_STATS: Record<string, string> = { SP: 'spell power', sp: 'spell power', SPS: 'spell power', AP: 'attack power', ap: 'attack power' }
+/**
+ * Character stats a formula can scale with ($SP, $sps, $RAP, $STA), in either case. Shown as
+ * coefficients, since they vary per player.
+ */
+const STATS: Record<string, string> = {
+  sp: 'spell power',
+  spa: 'Arcane spell power',
+  spfi: 'Fire spell power',
+  spfr: 'Frost spell power',
+  sph: 'Holy spell power',
+  spn: 'Nature spell power',
+  sps: 'Shadow spell power',
+  bh: 'bonus healing',
+  ap: 'attack power',
+  rap: 'ranged attack power',
+  str: 'Strength',
+  agi: 'Agility',
+  sta: 'Stamina',
+  int: 'Intellect',
+  spi: 'Spirit',
+  // $POWER1: the most mana the player has.
+  power: 'maximum mana',
+}
+const playerStat = (token: string): string | undefined =>
+  token.length > 1 && (token === token.toLowerCase() || token === token.toUpperCase()) ? STATS[token.toLowerCase()] : undefined
+const statNames = Object.keys(STATS)
+  .flatMap((k) => [k, k.toUpperCase()])
+  .sort((a, b) => b.length - a.length)
+/**
+ * Variable names in spell text, longest first so "$ppl1" isn't read as "$p". A stat's name has to
+ * end there, so "$stacks" stays "$s" and the text after it.
+ */
+const TOKEN = String.raw`((?:${statNames.join('|')})(?![a-zA-Z])|ppl|PPL|PL|pl|[a-zA-Z])`
 
 const round2 = (n: number) => Math.round(n * 100) / 100
 /** How the client shows a computed value: whole numbers, with one decimal below 10 ("1.5%"). */
 const display = (n: number) => (Math.abs(n) >= 10 ? Math.round(n) : Math.round(n * 10) / 10)
 
+/** The spells whose tooltips a description links (`@s:503719:0@`, `@s:804378@`), each once, in order. */
+export function linkedSpells(raw: string): number[] {
+  return [...new Set([...raw.matchAll(/@s:(\d+)[^@]*@/g)].map((m) => Number(m[1])))]
+}
+
 /**
  * Fills in a spell description's variables. Handles $s1 (value), $m1, $M1, $h (proc chance),
  * $n (charges), $t1 (period), $d (duration), $o1 (periodic total), $a1 (radius), $u (stacks),
- * $ppl1 (per-level scaling), $PL (player level), references to other spells ($12345s1), arithmetic
- * with abs/min/max/floor/ceil/round (${$m1/10}, $/10;s1), $l singular:plural;, $g male:female;,
- * and $@spelldesc12345. Formulas that scale with the player's spell or attack power become
- * "150 (+30% of spell power)". Variables it can't resolve become "?".
+ * $i (targets), $f1 (chain amplitude), $ppl1 (per-level scaling), $PL (player level), references to
+ * other spells ($12345s1), arithmetic with abs/min/max/floor/ceil/round and cond/gt/lt
+ * (${$m1/10}, $/10;s1), $l singular:plural;, $g male:female;, and $@spelldesc12345. Inside a
+ * formula $d is in seconds and $t1 in milliseconds, as the client reads them. Formulas that scale
+ * with a player stat ($SP, $sps, $AP, $RAP, $BH, $STA…) become "150 (+30% of spell power)", and a
+ * choice between two stats shows both. Variables it can't resolve become "?", though a formula
+ * with one still shows the share a stat adds when that doesn't depend on it. Named values
+ * ($<scalingbp>) come from `variables`, the spell's row of SpellDescriptionVariables.dbc.
  */
 export function formatSpellText(
   raw: string,
   value: ValueLookup,
   otherSpellText: (spellId: number) => string = () => '',
+  variables: Record<string, string> = {},
 ): string {
   let lastNumber = 2
-  const resolve = (spellId: string | undefined, token: string, index: string | undefined) => {
-    const v = value(spellId ? Number(spellId) : undefined, token, index ? Number(index) : 1)
+  const resolve = (spellId: string | undefined, token: string, index: string | undefined, inFormula = false) => {
+    const v = value(spellId ? Number(spellId) : undefined, token, index ? Number(index) : 1, inFormula)
     if (typeof v === 'number') lastNumber = v
     return v
   }
 
-  let text = stripSpellTags(raw)
+  let text = withDescriptionVariables(stripSpellTags(raw), variables)
     // $@spelldesc12345: another spell's description.
     .replace(/\$@spelldesc(\d+)/g, (_, id: string) => otherSpellText(Number(id)))
     // ${expression}: arithmetic over variables.
     .replace(/\$\{([^}]*)\}(\.\d)?/g, (_, expr: string, decimals?: string) => {
-      const stats = new Set<string>()
-      let unknown = false
-      const substituted = expr
-        .replace(/\$(abs|min|max|floor|ceil|round|cond)\(/gi, (_m, fn: string) => `${fn.toLowerCase()}(`)
+      // Player stats become {spell power}; values the data doesn't have, such as the client's
+      // description variables ($<scalingbp>), become [1], [2]...
+      let unknowns = 0
+      const substituted = tidyFormula(expr
+        .replace(/\$(abs|min|max|floor|ceil|round|cond|gt|lt)\(/gi, (_m, fn: string) => `${fn.toLowerCase()}(`)
+        .replace(/\$<[^>]*>/g, () => `[${++unknowns}]`)
         .replace(new RegExp(String.raw`\$(\d+)?${TOKEN}(\d)?`, 'g'), (_m, id, token: string, idx) => {
-          const stat = PLAYER_STATS[token]
-          if (stat) {
-            stats.add(stat)
-            return `{${stat}}`
-          }
-          const v = resolve(id, token, idx)
-          if (typeof v === 'number') return `(${v})`
-          unknown = true
-          return '0'
-        })
-      if (unknown) return '?'
-      // Evaluate with every player stat at zero for the base, then each at one for its coefficient.
-      const at = (stat?: string) =>
-        evaluate(substituted.replace(/\{([^}]+)\}/g, (_m, name: string) => (name === stat ? '1' : '0')))
-      const base = at()
-      if (base === undefined) return '?'
-      lastNumber = base
-      const shown = decimals ? base.toFixed(Number(decimals.slice(1))) : String(display(base))
-      const parts = [...stats].map((stat) => {
-        const withStat = at(stat)
-        const coefficient = withStat === undefined ? undefined : withStat - base
-        return coefficient ? `+${round2(coefficient * 100)}% of ${stat}` : ''
-      })
-      const scaling = parts.filter(Boolean)
-      return scaling.length ? `${shown} (${scaling.join(', ')})` : shown
+          const stat = playerStat(token)
+          if (stat) return `{${stat}}`
+          const v = resolve(id, token, idx, true)
+          return typeof v === 'number' ? `(${v})` : `[${++unknowns}]`
+        }))
+      // $cond($gt($spfi, $spn), A, B): A when the first stat is the higher, B otherwise.
+      const choice = /^\s*cond\(\s*gt\(\s*\{([^}]+)\}\s*,\s*\{([^}]+)\}\s*\)\s*,(.*)\)\s*$/.exec(substituted)
+      const branches = choice ? splitArguments(choice[3]!) : undefined
+      if (choice && branches?.length === 2) {
+        const [a, b] = branches.map((branch) => scaledValue(branch, decimals))
+        if (!a || !b) return '?'
+        if (b.base !== undefined) lastNumber = b.base
+        const scaling = (v: { scaling: string[] }) => v.scaling.join(', ')
+        const when = `when ${choice[2]} is higher`
+        return a.shown === b.shown && a.scaling.length && b.scaling.length
+          ? `${a.shown} (${scaling(a)}, or ${scaling(b)} ${when})`
+          : `${a.text}, or ${b.text} ${when}`
+      }
+      const v = scaledValue(substituted, decimals)
+      if (!v) return '?'
+      if (v.base !== undefined) lastNumber = v.base
+      return v.text
     })
     // $/1000;s1 or $*2;12345s1: divide or multiply a variable.
-    .replace(new RegExp(String.raw`\$([/*])(\d+);(\d+)?${TOKEN}(\d)?`, 'g'), (_, op: string, n: string, id, token, idx) => {
-      const v = resolve(id, token, idx)
+    .replace(new RegExp(String.raw`\$([/*])(\d+);(\d+)?${TOKEN}(\d)?`, 'g'), (_, op: string, n: string, id, token: string, idx) => {
+      // A duration here is in milliseconds: $/1000;d is the duration in seconds.
+      const duration = token.toLowerCase() === 'd'
+      const v = resolve(id, token, idx, duration)
       if (typeof v !== 'number') return '?'
-      const result = op === '/' ? v / Number(n) : v * Number(n)
+      const amount = duration ? v * 1000 : v
+      const result = op === '/' ? amount / Number(n) : amount * Number(n)
       lastNumber = result
-      return String(display(result))
+      return duration && op === '/' && n === '1000' ? formatDuration(amount) : String(display(result))
     })
+
+  // A named value the data doesn't define.
+  text = text.replace(/\$<[^>]*>/g, '?')
 
   // $lsingular:plural; and $gmale:female;
   text = text.replace(/\$[lL]([^:;]*):([^;]*);/g, (_, one: string, many: string) => (lastNumber === 1 ? one : many))
@@ -692,7 +836,8 @@ export function formatSpellText(
 
   // Plain variables, optionally from another spell: $s1, $12345s1, $h, $d.
   text = text.replace(new RegExp(String.raw`\$(\d+)?${TOKEN}(\d)?`, 'g'), (_, id, token: string, idx) => {
-    if (PLAYER_STATS[token]) return PLAYER_STATS[token]!
+    const stat = playerStat(token)
+    if (stat) return stat
     const v = resolve(id, token, idx)
     return v === undefined ? '?' : String(typeof v === 'number' ? display(v) : v)
   })
@@ -700,11 +845,120 @@ export function formatSpellText(
 }
 
 /**
- * Evaluates + - * / and parentheses over numbers, with abs, min, max, floor, ceil and round.
- * Returns undefined for anything else.
+ * Mends a formula with stats written {spell power}, as the client forgives: a stray ")" opens at the
+ * start ("$m1+$AP*0.1)*2" is "($m1+$AP*0.1)*2"), an unclosed "(" closes at the end, a stat right
+ * after a value is added to it ("$<base>$spfi*0.12"), and a number may end with a point ("*.4.").
+ */
+function tidyFormula(formula: string): string {
+  let text = formula.replace(/(\d)\.(?!\d)/g, '$1').replace(/([)\]\d])\s*(?=\{)/g, '$1+')
+  let depth = 0
+  let opens = 0
+  for (const c of text) {
+    if (c === '(') depth++
+    else if (c === ')') {
+      if (depth) depth--
+      else opens++
+    }
+  }
+  text = '('.repeat(opens) + text + ')'.repeat(depth)
+  return text
+}
+
+/**
+ * SpellDescriptionVariables.dbc's text: one "$name=formula" a line ("$scalingbp=$m2*0.5",
+ * "$mult=${$m1/100}"), names in lower case.
+ */
+export function parseDescriptionVariables(raw: string): Record<string, string> {
+  const variables: Record<string, string> = {}
+  for (const m of raw.matchAll(/\$(\w+)\s*=\s*([\s\S]*?)\s*(?=\$\w+\s*=|$)/g)) variables[m[1]!.toLowerCase()] = m[2]!
+  return variables
+}
+
+/**
+ * Puts each named value's formula where the text uses it: in a formula as (formula), elsewhere as
+ * ${formula}. One that names another is filled in too. Names the data lacks are left for later.
+ */
+function withDescriptionVariables(text: string, variables: Record<string, string>): string {
+  if (!Object.keys(variables).length) return text
+  // A formula's inside, and the decimals it shows with ("${$m1/10}.1"); undefined when it names a value the data lacks.
+  const formula = (name: string, depth = 0): { inner: string; decimals: string } | undefined => {
+    const definition = variables[name.toLowerCase()]
+    if (definition === undefined || depth > 5) return undefined
+    // "$?s48165[a]?a66109[b][c]": read as not known, as the planner reads the text.
+    const plain = stripSpellTags(definition)
+    const whole = /^\$\{([^}]*)\}(\.\d)?$/.exec(plain)
+    let missing = false
+    const inner = (whole ? whole[1]! : plain).replace(/\$\{([^}]*)\}/g, '($1)').replace(/\$<([^>]*)>/g, (_, other: string) => {
+      const f = formula(other, depth + 1)
+      if (!f) missing = true
+      return `(${f?.inner})`
+    })
+    return missing ? undefined : { inner, decimals: whole?.[2] ?? '' }
+  }
+  return text
+    .replace(/\$\{([^}]*)\}/g, (_whole, expr: string) =>
+      `\${${expr.replace(/\$<([^>]*)>/g, (m, name: string) => {
+        const f = formula(name)
+        return f ? `(${f.inner})` : m
+      })}}`,
+    )
+    .replace(/\$<([^>]*)>/g, (m, name: string) => {
+      const f = formula(name)
+      return f ? `\${${f.inner}}${f.decimals}` : m
+    })
+}
+
+/**
+ * A formula whose player stats are written {spell power} and unknown values [1]: its value with
+ * every stat at zero, and how much of each stat it adds ("+30% of spell power"). With an unknown
+ * the value is "?", but a stat's share still shows when the unknown doesn't change it
+ * ("? (+15% of ranged attack power)" for $m1*$<scalingbp>+$RAP*0.15).
+ */
+function scaledValue(formula: string, decimals?: string) {
+  const at = (stat: string | undefined, unknown: number) =>
+    evaluate(
+      formula
+        .replace(/\{([^}]+)\}/g, (_m, name: string) => (name === stat ? '1' : '0'))
+        .replace(/\[\d+\]/g, String(unknown)),
+    )
+  const known = !/\[\d+\]/.test(formula)
+  const base = known ? at(undefined, 0) : undefined
+  if (known && base === undefined) return undefined
+  const shown = base === undefined ? '?' : decimals ? base.toFixed(Number(decimals.slice(1))) : String(display(base))
+  const share = (stat: string, unknown: number) => {
+    const [without, withStat] = [at(undefined, unknown), at(stat, unknown)]
+    return without === undefined || withStat === undefined ? undefined : withStat - without
+  }
+  const stats = new Set([...formula.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]!))
+  const scaling: string[] = []
+  for (const stat of stats) {
+    const coefficient = share(stat, 0)
+    if (coefficient === undefined || (!known && Math.abs(coefficient - (share(stat, 1) ?? NaN)) > 1e-9)) return undefined
+    if (coefficient) scaling.push(`+${round2(coefficient * 100)}% of ${stat}`)
+  }
+  if (!known && !scaling.length) return undefined
+  return { base, shown, scaling, text: scaling.length ? `${shown} (${scaling.join(', ')})` : shown }
+}
+
+/** Splits "a, max(b, c)" at its top-level commas. */
+function splitArguments(list: string): string[] {
+  const parts = ['']
+  let depth = 0
+  for (const ch of list) {
+    if (ch === '(') depth++
+    if (ch === ')') depth--
+    if (ch === ',' && depth === 0) parts.push('')
+    else parts[parts.length - 1] += ch
+  }
+  return parts
+}
+
+/**
+ * Evaluates + - * / and parentheses over numbers, with abs, min, max, floor, ceil, round, and
+ * cond(test, a, b) with gt and lt for its tests. Returns undefined for anything else.
  */
 function evaluate(expr: string): number | undefined {
-  if (!/^(?:[\d\s+\-*/().,]|abs|min|max|floor|ceil|round)+$/.test(expr)) return undefined
+  if (!/^(?:[\d\s+\-*/().,]|abs|min|max|floor|ceil|round|cond|gt|lt)+$/.test(expr)) return undefined
   const FUNCTIONS: Record<string, (...a: number[]) => number> = {
     abs: Math.abs,
     min: Math.min,
@@ -712,6 +966,9 @@ function evaluate(expr: string): number | undefined {
     floor: Math.floor,
     ceil: Math.ceil,
     round: Math.round,
+    cond: (test, a, b) => (test ? a! : b!),
+    gt: (a, b) => (a! > b! ? 1 : 0),
+    lt: (a, b) => (a! < b! ? 1 : 0),
   }
   let pos = 0
   const peek = () => expr[pos]
@@ -744,7 +1001,8 @@ function evaluate(expr: string): number | undefined {
       pos++
       return -number()
     }
-    const m = /^\d+(\.\d+)?/.exec(expr.slice(pos))
+    // "$AP*.24": a number can start at its decimal point.
+    const m = /^(\d+(\.\d*)?|\.\d+)/.exec(expr.slice(pos))
     if (!m) throw new Error('bad number')
     pos += m[0].length
     return Number(m[0])

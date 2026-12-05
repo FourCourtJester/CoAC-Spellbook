@@ -2,7 +2,8 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ClientData, formatDuration, formatSpellText } from './clientData.ts'
+import { ClientData, formatDuration, formatSpellText, parseDescriptionVariables } from './clientData.ts'
+import { SECTION_BREAK } from '../../src/data/gameText.ts'
 import { floatBits, makeDbc } from './testDbc.ts'
 
 // Values for a fake spell 1 (s1 = 80, s2 = 5 to 10, h = 15) and another spell 2 (s1 = 300).
@@ -62,6 +63,88 @@ describe('formatSpellText player scaling', () => {
   })
 })
 
+describe('formatSpellText formulas', () => {
+  // m1 = 100, a 4 sec duration ticking every second, up to 3 targets.
+  const value = (_id: number | undefined, token: string, _index: number, inFormula: boolean) =>
+    ({ m: 100, i: 3, d: inFormula ? 4 : '4 sec', t: inFormula ? 1000 : 1 })[token.toLowerCase() as 'm']
+
+  it('reads every stat a formula can scale with, in either case', () => {
+    expect(formatSpellText('Deals ${$m1+0+$sps*0.6+$RAP*.2} Shadow damage.', value)).toBe(
+      'Deals 100 (+60% of Shadow spell power, +20% of ranged attack power) Shadow damage.',
+    )
+    expect(formatSpellText('Absorbs ${$STA*3+$int*3+$BH*.5} damage.', value)).toBe(
+      'Absorbs 0 (+300% of Stamina, +300% of Intellect, +50% of bonus healing) damage.',
+    )
+  })
+
+  it('tells a stat from a variable that starts the same way', () => {
+    expect(formatSpellText('Hits up to $i enemies.', value)).toBe('Hits up to 3 enemies.')
+  })
+
+  it('counts ticks with the duration in seconds and the period in milliseconds', () => {
+    expect(formatSpellText('Restores ${($d*1000/$T1)*($m1+$AP*0.05)} health over $d, every $t1 sec.', value)).toBe(
+      'Restores 400 (+20% of attack power) health over 4 sec, every 1 sec.',
+    )
+  })
+
+  it('shows both sides of a choice between stats', () => {
+    expect(formatSpellText('Deals ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage.', value)).toBe(
+      'Deals 100 (+57.1% of Frost spell power, or +87.1% of Nature spell power when Nature spell power is higher) Frost damage.',
+    )
+  })
+
+  it('mends formulas the client forgives', () => {
+    // A stray ")", a stat straight after a value, and a number ending in a point.
+    expect(formatSpellText('Deals ${$m1+$AP*0.1)*2} damage.', value)).toBe('Deals 200 (+20% of attack power) damage.')
+    expect(formatSpellText('Deals ${($m1)$spfi*0.12} damage.', value)).toBe('Deals 100 (+12% of Fire spell power) damage.')
+    expect(formatSpellText('Deals ${$m1*.5.} damage.', value)).toBe('Deals 50 damage.')
+    expect(formatSpellText('Absorbs ${$POWER1*0.1} damage.', value)).toBe('Absorbs 0 (+10% of maximum mana) damage.')
+  })
+
+  it('reads a duration divided by 1000 as seconds', () => {
+    expect(formatSpellText('Lasts $/1000;d.', value)).toBe('Lasts 4 sec.')
+  })
+
+  it("shows a stat's share of a value it can't work out", () => {
+    expect(formatSpellText('Deals ${$m3*$<scalingbp>+$RAP*0.15} damage.', value)).toBe(
+      'Deals ? (+15% of ranged attack power) damage.',
+    )
+    expect(formatSpellText('Deals ${$<mult>*$SP} damage.', value)).toBe('Deals ? damage.')
+    expect(formatSpellText('Deals ${$m1*$<scalingbp>} damage.', value)).toBe('Deals ? damage.')
+  })
+})
+
+describe('description variables', () => {
+  const value = (_id: number | undefined, token: string) => ({ m: 100 })[token.toLowerCase() as 'm']
+  const variables = parseDescriptionVariables('$scalingbp=${$m1/50}\r\n$mult=$<scalingbp>*3\r\n$bonus=$m1+$AP*0.1')
+
+  it('reads one named formula a line', () => {
+    expect(variables).toEqual({ scalingbp: '${$m1/50}', mult: '$<scalingbp>*3', bonus: '$m1+$AP*0.1' })
+  })
+
+  it('fills in a named value, in a formula or out of one', () => {
+    expect(formatSpellText('Deals ${$m1*$<scalingbp>+$RAP*0.15} damage.', value, undefined, variables)).toBe(
+      'Deals 200 (+15% of ranged attack power) damage.',
+    )
+    expect(formatSpellText('Deals $<bonus> damage, $<mult> times.', value, undefined, variables)).toBe(
+      'Deals 100 (+10% of attack power) damage, 6 times.',
+    )
+  })
+
+  it("reads a branch on a known spell as not known, as the client's own data has them", () => {
+    const client = parseDescriptionVariables(
+      '$funny=$?s48165[${$m1/10}.5]?a66109[${13}][${($m1*3)+17}]\r\n$maybe=$?s48165[${1}.5][${$m1*4/$<funny>}.2]\r\n$storm=${0.14*$AP*$<maybe>}\r\n\r\n',
+    )
+    expect(formatSpellText('Deals $<funny>, $<maybe> and $<storm> damage.', value, undefined, client)).toBe(
+      'Deals 317, 1.26 and 0 (+17.67% of attack power) damage.',
+    )
+  })
+
+  it('marks a named value the data lacks', () => {
+    expect(formatSpellText('Deals $<missing> damage.', value, undefined, variables)).toBe('Deals ? damage.')
+  })
+})
+
 describe('formatDuration', () => {
   it('uses the client tooltip style', () => {
     expect(formatDuration(15000)).toBe('15 sec')
@@ -111,5 +194,74 @@ describe('enchant spells', () => {
   it('counts a level-scaled value a hair under a whole number as that number', () => {
     expect(client.spellEffects(12, 60)[0]?.value).toBe(9)
     expect(client.spellEffects(12, 45)[0]?.value).toBe(7)
+  })
+})
+
+describe('linked spell tooltips', () => {
+  // Spell 20 links spell 21's tooltip (twice, as `~` pairs do) and its own; 22 links one that isn't there.
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  const spells: Record<number, number | string>[] = [
+    { 0: 20, 136: 'Infused', 170: 'Healing may apply |cFFFFFFFFInfused With Power|r.@s:21:0@~@s:21:-1@@s:20:0@' },
+    { 0: 21, 136: 'Infused With Power', 170: 'Increases critical strike chance by 5%.\r\n\r\nDoes not stack.' },
+    { 0: 22, 136: 'Lonely', 170: 'Teaches you a spell.@s:99:@' },
+  ]
+  writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
+  writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+  for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  writeFileSync(join(dir, 'SkillLineAbility.dbc'), makeDbc(14, []))
+  const client = new ClientData(dir)
+
+  it("adds a linked spell's name and text after the spell's own, as the game draws it", () => {
+    expect(client.spellText(20)).toBe(
+      `Healing may apply |cFFFFFFFFInfused With Power|r.${SECTION_BREAK}|cFFFFFFFFInfused With Power|r\nIncreases critical strike chance by 5%. Does not stack.`,
+    )
+  })
+
+  it('leaves out a linked spell the data lacks', () => {
+    expect(client.spellText(22)).toBe('Teaches you a spell.')
+  })
+})
+
+describe('named values from SpellDescriptionVariables.dbc', () => {
+  // Spell 30 (s1 = 50) names row 7, which defines $scalingbp as twice its s1.
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, [{ 0: 30, 80: 49, 136: 'Named', 170: 'Deals ${$<scalingbp>+$SP*0.5} damage.', 232: 7 }]))
+  writeFileSync(join(dir, 'SpellDescriptionVariables.dbc'), makeDbc(2, [{ 0: 7, 1: '$scalingbp=${$m1*2}' }]))
+  writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+  for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  writeFileSync(join(dir, 'SkillLineAbility.dbc'), makeDbc(14, []))
+
+  it("uses the spell's row", () => {
+    expect(new ClientData(dir).spellText(30)).toBe('Deals 100 (+50% of spell power) damage.')
+  })
+})
+
+describe('ranges, combo points and ticks from the client', () => {
+  // Spell 40: 4 sec (duration 5), 30 yd range (range 6), effect 1 a drink (aura 21) with no
+  // period, 2.5 more per combo point.
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  writeFileSync(
+    join(dir, 'Spell.dbc'),
+    makeDbc(234, [{ 0: 40, 40: 5, 46: 6, 80: 9, 95: 21, 119: floatBits(2.5), 136: 'Drink', 170: 'Within $r yds, restores $o1 mana over $d, $b1 more per point.' }]),
+  )
+  writeFileSync(join(dir, 'SpellDuration.dbc'), makeDbc(4, [{ 0: 5, 1: 4000, 3: 4000 }]))
+  writeFileSync(join(dir, 'SpellRange.dbc'), makeDbc(40, [{ 0: 6, 3: floatBits(30) }]))
+  writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+  for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  writeFileSync(join(dir, 'SkillLineAbility.dbc'), makeDbc(14, []))
+
+  it('reads the range, the points per combo point, and ticks every second without a period', () => {
+    expect(new ClientData(dir).spellText(40)).toBe('Within 30 yds, restores 40 mana over 4 sec, 2.5 more per point.')
+  })
+
+  it('totals eating and drinking as an amount every 5 sec', () => {
+    // Spell 41: Food, 17 health every 5 sec (aura 84) for 18 sec, as Tough Jerky's 61.
+    const food = mkdtempSync(join(tmpdir(), 'client-'))
+    writeFileSync(join(food, 'Spell.dbc'), makeDbc(234, [{ 0: 41, 40: 7, 80: 16, 95: 84, 136: 'Food', 170: 'Restores $o1 health over $d.' }]))
+    writeFileSync(join(food, 'SpellDuration.dbc'), makeDbc(4, [{ 0: 7, 1: 18000, 3: 18000 }]))
+    writeFileSync(join(food, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+    for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(food, `${name}.dbc`), makeDbc(2, []))
+    writeFileSync(join(food, 'SkillLineAbility.dbc'), makeDbc(14, []))
+    expect(new ClientData(food).spellText(41)).toBe('Restores 61 health over 18 sec.')
   })
 })

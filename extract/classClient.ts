@@ -6,10 +6,10 @@ import { DbcFile } from './dbc.ts'
 /** ChrClasses.dbc: ID, and the class token ("BARBARIAN") the specs and colours use. */
 const CLASS = { id: 0, token: 55 } as const
 /**
- * ChrSpecs.dbc (CoAC's client): ID, class token, icon, primary stat, power, name, description, and
+ * ChrSpecs.dbc (CoAC's client): ID, class token, spec token, icon, primary stat, power, name, description, and
  * the spec's order within its class.
  */
-const SPEC = { id: 0, classToken: 1, icon: 3, primaryStat: 8, power: 18, name: 29, description: 46, order: 63 } as const
+const SPEC = { id: 0, classToken: 1, token: 2, icon: 3, primaryStat: 8, power: 18, name: 29, description: 46, order: 63 } as const
 
 /** The server's CombatRating index of each rating (SharedDefines.h); resilience is CR_CRIT_TAKEN_MELEE. */
 export const COMBAT_RATINGS: Record<RatingKind, number> = {
@@ -77,12 +77,14 @@ export function readClassClientInfo(dbcDir: string): ClassClientInfo {
       const icon = d.string(r, SPEC.icon)
       const description = d.string(r, SPEC.description)
       const primaryStat = d.string(r, SPEC.primaryStat)
+      const specToken = d.string(r, SPEC.token)
       ordered.push({
         token: d.string(r, SPEC.classToken),
         order: d.uint(r, SPEC.order),
         spec: {
           id: d.uint(r, SPEC.id),
           name,
+          ...(specToken && { token: specToken }),
           ...(icon && { icon }),
           ...(primaryStat && primaryStat !== 'None' && { primaryStat }),
           ...(description && { description }),

@@ -47,3 +47,16 @@ export function treePositionFields(row: number, column: number): Record<number, 
   const r = floatBits(row) >>> 0
   return { 99: ((c & 0xffff) << 16) | 0, 100: (((r & 0xffff) << 16) | (c >>> 16)) | 0, 101: r >>> 16 }
 }
+
+/**
+ * uint32s written from a byte offset into the record, as makeDbc fields, for the CharacterAdvancement
+ * fields that aren't 4-byte aligned.
+ */
+export function uintsAtByte(byte: number, values: number[]): Record<number, number> {
+  const first = Math.floor(byte / 4)
+  const region = Buffer.alloc(Math.ceil((byte + values.length * 4) / 4) * 4 - first * 4)
+  values.forEach((v, i) => region.writeUInt32LE(v, byte - first * 4 + i * 4))
+  const out: Record<number, number> = {}
+  for (let f = 0; f < region.length / 4; f++) out[first + f] = region.readInt32LE(f * 4)
+  return out
+}
