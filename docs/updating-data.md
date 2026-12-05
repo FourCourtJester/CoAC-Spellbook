@@ -427,6 +427,48 @@ they were added rebuilds it on its own ("the extractor now needs more tables"). 
 extract says so and takes the rates from Spell.dbc alone. Crusader then reads as the weapon chance
 instead of its 1 PPM.
 
+## Spell export (for simulators)
+
+Next to `items.json`, the extract writes `public/data/spells.json` for simulators (Hourglass). The
+planner doesn't read it. Its shape is `SpellDataFile` in `src/data/spellSchema.ts`, and its
+`dataVersion` is the same as `items.json`'s. It is written only with the client's DBC files.
+
+**Which spells.** It starts from every rank of every talent, every racial passive and ability,
+the spells of the items in `items.json`, every spell an item, enchantment or set bonus names, the
+enchants that can be had (the enchanting spell and the enchantment's proc, equip and use spells,
+types 1, 3 and 7), and the consumables' spells. It then adds every spell those lead to:
+
+- each effect's `effectTriggerSpell` (trigger spell effects and auras, and learn spell, which names
+  its spell there rather than in `effectMiscValue`),
+- `casterAuraSpell`, `targetAuraSpell`, `excludeCasterAuraSpell` and `excludeTargetAuraSpell`,
+- `spell_linked_spell`, both ways.
+
+**Each spell.** Spell.dbc's row under the server's `SpellEntry` names (DBCStructure.h), first
+letter lowered, from `scripts/extract/spellEntry.ts`. Effect fields are arrays of 3,
+`spellFamilyFlags` three 32-bit numbers, and `effectSpellClassMask` one such array per effect.
+English strings only, and fields at zero are left out. Alongside the indices, `castTime`
+(SpellCastTimes.dbc), `duration` (SpellDuration.dbc), `range` (SpellRange.dbc) and `radius`
+(SpellRadius.dbc) are looked up when those files are there, and `text` is the planner's tooltip.
+
+**Server rows.** `server` holds the world database's rows for those spells, comments dropped. A
+negative spell ID in a table stands for every rank (`spell_ranks`), so a row is kept when any rank
+of its spell is in the file.
+
+| Key | Table |
+|---|---|
+| `bonus` | `spell_bonus_data` |
+| `proc` | `spell_proc` |
+| `procEvent` | `spell_proc_event` |
+| `scripts` | `spell_script_names` |
+| `linked` | `spell_linked_spell` (either side) |
+| `groups` | `{ members, rules }`: every row of each `spell_group` with a spell here (and the groups it names with a negative ID), and their `spell_group_stack_rules` |
+| `overrides` | `spell_dbc`, columns at zero or empty left out |
+| `ranks` | `spell_ranks`, so negative IDs can be read |
+
+These tables arrive with the world database: the first update after they were added rebuilds it on
+its own. SpellCastTimes.dbc is new too, so cast times need one update that reads the client
+(`npm run update` without `--no-client`).
+
 ## Troubleshooting
 
 | Problem | Fix |

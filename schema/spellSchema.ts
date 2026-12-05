@@ -1,0 +1,163 @@
+/**
+ * public/data/spells.json: the spells a simulator needs, from the client's Spell.dbc and the
+ * server's spell tables. Written by the data update next to items.json, with the same dataVersion.
+ * The planner doesn't read it; Hourglass does. See docs/updating-data.md.
+ */
+
+export const SPELL_SCHEMA_VERSION = 1
+
+type Three = [number, number, number]
+
+/**
+ * A Spell.dbc row under the server's SpellEntry names (DBCStructure.h), first letter lowered.
+ * Fields at zero and empty strings are left out, so every field is optional.
+ */
+export interface SpellEntry {
+  id: number
+  category?: number
+  dispel?: number
+  mechanic?: number
+  attributes?: number
+  attributesEx?: number
+  attributesEx2?: number
+  attributesEx3?: number
+  attributesEx4?: number
+  attributesEx5?: number
+  attributesEx6?: number
+  attributesEx7?: number
+  stances?: number
+  stancesNot?: number
+  targets?: number
+  targetCreatureType?: number
+  requiresSpellFocus?: number
+  facingCasterFlags?: number
+  casterAuraState?: number
+  targetAuraState?: number
+  casterAuraStateNot?: number
+  targetAuraStateNot?: number
+  casterAuraSpell?: number
+  targetAuraSpell?: number
+  excludeCasterAuraSpell?: number
+  excludeTargetAuraSpell?: number
+  castingTimeIndex?: number
+  recoveryTime?: number
+  categoryRecoveryTime?: number
+  interruptFlags?: number
+  auraInterruptFlags?: number
+  channelInterruptFlags?: number
+  procFlags?: number
+  procChance?: number
+  procCharges?: number
+  maxLevel?: number
+  baseLevel?: number
+  spellLevel?: number
+  durationIndex?: number
+  powerType?: number
+  manaCost?: number
+  manaCostPerlevel?: number
+  manaPerSecond?: number
+  manaPerSecondPerLevel?: number
+  rangeIndex?: number
+  speed?: number
+  modalNextSpell?: number
+  stackAmount?: number
+  totem?: [number, number]
+  reagent?: number[]
+  reagentCount?: number[]
+  equippedItemClass?: number
+  equippedItemSubClassMask?: number
+  equippedItemInventoryTypeMask?: number
+  effect?: Three
+  effectDieSides?: Three
+  effectRealPointsPerLevel?: Three
+  effectBasePoints?: Three
+  effectMechanic?: Three
+  effectImplicitTargetA?: Three
+  effectImplicitTargetB?: Three
+  effectRadiusIndex?: Three
+  effectApplyAuraName?: Three
+  effectAmplitude?: Three
+  effectValueMultiplier?: Three
+  effectChainTarget?: Three
+  effectItemType?: Three
+  effectMiscValue?: Three
+  effectMiscValueB?: Three
+  effectTriggerSpell?: Three
+  effectPointsPerComboPoint?: Three
+  /** Each effect's 96-bit spell class mask, as three 32-bit numbers. */
+  effectSpellClassMask?: [Three, Three, Three]
+  spellVisual?: [number, number]
+  spellIconID?: number
+  activeIconID?: number
+  spellPriority?: number
+  spellName?: string
+  rank?: string
+  description?: string
+  toolTip?: string
+  manaCostPercentage?: number
+  startRecoveryCategory?: number
+  startRecoveryTime?: number
+  maxTargetLevel?: number
+  spellFamilyName?: number
+  spellFamilyFlags?: Three
+  maxAffectedTargets?: number
+  dmgClass?: number
+  preventionType?: number
+  stanceBarOrder?: number
+  effectDamageMultiplier?: Three
+  minFactionId?: number
+  minReputation?: number
+  requiredAuraVision?: number
+  totemCategory?: [number, number]
+  areaGroupId?: number
+  schoolMask?: number
+  runeCostID?: number
+  spellMissileID?: number
+  powerDisplayId?: number
+  effectBonusMultiplier?: Three
+  spellDescriptionVariableID?: number
+  spellDifficultyId?: number
+}
+
+/** A spell with its lookup indices resolved, so a simulator needs no other DBC file. */
+export interface ExportedSpell extends SpellEntry {
+  /** From castingTimeIndex (SpellCastTimes.dbc), in ms. */
+  castTime?: { base: number; perLevel: number; min: number }
+  /** From durationIndex (SpellDuration.dbc), in ms; -1 is permanent. */
+  duration?: { base: number; perLevel: number; max: number }
+  /** From rangeIndex (SpellRange.dbc), in yards. */
+  range?: { minHostile: number; maxHostile: number; minFriend: number; maxFriend: number }
+  /** From effectRadiusIndex (SpellRadius.dbc), per effect, in yards. */
+  radius?: Three
+  /** The tooltip as the planner renders it, $-variables filled in. */
+  text?: string
+}
+
+/** A row of a server table, under its column names; negative spell IDs kept as the table has them. */
+export type ServerRow = Record<string, number | string | null>
+
+export interface SpellDataFile {
+  schemaVersion: number
+  /** The items.json dataVersion these spells go with. */
+  dataVersion: string
+  spells: Record<number, ExportedSpell>
+  /** Server rows for the spells in `spells`. A table the world data lacks is missing. */
+  server: {
+    /** spell_bonus_data: spell power and attack power coefficients. */
+    bonus?: ServerRow[]
+    /** spell_proc: proc rules. */
+    proc?: ServerRow[]
+    /** spell_proc_event: older proc rules. */
+    procEvent?: ServerRow[]
+    /** spell_script_names: spells the server scripts in C++. */
+    scripts?: ServerRow[]
+    /** spell_linked_spell: spells cast, applied or removed together. */
+    linked?: ServerRow[]
+    /** spell_group (members) and spell_group_stack_rules (rules) for groups with a spell here. */
+    groups?: { members: ServerRow[]; rules: ServerRow[] }
+    /** spell_dbc: server rows that add to or replace client spells. */
+    overrides?: ServerRow[]
+    /** spell_ranks: rank chains, which a negative spell ID in the tables above stands for. */
+    ranks?: ServerRow[]
+  }
+}

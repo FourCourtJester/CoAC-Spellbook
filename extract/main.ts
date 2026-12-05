@@ -29,7 +29,8 @@ import { readCharacters } from './characters.ts'
 import { talentConditionalsReport } from './talentReport.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
-import { readRacials } from './racials.ts'
+import { racialSpells, readRacials } from './racials.ts'
+import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
 import { readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
@@ -300,6 +301,9 @@ async function main() {
   if (client && (!spellProcs || !enchantProcs)) {
     log('Procs: no spell_proc or spell_enchant_proc_data table in the world data; rates come from Spell.dbc. Rebuild it to add them.')
   }
+  // Which buffs stack (consumables), and the server's spell tables for spells.json.
+  const spellGroups = await readSpellGroups(archive)
+  const spellServer = client ? await readSpellServerTables(archive) : {}
   const level = capPhase?.levelCap ?? 60
   const effectTypes = client ? (spell: number) => client.spellEffects(spell).map((e) => e.effect) : undefined
   const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!), effectTypes)) ?? {
@@ -374,6 +378,8 @@ async function main() {
     return { ...s, ...(quest.cost && { cost: quest.cost }), ...(quest.reputation && { reputation: quest.reputation }) }
   }
   const enchants: Enchant[] = []
+  /** SpellItemEnchantment effect types that name a spell: combat proc, equip, use. */
+  const ENCHANT_SPELL_TYPES = new Set([1, 3, 7])
   for (const spell of enchantSpells) {
     if (!enchantsGear(spell)) continue
     const raw = rawSources.get(-spell.spell) ?? []
@@ -419,7 +425,6 @@ async function main() {
 
   // Consumables: flasks, elixirs, food and weapon oils with a source open in this phase.
   const consumables: Consumable[] = []
-  const spellGroups = await readSpellGroups(archive)
   if (client && !spellGroups.size) log('Consumables: no spell_group table in the world data; rebuild it to list them')
   for (const row of client && spellGroups.size ? consumableRows : []) {
     const found = consumableEffects(client!, spellGroups, row, level)
@@ -529,11 +534,42 @@ async function main() {
         `${Object.keys(tables.randomEnchants).length} random enchant groups`,
     )
   }
+  // spells.json, for simulators: every spell the talents, racials, gear, enchants and consumables
+  // lead to. Written only with the client's Spell.dbc.
+  let spellFile: ReturnType<typeof buildSpellExport> | undefined
+  if (client) {
+    const start = new Set<number>(Object.keys(tables.spells).map(Number))
+    for (const cls of characters.classes) for (const t of cls.talents ?? []) for (const r of t.ranks) start.add(r.spell)
+    for (const id of racialSpells(client, characters.races.map((r) => r.id))) start.add(id)
+    for (const item of items) for (const s of item.spells ?? []) start.add(s.id)
+    for (const set of Object.values(tables.itemSets)) for (const b of set.bonuses) start.add(b.spell)
+    const listed = new Set(enchants.map((e) => e.id))
+    for (const spell of enchantSpells) {
+      if (!listed.has(spell.spell)) continue
+      start.add(spell.spell)
+      for (const e of client.enchantmentEffects(spell.enchantment)?.effects ?? []) {
+        if (ENCHANT_SPELL_TYPES.has(e.type) && e.arg) start.add(e.arg)
+      }
+    }
+    const kept = new Set(consumables.map((c) => c.id))
+    for (const row of consumableRows) {
+      if (!kept.has(Number(row.entry))) continue
+      for (let i = 1; i <= 5; i++) if (Number(row[`spellid_${i}`]) > 0) start.add(Number(row[`spellid_${i}`]))
+    }
+    spellFile = buildSpellExport(start, (id) => client.exportSpell(id), spellServer, '')
+    log(
+      `Spells: ${Object.keys(spellFile.spells).length} spells for simulators from ${start.size} starting spells` +
+        (spellServer.bonus ? '' : ' (no spell_bonus_data in the world data: rebuild it to add the server tables)'),
+    )
+  }
+
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
     .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, procs, itemRefs, factions, characters, enchants, consumables }))
+    .update(spellFile ? JSON.stringify({ spells: spellFile.spells, server: spellFile.server }) : '')
     .digest('hex')
     .slice(0, 16)
+  if (spellFile) spellFile.dataVersion = dataVersion
 
   const file: ItemDataFile = {
     schemaVersion: SCHEMA_VERSION,
@@ -560,6 +596,8 @@ async function main() {
   mkdirSync(args.out!, { recursive: true })
   const itemsJson = JSON.stringify(file)
   writeFileSync(join(args.out!, 'items.json'), itemsJson)
+  const spellsJson = spellFile && JSON.stringify(spellFile)
+  if (spellsJson) writeFileSync(join(args.out!, 'spells.json'), spellsJson)
   writeFileSync(
     join(args.out!, 'manifest.json'),
     JSON.stringify(
@@ -568,7 +606,7 @@ async function main() {
         dataVersion,
         phase: config.currentPhase,
         source: file.source,
-        files: { items: 'items.json' },
+        files: { items: 'items.json', ...(spellsJson && { spells: 'spells.json' }) },
         counts: { items: items.length, enchants: enchants.length, consumables: consumables.length },
       },
       null,
@@ -655,6 +693,7 @@ async function main() {
     log(`Skipped stat types the server does not define (item:type): ${unknownStats.join(', ')}`)
   }
   log(`Wrote ${items.length} items (${(itemsJson.length / 1e6).toFixed(1)} MB), version ${dataVersion}`)
+  if (spellsJson) log(`Wrote ${Object.keys(spellFile!.spells).length} spells (${(spellsJson.length / 1e6).toFixed(1)} MB)`)
   log(
     `Gear rows: ${counts.gear}. Skipped: ${counts.belowQuality} below quality ${config.minQuality}, ` +
       `${counts.overLevelCap} over the level or item level cap or PvP, ` +
