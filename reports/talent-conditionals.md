@@ -182,7 +182,7 @@ Worth a look:
 
 Worth a look:
 
-- Thunder King (30906): For 20 sec, your $?s707615\|s560020[][Call Lightning] strikes 3 additional nearby enemies, your movement speed is increased by 25%, and you generate 5 Static every 1 sec. While active, damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant Raging Storm. --- Raging Storm Increases spell haste by 3%, stacking 10 times.
+- Thunder King (30906): For 20 sec, your Call Lightning strikes 3 additional nearby enemies, your movement speed is increased by 25%, and you generate 5 Static every 1 sec. While active, damaging critical strikes deal bonus Spellstorm Damage scaling with your spell power, and grant Raging Storm. --- Raging Storm Increases spell haste by 3%, stacking 10 times.
 
 ### Lightning
 
@@ -652,7 +652,7 @@ Worth a look:
 
 Worth a look:
 
-- Astral Blade (30669): Drains 25% Maximum Mana Strike an enemy with precision, dealing ? Arcane damage, increased further based on your maximum mana. Increases your dealt to the enemy by 15% for 5 sec.
+- Astral Blade (30669): Drains 25% Maximum Mana Strike an enemy with precision, dealing 106 (+10% of maximum mana, +100% of spell power, +100% of attack power) Arcane damage, increased further based on your maximum mana. Increases your dealt to the enemy by 15% for 5 sec.
 - Sentinel Glaive (29492): Throw a sentinel glaive at an enemy, dealing Weapon Damage plus 105 as Arcane damage, increased further based on your maximum mana, and increasing their resource costs by 15% for 8 sec.
 
 ## Sun Cleric
