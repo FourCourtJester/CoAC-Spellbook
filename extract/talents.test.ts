@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
 import { debuffToStats, effectToStats, rankEffects, readTalentPoints, readTalents, treePosition, wieldOf } from './talents.ts'
-import { makeDbc, treePositionFields } from './testDbc.ts'
+import { makeDbc, treePositionFields, uintsAtByte } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
 
@@ -233,10 +233,12 @@ describe('readTalents', () => {
     write('ChrSpecs', 65, [])
     write('CharacterAdvancementClassTypes', 5, [{ 0: 7, 2: 12, 4: 1 }])
     write('CharacterAdvancementTabTypes', 2, [{ 0: 87, 1: 'Class' }])
-    const entry = (id: number, spell: number, row: number, column: number) => ({
+    const entry = (id: number, spell: number, row: number, column: number, connects: number[] = []) => ({
       0: id, 1: 'Talent', 5: spell, 14: 1, 26: 10, 32: 7, 33: 87, ...treePositionFields(row, column),
+      ...uintsAtByte(103 * 4 + 3, connects),
     })
-    write('CharacterAdvancement', 179, [entry(1, 501, 3, 1), entry(2, 502, 1, 4), entry(3, 503, 1, 2)])
+    // The low talent's lines come from both top ones, and from one that isn't in the data.
+    write('CharacterAdvancement', 179, [entry(1, 501, 3, 1, [2, 3, 99]), entry(2, 502, 1, 4), entry(3, 503, 1, 2)])
     const adv = DbcFile.read(join(dir, 'CharacterAdvancement.dbc'))
     expect(treePosition(adv, 0)).toEqual([3, 1])
     const client = {
@@ -247,7 +249,9 @@ describe('readTalents', () => {
       spellEffects: () => [{ effect: 6, aura: 52, misc: 0, value: 1, triggerSpell: 0 }],
       spellRequirements: () => noReq,
     } as unknown as ClientData
-    expect(readTalents(dir, client, 60).get(12)!.map((t) => t.name)).toEqual(['Top left', 'Top right', 'Low'])
+    const talents = readTalents(dir, client, 60).get(12)!
+    expect(talents.map((t) => t.name)).toEqual(['Top left', 'Top right', 'Low'])
+    expect(talents.map((t) => t.connects)).toEqual([undefined, undefined, [2, 3]])
   })
 
   it('is empty without the catalog', () => {

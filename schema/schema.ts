@@ -581,6 +581,11 @@ export interface TalentInfo {
    */
   requires?: number[]
   /**
+   * The talents in its tree that the game draws a line from to it (its ConnectedNodes): usually
+   * the ones just above it, so the lines branch down the tree from its root.
+   */
+  connects?: number[]
+  /**
    * The specs that learn it with the spec, at rank 1 in the class tree: its points come out of the
    * class tree's, and it can't be unlearned while the spec is active.
    */

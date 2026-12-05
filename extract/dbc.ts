@@ -59,6 +59,12 @@ export class DbcFile {
     return this.buf.readFloatLE(20 + row * this.recordSize + byte)
   }
 
+  /** A uint at a byte offset into the record, like floatAt. */
+  uintAt(row: number, byte: number): number | undefined {
+    if (byte < 0 || byte + 4 > this.recordSize) return undefined
+    return this.buf.readUInt32LE(20 + row * this.recordSize + byte)
+  }
+
   string(row: number, field: number): string {
     const at = this.uint(row, field)
     const cached = this.stringCache.get(at)

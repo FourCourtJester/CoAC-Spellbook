@@ -31,6 +31,10 @@ const ADVANCEMENT = {
   // Its place in the tree: two floats, column then row, that start two bytes into field 99 (the
   // fields around them aren't all 4 bytes wide).
   layoutByte: 99 * 4 + 2,
+  // The entries above it that the game's tree draws a line from (its ConnectedNodes): uints from
+  // three bytes into field 103, until the first 0.
+  connectedByte: 103 * 4 + 3,
+  connectedMax: 8,
 } as const
 /** The shared class tree; every other tab is a spec's. */
 const CLASS_TAB = 87
@@ -469,7 +473,15 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     if (signature) signatureSpells.set(specId, signature)
   }
 
-  const candidates: { classId: number; talent: TalentInfo; place: number[]; spells: number[]; free: boolean; requires: number[] }[] = []
+  const candidates: {
+    classId: number
+    talent: TalentInfo
+    place: number[]
+    spells: number[]
+    free: boolean
+    requires: number[]
+    connects: number[]
+  }[] = []
 
   const adv = DbcFile.read(file('CharacterAdvancement'))
   for (let r = 0; r < adv.records; r++) {
@@ -509,6 +521,12 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       }
     }
     const [row, column] = treePosition(adv, r)
+    const connects: number[] = []
+    for (let i = 0; i < ADVANCEMENT.connectedMax; i++) {
+      const other = adv.uintAt(r, ADVANCEMENT.connectedByte + i * 4)
+      if (!other) break
+      if (other !== id && !connects.includes(other)) connects.push(other)
+    }
     const icon = client.spellIcon(spells[0]!)
     const wield = wieldOf(client, spells)
     const ability = client.spellRequirements(spells[0]!)?.passive === false
@@ -529,7 +547,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     }
     // Where it sits in its tree: its row and column, then the points spent in the tree to unlock
     // it and its level.
-    candidates.push({ classId: type.classId, talent, place: [row, column, unlock, requiredLevel], spells, free, requires })
+    candidates.push({ classId: type.classId, talent, place: [row, column, unlock, requiredLevel], spells, free, requires, connects })
   }
 
   // What each entry needs first, as the server checks it: a granted spec talent doesn't wait for a
@@ -549,6 +567,16 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
     const next = kept.filter((c) => (c.talent.requires ?? []).every((id) => ids.has(id)))
     if (next.length === kept.length) break
     kept = next
+  }
+
+  // The lines drawn to each entry, from the entries above it in the same tree that are kept.
+  const keptById = new Map(kept.map((c) => [c.talent.id, c]))
+  for (const c of kept) {
+    const connects = c.connects.filter((id) => {
+      const other = keptById.get(id)
+      return other && other.classId === c.classId && other.talent.spec === c.talent.spec
+    })
+    if (connects.length) c.talent.connects = connects
   }
 
   // Each spec's signature: the class's talent with its signature spell, learned with the spec.
