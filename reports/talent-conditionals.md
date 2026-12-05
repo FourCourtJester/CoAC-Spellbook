@@ -506,7 +506,7 @@ Worth a look:
 Worth a look:
 
 - Depravity (5766): Increases the melee haste of your Undead minions by 5% and gives their critical melee auto attacks a 50% chance to trigger Bone Club, dealing 40% of the damage dealt as Shadow Damage.
-- Plague Horde (4238): Damage dealt by your Undead minions now has a 10% chance to cast Plague Horde on themselves for 5 sec and emit Zombie Plague, dealing ? (+10% of spell power) Plague damage to their target. --- Plague Horde Enrage for 5 sec, increasing their critical strike chance by 10%.
+- Plague Horde (4238): Damage dealt by your Undead minions now has a 10% chance to cast Plague Horde on themselves for 5 sec and emit Zombie Plague, dealing 78 (+10% of spell power) Plague damage to their target. --- Plague Horde Enrage for 5 sec, increasing their critical strike chance by 10%.
 
 ## Pyromancer
 
@@ -534,7 +534,7 @@ Worth a look:
 Worth a look:
 
 - Brilliance (11185): Flamecasting can now stack 2 additional times. --- Flamecasting Increases your spell haste by 5% for 15 sec. Stacks 5 times. Additional applications do not refresh duration.
-- Emberheart (7389): Instantly gain 5 stacks of Flamecasting and then empower all nearby allies with magical fire, increasing their movement speed by 30% for 15 sec. While under the effects of Emberheart direct damage dealt by allies deals ? (+35% of Fire spell power) additional Fire damage. --- Flamecasting Increases your spell haste by 5% for 15 sec. Stacks 5 times. Additional applications do not refresh duration.
+- Emberheart (7389): Instantly gain 5 stacks of Flamecasting and then empower all nearby allies with magical fire, increasing their movement speed by 30% for 15 sec. While under the effects of Emberheart direct damage dealt by allies deals 118 (+35% of Fire spell power) additional Fire damage. --- Flamecasting Increases your spell haste by 5% for 15 sec. Stacks 5 times. Additional applications do not refresh duration.
 
 ### Draconic
 
@@ -749,7 +749,7 @@ Worth a look:
 - Junker (6491): Casting Spanner Smash and Scrap Shot now increases your pet's attack power by 5% for 15 sec, stacking 2 times.
 - Upgrade! (7395): Upgrade nearby Sentry Turrets to a Molten Grenade Turret for 1 min. --- Molten Grenade Turret Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal 133 Fire Damage in an 8 yd radius, plus an additional 95 (+15% of Fire spell power, +8.5% of attack power) Fire Damage over 1.5 sec.
 - Cogmaster (5961): Increases your critical strike chance by 2% and gives ranged critical strikes a 50% chance to generate 3 Scrap.
-- Turret Upgrade Z-15 (9474): Damage dealt by Sentry Turrets now has a 30% chance to cause ? (+20% of attack power) additional Nature damage and increase critical strike chance of the turret by 1%, stacking 5 times, for 8 sec.
+- Turret Upgrade Z-15 (9474): Damage dealt by Sentry Turrets now has a 30% chance to cause 46 (+20% of attack power) additional Nature damage and increase critical strike chance of the turret by 1%, stacking 5 times, for 8 sec.
 
 ## Venomancer
 
