@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ClientData, formatDuration, formatSpellText } from './clientData.ts'
+import { SECTION_BREAK } from '../../src/data/gameText.ts'
 import { floatBits, makeDbc } from './testDbc.ts'
 
 // Values for a fake spell 1 (s1 = 80, s2 = 5 to 10, h = 15) and another spell 2 (s1 = 300).
@@ -111,5 +112,30 @@ describe('enchant spells', () => {
   it('counts a level-scaled value a hair under a whole number as that number', () => {
     expect(client.spellEffects(12, 60)[0]?.value).toBe(9)
     expect(client.spellEffects(12, 45)[0]?.value).toBe(7)
+  })
+})
+
+describe('linked spell tooltips', () => {
+  // Spell 20 links spell 21's tooltip (twice, as `~` pairs do) and its own; 22 links one that isn't there.
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  const spells: Record<number, number | string>[] = [
+    { 0: 20, 136: 'Infused', 170: 'Healing may apply |cFFFFFFFFInfused With Power|r.@s:21:0@~@s:21:-1@@s:20:0@' },
+    { 0: 21, 136: 'Infused With Power', 170: 'Increases critical strike chance by 5%.\r\n\r\nDoes not stack.' },
+    { 0: 22, 136: 'Lonely', 170: 'Teaches you a spell.@s:99:@' },
+  ]
+  writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
+  writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+  for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  writeFileSync(join(dir, 'SkillLineAbility.dbc'), makeDbc(14, []))
+  const client = new ClientData(dir)
+
+  it("adds a linked spell's name and text after the spell's own, as the game draws it", () => {
+    expect(client.spellText(20)).toBe(
+      `Healing may apply |cFFFFFFFFInfused With Power|r.${SECTION_BREAK}|cFFFFFFFFInfused With Power|r\nIncreases critical strike chance by 5%. Does not stack.`,
+    )
+  })
+
+  it('leaves out a linked spell the data lacks', () => {
+    expect(client.spellText(22)).toBe('Teaches you a spell.')
   })
 })

@@ -8,7 +8,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src/data/schema.ts'
-import { stripSpellTags } from '../../src/data/gameText.ts'
+import { SECTION_BREAK, stripSpellTags } from '../../src/data/gameText.ts'
 import { DbcFile } from './dbc.ts'
 
 const SPELL = {
@@ -302,15 +302,32 @@ export class ClientData {
     return undefined
   }
 
-  /** The spell's tooltip text with its $-variables filled in where the data allows. */
-  spellText(id: number, depth = 0): string {
+  /**
+   * The spell's tooltip text with its $-variables filled in where the data allows. A spell whose
+   * text links others' tooltips (`@s:503719:0@`, which the game draws below its own) gets each of
+   * them after it, past a SECTION_BREAK: the linked spell's name on a line of its own, then its text.
+   */
+  spellText(id: number): string {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return ''
+    const sections = linkedSpells(this.spell.string(row, SPELL.description))
+      .filter((linked) => linked !== id)
+      .map((linked) => {
+        const text = this.plainSpellText(linked)
+        return text ? `${SECTION_BREAK}|cFFFFFFFF${this.spellName(linked)}|r\n${text}` : ''
+      })
+    return this.plainSpellText(id) + sections.join('')
+  }
+
+  /** A spell's own tooltip text, without the tooltips it links. */
+  private plainSpellText(id: number, depth = 0): string {
     const cached = this.textCache.get(id)
     if (cached !== undefined) return cached
     const row = this.spellIndex.get(id)
     if (row === undefined) return ''
     const raw = this.spell.string(row, SPELL.description) || this.spell.string(row, SPELL.name)
     const text = formatSpellText(raw, (spellId, token, index) => this.spellValue(spellId ?? id, token, index), (spellId) =>
-      depth < 3 ? this.spellText(spellId, depth + 1) : '',
+      depth < 3 ? this.plainSpellText(spellId, depth + 1) : '',
     )
     this.textCache.set(id, text)
     return text
@@ -632,6 +649,11 @@ const PLAYER_STATS: Record<string, string> = { SP: 'spell power', sp: 'spell pow
 const round2 = (n: number) => Math.round(n * 100) / 100
 /** How the client shows a computed value: whole numbers, with one decimal below 10 ("1.5%"). */
 const display = (n: number) => (Math.abs(n) >= 10 ? Math.round(n) : Math.round(n * 10) / 10)
+
+/** The spells whose tooltips a description links (`@s:503719:0@`, `@s:804378@`), each once, in order. */
+export function linkedSpells(raw: string): number[] {
+  return [...new Set([...raw.matchAll(/@s:(\d+)[^@]*@/g)].map((m) => Number(m[1])))]
+}
 
 /**
  * Fills in a spell description's variables. Handles $s1 (value), $m1, $M1, $h (proc chance),
