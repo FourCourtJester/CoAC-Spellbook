@@ -409,6 +409,11 @@ export interface Consumable {
 export interface Enchant {
   /** The spell that applies it. */
   id: number
+  /**
+   * The SpellItemEnchantment it puts on the item: what the game's item links carry, so an add-on
+   * link (`*` in `g`) names the enchant by it.
+   */
+  enchantment?: number
   /** The spell's name ("Enchant Bracer - Superior Strength", "Lesser Arcanum of Voracity"). */
   name: string
   icon?: string

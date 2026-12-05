@@ -402,6 +402,7 @@ async function main() {
     const userId = userIds.size === 1 ? [...userIds][0] : undefined
     enchants.push({
       id: spell.spell,
+      enchantment: spell.enchantment,
       name: user || (client.spellName(spell.spell) ?? info.name),
       ...(icon && { icon }),
       text: enchantShownText(
