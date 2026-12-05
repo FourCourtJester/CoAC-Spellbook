@@ -63,6 +63,45 @@ describe('formatSpellText player scaling', () => {
   })
 })
 
+describe('formatSpellText formulas', () => {
+  // m1 = 100, a 4 sec duration ticking every second, up to 3 targets.
+  const value = (_id: number | undefined, token: string, _index: number, inFormula: boolean) =>
+    ({ m: 100, i: 3, d: inFormula ? 4 : '4 sec', t: inFormula ? 1000 : 1 })[token.toLowerCase() as 'm']
+
+  it('reads every stat a formula can scale with, in either case', () => {
+    expect(formatSpellText('Deals ${$m1+0+$sps*0.6+$RAP*.2} Shadow damage.', value)).toBe(
+      'Deals 100 (+60% of Shadow spell power, +20% of ranged attack power) Shadow damage.',
+    )
+    expect(formatSpellText('Absorbs ${$STA*3+$int*3+$BH*.5} damage.', value)).toBe(
+      'Absorbs 0 (+300% of Stamina, +300% of Intellect, +50% of bonus healing) damage.',
+    )
+  })
+
+  it('tells a stat from a variable that starts the same way', () => {
+    expect(formatSpellText('Hits up to $i enemies.', value)).toBe('Hits up to 3 enemies.')
+  })
+
+  it('counts ticks with the duration in seconds and the period in milliseconds', () => {
+    expect(formatSpellText('Restores ${($d*1000/$T1)*($m1+$AP*0.05)} health over $d, every $t1 sec.', value)).toBe(
+      'Restores 400 (+20% of attack power) health over 4 sec, every 1 sec.',
+    )
+  })
+
+  it('shows both sides of a choice between stats', () => {
+    expect(formatSpellText('Deals ${$cond($gt($spfr, $spn), $m1+0+$spfr*0.571, $m1+0+$spn*0.871)} Frost damage.', value)).toBe(
+      'Deals 100 (+57.1% of Frost spell power, or +87.1% of Nature spell power when Nature spell power is higher) Frost damage.',
+    )
+  })
+
+  it("shows a stat's share of a value it can't work out", () => {
+    expect(formatSpellText('Deals ${$m3*$<scalingbp>+$RAP*0.15} damage.', value)).toBe(
+      'Deals ? (+15% of ranged attack power) damage.',
+    )
+    expect(formatSpellText('Deals ${$<mult>*$SP} damage.', value)).toBe('Deals ? damage.')
+    expect(formatSpellText('Deals ${$m1*$<scalingbp>} damage.', value)).toBe('Deals ? damage.')
+  })
+})
+
 describe('formatDuration', () => {
   it('uses the client tooltip style', () => {
     expect(formatDuration(15000)).toBe('15 sec')
