@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ClientData, formatDuration, formatSpellText } from './clientData.ts'
+import { ClientData, formatDuration, formatSpellText, parseDescriptionVariables } from './clientData.ts'
 import { SECTION_BREAK } from '../../src/data/gameText.ts'
 import { floatBits, makeDbc } from './testDbc.ts'
 
@@ -102,6 +102,28 @@ describe('formatSpellText formulas', () => {
   })
 })
 
+describe('description variables', () => {
+  const value = (_id: number | undefined, token: string) => ({ m: 100 })[token.toLowerCase() as 'm']
+  const variables = parseDescriptionVariables('$scalingbp=${$m1/50}\r\n$mult=$<scalingbp>*3\r\n$bonus=$m1+$AP*0.1')
+
+  it('reads one named formula a line', () => {
+    expect(variables).toEqual({ scalingbp: '${$m1/50}', mult: '$<scalingbp>*3', bonus: '$m1+$AP*0.1' })
+  })
+
+  it('fills in a named value, in a formula or out of one', () => {
+    expect(formatSpellText('Deals ${$m1*$<scalingbp>+$RAP*0.15} damage.', value, undefined, variables)).toBe(
+      'Deals 200 (+15% of ranged attack power) damage.',
+    )
+    expect(formatSpellText('Deals $<bonus> damage, $<mult> times.', value, undefined, variables)).toBe(
+      'Deals 100 (+10% of attack power) damage, 6 times.',
+    )
+  })
+
+  it('marks a named value the data lacks', () => {
+    expect(formatSpellText('Deals $<missing> damage.', value, undefined, variables)).toBe('Deals ? damage.')
+  })
+})
+
 describe('formatDuration', () => {
   it('uses the client tooltip style', () => {
     expect(formatDuration(15000)).toBe('15 sec')
@@ -176,5 +198,19 @@ describe('linked spell tooltips', () => {
 
   it('leaves out a linked spell the data lacks', () => {
     expect(client.spellText(22)).toBe('Teaches you a spell.')
+  })
+})
+
+describe('named values from SpellDescriptionVariables.dbc', () => {
+  // Spell 30 (s1 = 50) names row 7, which defines $scalingbp as twice its s1.
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, [{ 0: 30, 80: 49, 136: 'Named', 170: 'Deals ${$<scalingbp>+$SP*0.5} damage.', 232: 7 }]))
+  writeFileSync(join(dir, 'SpellDescriptionVariables.dbc'), makeDbc(2, [{ 0: 7, 1: '$scalingbp=${$m1*2}' }]))
+  writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, []))
+  for (const name of ['ItemRandomProperties', 'ItemSet']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  writeFileSync(join(dir, 'SkillLineAbility.dbc'), makeDbc(14, []))
+
+  it("uses the spell's row", () => {
+    expect(new ClientData(dir).spellText(30)).toBe('Deals 100 (+50% of spell power) damage.')
   })
 })

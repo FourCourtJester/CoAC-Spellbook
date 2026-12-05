@@ -15,6 +15,7 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'RandPropPoints', required: false, fields: 16, use: 'random suffix stat values' },
   { name: 'SpellDuration', required: false, fields: 4, use: 'durations in spell text' },
   { name: 'SpellRadius', required: false, fields: 4, use: 'radii in spell text' },
+  { name: 'SpellDescriptionVariables', required: false, fields: 2, use: 'named values in spell text ($<scalingbp>)' },
   { name: 'ChrClasses', required: false, fields: 60, use: 'class picker (planner)' },
   { name: 'ChrRaces', required: false, fields: 69, use: 'race picker (planner)' },
   { name: 'ChrSpecs', required: false, fields: 65, use: 'specs and their icons (planner)' },

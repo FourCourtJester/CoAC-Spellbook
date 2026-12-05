@@ -49,6 +49,8 @@ const SPELL = {
   miscValueB: [113, 114, 115],
   name: 136,
   description: 170,
+  /** The SpellDescriptionVariables.dbc row naming values its text uses ($<scalingbp>). */
+  descriptionVariables: 232,
 } as const
 /** How far from a whole number a level-scaled value can be from float error and still count as it. */
 const FLOAT_SLACK = 0.005
@@ -134,6 +136,8 @@ export class ClientData {
   /** Optional: SpellDuration.dbc (duration index -> milliseconds) and SpellRadius.dbc (index -> yards). */
   private readonly durations = new Map<number, number>()
   private readonly radii = new Map<number, number>()
+  /** Optional: SpellDescriptionVariables.dbc, row ID -> its named values ($scalingbp=$m2*0.5). */
+  private readonly descriptionVariables = new Map<number, Record<string, string>>()
   /** Optional: vendor prices, faction names and item icons. */
   private readonly extendedCost?: DbcFile
   private readonly extendedCostIndex: Map<number, number> = new Map()
@@ -198,6 +202,10 @@ export class ClientData {
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')
       for (let r = 0; r < d.records; r++) this.radii.set(d.uint(r, 0), d.float(r, 1))
+    }
+    if (existsSync(join(dir, 'SpellDescriptionVariables.dbc'))) {
+      const d = read('SpellDescriptionVariables')
+      for (let r = 0; r < d.records; r++) this.descriptionVariables.set(d.uint(r, 0), parseDescriptionVariables(d.string(r, 1)))
     }
   }
 
@@ -329,8 +337,11 @@ export class ClientData {
     const row = this.spellIndex.get(id)
     if (row === undefined) return ''
     const raw = this.spell.string(row, SPELL.description) || this.spell.string(row, SPELL.name)
-    const text = formatSpellText(raw, (spellId, token, index, inFormula) => this.spellValue(spellId ?? id, token, index, inFormula), (spellId) =>
-      depth < 3 ? this.plainSpellText(spellId, depth + 1) : '',
+    const text = formatSpellText(
+      raw,
+      (spellId, token, index, inFormula) => this.spellValue(spellId ?? id, token, index, inFormula),
+      (spellId) => (depth < 3 ? this.plainSpellText(spellId, depth + 1) : ''),
+      this.descriptionVariables.get(this.spell.uint(row, SPELL.descriptionVariables)),
     )
     this.textCache.set(id, text)
     return text
@@ -710,12 +721,14 @@ export function linkedSpells(raw: string): number[] {
  * formula $d is in seconds and $t1 in milliseconds, as the client reads them. Formulas that scale
  * with a player stat ($SP, $sps, $AP, $RAP, $BH, $STA…) become "150 (+30% of spell power)", and a
  * choice between two stats shows both. Variables it can't resolve become "?", though a formula
- * with one still shows the share a stat adds when that doesn't depend on it.
+ * with one still shows the share a stat adds when that doesn't depend on it. Named values
+ * ($<scalingbp>) come from `variables`, the spell's row of SpellDescriptionVariables.dbc.
  */
 export function formatSpellText(
   raw: string,
   value: ValueLookup,
   otherSpellText: (spellId: number) => string = () => '',
+  variables: Record<string, string> = {},
 ): string {
   let lastNumber = 2
   const resolve = (spellId: string | undefined, token: string, index: string | undefined, inFormula = false) => {
@@ -724,7 +737,7 @@ export function formatSpellText(
     return v
   }
 
-  let text = stripSpellTags(raw)
+  let text = withDescriptionVariables(stripSpellTags(raw), variables)
     // $@spelldesc12345: another spell's description.
     .replace(/\$@spelldesc(\d+)/g, (_, id: string) => otherSpellText(Number(id)))
     // ${expression}: arithmetic over variables.
@@ -768,6 +781,9 @@ export function formatSpellText(
       return String(display(result))
     })
 
+  // A named value the data doesn't define.
+  text = text.replace(/\$<[^>]*>/g, '?')
+
   // $lsingular:plural; and $gmale:female;
   text = text.replace(/\$[lL]([^:;]*):([^;]*);/g, (_, one: string, many: string) => (lastNumber === 1 ? one : many))
   text = text.replace(/\$[gG]([^:;]*):([^;]*);/g, (_, male: string) => male)
@@ -780,6 +796,49 @@ export function formatSpellText(
     return v === undefined ? '?' : String(typeof v === 'number' ? display(v) : v)
   })
   return text.replace(/\s+/g, ' ').trim()
+}
+
+/**
+ * SpellDescriptionVariables.dbc's text: one "$name=formula" a line ("$scalingbp=$m2*0.5",
+ * "$mult=${$m1/100}"), names in lower case.
+ */
+export function parseDescriptionVariables(raw: string): Record<string, string> {
+  const variables: Record<string, string> = {}
+  for (const m of raw.matchAll(/\$(\w+)\s*=\s*([\s\S]*?)\s*(?=\$\w+\s*=|$)/g)) variables[m[1]!.toLowerCase()] = m[2]!
+  return variables
+}
+
+/**
+ * Puts each named value's formula where the text uses it: in a formula as (formula), elsewhere as
+ * ${formula}. One that names another is filled in too. Names the data lacks are left for later.
+ */
+function withDescriptionVariables(text: string, variables: Record<string, string>): string {
+  if (!Object.keys(variables).length) return text
+  const formula = (name: string, depth = 0): string | undefined => {
+    const definition = variables[name.toLowerCase()]
+    if (definition === undefined || depth > 5) return undefined
+    const inner = /^\$\{([^}]*)\}$/.exec(definition)?.[1] ?? definition
+    let missing = false
+    const expanded = inner
+      .replace(/\$\{([^}]*)\}/g, '($1)')
+      .replace(/\$<([^>]*)>/g, (_, other: string) => {
+        const f = formula(other, depth + 1)
+        if (f === undefined) missing = true
+        return `(${f})`
+      })
+    return missing ? undefined : expanded
+  }
+  return text
+    .replace(/\$\{([^}]*)\}/g, (_whole, expr: string) =>
+      `\${${expr.replace(/\$<([^>]*)>/g, (m, name: string) => {
+        const f = formula(name)
+        return f === undefined ? m : `(${f})`
+      })}}`,
+    )
+    .replace(/\$<([^>]*)>/g, (m, name: string) => {
+      const f = formula(name)
+      return f === undefined ? m : `\${${f}}`
+    })
 }
 
 /**

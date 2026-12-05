@@ -105,6 +105,7 @@ The files it extracts:
 | `ItemSet.dbc` | yes | set bonuses |
 | `ItemRandomSuffix.dbc`, `RandPropPoints.dbc` | optional | random suffix rolls and their values |
 | `SpellDuration.dbc`, `SpellRadius.dbc` | optional | durations and radii in spell text (otherwise "?") |
+| `SpellDescriptionVariables.dbc` | optional | named values in spell text, such as a talent's damage before scaling (otherwise "?") |
 | `ItemExtendedCost.dbc` | optional | vendor prices in tokens, marks, honor (and phase gating of those vendor items) |
 | `Faction.dbc` | optional | faction names for required reputation |
 | `ItemDisplayInfo.dbc` | optional | item icon names |
