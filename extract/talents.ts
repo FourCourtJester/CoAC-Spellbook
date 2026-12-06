@@ -209,6 +209,7 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       out = misc === 0 ? [fx('mana', value, true)] : []
       break
     case 22: // MOD_RESISTANCE: armor is the physical school
+    case 143: // MOD_RESISTANCE_EXCLUSIVE: the same, the highest of its kind counting
       out = [
         ...(misc & 1 ? [fx('armor')] : []),
         ...SCHOOLS.filter(([bit]) => misc & bit).map(([, r]) => fx(`${r}Resistance`)),

@@ -516,6 +516,50 @@ export interface ClassInfo {
    * 26 and 25, the level 60 budget.
    */
   talentPoints?: { class: number; spec: number }
+  /**
+   * The class's stances and long buffs it casts on itself (an hour's buff, an aura, a stance), at
+   * their rank at `CharacterData.level`: conditionals the player switches on, one at a time in each
+   * exclusive group. Missing in data extracted without them.
+   */
+  buffs?: ClassBuff[]
+}
+
+/** A stance or a long buff the class casts on itself, as a conditional. */
+export interface ClassBuff {
+  /** The spell's first rank: how characters and share links save it. */
+  id: number
+  /** The rank the class has at `CharacterData.level`: what it gives. */
+  spell: number
+  name: string
+  icon?: string
+  /** The rank's tooltip text. */
+  text?: string
+  /** A stance (it lasts until cancelled), rather than a buff with a duration. */
+  stance?: true
+  /**
+   * The exclusive groups it's in: only one buff of a group is up at a time (the server's spell
+   * groups, as a Greater buff and its buff; below zero, those a server script keeps, as the
+   * Guardian's formations).
+   */
+  groups?: number[]
+  /** What it gives the caster, counted while switched on. */
+  effects: TalentEffect[]
+  /** Talents that make it stronger, while they're learned. */
+  boosts?: BuffBoost[]
+}
+
+/**
+ * A talent that makes a class buff stronger: so much more of its effects at each rank, as the
+ * server's spell modifiers do (Bellowing Voice: shouts 20% stronger).
+ */
+export interface BuffBoost {
+  /** The talent (CharacterAdvancement entry), counted at the rank learned. */
+  talent: number
+  /** How much more at each rank: points, or percent with `percent`. */
+  ranks: number[]
+  percent?: true
+  /** The buff's effects it adds to, by their place in `effects`; absent for all of them. */
+  effects?: number[]
 }
 
 /** What a talent changes. Percentage-point targets (crit, hit, haste...) are always in percent. */

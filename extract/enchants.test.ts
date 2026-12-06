@@ -15,7 +15,7 @@ function fakeClient(enchantments: Record<number, Effect[]>, spells: Record<numbe
   } as unknown as ClientData
 }
 
-const aura = (aura: number, misc: number, value: number): SpellEffect => ({ effect: 6, aura, misc, miscB: 0, value, triggerSpell: 0, target: 1 })
+const aura = (aura: number, misc: number, value: number): SpellEffect => ({ index: 0, effect: 6, aura, misc, miscB: 0, value, triggerSpell: 0, target: 1 })
 
 describe('enchant effects', () => {
   it('counts plain stats, armor and resistances, skipping zeros', () => {

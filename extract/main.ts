@@ -31,6 +31,7 @@ import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './release
 import { readClassClientInfo } from './classClient.ts'
 import { racialSpells, readRacials } from './racials.ts'
 import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
+import { readClassBuffs } from './classBuffs.ts'
 import { classTableSpells, readClassTables } from './classTables.ts'
 import { readScriptSources, scriptSpells } from './scriptSpells.ts'
 import { readTalentPoints, readTalents } from './talents.ts'
@@ -334,14 +335,26 @@ async function main() {
       if (traits?.length) race.traits = traits
     }
   }
+  // The server's class spells, rank progression and custom resources (src/server/coa).
+  const classTables = client ? readClassTables(args.server!) : {}
+  // Stances and long self buffs, as conditionals.
+  if (client) {
+    const buffs = readClassBuffs(client, classTables, { members: spellServer.groupMembers, rules: spellServer.groupRules }, talents, level)
+    for (const cls of characters.classes) {
+      const list = buffs.get(cls.id)
+      if (list?.length) cls.buffs = list
+    }
+  }
   if (characters.classes.length) {
     const talentCount = characters.classes.reduce((n, c) => n + (c.talents?.length ?? 0), 0)
+    const buffCount = characters.classes.reduce((n, c) => n + (c.buffs?.length ?? 0), 0)
     log(
       `Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}` +
         (talentCount
           ? `, ${talentCount} talents` +
             (talentPoints.size ? '' : ' (no CharacterAdvancementEssence.dbc: the planner assumes 26 class and 25 spec points)')
-          : ', no talent catalog (extract the client to add talents)'),
+          : ', no talent catalog (extract the client to add talents)') +
+        (buffCount ? `, ${buffCount} stances and buffs` : ''),
     )
   } else {
     log('No class data in this database build: the planner has no classes. Rebuild with npm run update -- --rebuild.')
@@ -559,8 +572,6 @@ async function main() {
       if (!kept.has(Number(row.entry))) continue
       for (let i = 1; i <= 5; i++) if (Number(row[`spellid_${i}`]) > 0) start.add(Number(row[`spellid_${i}`]))
     }
-    // The server's class spells, rank progression and custom resources (src/server/coa).
-    const classTables = readClassTables(args.server!)
     for (const id of classTableSpells(classTables, characters.level)) start.add(id)
     // Spells the server's C++ scripts cast, which no table or Spell.dbc field leads to.
     const scripted = scriptSpells(readScriptSources(args.server!), (id) => client.hasSpell(id))

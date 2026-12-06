@@ -18,6 +18,8 @@ describe('talent effects', () => {
       { target: 'hitMelee', value: 2 },
       { target: 'hitSpell', value: 2 },
     ])
+    // A resistance aura that doesn't stack with its kind (Berserker Aura) is still resistance.
+    expect(effectToStats(143, 16, 60, noReq)).toEqual([{ target: 'frostResistance', value: 60 }])
     expect(effectToStats(142, 1, 10, noReq)).toEqual([{ target: 'armor', value: 10, percent: true, base: true }])
     // Attack power from a share of Strength.
     expect(effectToStats(268, 0, 10, noReq)).toEqual([{ target: 'attackPower', value: 10, from: 'strength' }])
