@@ -99,14 +99,23 @@ export function toItem(
     const id = num(row[`spellid_${i}`])
     if (id <= 0) continue
     const trigger = num(row[`spelltrigger_${i}`])
+    const cooldown = num(row[`spellcooldown_${i}`] ?? -1)
+    const category = num(row[`spellcategory_${i}`] ?? 0)
+    const categoryCooldown = num(row[`spellcategorycooldown_${i}`] ?? -1)
+    const charges = num(row[`spellcharges_${i}`] ?? 0)
     const proc =
       trigger === ITEM_SPELLTRIGGER_CHANCE_ON_HIT && spellProc
-        ? itemHitProc(
-            { ppmRate: num(row[`spellppmRate_${i}`]), cooldown: num(row[`spellcooldown_${i}`] ?? -1), categoryCooldown: num(row[`spellcategorycooldown_${i}`] ?? -1) },
-            spellProc(id),
-          )
+        ? itemHitProc({ ppmRate: num(row[`spellppmRate_${i}`]), cooldown, categoryCooldown }, spellProc(id))
         : undefined
-    spells.push({ id, trigger, ...(proc && { proc }) })
+    spells.push({
+      id,
+      trigger,
+      ...(proc && { proc }),
+      ...(cooldown !== -1 && { cooldown }),
+      ...(category !== 0 && { category }),
+      ...(categoryCooldown !== -1 && { categoryCooldown }),
+      ...(charges !== 0 && { charges }),
+    })
   }
   if (spells.length) item.spells = spells
 

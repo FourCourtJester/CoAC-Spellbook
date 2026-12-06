@@ -47,9 +47,23 @@ describe('toItem', () => {
     ])
     // The item's PPM and cooldown win.
     const ppm = toItem({ ...row, spellppmRate_1: 1, spellcooldown_1: 45000, spellcategorycooldown_1: -1 }, undefined, () => spell)
-    expect(ppm.spells?.[0]).toEqual({ id: 18797, trigger: 2, proc: { ppm: 1, cooldown: 45000 } })
+    expect(ppm.spells?.[0]).toEqual({ id: 18797, trigger: 2, proc: { ppm: 1, cooldown: 45000 }, cooldown: 45000 })
     // Without a client the spells come as before.
     expect(toItem(row).spells?.[0]).toEqual({ id: 18797, trigger: 2 })
+  })
+
+  it("carries each spell's cooldown, category and charges, leaving out their defaults", () => {
+    const row = {
+      ...crown,
+      ...{ spellid_1: 23723, spelltrigger_1: 0, spellcooldown_1: -1, spellcategory_1: 1141, spellcategorycooldown_1: 120000, spellcharges_1: 0 },
+      ...{ spellid_2: 7597, spelltrigger_2: 1, spellcooldown_2: -1, spellcategory_2: 0, spellcategorycooldown_2: -1, spellcharges_2: 0 },
+      ...{ spellid_3: 17528, spelltrigger_3: 0, spellcooldown_3: 0, spellcategory_3: 4, spellcategorycooldown_3: -1, spellcharges_3: -3 },
+    }
+    expect(toItem(row).spells).toEqual([
+      { id: 23723, trigger: 0, category: 1141, categoryCooldown: 120000 },
+      { id: 7597, trigger: 1 },
+      { id: 17528, trigger: 0, cooldown: 0, category: 4, charges: -3 },
+    ])
   })
 
   it('skips and reports stat types the server does not define', () => {

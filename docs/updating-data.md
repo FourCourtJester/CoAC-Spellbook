@@ -457,6 +457,17 @@ they were added rebuilds it on its own ("the extractor now needs more tables"). 
 extract says so and takes the rates from Spell.dbc alone. Crusader then reads as the weapon chance
 instead of its 1 PPM.
 
+## Item cooldowns and charges (for simulators)
+
+Each `items[].spells[]` entry also carries its slot's `item_template` cooldown fields, left out at
+their defaults: `cooldown` (`spellcooldown_N`, default -1), `category` (`spellcategory_N`, 0),
+`categoryCooldown` (`spellcategorycooldown_N`, -1) and `charges` (`spellcharges_N`, 0). The
+server (`Player::AddSpellAndCategoryCooldowns`) uses the item's cooldown, category and category
+cooldown when either cooldown is 0 or more, and the spell's own (`recoveryTime`, `category`,
+`categoryRecoveryTime` in spells.json) when both are -1. Items sharing a category share its
+cooldown. `charges` above 0 are uses before the item is spent but kept; below 0 the item is used
+up with the last.
+
 ## Spell export (for simulators)
 
 Next to `items.json`, the extract writes `public/data/spells.json` for simulators (Hourglass). The

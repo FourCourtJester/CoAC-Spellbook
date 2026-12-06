@@ -231,6 +231,21 @@ export interface AuraProc extends ProcRate {
   charges?: number
 }
 
+/** A spell an item applies; see Item.spells. */
+export interface ItemSpell {
+  id: number
+  trigger: number
+  proc?: ProcRate
+  /** spellcooldown_N, when not -1. */
+  cooldown?: number
+  /** spellcategory_N, when not 0. */
+  category?: number
+  /** spellcategorycooldown_N, when not -1. */
+  categoryCooldown?: number
+  /** spellcharges_N, when not 0. */
+  charges?: number
+}
+
 export interface Item {
   id: number
   name: string
@@ -261,8 +276,15 @@ export interface Item {
    * Spells the item applies, by trigger: 0 on use, 1 on equip, 2 chance on hit. A chance on hit
    * carries how often the server casts it (`proc`); an equip spell that procs has its rate in
    * ItemDataFile.procs.
+   *
+   * The rest are the slot's item_template fields, left out at their defaults. As the server has it
+   * (Player::AddSpellAndCategoryCooldowns), when `cooldown` or `categoryCooldown` is there (0 or
+   * more) the item's `cooldown`, `category` and `categoryCooldown` are used, missing ones as 0 and
+   * -1; with neither, the spell's own (spells.json `recoveryTime`, `category`,
+   * `categoryRecoveryTime`). Milliseconds. `charges`: 0 unlimited; above 0 that many, the item
+   * kept; below 0 that many, the item used up with the last.
    */
-  spells?: { id: number; trigger: number; proc?: ProcRate }[]
+  spells?: ItemSpell[]
   /**
    * Set when the item rolls a random enchant ("of the Bear"). The possible rolls are in
    * ItemDataFile.randomEnchants[group] (kind "property") or randomSuffixes[group] (kind "suffix").
