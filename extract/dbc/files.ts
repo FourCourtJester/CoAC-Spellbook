@@ -31,6 +31,8 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'gtChanceToSpellCritBase', required: false, fields: 1, use: 'spell crit from intellect (planner)' },
   { name: 'gtRegenMPPerSpt', required: false, fields: 1, use: 'mana regen from spirit (planner)' },
   { name: 'SpellIcon', required: false, fields: 2, use: 'talent icons (planner)' },
+  // CoAC's: the spells a modifier without a class mask changes (SpellInfo::IsAffectedBySpellMod).
+  { name: 'SpellAffect', required: false, fields: 3, atLeast: true, use: 'modifier targets (spells.json)' },
   // CoAC's talent catalog, as the server reads it (src/server/coa/AscensionCoATalentData.cpp).
   { name: 'CharacterAdvancement', required: false, fields: 74, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementClassTypes', required: false, fields: 5, atLeast: true, use: 'talents (planner)' },

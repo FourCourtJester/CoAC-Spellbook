@@ -9,7 +9,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src/data/schema.ts'
 import { SECTION_BREAK, stripSpellTags } from '../../src/data/gameText.ts'
-import type { ExportedSpell } from '../../src/data/spellSchema.ts'
+import type { ExportedSpell, SpellAffect } from '../../src/data/spellSchema.ts'
 import { DbcFile } from './dbc.ts'
 import { float32, readSpellEntry } from './spellEntry.ts'
 
@@ -199,6 +199,8 @@ export class ClientData {
   private readonly randPropPointsIndex: Map<number, number> = new Map()
   /** Optional: SpellIcon.dbc, icon ID -> icon name. */
   private readonly spellIcons: Map<number, string> = new Map()
+  /** Optional: SpellAffect.dbc's rows, in the file's order; undefined without the file. */
+  readonly spellAffects?: SpellAffect[]
 
   /** Level used for level-scaled values in spell text ($PL, $ppl1): the planner's level cap. */
   playerLevel: number
@@ -254,6 +256,11 @@ export class ClientData {
         const path = d.string(r, 1)
         if (path) this.spellIcons.set(d.uint(r, 0), path.split(/[\\/]/).pop()!.replace(/\.blp$/i, ''))
       }
+    }
+    if (existsSync(join(dir, 'SpellAffect.dbc'))) {
+      const d = read('SpellAffect')
+      this.spellAffects = []
+      for (let r = 0; r < d.records; r++) this.spellAffects.push({ modifier: d.uint(r, 1), affected: d.int(r, 2) })
     }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')

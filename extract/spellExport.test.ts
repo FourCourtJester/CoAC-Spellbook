@@ -163,4 +163,13 @@ describe('buildSpellExport', () => {
     ])
     expect(file.server.groups?.rules).toEqual([{ group_id: 1, stack_rule: 1, description: 'a' }])
   })
+  it("keeps SpellAffect.dbc's rows for the modifiers in the export, and none without the file", () => {
+    const rows = [
+      { modifier: 1, affected: 500 },
+      { modifier: 32, affected: -40 },
+      { modifier: 99, affected: 1 },
+    ]
+    expect(buildSpellExport([1, 32], (id) => book[id], server, 'abc', {}, [], rows).spellAffects).toEqual(rows.slice(0, 2))
+    expect(file.spellAffects).toBeUndefined()
+  })
 })

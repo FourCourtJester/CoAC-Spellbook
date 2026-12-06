@@ -114,6 +114,7 @@ The files it extracts:
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
 | `gtChanceToMeleeCrit.dbc`, `gtChanceToMeleeCritBase.dbc`, `gtChanceToSpellCrit.dbc`, `gtChanceToSpellCritBase.dbc` | optional | crit chance from agility and intellect (spell crit in the stats) |
 | `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
+| `SpellAffect.dbc` | optional | which spells a modifier without a class mask changes (`spellAffects` in spells.json) |
 | `CharacterAdvancementEssence.dbc` | optional | the talent points at the level cap (otherwise the planner assumes 26 class and 25 spec points) |
 
 To re-check the folder later without extracting again:
@@ -496,6 +497,14 @@ English strings only, and fields at zero are left out. Alongside the indices, `c
 (SpellRadius.dbc) are looked up when those files are there, `icon` is the icon's name from
 SpellIcon.dbc (its PNG is `public/icons/<name in lower case>.png`, written by the icon step), and
 `text` is the planner's tooltip.
+
+**Modifier targets.** `spellAffects` holds CoAC's SpellAffect.dbc rows whose `modifier` is a
+spell in the file, as `{ modifier, affected }`. When one of the modifier's effects is a spell
+modifier (`ADD_FLAT_MODIFIER`, `ADD_PCT_MODIFIER`) with no class mask, the server makes it change
+`affected` instead, or every rank of the spell starting the chain `-affected` when that's below
+zero (`SpellInfo::IsAffectedBySpellMod`); a modifier with several rows changes each. The rows say
+nothing of which effect: every maskless modifier effect of that spell counts. Without the file the
+key is left out.
 
 **Server rows.** `server` holds the world database's rows for those spells, comments dropped. A
 negative spell ID in a table stands for every rank (`spell_ranks`), so a row is kept when any rank

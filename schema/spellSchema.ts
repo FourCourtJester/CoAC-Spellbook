@@ -190,11 +190,25 @@ export interface ScriptSpell {
   files: string[]
 }
 
+/**
+ * A row of CoAC's SpellAffect.dbc: a spell whose modifiers (ADD_FLAT_MODIFIER,
+ * ADD_PCT_MODIFIER) have no class mask changes `affected` instead, or every rank of the spell
+ * starting the chain -`affected` when it's below zero. The server checks it for each of the
+ * modifier spell's effects that has no mask (SpellInfo::IsAffectedBySpellMod); a modifier with
+ * several rows changes each.
+ */
+export interface SpellAffect {
+  modifier: number
+  affected: number
+}
+
 export interface SpellDataFile {
   schemaVersion: number
   /** The items.json dataVersion these spells go with. */
   dataVersion: string
   spells: Record<number, ExportedSpell>
+  /** SpellAffect.dbc's rows for the modifier spells in `spells`; missing without the file. */
+  spellAffects?: SpellAffect[]
   /** Server rows for the spells in `spells`. A table the world data lacks is missing. */
   server: {
     /** spell_bonus_data: spell power and attack power coefficients. */
