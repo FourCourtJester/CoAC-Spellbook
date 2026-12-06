@@ -7,12 +7,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import type { ScriptSpell } from '../../src/data/spellSchema.ts'
-import { CLASS_DATA, PROGRESSION_DATA, RESOURCE_DATA } from './classTables.ts'
+import { CLASS_DATA, PROGRESSION_DATA, RESOURCE_DATA, TALENT_REPLACEMENT_DATA, TAUGHT_ABILITY_DATA } from './classTables.ts'
 
 export const SCRIPT_DIR = 'src/server/coa'
 
 /** The data headers classTables.ts reads: their IDs come in through the class tables. */
-const TABLE_HEADERS = new Set([CLASS_DATA, PROGRESSION_DATA, RESOURCE_DATA].map((p) => relative(SCRIPT_DIR, p)))
+const TABLE_HEADERS = new Set([CLASS_DATA, PROGRESSION_DATA, RESOURCE_DATA, TALENT_REPLACEMENT_DATA, TAUGHT_ABILITY_DATA].map((p) => relative(SCRIPT_DIR, p)))
 
 /**
  * Files whose numbers are other things, many of which are also spell IDs in Spell.dbc: together

@@ -192,6 +192,37 @@ export interface ClassTables {
    * docs/coa/rotation-assist.md.
    */
   rotationRules?: CppRow[]
+  /**
+   * `TalentReplacements` (AscensionTalentReplacementData.h): a talent (`parentSpellId`) that, for
+   * a spec, swaps a spell the class has (`originalSpellId`) for another, by level; spec 0 is every
+   * spec. `requiresAura` (only when set) makes the swap last while the talent's aura is up, with
+   * at least `minAuraStacks` stacks when given.
+   */
+  talentReplacements?: TalentReplacement[]
+  /**
+   * `TaughtAbilities` (AscensionTaughtAbilityData.h): a spell (`parentSpellId`) that, for a spec,
+   * teaches `spellId` from `requiredLevel`.
+   */
+  taughtAbilities?: TaughtAbility[]
+}
+
+export interface TalentReplacement {
+  classId: number
+  specId: number
+  parentSpellId: number
+  originalSpellId: number
+  /** The replacing spell's ranks, lowest first, each from `requiredLevel`. */
+  ranks: { spellId: number; requiredLevel: number }[]
+  requiresAura?: true
+  minAuraStacks?: number
+}
+
+export interface TaughtAbility {
+  classId: number
+  specId: number
+  requiredLevel: number
+  parentSpellId: number
+  spellId: number
 }
 
 /**
@@ -242,6 +273,13 @@ export interface SpellDataFile {
     overrides?: ServerRow[]
     /** spell_ranks: rank chains, which a negative spell ID in the tables above stands for. */
     ranks?: ServerRow[]
+    /**
+     * spell_custom_attr: spell_id and attributes, a mask of the server's SPELL_ATTR0_CU_* flags
+     * (SpellInfo.h), such as 0x100 DIRECT_DAMAGE, 0x8000 IGNORE_ARMOR, 0x100000 BINARY_SPELL,
+     * 0x1000 << n NEGATIVE_EFFn and 0x2000000 << n POSITIVE_EFFn. SpellMgr adds more flags in
+     * code (LoadSpellInfoCustomAttributes), which aren't here.
+     */
+    customAttributes?: ServerRow[]
     /** Spells the C++ scripts in src/server/coa name, by spell ID: see `ScriptSpell`. */
     scriptSpells?: ScriptSpell[]
   } & ClassTables

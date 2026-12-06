@@ -54,4 +54,6 @@ export const EXTRACT_TABLES = [
   'spell_group_stack_rules',
   'spell_dbc',
   'spell_ranks',
+  // The server's custom spell attributes (SPELL_ATTR0_CU_*), for the spell export.
+  'spell_custom_attr',
 ]

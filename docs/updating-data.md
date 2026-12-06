@@ -534,8 +534,9 @@ of its spell is in the file.
 | `groups` | `{ members, rules }`: every row of each `spell_group` with a spell here (and the groups it names with a negative ID), and their `spell_group_stack_rules` |
 | `overrides` | `spell_dbc`, columns at zero or empty left out, and of the text columns only `_Lang_enUS` |
 | `ranks` | `spell_ranks`, so negative IDs can be read |
+| `customAttributes` | `spell_custom_attr`: `attributes` is a mask of the server's `SPELL_ATTR0_CU_*` flags (`SpellInfo.h`). SpellMgr sets more in code, which aren't here |
 
-**Class tables.** Four keys come from C++ headers in the server source rather than the world
+**Class tables.** Six keys come from C++ headers in the server source rather than the world
 database (`scripts/extract/classTables.ts`). Every class's rows are kept, each under its struct's
 field names in camelCase, with the struct's default where a row leaves a field out, enum values
 as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the checkout lacks leaves its key out.
@@ -546,12 +547,14 @@ as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the c
 | `progression` | `Ranks` in `AscensionSpellProgressionData.h`: `{ classId, firstSpellId, spellId, requiredLevel }`, each rank of a class's spell |
 | `resources` | `AscensionCustomResourceData.h`: `displays` (`ResourceDisplays`), `thresholds` (`ResourceThresholdRules`), `gains` (`ResourceGainRules`), `nativePowerGains` (`NativePowerGainRules`) and `costs` (`ResourceCostRules`) |
 | `rotationRules` | `CoARotationAssist::Rules` in `CoARotationData.h`, struct `Rule` in `CoARotationAssist.h`: `{ specialization, spell, when, argument, threshold, selfOnly }`, the one-button `.rotation` command's priority list, each spec's rows in order (see `src/data/spellSchema.ts` for when each condition holds) |
+| `talentReplacements` | `TalentReplacements` in `AscensionTalentReplacementData.h`: `{ classId, specId, parentSpellId, originalSpellId, ranks: [{ spellId, requiredLevel }], requiresAura?, minAuraStacks? }`, a talent that swaps a spell the class has for another, by level (spec 0 is every spec). Ranks with spell 0 are left out, and `requiresAura` and `minAuraStacks` are there only on rows that set them |
+| `taughtAbilities` | `TaughtAbilities` in `AscensionTaughtAbilityData.h`: `{ classId, specId, requiredLevel, parentSpellId, spellId }`, a spell that teaches another to a spec from a level |
 
 **Spells the scripts cast.** The server's C++ scripts (`src/server/coa`) cast spells no table or
 Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives
 (`scripts/extract/scriptSpells.ts`). Every `.cpp` and `.h` there is read with its comments
 stripped, and every whole number of 5 to 7 digits that Spell.dbc has is kept, with the files it's
-in. Left out are the three class-table headers above, whose IDs come in through those keys, and
+in. Left out are the class-table headers above, whose IDs come in through those keys, and
 the files in `NOT_COMBAT`, whose numbers are creature, display, item or checkpoint IDs, mount and
 pet spells, or the server's tests: many of them are also spell IDs, and together they would add
 about 10,000 spells no simulator casts. A spell another file names still comes in. They're listed

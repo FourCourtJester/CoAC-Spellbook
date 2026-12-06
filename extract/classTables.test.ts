@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ExportedSpell } from '../../src/data/spellSchema.ts'
-import { classTableSpells, readCppArray } from './classTables.ts'
+import { classTableSpells, readCppArray, readTalentReplacements } from './classTables.ts'
 import { buildSpellExport } from './spellExport.ts'
 
 // Cut down from src/server/coa/AscensionCustomResourceData.h and its neighbours.
@@ -132,5 +132,81 @@ namespace CoARotationAssist
       { specialization: 58, spell: "Hodir's {Wrath}", when: 'Ready', argument: '', threshold: 0, selfOnly: false },
     ])
     expect(() => readCppArray(DATA, 'Rules')).toThrow(/no struct Rule/)
+  })
+})
+
+describe('talent replacements and taught abilities', () => {
+  // Cut down from AscensionTalentReplacementData.h and AscensionTaughtAbilityData.h.
+  const REPLACEMENTS = `
+struct ReplacementRank
+{
+    std::uint32_t SpellId;
+    std::uint8_t RequiredLevel;
+};
+
+struct TalentReplacement
+{
+    std::uint8_t ClassId;
+    std::uint32_t SpecId;
+    std::uint32_t ParentSpellId;
+    std::uint32_t OriginalSpellId;
+    std::array<ReplacementRank, 9> Ranks;
+    bool RequiresAura = false;
+    std::uint8_t MinAuraStacks = 0;
+};
+
+inline constexpr std::array<TalentReplacement, 4> TalentReplacements =
+{{
+    { 14, 9, 520853, 500028, {{ { 500610, 0 } }} },
+    { 17, 18, 570727, 801059, {{
+        { 802581, 0 }, { 802582, 18 }, { 0, 0 }
+    }} },
+    { 32, 0, 572358, 707141, {{ { 803736, 0 } }}, true, 3 },
+    { 15, 0, 802272, 680238, {{ { 680376, 0 } }}, true }
+}};`
+  const TAUGHT = `
+struct TaughtAbility
+{
+    std::uint8_t ClassId;
+    std::uint32_t SpecId;
+    std::uint8_t RequiredLevel;
+    std::uint32_t ParentSpellId;
+    std::uint32_t SpellId;
+};
+
+inline constexpr std::array<TaughtAbility, 2> TaughtAbilities =
+{{
+    { 12, 3, 0, 804729, 804834 },
+    { 28, 50, 10, 92141, 801384 }
+}};`
+
+  it('reads each replacement with its ranks, leaving out empty ranks and unset aura fields', () => {
+    expect(readTalentReplacements(REPLACEMENTS)).toEqual([
+      { classId: 14, specId: 9, parentSpellId: 520853, originalSpellId: 500028, ranks: [{ spellId: 500610, requiredLevel: 0 }] },
+      {
+        classId: 17,
+        specId: 18,
+        parentSpellId: 570727,
+        originalSpellId: 801059,
+        ranks: [
+          { spellId: 802581, requiredLevel: 0 },
+          { spellId: 802582, requiredLevel: 18 },
+        ],
+      },
+      { classId: 32, specId: 0, parentSpellId: 572358, originalSpellId: 707141, ranks: [{ spellId: 803736, requiredLevel: 0 }], requiresAura: true, minAuraStacks: 3 },
+      { classId: 15, specId: 0, parentSpellId: 802272, originalSpellId: 680238, ranks: [{ spellId: 680376, requiredLevel: 0 }], requiresAura: true },
+    ])
+    expect(() => readCppArray(REPLACEMENTS, 'TalentReplacements')).toThrow(/nested/)
+  })
+
+  it('reads taught abilities, and starts the export from both tables\' spells', () => {
+    const taught = readCppArray(TAUGHT, 'TaughtAbilities')
+    expect(taught?.[1]).toEqual({ classId: 28, specId: 50, requiredLevel: 10, parentSpellId: 92141, spellId: 801384 })
+    const spells = classTableSpells(
+      { talentReplacements: readTalentReplacements(REPLACEMENTS), taughtAbilities: taught as never },
+      60,
+    )
+    expect(spells).toEqual(expect.arrayContaining([520853, 500028, 500610, 802582, 572358, 803736, 804729, 804834, 92141, 801384]))
+    expect(spells).not.toContain(0)
   })
 })

@@ -19,6 +19,7 @@ export interface SpellServerTables {
   groupRules?: Row[]
   overrides?: Row[]
   ranks?: Row[]
+  customAttributes?: Row[]
 }
 
 const TABLES: Record<keyof SpellServerTables, string> = {
@@ -31,6 +32,7 @@ const TABLES: Record<keyof SpellServerTables, string> = {
   groupRules: 'spell_group_stack_rules',
   overrides: 'spell_dbc',
   ranks: 'spell_ranks',
+  customAttributes: 'spell_custom_attr',
 }
 
 /** Read before the archive closes. */
@@ -160,11 +162,14 @@ export function buildSpellExport(
   }
   set('overrides', server.overrides?.filter((r) => reached.has(num(r.ID))).map(overrideRow))
   set('ranks', keep(server.ranks, 'spell_id'))
+  set('customAttributes', keep(server.customAttributes, 'spell_id'))
   // The class tables go in whole, every class's rows: start the export from classTableSpells.
   set('classSpells', classTables.classSpells)
   set('progression', classTables.progression)
   set('resources', classTables.resources)
   set('rotationRules', classTables.rotationRules)
+  set('talentReplacements', classTables.talentReplacements)
+  set('taughtAbilities', classTables.taughtAbilities)
   // The scripts' spells, start the export from them too; a row is kept for each that's in it.
   const scripted = scriptSpells.filter((r) => spells[r.spellId])
   if (scripted.length) set('scriptSpells', scripted)
