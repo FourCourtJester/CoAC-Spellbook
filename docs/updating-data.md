@@ -521,16 +521,17 @@ of its spell is in the file.
 | `overrides` | `spell_dbc`, columns at zero or empty left out, and of the text columns only `_Lang_enUS` |
 | `ranks` | `spell_ranks`, so negative IDs can be read |
 
-**Class tables.** Three keys come from C++ headers in the server source rather than the world
+**Class tables.** Four keys come from C++ headers in the server source rather than the world
 database (`scripts/extract/classTables.ts`). Every class's rows are kept, each under its struct's
-field names in camelCase, with the struct's default where a row leaves a field out, and enum values
-as their names (`"Cast"`, `"AuraStacks"`). A header the checkout lacks leaves its key out.
+field names in camelCase, with the struct's default where a row leaves a field out, enum values
+as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the checkout lacks leaves its key out.
 
 | Key | Header and array |
 |---|---|
 | `classSpells` | `ClassSpells` in `AscensionCustomClassData.h`: `{ classId, requiredLevel, spellId }`, the spells a class learns by level |
 | `progression` | `Ranks` in `AscensionSpellProgressionData.h`: `{ classId, firstSpellId, spellId, requiredLevel }`, each rank of a class's spell |
 | `resources` | `AscensionCustomResourceData.h`: `displays` (`ResourceDisplays`), `thresholds` (`ResourceThresholdRules`), `gains` (`ResourceGainRules`), `nativePowerGains` (`NativePowerGainRules`) and `costs` (`ResourceCostRules`) |
+| `rotationRules` | `CoARotationAssist::Rules` in `CoARotationData.h`, struct `Rule` in `CoARotationAssist.h`: `{ specialization, spell, when, argument, threshold, selfOnly }`, the one-button `.rotation` command's priority list, each spec's rows in order (see `src/data/spellSchema.ts` for when each condition holds) |
 
 **Spells the scripts cast.** The server's C++ scripts (`src/server/coa`) cast spells no table or
 Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives

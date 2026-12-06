@@ -144,9 +144,9 @@ export type ServerRow = Record<string, number | string | null>
 /**
  * A row of one of the server's C++ tables (src/server/coa), under its struct's field names in
  * camelCase, with the struct's default where the row leaves a field out. Enum values are their
- * names ("Cast", "AuraStacks").
+ * names ("Cast", "AuraStacks"), and bools are booleans.
  */
-export type CppRow = Record<string, number | string>
+export type CppRow = Record<string, number | string | boolean>
 
 /** The server's class tables in spells.json, every class's rows; see each key. */
 export interface ClassTables {
@@ -179,6 +179,19 @@ export interface ClassTables {
      */
     costs?: CppRow[]
   }
+  /**
+   * `CoARotationAssist::Rules` (CoARotationData.h, struct `Rule` in CoARotationAssist.h): the
+   * one-button `.rotation` command's priority list. Each row is specialization (the planner's spec
+   * ID), spell (a name: the highest rank learned), when (Ready, MissingDebuff, HasAura,
+   * MissingAura, AuraStacks, TargetAura, TargetHealth, SelfHealth, Mana or Resource), argument (the
+   * aura's name; for Resource, "energy" or else runic power), threshold and selfOnly. A spec's rows
+   * are in priority order; the first whose condition holds is cast. When holds as:
+   * Ready always; MissingDebuff and MissingAura when the aura is absent; HasAura and TargetAura
+   * when it's present; AuraStacks and Resource at threshold or more; TargetHealth, SelfHealth and
+   * Mana below threshold percent. Adapted from mod-playerbots, not tuned: see the server's
+   * docs/coa/rotation-assist.md.
+   */
+  rotationRules?: CppRow[]
 }
 
 /**

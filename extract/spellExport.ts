@@ -164,6 +164,7 @@ export function buildSpellExport(
   set('classSpells', classTables.classSpells)
   set('progression', classTables.progression)
   set('resources', classTables.resources)
+  set('rotationRules', classTables.rotationRules)
   // The scripts' spells, start the export from them too; a row is kept for each that's in it.
   const scripted = scriptSpells.filter((r) => spells[r.spellId])
   if (scripted.length) set('scriptSpells', scripted)

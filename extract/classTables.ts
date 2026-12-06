@@ -1,8 +1,8 @@
 /**
- * The server's C++ tables of class spells, rank progression and custom resources (src/server/coa),
- * for spells.json. Each is a `constexpr std::array<Struct, N> Name = {{ {...}, ... }};` of a struct
- * declared in the same header, so rows are read by the struct's field order, with its defaults for
- * fields a row leaves out.
+ * The server's C++ tables of class spells, rank progression, custom resources and rotation rules
+ * (src/server/coa), for spells.json. Each is a `constexpr std::array<Struct, N> Name = {{ {...}, ... }};`
+ * or a `constexpr Struct Name[] = { {...}, ... };`, so rows are read by the struct's field order,
+ * with its defaults for fields a row leaves out.
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -11,16 +11,20 @@ import type { ClassTables, CppRow } from '../../src/data/spellSchema.ts'
 export const CLASS_DATA = 'src/server/coa/AscensionCustomClassData.h'
 export const PROGRESSION_DATA = 'src/server/coa/AscensionSpellProgressionData.h'
 export const RESOURCE_DATA = 'src/server/coa/AscensionCustomResourceData.h'
+/** The one-button `.rotation` command's rules, and the header declaring their struct. */
+export const ROTATION_DATA = 'src/server/coa/CoARotationData.h'
+export const ROTATION_ASSIST = 'src/server/coa/CoARotationAssist.h'
 
-type Value = number | string
+type Value = number | string | boolean
 
 /** `ClassId` -> `classId`. */
 const camel = (name: string) => name[0]!.toLowerCase() + name.slice(1)
 
-/** A number, an enum value (`ResourceGainEvent::Cast` -> "Cast") or a string literal. */
+/** A number, a bool, an enum value (`ResourceGainEvent::Cast` -> "Cast") or a string literal. */
 function value(text: string): Value | undefined {
   const t = text.trim()
   if (/^-?\d+$/.test(t)) return Number(t)
+  if (t === 'true' || t === 'false') return t === 'true'
   const str = /^"((?:[^"\\]|\\.)*)"$/.exec(t)
   if (str) return str[1]!.replace(/\\(.)/g, '$1')
   const named = /^(?:\w+::)*(\w+)$/.exec(t)
@@ -48,17 +52,33 @@ function structs(source: string): Map<string, { name: string; default?: Value }[
   return out
 }
 
+/** Where the braces opened at `open` close, skipping string literals; the end of `source` if never. */
+function closing(source: string, open: number): number {
+  let depth = 0
+  for (let i = open; i < source.length; i++) {
+    const c = source[i]
+    if (c === '"') {
+      while (++i < source.length && source[i] !== '"') if (source[i] === '\\') i++
+    } else if (c === '{') depth++
+    else if (c === '}' && --depth === 0) return i
+  }
+  return source.length
+}
+
 /**
  * The rows of the array `name` in a header, each under its struct's field names in camelCase.
- * Undefined when the header has no such array.
+ * The struct is looked for in `structSource` (the header itself unless given). Undefined when the
+ * header has no such array.
  */
-export function readCppArray(source: string, name: string): CppRow[] | undefined {
-  const decl = new RegExp(`std::array<\\s*(\\w+)\\s*,\\s*\\d+\\s*>\\s+${name}\\s*=\\s*\\{\\{`).exec(source)
+export function readCppArray(source: string, name: string, structSource = source): CppRow[] | undefined {
+  const decl =
+    new RegExp(`std::array<\\s*(\\w+)\\s*,\\s*\\d+\\s*>\\s+${name}\\s*=\\s*\\{`).exec(source) ??
+    new RegExp(`\\b(\\w+)\\s+${name}\\s*\\[\\s*\\d*\\s*\\]\\s*=\\s*\\{`).exec(source)
   if (!decl) return undefined
-  const layout = structs(source).get(decl[1]!)
+  const layout = structs(structSource).get(decl[1]!)
   if (!layout) throw new Error(`${name}: no struct ${decl[1]} in the header`)
-  const end = source.indexOf('}};', decl.index)
-  const body = source.slice(decl.index + decl[0].length, end < 0 ? undefined : end).replace(/\/\/[^\n]*/g, '')
+  const open = decl.index + decl[0].length - 1
+  const body = source.slice(open + 1, closing(source, open)).replace(/\/\/[^\n]*/g, '')
   const rows: CppRow[] = []
   for (const m of body.matchAll(/\{((?:[^{}"]|"(?:[^"\\]|\\.)*")*)\}/g)) {
     const given = fields(m[1]!).map(value)
@@ -103,6 +123,10 @@ export function readClassTables(serverDir: string): ClassTables {
     }
     out.resources = resources
   }
+  const rotationData = read(ROTATION_DATA)
+  const rotationAssist = read(ROTATION_ASSIST)
+  const rotationRules = rotationData && rotationAssist && readCppArray(rotationData, 'Rules', rotationAssist)
+  if (rotationRules) out.rotationRules = rotationRules
   return out
 }
 

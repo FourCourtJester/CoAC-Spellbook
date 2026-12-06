@@ -98,3 +98,39 @@ describe("the server's class tables", () => {
     expect(file.server.resources?.displays?.[0]).toMatchObject({ spellId: 680441, displayMaximum: 15 })
   })
 })
+
+describe('rotation rules', () => {
+  const ASSIST = `
+namespace CoARotationAssist
+{
+    enum class RuleCondition : uint8_t { Ready, SelfHealth, Resource };
+    struct Rule
+    {
+        uint16_t Specialization;
+        std::string_view Spell;
+        RuleCondition When;
+        std::string_view Argument;
+        uint16_t Threshold;
+        bool SelfOnly = false;
+    };
+}`
+  const DATA = `
+namespace CoARotationAssist
+{
+    inline constexpr Rule Rules[] =
+    {
+        { 1, "Ancestral Roar", RuleCondition::SelfHealth, "", 65, true },
+        { 1, "Barbed Spear", RuleCondition::Resource, "energy", 80 },
+        { 58, "Hodir's {Wrath}", RuleCondition::Ready, "", 0 }
+    };
+}`
+
+  it('reads a C array whose struct is in another header, with bools', () => {
+    expect(readCppArray(DATA, 'Rules', ASSIST)).toEqual([
+      { specialization: 1, spell: 'Ancestral Roar', when: 'SelfHealth', argument: '', threshold: 65, selfOnly: true },
+      { specialization: 1, spell: 'Barbed Spear', when: 'Resource', argument: 'energy', threshold: 80, selfOnly: false },
+      { specialization: 58, spell: "Hodir's {Wrath}", when: 'Ready', argument: '', threshold: 0, selfOnly: false },
+    ])
+    expect(() => readCppArray(DATA, 'Rules')).toThrow(/no struct Rule/)
+  })
+})
