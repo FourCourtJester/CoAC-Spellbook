@@ -414,6 +414,20 @@ procs a server script casts, forms named only in the text, effects the planner d
 rebuild the report from `public/data/items.json` without a full update, run
 `npm run data:talent-report`.
 
+## Class stances and buffs
+
+Each class's `buffs` (in `items.json`, under the class) are the stances and long buffs it casts
+on itself, shown first under Conditionals. They're read from the client's spell tables in
+`data/dbc/` (effects, durations, families), which `--no-client` reuses; without them a class has
+no `buffs`. `scripts/extract/classBuffs.ts` takes the class
+spells learned by level 60 at their rank there, keeps those lasting until cancelled or ten
+minutes or more that put an aura on the caster (or its party or raid), and reads what each aura
+gives as a talent's would. One-at-a-time groups come from the server's `spell_group` and
+`spell_group_stack_rules`, plus the lists in `SCRIPTED_GROUPS` for buffs a script swaps (a new
+one there needs its script named beside it). A buff a script changes is given by hand in
+`CORRECTIONS`. Talents boosting a buff are found from their passive spell modifiers on the
+buff's family; a talent whose modifier comes from a cooldown is left out.
+
 ## Proc rates (for simulators)
 
 The planner doesn't use proc rates, but `items.json` carries them for simulators that read the same
