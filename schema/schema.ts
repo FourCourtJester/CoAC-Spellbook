@@ -351,6 +351,12 @@ export interface ItemDataFile {
   schemaVersion: number
   /** Hash of the item content. Changes whenever the data changes; the app uses it as a cache key. */
   dataVersion: string
+  /**
+   * The data's release: the server's live tag and which of our builds of it this is
+   * (`2026-11-28+2` for the second data built from `live-2026-11-28`). Missing when the data
+   * wasn't built from a live tag.
+   */
+  release?: string
   /** The world-database archive the data was extracted from. */
   source: {
     archive: string
@@ -358,6 +364,8 @@ export interface ItemDataFile {
     sourceRevision: string
     /** Commit of the server repository whose SQL updates were applied. */
     serverCommit?: string
+    /** The server's live-* tag on that commit, when it has one. */
+    serverTag?: string
     /** False when the data was read from the package alone, without the server's SQL updates. */
     updatesApplied: boolean
   }

@@ -204,6 +204,20 @@ or commit, or try one without editing the file:
 npm run data:fetch -- --ref live-2026-11-28
 ```
 
+### Versions
+
+The data carries three numbers, in `manifest.json` and at the top of `items.json` and `spells.json`:
+
+| Field | What it is | Changes when |
+| --- | --- | --- |
+| `release` | The server's live tag and which of our builds of it this is: `2026-11-28+2` is the second data built from `live-2026-11-28`. The planner's header shows it. | Each new live tag starts at `+1`; the count goes up when the data changes on the same tag (an extraction fix, a new export, a phase opening). Missing when the data wasn't built from a live tag. |
+| `schemaVersion` | The shape of the files. | A change that breaks readers. Added fields don't change it. |
+| `dataVersion` | A hash of the content: share links carry it, and the planner caches by it. | Any change to the data. |
+
+`source.serverTag` and `source.serverCommit` name the server build exactly. `data:fetch` keeps the
+live tag on its checkout, and the extract counts the release from the last committed manifest, so
+running it again with nothing new keeps the number.
+
 ## Part 3: Changing what's included (phases)
 
 Everything about which content counts as live is in `config/content.json`. **Phases are the

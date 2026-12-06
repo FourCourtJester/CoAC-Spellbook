@@ -219,6 +219,8 @@ export interface SpellDataFile {
   schemaVersion: number
   /** The items.json dataVersion these spells go with. */
   dataVersion: string
+  /** The items.json release these spells go with; missing when it has none. */
+  release?: string
   spells: Record<number, ExportedSpell>
   /** SpellAffect.dbc's rows for the modifier spells in `spells`; missing without the file. */
   spellAffects?: SpellAffect[]

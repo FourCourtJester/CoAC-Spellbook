@@ -191,11 +191,13 @@ function commitData() {
   }
   const manifest = JSON.parse(readFileSync('public/data/manifest.json', 'utf8')) as {
     dataVersion: string
+    release?: string
     phase: number
     counts: { items: number }
     source: { serverCommit?: string }
   }
   const summary =
+    (manifest.release ? `release ${manifest.release}, ` : '') +
     `${manifest.counts.items} items, phase ${manifest.phase}, ` +
     `server ${manifest.source.serverCommit?.slice(0, 7) ?? 'unknown'}, data version ${manifest.dataVersion}`
   if (args['no-commit']) {

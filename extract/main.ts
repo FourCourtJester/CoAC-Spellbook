@@ -34,6 +34,7 @@ import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
 import { readClassBuffs } from './classBuffs.ts'
 import { classTableSpells, readClassTables } from './classTables.ts'
 import { readScriptSources, scriptSpells } from './scriptSpells.ts'
+import { liveTagAt, previousManifest, releaseFor } from './release.ts'
 import { readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
@@ -600,16 +601,25 @@ async function main() {
     .update(spellFile ? JSON.stringify({ spells: spellFile.spells, server: spellFile.server }) : '')
     .digest('hex')
     .slice(0, 16)
-  if (spellFile) spellFile.dataVersion = dataVersion
+  const serverTag = serverCommit && liveTagAt(args.server!, serverCommit)
+  const release = releaseFor(serverTag, dataVersion, previousManifest(args.out!))
+  if (release) log(`Release ${release}`)
+  else log(`No release number: the server build (${serverCommit?.slice(0, 7) ?? 'the package alone'}) isn't a live-* tag.`)
+  if (spellFile) {
+    spellFile.dataVersion = dataVersion
+    if (release) spellFile.release = release
+  }
 
   const file: ItemDataFile = {
     schemaVersion: SCHEMA_VERSION,
     dataVersion,
+    ...(release && { release }),
     source: {
       archive: baseline.archive,
       sha256: baseline.sha256,
       sourceRevision: baseline.sourceRevision,
       ...(serverCommit && { serverCommit }),
+      ...(serverTag && { serverTag }),
       updatesApplied: !packageOnly,
     },
     phase: config.currentPhase,
@@ -635,6 +645,7 @@ async function main() {
       {
         schemaVersion: SCHEMA_VERSION,
         dataVersion,
+        ...(release && { release }),
         phase: config.currentPhase,
         source: file.source,
         files: { items: 'items.json', ...(spellsJson && { spells: 'spells.json' }) },
