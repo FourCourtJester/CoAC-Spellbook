@@ -28,6 +28,10 @@ export const EXTRACT_TABLES = [
   // class pairs exist, and CoAC's custom classes.
   'player_class_stats',
   'player_race_stats',
+  // CoAC's level-60 base stats, used instead of player_class_stats' with CoA.ClassLevelSixtyStats:
+  // per class, and a per race and class adjustment.
+  'ascension_class_stats',
+  'ascension_race_class_stats',
   'playercreateinfo',
   'ascension_custom_class',
   // What each class can wear and wield: the proficiency spells it starts with or learns.

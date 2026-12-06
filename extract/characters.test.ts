@@ -71,6 +71,35 @@ describe('readCharacters', () => {
     ])
   })
 
+  it("uses CoAC's level-60 stats and per race adjustments when the realm has them", async () => {
+    const data = await readCharacters(
+      tables({
+        playercreateinfo: [
+          { race: 1, class: 31 },
+          { race: 2, class: 31 },
+        ],
+        player_class_stats: [stats(31, 60, 73)],
+        player_race_stats: [{ Race: 2, Strength: 3, Agility: -3, Stamina: 1, Intellect: -3, Spirit: 2 }],
+        ascension_class_stats: [
+          { Class: 31, Level: 59, BaseHP: 3600, BaseMana: 1800, Strength: 88, Agility: 72, Stamina: 89, Intellect: 85, Spirit: 66 },
+          { Class: 31, Level: 60, BaseHP: 3697, BaseMana: 1824, Strength: 89, Agility: 73, Stamina: 90, Intellect: 86, Spirit: 67 },
+          // No player_class_stats row: the server ignores it.
+          { Class: 32, Level: 60, BaseHP: 1, BaseMana: 1, Strength: 1, Agility: 1, Stamina: 1, Intellect: 1, Spirit: 1 },
+        ],
+        ascension_race_class_stats: [
+          { Race: 2, Class: 31, Level: 60, Strength: 4, Agility: 0, Stamina: -1, Intellect: 0, Spirit: 0 },
+          { Race: 2, Class: 31, Level: 59, Strength: 9, Agility: 0, Stamina: 0, Intellect: 0, Spirit: 0 },
+          { Race: 1, Class: 31, Level: 60, Strength: 0, Agility: 0, Stamina: 0, Intellect: 0, Spirit: 0 },
+        ],
+        ascension_custom_class: [{ class: 31, name: 'Primalist', fallback_class: 11, power_type: 0 }],
+      }),
+      60,
+    )
+    expect(data?.classes).toHaveLength(1)
+    expect(data?.classes[0]?.base).toEqual({ health: 3697, mana: 1824, strength: 89, agility: 73, stamina: 90, intellect: 86, spirit: 67 })
+    expect(data?.classes[0]?.raceStats).toEqual({ 2: { strength: 4, stamina: -1 } })
+  })
+
   it('returns nothing for a database build without the tables', async () => {
     expect(await readCharacters(tables({}), 60)).toBeUndefined()
   })

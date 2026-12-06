@@ -392,6 +392,17 @@ in `config/talent-backgrounds.json`:
 The file names one now: the Primalist's scene is `WildwalkerTalentBackground1`, after its first
 spec, so the class name doesn't find it.
 
+## Base stats
+
+A class's base health, mana and primary stats come from `player_class_stats` at the level cap,
+plus the race's `player_race_stats`. CoAC's own level-60 values replace them where the server has
+them: a class's row in `ascension_class_stats` stands in for its `player_class_stats` row, and
+`ascension_race_class_stats` adds a per race and class adjustment, carried in the data as the
+class's `raceStats` (a stat stops at zero, as on the server). The server reads those tables only
+with `CoA.ClassLevelSixtyStats.Enable = 1` in coa.conf; its default is 0, but the live realm has it
+on (a Human Primalist's sheet matched them in December 2026), so the extraction always uses them
+when the database has them.
+
 ## Conditional talents
 
 After each extract, `reports/talent-conditionals.md` lists, by class and tree, the talents that

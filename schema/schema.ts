@@ -484,6 +484,11 @@ export interface ClassInfo {
   /** Base health, mana and primary stats at `CharacterData.level`. */
   base: PrimaryStats & { health: number; mana: number }
   /**
+   * Per race (by race ID), added to `base` and the race's stats at `CharacterData.level`: CoAC's
+   * level-60 stats give each race and class pair its own totals. Missing when no race needs one.
+   */
+  raceStats?: Record<number, Partial<PrimaryStats>>
+  /**
    * Rating for 1% (1 point of skill for defense, 1 expertise) at `CharacterData.level`, from the
    * client's gtCombatRatings and the class's gtOCTClassCombatRatingScalar. Missing in data
    * extracted without them.

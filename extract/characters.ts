@@ -99,7 +99,7 @@ function primary(r: Record<string, unknown>): PrimaryStats {
 /**
  * Playable classes and races at `level`. CoAC has only its own classes (ascension_custom_class), not
  * the stock ones. A class is playable when some race can be it (playercreateinfo) and it has base
- * stats at that level (player_class_stats). Classes use the name the game client shows
+ * stats at that level (player_class_stats, or CoAC's level-60 ascension_class_stats). Classes use the name the game client shows
  * (client_name), which can differ from the server's, and the client's specs, colour and icon.
  */
 export async function readCharacters(
@@ -132,6 +132,26 @@ export async function readCharacters(
     if (num(r.Level) !== level) return
     base.set(num(r.Class), { health: num(r.BaseHP), mana: num(r.BaseMana), ...primary(r) })
   })
+  // CoAC's level-60 stats (CoA.ClassLevelSixtyStats.Enable, on for the live realm): a class's
+  // ascension_class_stats row replaces its player_class_stats row, and ascension_race_class_stats
+  // adds a per race adjustment (ObjectMgr::LoadPlayerInfo, LoadAscensionRaceClassStats).
+  if (archive.has('ascension_class_stats')) {
+    await archive.readTable('ascension_class_stats', (r) => {
+      if (num(r.Level) !== level || !base.has(num(r.Class))) return
+      base.set(num(r.Class), { health: num(r.BaseHP), mana: num(r.BaseMana), ...primary(r) })
+    })
+  }
+  const raceAdjust = new Map<number, Record<number, Partial<PrimaryStats>>>()
+  if (archive.has('ascension_race_class_stats')) {
+    await archive.readTable('ascension_race_class_stats', (r) => {
+      if (num(r.Level) !== level) return
+      const nonZero = Object.fromEntries(Object.entries(primary(r)).filter(([, v]) => v !== 0))
+      if (!Object.keys(nonZero).length) return
+      let byRace = raceAdjust.get(num(r.Class))
+      if (!byRace) raceAdjust.set(num(r.Class), (byRace = {}))
+      byRace[num(r.Race)] = nonZero
+    })
+  }
   // Proficiency spells: those every character of the class starts with (by class mask), and those
   // the class learns by the level cap.
   const spellsByClass = new Map<number, Set<number>>()
@@ -179,6 +199,7 @@ export async function readCharacters(
       races: [...races].sort((a, b) => a - b),
       ...(spellsByClass.has(id) && { proficiency: proficiencyFromSpells(spellsByClass.get(id)!, effectTypes) }),
       base: stats,
+      ...(raceAdjust.has(id) && { raceStats: raceAdjust.get(id) }),
       ...(client?.ratings && { ratings: client.ratings(id, level) }),
       ...(client?.crit && { crit: client.crit(id, level) }),
       ...(client?.regen?.(id, level) !== undefined && { regen: client.regen!(id, level) }),
