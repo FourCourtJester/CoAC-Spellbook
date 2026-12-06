@@ -365,7 +365,8 @@ export class ClientData {
 
   /**
    * The spell's whole Spell.dbc row for simulators, under SpellEntry's names, with its cast time,
-   * duration, range and radii looked up (when those files are there) and its rendered tooltip.
+   * duration, range, radii and icon name looked up (when those files are there) and its rendered
+   * tooltip.
    */
   exportSpell(id: number): ExportedSpell | undefined {
     const row = this.spellIndex.get(id)
@@ -383,6 +384,8 @@ export class ClientData {
     }
     const text = this.spellText(id)
     if (text) spell.text = text
+    const icon = this.spellIcon(id)
+    if (icon) spell.icon = icon
     return spell
   }
 

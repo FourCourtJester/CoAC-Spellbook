@@ -136,6 +136,13 @@ describe('icons', () => {
     expect(names).toEqual(expect.arrayContaining(PAPERDOLL_ICONS))
   })
 
+  it('adds the spell export\'s icons', () => {
+    const names = iconNames({ items: [{ icon: 'Spell_Nature_Earthquake' }] as never, itemRefs: {} }, {
+      spells: { 1: { id: 1, icon: 'spell_nature_earthquake' }, 2: { id: 2, icon: 'Ability_Druid_Mangle' }, 3: { id: 3 } } as never,
+    })
+    expect(names.filter((n) => !PAPERDOLL_ICONS.includes(n))).toEqual(['Ability_Druid_Mangle', FALLBACK_ICON, 'Spell_Nature_Earthquake', 'Trade_Engraving'])
+  })
+
   it('finds empty-slot pictures in the character sheet folder', () => {
     expect(iconPath('UI-PaperDoll-Slot-Head')).toBe('Interface\\PaperDoll\\UI-PaperDoll-Slot-Head.blp')
     expect(iconPath('INV_Sword_04')).toBe('Interface\\Icons\\INV_Sword_04.blp')

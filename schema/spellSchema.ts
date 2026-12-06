@@ -131,6 +131,11 @@ export interface ExportedSpell extends SpellEntry {
   radius?: Three
   /** The tooltip as the planner renders it, $-variables filled in. */
   text?: string
+  /**
+   * From spellIconID (SpellIcon.dbc): the icon's name, Interface\\Icons\\<name>.blp in the client
+   * and public/icons/<name in lower case>.png on the site.
+   */
+  icon?: string
 }
 
 /** A row of a server table, under its column names; negative spell IDs kept as the table has them. */

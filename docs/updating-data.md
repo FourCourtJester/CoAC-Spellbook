@@ -352,7 +352,8 @@ items that are missing because of them, biggest first. Typical entries:
 ## Icons
 
 The last step of `npm run update` reads `Interface\Icons\<name>.blp` from the client's archives for
-every icon the item data uses (items, materials, tokens, set pieces), decodes it and writes
+every icon the item data uses (items, materials, tokens, set pieces) and every spell's icon in
+`spells.json` (for simulators; the planner doesn't show them), decodes it and writes
 `public/icons/<name>.png`. Like the DBC files, each icon comes from the highest-priority archive, so
 CoAC's own icons are the ones the game shows. Only icons whose image changed are rewritten, and icons
 no longer used are deleted, so a refresh only commits real changes. To run the step on its own,
@@ -456,7 +457,9 @@ letter lowered, from `scripts/extract/spellEntry.ts`. Effect fields are arrays o
 `spellFamilyFlags` three 32-bit numbers, and `effectSpellClassMask` one such array per effect.
 English strings only, and fields at zero are left out. Alongside the indices, `castTime`
 (SpellCastTimes.dbc), `duration` (SpellDuration.dbc), `range` (SpellRange.dbc) and `radius`
-(SpellRadius.dbc) are looked up when those files are there, and `text` is the planner's tooltip.
+(SpellRadius.dbc) are looked up when those files are there, `icon` is the icon's name from
+SpellIcon.dbc (its PNG is `public/icons/<name in lower case>.png`, written by the icon step), and
+`text` is the planner's tooltip.
 
 **Server rows.** `server` holds the world database's rows for those spells, comments dropped. A
 negative spell ID in a table stands for every rank (`spell_ranks`), so a row is kept when any rank
