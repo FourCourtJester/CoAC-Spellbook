@@ -460,6 +460,7 @@ async function main() {
     }))
     const icon = client!.itemIcon(Number(row.displayid))
     const classMask = Number(row.AllowableClass)
+    const enchantmentName = found.enchantment !== undefined ? client!.enchantment(found.enchantment)?.text : undefined
     consumables.push({
       id,
       name: String(row.name),
@@ -469,6 +470,9 @@ async function main() {
       text: client!.spellText(Number(row.spellid_1)) || client!.spellText(found.spell),
       effects: found.effects,
       ...(found.weapons !== undefined && { weapons: found.weapons }),
+      ...(found.kind !== 'weapon' && { buff: found.spell }),
+      ...(found.enchantment !== undefined && { enchantment: found.enchantment }),
+      ...(enchantmentName && { enchantmentName }),
       ...(classMask > 0 && { classMask }),
       ...(requiredLevel > 0 && { requiredLevel }),
       sources: collapseSources(priced.map(withQuestCost)),

@@ -423,6 +423,18 @@ export interface Consumable {
   effects: TalentEffect[]
   /** Weapon oils and stones: the weapons they go on (bits 1 << weapon subclass); any when missing. */
   weapons?: number
+  /**
+   * Flasks, elixirs and food: the buff's spell while it's up (food's Well Fed), as an add-on export
+   * lists the character's buffs. Missing from data extracted before 2026-12-07.
+   */
+  buff?: number
+  /** Weapon oils and stones: the temporary SpellItemEnchantment they put on the weapon. */
+  enchantment?: number
+  /**
+   * Weapon oils and stones: the enchantment's name, which the weapon's tooltip shows while it's on
+   * ("Brilliant Wizard Oil (30 min)"), as an add-on export names it.
+   */
+  enchantmentName?: string
   /** Only these classes can use it (an allowableClass mask: Firestones, Spellstones); any when missing. */
   classMask?: number
   requiredLevel?: number
@@ -576,6 +588,12 @@ export interface ClassBuff {
   effects: TalentEffect[]
   /** Talents that make it stronger, while they're learned. */
   boosts?: BuffBoost[]
+  /**
+   * Its other spells whose aura means it's up: other ranks, and a Greater copy left out as the
+   * same conditional. For reading an add-on export's buffs. Missing from data extracted before
+   * 2026-12-07.
+   */
+  auras?: number[]
 }
 
 /**
@@ -665,6 +683,16 @@ export interface TalentEffect {
   notCounted?: 'form' | 'weapon' | 'school' | 'active' | 'proc' | 'healing' | 'unmodelled'
   /** A proc's buff stacking this many times, counted at its most (the value is for all of them). */
   stacks?: number
+  /**
+   * A cast buff's or a proc's: the spell whose aura on the character means it's up, as an add-on
+   * export lists the character's buffs. Missing from data extracted before 2026-12-07.
+   */
+  aura?: number
+  /**
+   * A form's: the forms it's counted in (bits 1 << (form - 1), Spell.dbc's stance mask), as an
+   * add-on export names the character's form. Missing from data extracted before 2026-12-07.
+   */
+  forms?: number
 }
 
 export interface TalentRank {

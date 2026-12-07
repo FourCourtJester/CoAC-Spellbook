@@ -92,6 +92,8 @@ describe('class buffs', () => {
           { talent: 1, ranks: [20, 40], percent: true },
           { talent: 3, ranks: [5], effects: [0] },
         ],
+        // Its other ranks and its Greater copy say it's up too.
+        auras: [12, 13],
       },
     ])
   })

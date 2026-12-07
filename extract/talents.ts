@@ -347,7 +347,11 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   // (Protective Roar, Rock Barrier, Golem Form). Not a buff: a penalty (enemies' haste or hit in an
   // area, read as the caster's), or a guaranteed crit, parry or block for the next few attacks.
   if (req.passive === false) out = out.filter((e) => e.value > 0 && !(CHANCES.has(e.target) && e.value >= 100))
-  return notCounted ? out.map((e) => ({ ...e, notCounted })) : out
+  if (!notCounted) return out
+  // What says it's up in the game: the buff's aura, or the form.
+  const up =
+    notCounted === 'active' && spell ? { aura: spell } : notCounted === 'form' ? { forms: req.stances >>> 0 } : undefined
+  return out.map((e) => ({ ...e, notCounted, ...up }))
 }
 
 /**

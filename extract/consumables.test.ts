@@ -106,6 +106,7 @@ describe('consumables', () => {
     expect(consumableEffects(client, groups, item(8, 30), 60)).toEqual({
       kind: 'weapon',
       spell: 30,
+      enchantment: 1,
       effects: [
         { target: 'spellPower', value: 36 },
         { target: 'critRating', value: 14 },
