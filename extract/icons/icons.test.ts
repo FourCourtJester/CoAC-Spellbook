@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { inflateSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { decodeBlp, type Image } from './blp.ts'
+import { CONSUMABLE_SLOT_ICONS } from '../../src/data/consumableIcons.ts'
 import { FALLBACK_ICON, iconNames, iconPath, PAPERDOLL_ICONS, writeIcons } from './extractIcons.ts'
 import { encodePng } from './png.ts'
 
@@ -126,21 +127,25 @@ describe('encodePng', () => {
 })
 
 describe('icons', () => {
+  const SLOT_ICONS = [...new Set(Object.values(CONSUMABLE_SLOT_ICONS))]
+  const notUi = (n: string) => !PAPERDOLL_ICONS.includes(n) && !SLOT_ICONS.includes(n as never)
+
   it('lists each icon the data uses once, with the fallback', () => {
     const names = iconNames({
       items: [{ icon: 'INV_Sword_04' }, { icon: 'inv_sword_04' }, {}] as never,
       itemRefs: { 1: { name: 'Bar', quality: 1, icon: 'INV_Ingot_03' } },
       enchants: [{ icon: 'Spell_Holy_GreaterHeal' }] as never,
+      consumables: [{ icon: 'INV_Misc_Food_10' }] as never,
     })
-    expect(names.filter((n) => !PAPERDOLL_ICONS.includes(n))).toEqual(['INV_Ingot_03', FALLBACK_ICON, 'INV_Sword_04', 'Spell_Holy_GreaterHeal', 'Trade_Engraving'])
-    expect(names).toEqual(expect.arrayContaining(PAPERDOLL_ICONS))
+    expect(names.filter(notUi)).toEqual(['INV_Ingot_03', 'INV_Misc_Food_10', FALLBACK_ICON, 'INV_Sword_04', 'Spell_Holy_GreaterHeal', 'Trade_Engraving'])
+    expect(names).toEqual(expect.arrayContaining([...PAPERDOLL_ICONS, ...SLOT_ICONS]))
   })
 
   it('adds the spell export\'s icons', () => {
     const names = iconNames({ items: [{ icon: 'Spell_Nature_Earthquake' }] as never, itemRefs: {} }, {
       spells: { 1: { id: 1, icon: 'spell_nature_earthquake' }, 2: { id: 2, icon: 'Ability_Druid_Mangle' }, 3: { id: 3 } } as never,
     })
-    expect(names.filter((n) => !PAPERDOLL_ICONS.includes(n))).toEqual(['Ability_Druid_Mangle', FALLBACK_ICON, 'Spell_Nature_Earthquake', 'Trade_Engraving'])
+    expect(names.filter(notUi)).toEqual(['Ability_Druid_Mangle', FALLBACK_ICON, 'Spell_Nature_Earthquake', 'Trade_Engraving'])
   })
 
   it('finds empty-slot pictures in the character sheet folder', () => {
