@@ -1,0 +1,146 @@
+import { describe, expect, it } from 'vitest'
+import type { TalentInfo } from '../../src/data/schema.ts'
+import type { ClientData } from './clientData.ts'
+import { exclusiveGroups, readClassBuffs } from './classBuffs.ts'
+
+interface FakeSpell {
+  name: string
+  effects?: { effect?: number; aura?: number; misc?: number; value?: number; target?: number; triggerSpell?: number; mask?: number[] }[]
+  passive?: boolean
+  duration?: number
+  family?: [number, number[]]
+}
+
+/** A client with just the spells a test names. */
+function fakeClient(spells: Record<number, FakeSpell>): ClientData {
+  return {
+    spellEffects: (id: number) =>
+      (spells[id]?.effects ?? []).map((e, index) => ({
+        index,
+        effect: 6,
+        aura: 0,
+        misc: 0,
+        miscB: 0,
+        value: 0,
+        triggerSpell: 0,
+        target: 1,
+        ...e,
+      })),
+    spellRequirements: (id: number) =>
+      spells[id] ? { passive: !!spells[id]!.passive, stances: 0, allowUnshifted: false, itemClass: -1, itemSubClassMask: 0 } : undefined,
+    spellDuration: (id: number) => spells[id]?.duration,
+    spellFamily: (id: number) => (spells[id] ? { name: spells[id]!.family?.[0] ?? 0, flags: spells[id]!.family?.[1] ?? [0, 0, 0] } : undefined),
+    spellClassMask: (id: number, i: number) => spells[id]?.effects?.[i]?.mask ?? [0, 0, 0],
+    spellName: (id: number) => spells[id]?.name,
+    spellIcon: () => undefined,
+    spellText: () => '',
+  } as unknown as ClientData
+}
+
+const HOUR = 3600000
+/** Apply an aura: MOD_STAT (29) of a stat (1 agility) on the caster. */
+const stat = (misc: number, value: number) => ({ aura: 29, misc, value })
+const talent = (id: number, spells: number[]): TalentInfo =>
+  ({ id, name: `Talent ${id}`, ranks: spells.map((spell) => ({ spell, text: '', effects: [] })) }) as TalentInfo
+
+describe('class buffs', () => {
+  const spells: Record<number, FakeSpell> = {
+    // A shout, ranks 10 and 11, its family's flag 4, in a spell group.
+    10: { name: 'Shout', effects: [stat(1, 10)], duration: HOUR, family: [4, [4, 0, 0]] },
+    11: { name: 'Shout', effects: [stat(1, 20), { aura: 29, misc: 0, value: 5, target: 6 }], duration: HOUR, family: [4, [4, 0, 0]] },
+    // Its Greater copy, giving the same.
+    12: { name: 'Greater Shout', effects: [stat(1, 20)], duration: HOUR, family: [4, [4, 0, 0]] },
+    // A stance, lasting until cancelled, on the raid around the caster.
+    20: { name: 'Stance', effects: [{ effect: 65, aura: 22, misc: 16, value: 60 }], duration: -1 },
+    // Too short, passive, on minions only, giving nothing the planner knows.
+    30: { name: 'Burst', effects: [stat(0, 50)], duration: 20000 },
+    31: { name: 'Passive', effects: [stat(0, 50)], duration: -1, passive: true },
+    32: { name: 'Minions', effects: [{ effect: 190, aura: 29, value: 10 }], duration: HOUR },
+    33: { name: 'Cleanse', effects: [{ aura: 4 }], duration: HOUR },
+    // Talents: 20% and 40% more of the shout's effects, and a cooldown's 100% for a while.
+    100: { name: 'Voice', passive: true, family: [4, [0, 0, 0]], effects: [{ aura: 108, misc: 8, value: 20, mask: [4, 0, 0] }] },
+    101: { name: 'Voice', passive: true, family: [4, [0, 0, 0]], effects: [{ aura: 108, misc: 8, value: 40, mask: [4, 0, 0] }] },
+    102: { name: 'Convergence', passive: true, effects: [{ effect: 36, triggerSpell: 103 }] },
+    103: { name: 'Convergence', family: [4, [0, 0, 0]], effects: [{ aura: 108, misc: 8, value: 100, mask: [4, 0, 0] }] },
+    // A flat 5 on the first effect alone, and another family's modifier.
+    104: { name: 'Lungs', passive: true, family: [4, [0, 0, 0]], effects: [{ aura: 107, misc: 3, value: 5, mask: [4, 0, 0] }] },
+    105: { name: 'Other', passive: true, family: [9, [0, 0, 0]], effects: [{ aura: 108, misc: 8, value: 50, mask: [4, 0, 0] }] },
+  }
+  const tables = {
+    classSpells: [10, 12, 20, 30, 31, 32, 33].map((spellId) => ({ classId: 1, requiredLevel: 10, spellId })),
+    progression: [
+      { classId: 1, firstSpellId: 10, spellId: 11, requiredLevel: 50 },
+      { classId: 1, firstSpellId: 10, spellId: 13, requiredLevel: 70 },
+    ],
+  }
+  const groups = { members: [{ id: 7, spell_id: 10 }, { id: 7, spell_id: 12 }, { id: 8, spell_id: 20 }], rules: [{ group_id: 7, stack_rule: 1 }] }
+  const talents = new Map([[1, [talent(1, [100, 101]), talent(2, [102]), talent(3, [104]), talent(4, [105])]]])
+
+  it('reads the long self buffs and stances at their rank, with their groups and boosting talents', () => {
+    const buffs = readClassBuffs(fakeClient(spells), tables, groups, talents, 60).get(1)
+    expect(buffs).toEqual([
+      // Stances first; group 8 has no rule, so it stacks.
+      { id: 20, spell: 20, name: 'Stance', stance: true, effects: [{ target: 'frostResistance', value: 60 }] },
+      {
+        id: 10,
+        spell: 11,
+        name: 'Shout',
+        groups: [7],
+        // What it puts on the enemy isn't the caster's.
+        effects: [{ target: 'agility', value: 20 }],
+        boosts: [
+          { talent: 1, ranks: [20, 40], percent: true },
+          { talent: 3, ranks: [5], effects: [0] },
+        ],
+      },
+    ])
+  })
+
+  it('keeps a Greater copy giving more than its buff', () => {
+    const more = { ...spells, 12: { ...spells[12]!, effects: [stat(1, 30)] } }
+    const names = readClassBuffs(fakeClient(more), tables, groups, talents, 60).get(1)!.map((b) => b.name)
+    expect(names).toEqual(['Stance', 'Greater Shout', 'Shout'])
+  })
+
+  it('takes the rank up to the level', () => {
+    const shout = readClassBuffs(fakeClient(spells), tables, groups, talents, 40).get(1)!.find((b) => b.id === 10)
+    expect(shout).toMatchObject({ spell: 10, effects: [{ value: 10 }] })
+  })
+
+  it("keeps a script's groups, and a script's corrections", () => {
+    const formations = {
+      800317: { name: 'Tower Formation', effects: [{ aura: 4 }], duration: -1, family: [4, [4, 0, 0]] as [number, number[]] },
+      803417: { name: 'Assault Formation', effects: [stat(1, 5)], duration: -1 },
+    }
+    const rows = [800317, 803417].map((spellId) => ({ classId: 2, requiredLevel: 1, spellId }))
+    const buffs = readClassBuffs(fakeClient({ ...spells, ...formations }), { classSpells: rows }, {}, new Map([[2, [talent(1, [100])]]]), 60).get(2)
+    expect(buffs).toEqual([
+      { id: 803417, spell: 803417, name: 'Assault Formation', stance: true, groups: [-3], effects: [{ target: 'agility', value: 5 }] },
+      {
+        id: 800317,
+        spell: 800317,
+        name: 'Tower Formation',
+        stance: true,
+        groups: [-3],
+        // No talent changes what the script gives.
+        effects: [
+          { target: 'block', value: 10 },
+          { target: 'armor', value: 50, percent: true, notCounted: 'unmodelled' },
+        ],
+      },
+    ])
+  })
+
+  it("follows nested spell groups, and leaves out groups whose rule lets them stack", () => {
+    const members = [
+      { id: 1, spell_id: -2 },
+      { id: 2, spell_id: 5 },
+      { id: 3, spell_id: 6 },
+    ]
+    const rules = [
+      { group_id: 1, stack_rule: 1 },
+      { group_id: 3, stack_rule: 0 },
+    ]
+    expect([...exclusiveGroups(members, rules)]).toEqual([[5, [1]]])
+  })
+})

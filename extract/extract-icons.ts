@@ -1,7 +1,7 @@
 /**
- * Extracts the icons the item data uses from a CoAC client's MPQ archives into public/icons, as
- * PNGs, and the talent trees' backgrounds into public/talent-backgrounds. Run it after the item
- * extraction, which decides which icons are needed.
+ * Extracts the icons the item data and the spell export use from a CoAC client's MPQ archives
+ * into public/icons, as PNGs, and the talent trees' backgrounds into public/talent-backgrounds.
+ * Run it after the item extraction, which decides which icons are needed.
  *
  *   npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
  *
@@ -12,6 +12,7 @@ import './dbc/production.ts'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import type { ItemDataFile } from '../src/data/schema.ts'
+import type { SpellDataFile } from '../src/data/spellSchema.ts'
 import { openClient } from './dbc/clientArchives.ts'
 import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
 import { iconNames, writeIcons } from './icons/extractIcons.ts'
@@ -21,6 +22,7 @@ const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
     data: { type: 'string', default: 'public/data/items.json' },
+    spells: { type: 'string', default: 'public/data/spells.json' },
     out: { type: 'string', default: 'public/icons' },
     backgrounds: { type: 'string', default: 'public/talent-backgrounds' },
   },
@@ -36,7 +38,9 @@ async function main() {
     throw new Error(`The path arrived as "${given}": the shell removed its backslashes. Put the path in quotes.`)
   }
   const file = JSON.parse(readFileSync(args.data!, 'utf8')) as ItemDataFile
-  const names = iconNames(file)
+  // The spell export is written only with the client's DBC files; without it, its icons are left out.
+  const spells = existsSync(args.spells!) ? (JSON.parse(readFileSync(args.spells!, 'utf8')) as SpellDataFile) : undefined
+  const names = iconNames(file, spells)
   console.log(`Extracting ${names.length} icons into ${args.out}`)
 
   const client = await openClient(toLocalPath(given))

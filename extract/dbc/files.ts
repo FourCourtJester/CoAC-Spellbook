@@ -14,6 +14,7 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'ItemRandomSuffix', required: false, fields: 29, use: 'random suffix rolls' },
   { name: 'RandPropPoints', required: false, fields: 16, use: 'random suffix stat values' },
   { name: 'SpellDuration', required: false, fields: 4, use: 'durations in spell text' },
+  { name: 'SpellCastTimes', required: false, fields: 4, use: 'cast times (spells.json)' },
   { name: 'SpellRadius', required: false, fields: 4, use: 'radii in spell text' },
   { name: 'SpellRange', required: false, fields: 40, use: 'ranges in spell text' },
   { name: 'SpellDescriptionVariables', required: false, fields: 2, use: 'named values in spell text ($<scalingbp>)' },
@@ -30,6 +31,8 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'gtChanceToSpellCritBase', required: false, fields: 1, use: 'spell crit from intellect (planner)' },
   { name: 'gtRegenMPPerSpt', required: false, fields: 1, use: 'mana regen from spirit (planner)' },
   { name: 'SpellIcon', required: false, fields: 2, use: 'talent icons (planner)' },
+  // CoAC's: the spells a modifier without a class mask changes (SpellInfo::IsAffectedBySpellMod).
+  { name: 'SpellAffect', required: false, fields: 3, atLeast: true, use: 'modifier targets (spells.json)' },
   // CoAC's talent catalog, as the server reads it (src/server/coa/AscensionCoATalentData.cpp).
   { name: 'CharacterAdvancement', required: false, fields: 74, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementClassTypes', required: false, fields: 5, atLeast: true, use: 'talents (planner)' },

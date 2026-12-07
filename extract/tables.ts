@@ -28,6 +28,10 @@ export const EXTRACT_TABLES = [
   // class pairs exist, and CoAC's custom classes.
   'player_class_stats',
   'player_race_stats',
+  // CoAC's level-60 base stats, used instead of player_class_stats' with CoA.ClassLevelSixtyStats:
+  // per class, and a per race and class adjustment.
+  'ascension_class_stats',
+  'ascension_race_class_stats',
   'playercreateinfo',
   'ascension_custom_class',
   // What each class can wear and wield: the proficiency spells it starts with or learns.
@@ -38,4 +42,18 @@ export const EXTRACT_TABLES = [
   'coa_dungeon_loot_variant',
   // Which buffs stack: battle and guardian elixirs, flasks, Well Fed.
   'spell_group',
+  // Proc rates, for simulators: spell auras' chance, PPM and cooldown, and enchantments' overrides.
+  'spell_proc',
+  'spell_enchant_proc_data',
+  // The spell export for simulators (public/data/spells.json): coefficients, older proc rules,
+  // scripted spells, linked spells, stacking rules, server spell rows and rank chains.
+  'spell_bonus_data',
+  'spell_proc_event',
+  'spell_script_names',
+  'spell_linked_spell',
+  'spell_group_stack_rules',
+  'spell_dbc',
+  'spell_ranks',
+  // The server's custom spell attributes (SPELL_ATTR0_CU_*), for the spell export.
+  'spell_custom_attr',
 ]

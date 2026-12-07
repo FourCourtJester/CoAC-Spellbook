@@ -1,0 +1,244 @@
+/**
+ * Each class's stances and long buffs it casts on itself, as conditionals for the planner: the
+ * class spells learned by the level cap, at their rank there, that put an aura on the caster for
+ * a long while (until cancelled, or ten minutes or more), with the stats it gives, the exclusive
+ * groups it's in and the talents that make it stronger.
+ */
+import type { BuffBoost, ClassBuff, TalentEffect, TalentInfo } from '../../src/data/schema.ts'
+import type { ClassTables, CppRow } from '../../src/data/spellSchema.ts'
+import type { ClientData } from './clientData.ts'
+import type { Row } from './dumpArchive.ts'
+import { effectToStats } from './talents.ts'
+
+/** The shortest buff counted: shorter ones are cooldowns, not kept up. */
+const MIN_DURATION = 10 * 60 * 1000
+/** Effects putting an aura on the caster: APPLY_AURA, APPLY_AREA_AURA_PARTY, APPLY_AREA_AURA_RAID. */
+const AURA_EFFECTS = new Set([6, 35, 65])
+/** Targets the caster is among: the caster, an ally, the party or raid around it. */
+const SELF_TARGETS = new Set([1, 20, 21, 30, 31, 56, 57])
+/** SPELL_EFFECT_LEARN_SPELL: a talent's rank teaching a spell whose modifiers count too. */
+const EFFECT_LEARN_SPELL = 36
+/** ADD_FLAT_MODIFIER and ADD_PCT_MODIFIER: a talent changing a family of spells. */
+const AURA_FLAT_MODIFIER = 107
+const AURA_PCT_MODIFIER = 108
+/** The spell modifiers that change an effect's value: all of them, or the first, second or third. */
+const MOD_ALL_EFFECTS = 8
+const MOD_EFFECT: Record<number, number> = { 3: 0, 12: 1, 23: 2 }
+/**
+ * Buffs a server script lets one of be up at a time, which no spell group says: casting one
+ * removes the others. Each list is a group of its own, numbered below zero.
+ */
+const SCRIPTED_GROUPS: number[][] = [
+  // Felsworn pacts (AscensionFelswornAuras.cpp, Pact).
+  [800029, 800031, 803343, 804764],
+  // Pyromancer skins (AscensionPyromancerAuras.cpp).
+  [504707, 504720, 680387, 681314],
+  // Guardian formations (AscensionClassMechanics.cpp, GUARDIAN_FORMATIONS).
+  [800317, 803417],
+]
+
+/**
+ * Spells a server script changes, given as what they really do. Tower Formation's armor is the
+ * shield's only (SpellInfoCorrections.cpp makes its aura a dummy, Player::UpdateArmor adds it),
+ * and its block chance comes from a helper aura the script casts (AscensionClassMechanics.cpp).
+ */
+const CORRECTIONS: Record<number, TalentEffect[]> = {
+  800317: [
+    { target: 'block', value: 10 },
+    { target: 'armor', value: 50, percent: true, notCounted: 'unmodelled' },
+  ],
+}
+
+/** The server's spell groups: each spell's groups whose rule lets one of them be up at a time. */
+export function exclusiveGroups(members: Row[] = [], rules: Row[] = []): Map<number, number[]> {
+  const exclusive = new Set(rules.filter((r) => Number(r.stack_rule) !== 0).map((r) => Number(r.group_id)))
+  // Each group's spells, a negative spell_id naming a group whose spells are in it too.
+  const direct = new Map<number, number[]>()
+  for (const m of members) {
+    const list = direct.get(Number(m.id)) ?? []
+    list.push(Number(m.spell_id))
+    direct.set(Number(m.id), list)
+  }
+  const spellsOf = (group: number, seen = new Set<number>()): number[] => {
+    if (seen.has(group)) return []
+    seen.add(group)
+    return (direct.get(group) ?? []).flatMap((s) => (s < 0 ? spellsOf(-s, seen) : [s]))
+  }
+  const out = new Map<number, number[]>()
+  for (const group of [...exclusive].sort((a, b) => a - b)) {
+    for (const spell of spellsOf(group)) {
+      const list = out.get(spell) ?? []
+      if (!list.includes(group)) list.push(group)
+      out.set(spell, list)
+    }
+  }
+  return out
+}
+
+/** The rank of a class's spell it has at `level`: the progression's highest up to it. */
+function rankAt(progression: CppRow[], classId: number, first: number, level: number): number {
+  let best: CppRow | undefined
+  for (const r of progression) {
+    if (Number(r.classId) !== classId || Number(r.firstSpellId) !== first || Number(r.requiredLevel) > level) continue
+    if (!best || Number(r.requiredLevel) > Number(best.requiredLevel)) best = r
+  }
+  return best ? Number(best.spellId) : first
+}
+
+/** What a buff gives the caster, and which of its spell's effects each came from. */
+function buffEffects(client: ClientData, spell: number, level: number): { effects: TalentEffect[]; from: number[] } {
+  const req = client.spellRequirements(spell)
+  if (!req) return { effects: [], from: [] }
+  // On while it's up, in whatever form: read like a passive's.
+  const always = { ...req, passive: true, stances: 0 }
+  const effects: TalentEffect[] = []
+  const from: number[] = []
+  for (const e of client.spellEffects(spell, level)) {
+    if (!AURA_EFFECTS.has(e.effect) || !SELF_TARGETS.has(e.target)) continue
+    for (const fx of effectToStats(e.aura, e.misc, e.value, always, e.miscB, spell)) {
+      effects.push(fx)
+      from.push(e.index)
+    }
+  }
+  return { effects, from }
+}
+
+/** Whether a family's spell is one an effect's class mask reaches. */
+const inMask = (flags: number[], mask: number[]) => flags.some((f, i) => (f & mask[i]!) >>> 0 !== 0)
+
+/** A talent's modifiers on a buff at one rank: the op, flat or percent, and how much. */
+interface Modifier {
+  op: number
+  percent: boolean
+  value: number
+}
+
+/**
+ * The modifiers a spell (a talent's rank, and what it teaches) always has on a buff: a passive's,
+ * not a cooldown's for a while (Primal Convergence).
+ */
+function modifiersOn(client: ClientData, spell: number, buff: { name: number; flags: number[] }, depth = 0): Modifier[] {
+  if (!client.spellRequirements(spell)?.passive) return []
+  const family = client.spellFamily(spell)
+  return client.spellEffects(spell).flatMap((e): Modifier[] => {
+    if (e.effect === EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return modifiersOn(client, e.triggerSpell, buff, depth + 1)
+    if (e.aura !== AURA_FLAT_MODIFIER && e.aura !== AURA_PCT_MODIFIER) return []
+    if (e.misc !== MOD_ALL_EFFECTS && MOD_EFFECT[e.misc] === undefined) return []
+    if (!family || family.name !== buff.name || !inMask(buff.flags, client.spellClassMask(spell, e.index))) return []
+    return [{ op: e.misc, percent: e.aura === AURA_PCT_MODIFIER, value: e.value }]
+  })
+}
+
+/** The talents of a class making a buff stronger, each op of each talent a boost. */
+function buffBoosts(client: ClientData, spell: number, from: number[], talents: TalentInfo[]): BuffBoost[] {
+  const family = client.spellFamily(spell)
+  if (!family || !family.name) return []
+  const out: BuffBoost[] = []
+  for (const t of talents) {
+    const perRank = t.ranks.map((r) => modifiersOn(client, r.spell, family))
+    const kinds = new Map<string, Modifier>()
+    for (const mods of perRank) for (const m of mods) kinds.set(`${m.op}:${m.percent}`, m)
+    for (const [key, kind] of kinds) {
+      const effects = kind.op === MOD_ALL_EFFECTS ? undefined : from.flatMap((f, i) => (f === MOD_EFFECT[kind.op] ? [i] : []))
+      if (effects && !effects.length) continue
+      const ranks = perRank.map((mods) => mods.filter((m) => `${m.op}:${m.percent}` === key).reduce((n, m) => n + m.value, 0))
+      if (ranks.every((v) => v === 0)) continue
+      out.push({ talent: t.id, ranks, ...(kind.percent && { percent: true as const }), ...(effects && { effects }) })
+    }
+  }
+  // One talent changing two of the effects alike (Bloodbound Etchings) is one boost.
+  return out.reduce<BuffBoost[]>((list, b) => {
+    const same = list.find(
+      (o) =>
+        o.talent === b.talent &&
+        !!o.percent === !!b.percent &&
+        o.effects &&
+        b.effects &&
+        o.ranks.join() === b.ranks.join() &&
+        !o.effects.some((i) => b.effects!.includes(i)),
+    )
+    if (same) same.effects = [...same.effects!, ...b.effects!].sort((x, y) => x - y)
+    else list.push(b)
+    return list
+  }, [])
+}
+
+/** A buff's name to match it with its Greater copy (Greater Blessing of Might). */
+const baseName = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[’`]/g, "'")
+    .replace(/^greater /, '')
+    .trim()
+
+const sameEffects = (a: TalentEffect[], b: TalentEffect[]) => JSON.stringify(a) === JSON.stringify(b)
+
+/**
+ * Each class's stances and long self buffs, by class ID: the class spells learned by `level` at
+ * their rank there, with what they give, their exclusive groups (the server's spell groups whose
+ * rule lets one be up at a time, and those its scripts keep, below zero) and the talents boosting
+ * them. A Greater copy giving the same as its buff is left out.
+ */
+export function readClassBuffs(
+  client: ClientData,
+  tables: ClassTables,
+  groups: { members?: Row[]; rules?: Row[] },
+  talents: Map<number, TalentInfo[]>,
+  level: number,
+): Map<number, ClassBuff[]> {
+  const exclusive = exclusiveGroups(groups.members, groups.rules)
+  SCRIPTED_GROUPS.forEach((spells, i) => {
+    for (const spell of spells) exclusive.set(spell, [...(exclusive.get(spell) ?? []), -1 - i])
+  })
+  const byClass = new Map<number, CppRow[]>()
+  for (const r of tables.classSpells ?? []) {
+    if (Number(r.requiredLevel) > level) continue
+    const list = byClass.get(Number(r.classId)) ?? []
+    list.push(r)
+    byClass.set(Number(r.classId), list)
+  }
+  const out = new Map<number, ClassBuff[]>()
+  for (const [classId, rows] of byClass) {
+    const buffs: ClassBuff[] = []
+    const seen = new Set<number>()
+    for (const row of rows) {
+      const id = Number(row.spellId)
+      if (seen.has(id)) continue
+      seen.add(id)
+      const spell = rankAt(tables.progression ?? [], classId, id, level)
+      const req = client.spellRequirements(spell)
+      if (!req || req.passive) continue
+      const duration = client.spellDuration(spell) ?? client.spellDuration(id)
+      if (duration === undefined || (duration !== -1 && duration < MIN_DURATION)) continue
+      const read = buffEffects(client, spell, level)
+      const corrected = CORRECTIONS[spell]
+      const effects = corrected ?? read.effects
+      if (!effects.length) continue
+      const stance = duration === -1
+      const buffGroups = exclusive.get(id) ?? (spell !== id ? exclusive.get(spell) : undefined)
+      const boosts = corrected ? [] : buffBoosts(client, spell, read.from, talents.get(classId) ?? [])
+      const name = client.spellName(spell) ?? client.spellName(id) ?? `Spell ${id}`
+      const icon = client.spellIcon(spell)
+      const text = client.spellText(spell)
+      buffs.push({
+        id,
+        spell,
+        name,
+        ...(icon && { icon }),
+        ...(text && { text }),
+        ...(stance && { stance: true as const }),
+        ...(buffGroups && { groups: buffGroups }),
+        effects,
+        ...(boosts.length && { boosts }),
+      })
+    }
+    // A Greater copy giving what its buff gives is the same conditional.
+    const kept = buffs.filter(
+      (b) =>
+        !/^greater /i.test(b.name) ||
+        !buffs.some((o) => o !== b && !/^greater /i.test(o.name) && baseName(o.name) === baseName(b.name) && sameEffects(o.effects, b.effects)),
+    )
+    if (kept.length) out.set(classId, kept.sort((a, b) => Number(!!b.stance) - Number(!!a.stance) || a.name.localeCompare(b.name)))
+  }
+  return out
+}

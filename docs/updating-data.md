@@ -114,6 +114,7 @@ The files it extracts:
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
 | `gtChanceToMeleeCrit.dbc`, `gtChanceToMeleeCritBase.dbc`, `gtChanceToSpellCrit.dbc`, `gtChanceToSpellCritBase.dbc` | optional | crit chance from agility and intellect (spell crit in the stats) |
 | `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
+| `SpellAffect.dbc` | optional | which spells a modifier without a class mask changes (`spellAffects` in spells.json) |
 | `CharacterAdvancementEssence.dbc` | optional | the talent points at the level cap (otherwise the planner assumes 26 class and 25 spec points) |
 
 To re-check the folder later without extracting again:
@@ -202,6 +203,20 @@ or commit, or try one without editing the file:
 ```bash
 npm run data:fetch -- --ref live-2026-11-28
 ```
+
+### Versions
+
+The data carries three numbers, in `manifest.json` and at the top of `items.json` and `spells.json`:
+
+| Field | What it is | Changes when |
+| --- | --- | --- |
+| `release` | The server's live tag and which of our builds of it this is: `2026-11-28+2` is the second data built from `live-2026-11-28`. The planner's header shows it. | Each new live tag starts at `+1`; the count goes up when the data changes on the same tag (an extraction fix, a new export, a phase opening). Missing when the data wasn't built from a live tag. |
+| `schemaVersion` | The shape of the files. | A change that breaks readers. Added fields don't change it. |
+| `dataVersion` | A hash of the content: share links carry it, and the planner caches by it. | Any change to the data. |
+
+`source.serverTag` and `source.serverCommit` name the server build exactly. `data:fetch` keeps the
+live tag on its checkout, and the extract counts the release from the last committed manifest, so
+running it again with nothing new keeps the number.
 
 ## Part 3: Changing what's included (phases)
 
@@ -319,9 +334,13 @@ Both kinds of upgrade are real items in the database, so they're listed as items
 **Upgrade** source:
 
 - **Worldforged**: the Guardian of Time trades an item and Runes for its next rank
-  (`worldforged_upgrade` in the server data). Below Zul'Gurub the top rank is an item level 60 blue,
-  always open; each epic rank opens after a raid's last boss (Hakkar, Ragnaros, Onyxia, Nefarian,
-  C'Thun), so it waits for that raid's stage.
+  (`worldforged_upgrade` in the server data). He stands in Stormwind and Orgrimmar, so a rank is
+  listed like a vendor item there (his spawns' maps). Below Zul'Gurub the top rank is an item
+  level 60 blue, always open; each epic rank opens after a raid's last boss (Hakkar for the item
+  level 64 ranks, then Ragnaros, Onyxia, Nefarian, C'Thun), so it waits for that raid's stage
+  without being listed as found in the raid. A rank whose base can't be placed (a Worldforged
+  pickup in a zone the data doesn't place, such as Sunstrider Isle) is in
+  `reports/unplaced-sources.json` under the Guardian's name, with every rank above it.
 - **Crafted**: a profession upgrade kit raises a crafted item to its Refined, Superior and
   Masterwork copies (same name and look, tagged with the tier). `crafting.maxUpgradeSteps` is how
   far kits go, as `CoA.Crafting.MaxUpgradeSteps` on the server: 2 (Superior) by default.
@@ -348,7 +367,8 @@ items that are missing because of them, biggest first. Typical entries:
 ## Icons
 
 The last step of `npm run update` reads `Interface\Icons\<name>.blp` from the client's archives for
-every icon the item data uses (items, materials, tokens, set pieces), decodes it and writes
+every icon the item data uses (items, materials, tokens, set pieces) and every spell's icon in
+`spells.json` (for simulators; the planner doesn't show them), decodes it and writes
 `public/icons/<name>.png`. Like the DBC files, each icon comes from the highest-priority archive, so
 CoAC's own icons are the ones the game shows. Only icons whose image changed are rewritten, and icons
 no longer used are deleted, so a refresh only commits real changes. To run the step on its own,
@@ -387,6 +407,17 @@ in `config/talent-backgrounds.json`:
 The file names one now: the Primalist's scene is `WildwalkerTalentBackground1`, after its first
 spec, so the class name doesn't find it.
 
+## Base stats
+
+A class's base health, mana and primary stats come from `player_class_stats` at the level cap,
+plus the race's `player_race_stats`. CoAC's own level-60 values replace them where the server has
+them: a class's row in `ascension_class_stats` stands in for its `player_class_stats` row, and
+`ascension_race_class_stats` adds a per race and class adjustment, carried in the data as the
+class's `raceStats` (a stat stops at zero, as on the server). The server reads those tables only
+with `CoA.ClassLevelSixtyStats.Enable = 1` in coa.conf; its default is 0, but the live realm has it
+on (a Human Primalist's sheet matched them in December 2026), so the extraction always uses them
+when the database has them.
+
 ## Conditional talents
 
 After each extract, `reports/talent-conditionals.md` lists, by class and tree, the talents that
@@ -397,6 +428,143 @@ look" are talents whose text reads like a temporary effect ("for 10 sec", "stack
 procs a server script casts, forms named only in the text, effects the planner doesn't model. To
 rebuild the report from `public/data/items.json` without a full update, run
 `npm run data:talent-report`.
+
+## Class stances and buffs
+
+Each class's `buffs` (in `items.json`, under the class) are the stances and long buffs it casts
+on itself, shown first under Conditionals. They're read from the client's spell tables in
+`data/dbc/` (effects, durations, families), which `--no-client` reuses; without them a class has
+no `buffs`. `scripts/extract/classBuffs.ts` takes the class
+spells learned by level 60 at their rank there, keeps those lasting until cancelled or ten
+minutes or more that put an aura on the caster (or its party or raid), and reads what each aura
+gives as a talent's would. One-at-a-time groups come from the server's `spell_group` and
+`spell_group_stack_rules`, plus the lists in `SCRIPTED_GROUPS` for buffs a script swaps (a new
+one there needs its script named beside it). A buff a script changes is given by hand in
+`CORRECTIONS`. Talents boosting a buff are found from their passive spell modifiers on the
+buff's family; a talent whose modifier comes from a cooldown is left out.
+
+## Proc rates (for simulators)
+
+The planner doesn't use proc rates, but `items.json` carries them for simulators that read the same
+data (Hourglass). They follow the server's code, not the tooltips. Talents and other modifiers that
+change a proc chance aren't applied.
+
+A rate (`ProcRate` in `src/data/schema.ts`) has one of three forms:
+
+- `ppm`: procs per minute. The chance per hit is weapon speed in seconds × PPM / 60.
+- `chance`: a flat percentage.
+- `weapon: true`: the server's weapon chance, which CoAC uses for an item chance of 100 or more and
+  for an enchantment with no chance of its own. It is weapon speed in seconds × 1.8% in the main
+  hand and × 1.6% in the off hand.
+
+A rate may also have a `cooldown` in milliseconds.
+
+The rates are kept in three places:
+
+| Where | What | From |
+|---|---|---|
+| `items[].spells[].proc` | An item's chance-on-hit spell (trigger 2). | The item's `spellppmRate`, `spellcooldown` and `spellcategorycooldown`, then Spell.dbc's chance and cooldowns. |
+| `enchants[].procs` | An enchantment's chance-on-hit spells, by spell ID. | `spell_enchant_proc_data` (by enchantment), then the enchantment's own amount. |
+| `procs` | Every proc aura in `spells` (equip spells such as Hand of Justice, set bonuses, enchantment spells), by spell ID. It adds `procFlags` (what can trigger it) and `charges`. | `spell_proc`, then Spell.dbc where the row leaves a value at 0. |
+
+`spell_proc` and `spell_enchant_proc_data` arrive with the world database. Your first update after
+they were added rebuilds it on its own ("the extractor now needs more tables"). Without them, the
+extract says so and takes the rates from Spell.dbc alone. Crusader then reads as the weapon chance
+instead of its 1 PPM.
+
+## Item cooldowns and charges (for simulators)
+
+Each `items[].spells[]` entry also carries its slot's `item_template` cooldown fields, left out at
+their defaults: `cooldown` (`spellcooldown_N`, default -1), `category` (`spellcategory_N`, 0),
+`categoryCooldown` (`spellcategorycooldown_N`, -1) and `charges` (`spellcharges_N`, 0). The
+server (`Player::AddSpellAndCategoryCooldowns`) uses the item's cooldown, category and category
+cooldown when either cooldown is 0 or more, and the spell's own (`recoveryTime`, `category`,
+`categoryRecoveryTime` in spells.json) when both are -1. Items sharing a category share its
+cooldown. `charges` above 0 are uses before the item is spent but kept; below 0 the item is used
+up with the last.
+
+## Spell export (for simulators)
+
+Next to `items.json`, the extract writes `public/data/spells.json` for simulators (Hourglass). The
+planner doesn't read it. Its shape is `SpellDataFile` in `src/data/spellSchema.ts`, and its
+`dataVersion` is the same as `items.json`'s. It is written only with the client's DBC files.
+
+**Which spells.** It starts from every rank of every talent, every racial passive and ability,
+the spells of the items in `items.json`, every spell an item, enchantment or set bonus names, the
+enchants that can be had (the enchanting spell and the enchantment's proc, equip and use spells,
+types 1, 3 and 7), the consumables' spells, and every spell the server's class tables name (below):
+class spells up to the level cap, every rank in the progression (above the cap too, since a
+simulator picks the rank by level), and the resource tables' spells, each ID of a
+`firstSpellId`–`lastSpellId` span included, and the spells the server's scripts cast (below). It
+then adds every spell those lead to:
+
+- each effect's `effectTriggerSpell` (trigger spell effects and auras, and learn spell, which names
+  its spell there rather than in `effectMiscValue`),
+- `casterAuraSpell`, `targetAuraSpell`, `excludeCasterAuraSpell` and `excludeTargetAuraSpell`,
+- `spell_linked_spell`, both ways.
+
+**Each spell.** Spell.dbc's row under the server's `SpellEntry` names (DBCStructure.h), first
+letter lowered, from `scripts/extract/spellEntry.ts`. Effect fields are arrays of 3,
+`spellFamilyFlags` three 32-bit numbers, and `effectSpellClassMask` one such array per effect.
+English strings only, and fields at zero are left out. Alongside the indices, `castTime`
+(SpellCastTimes.dbc), `duration` (SpellDuration.dbc), `range` (SpellRange.dbc) and `radius`
+(SpellRadius.dbc) are looked up when those files are there, `icon` is the icon's name from
+SpellIcon.dbc (its PNG is `public/icons/<name in lower case>.png`, written by the icon step), and
+`text` is the planner's tooltip.
+
+**Modifier targets.** `spellAffects` holds CoAC's SpellAffect.dbc rows whose `modifier` is a
+spell in the file, as `{ modifier, affected }`. When one of the modifier's effects is a spell
+modifier (`ADD_FLAT_MODIFIER`, `ADD_PCT_MODIFIER`) with no class mask, the server makes it change
+`affected` instead, or every rank of the spell starting the chain `-affected` when that's below
+zero (`SpellInfo::IsAffectedBySpellMod`); a modifier with several rows changes each. The rows say
+nothing of which effect: every maskless modifier effect of that spell counts. Without the file the
+key is left out.
+
+**Server rows.** `server` holds the world database's rows for those spells, comments dropped. A
+negative spell ID in a table stands for every rank (`spell_ranks`), so a row is kept when any rank
+of its spell is in the file.
+
+| Key | Table |
+|---|---|
+| `bonus` | `spell_bonus_data` |
+| `proc` | `spell_proc` |
+| `procEvent` | `spell_proc_event` |
+| `scripts` | `spell_script_names` |
+| `linked` | `spell_linked_spell` (either side) |
+| `groups` | `{ members, rules }`: every row of each `spell_group` with a spell here (and the groups it names with a negative ID), and their `spell_group_stack_rules` |
+| `overrides` | `spell_dbc`, columns at zero or empty left out, and of the text columns only `_Lang_enUS` |
+| `ranks` | `spell_ranks`, so negative IDs can be read |
+| `customAttributes` | `spell_custom_attr`: `attributes` is a mask of the server's `SPELL_ATTR0_CU_*` flags (`SpellInfo.h`). SpellMgr sets more in code, which aren't here |
+
+**Class tables.** Six keys come from C++ headers in the server source rather than the world
+database (`scripts/extract/classTables.ts`). Every class's rows are kept, each under its struct's
+field names in camelCase, with the struct's default where a row leaves a field out, enum values
+as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the checkout lacks leaves its key out.
+
+| Key | Header and array |
+|---|---|
+| `classSpells` | `ClassSpells` in `AscensionCustomClassData.h`: `{ classId, requiredLevel, spellId }`, the spells a class learns by level |
+| `progression` | `Ranks` in `AscensionSpellProgressionData.h`: `{ classId, firstSpellId, spellId, requiredLevel }`, each rank of a class's spell |
+| `resources` | `AscensionCustomResourceData.h`: `displays` (`ResourceDisplays`), `thresholds` (`ResourceThresholdRules`), `gains` (`ResourceGainRules`), `nativePowerGains` (`NativePowerGainRules`) and `costs` (`ResourceCostRules`) |
+| `rotationRules` | `CoARotationAssist::Rules` in `CoARotationData.h`, struct `Rule` in `CoARotationAssist.h`: `{ specialization, spell, when, argument, threshold, selfOnly }`, the one-button `.rotation` command's priority list, each spec's rows in order (see `src/data/spellSchema.ts` for when each condition holds) |
+| `talentReplacements` | `TalentReplacements` in `AscensionTalentReplacementData.h`: `{ classId, specId, parentSpellId, originalSpellId, ranks: [{ spellId, requiredLevel }], requiresAura?, minAuraStacks? }`, a talent that swaps a spell the class has for another, by level (spec 0 is every spec). Ranks with spell 0 are left out, and `requiresAura` and `minAuraStacks` are there only on rows that set them |
+| `taughtAbilities` | `TaughtAbilities` in `AscensionTaughtAbilityData.h`: `{ classId, specId, requiredLevel, parentSpellId, spellId }`, a spell that teaches another to a spec from a level |
+
+**Spells the scripts cast.** The server's C++ scripts (`src/server/coa`) cast spells no table or
+Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives
+(`scripts/extract/scriptSpells.ts`). Every `.cpp` and `.h` there is read with its comments
+stripped, and every whole number of 5 to 7 digits that Spell.dbc has is kept, with the files it's
+in. Left out are the class-table headers above, whose IDs come in through those keys, and
+the files in `NOT_COMBAT`, whose numbers are creature, display, item or checkpoint IDs, mount and
+pet spells, or the server's tests: many of them are also spell IDs, and together they would add
+about 10,000 spells no simulator casts. A spell another file names still comes in. They're listed
+under `server.scriptSpells` as `{ spellId, files }`, by spell ID, files relative to
+`src/server/coa`. Because Spell.dbc's IDs are dense, some numbers that aren't spells (a timer, a
+mask) pass the filter: the file says which spells the scripts name, not which they cast.
+
+These tables arrive with the world database: the first update after they were added rebuilds it on
+its own. SpellCastTimes.dbc is new too, so cast times need one update that reads the client
+(`npm run update` without `--no-client`).
 
 ## Troubleshooting
 

@@ -29,12 +29,18 @@ import { readCharacters } from './characters.ts'
 import { talentConditionalsReport } from './talentReport.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
-import { readRacials } from './racials.ts'
+import { racialSpells, readRacials } from './racials.ts'
+import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
+import { readClassBuffs } from './classBuffs.ts'
+import { classTableSpells, readClassTables } from './classTables.ts'
+import { readScriptSources, scriptSpells } from './scriptSpells.ts'
+import { liveTagAt, previousManifest, releaseFor } from './release.ts'
 import { readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
 import { consumableEffects, readSpellGroups } from './consumables.ts'
+import { auraProc, readEnchantProcs, readSpellProcs } from './procs.ts'
 import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
 
 interface Baseline {
@@ -201,6 +207,7 @@ async function main() {
   const counts = { gear: 0, noSource: 0, unplacedOnly: 0, laterPhase: 0, belowQuality: 0, overLevelCap: 0 }
 
   const consumableRows: Row[] = []
+  const spellProc = client ? (spell: number) => client.spellProcInfo(spell) : undefined
   const { rows, columns } = await archive.readTable('item_template', (row) => {
     // Every item's name, quality and display, for items the data refers to (set pieces,
     // crafting materials, tokens in prices) whether or not they are gear.
@@ -276,7 +283,7 @@ async function main() {
     const priced = money > 0 ? open.map((s) => (s.type === 'vendor' ? { ...s, cost: { money, ...s.cost } } : s)) : open
     const icon = client?.itemIcon(Number(row.displayid))
     items.push({
-      ...toItem(row, (item, type) => unknownStats.push(`${item}:${type}`)),
+      ...toItem(row, (item, type) => unknownStats.push(`${item}:${type}`), spellProc),
       ...(icon && { icon }),
       sources: collapseSources(priced),
       phase: Math.max(minPhase === Infinity ? 1 : minPhase, phases.length ? Math.min(...phases) : 1),
@@ -292,6 +299,15 @@ async function main() {
       list.push({ ench: Number(r.ench), chance: Number(r.chance) })
     })
   }
+  // Proc rates for simulators: the server's spell_proc and spell_enchant_proc_data.
+  const spellProcs = await readSpellProcs(archive)
+  const enchantProcs = await readEnchantProcs(archive)
+  if (client && (!spellProcs || !enchantProcs)) {
+    log('Procs: no spell_proc or spell_enchant_proc_data table in the world data; rates come from Spell.dbc. Rebuild it to add them.')
+  }
+  // Which buffs stack (consumables), and the server's spell tables for spells.json.
+  const spellGroups = await readSpellGroups(archive)
+  const spellServer = client ? await readSpellServerTables(archive) : {}
   const level = capPhase?.levelCap ?? 60
   const effectTypes = client ? (spell: number) => client.spellEffects(spell).map((e) => e.effect) : undefined
   const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!), effectTypes)) ?? {
@@ -320,14 +336,26 @@ async function main() {
       if (traits?.length) race.traits = traits
     }
   }
+  // The server's class spells, rank progression and custom resources (src/server/coa).
+  const classTables = client ? readClassTables(args.server!) : {}
+  // Stances and long self buffs, as conditionals.
+  if (client) {
+    const buffs = readClassBuffs(client, classTables, { members: spellServer.groupMembers, rules: spellServer.groupRules }, talents, level)
+    for (const cls of characters.classes) {
+      const list = buffs.get(cls.id)
+      if (list?.length) cls.buffs = list
+    }
+  }
   if (characters.classes.length) {
     const talentCount = characters.classes.reduce((n, c) => n + (c.talents?.length ?? 0), 0)
+    const buffCount = characters.classes.reduce((n, c) => n + (c.buffs?.length ?? 0), 0)
     log(
       `Characters: ${characters.classes.length} classes, ${characters.races.length} races at level ${level}` +
         (talentCount
           ? `, ${talentCount} talents` +
             (talentPoints.size ? '' : ' (no CharacterAdvancementEssence.dbc: the planner assumes 26 class and 25 spec points)')
-          : ', no talent catalog (extract the client to add talents)'),
+          : ', no talent catalog (extract the client to add talents)') +
+        (buffCount ? `, ${buffCount} stances and buffs` : ''),
     )
   } else {
     log('No class data in this database build: the planner has no classes. Rebuild with npm run update -- --rebuild.')
@@ -366,13 +394,15 @@ async function main() {
     return { ...s, ...(quest.cost && { cost: quest.cost }), ...(quest.reputation && { reputation: quest.reputation }) }
   }
   const enchants: Enchant[] = []
+  /** SpellItemEnchantment effect types that name a spell: combat proc, equip, use. */
+  const ENCHANT_SPELL_TYPES = new Set([1, 3, 7])
   for (const spell of enchantSpells) {
     if (!enchantsGear(spell)) continue
     const raw = rawSources.get(-spell.spell) ?? []
     const available = raw.filter((s) => sourcePhase(s) <= config.currentPhase)
     if (!available.length || !client) continue
     const info = client.enchantmentEffects(spell.enchantment)
-    const effects = enchantEffects(client, spell.enchantment, level)
+    const effects = enchantEffects(client, spell.enchantment, level, enchantProcs?.get(spell.enchantment))
     if (!info || !effects) continue
     const requiredLevel = info.requiredLevel
     const levelGate = levelPhase(requiredLevel)
@@ -388,6 +418,7 @@ async function main() {
     const userId = userIds.size === 1 ? [...userIds][0] : undefined
     enchants.push({
       id: spell.spell,
+      enchantment: spell.enchantment,
       name: user || (client.spellName(spell.spell) ?? info.name),
       ...(icon && { icon }),
       text: enchantShownText(
@@ -411,7 +442,6 @@ async function main() {
 
   // Consumables: flasks, elixirs, food and weapon oils with a source open in this phase.
   const consumables: Consumable[] = []
-  const spellGroups = await readSpellGroups(archive)
   if (client && !spellGroups.size) log('Consumables: no spell_group table in the world data; rebuild it to list them')
   for (const row of client && spellGroups.size ? consumableRows : []) {
     const found = consumableEffects(client!, spellGroups, row, level)
@@ -447,6 +477,23 @@ async function main() {
   }
   consumables.sort((a, b) => a.id - b.id)
   log(`Consumables: ${consumables.length} flasks, elixirs, food and weapon oils can be had`)
+
+  // How the auras among the spells proc: equip spells, set bonuses, enchantments' spells.
+  const procs: NonNullable<ItemDataFile['procs']> = {}
+  for (const id of client ? Object.keys(tables.spells).map(Number) : []) {
+    const info = client!.spellProcInfo(id)
+    if (!info) continue
+    const proc = auraProc(
+      info,
+      client!.spellEffects(id).map((e) => e.aura),
+      spellProcs?.get(id),
+    )
+    if (proc) procs[id] = proc
+  }
+  if (client) {
+    const onHit = items.reduce((n, i) => n + (i.spells?.filter((s) => s.proc).length ?? 0), 0)
+    log(`Procs: ${onHit} item chance-on-hit spells, ${Object.keys(procs).length} proc auras`)
+  }
 
   // Names for items the data refers to: set pieces, crafting materials, tokens in prices.
   // Each item's best next rank that is in this phase: the planner lists only the top of a chain.
@@ -504,26 +551,82 @@ async function main() {
         `${Object.keys(tables.randomEnchants).length} random enchant groups`,
     )
   }
+  // spells.json, for simulators: every spell the talents, racials, gear, enchants and consumables
+  // lead to. Written only with the client's Spell.dbc.
+  let spellFile: ReturnType<typeof buildSpellExport> | undefined
+  if (client) {
+    const start = new Set<number>(Object.keys(tables.spells).map(Number))
+    for (const cls of characters.classes) for (const t of cls.talents ?? []) for (const r of t.ranks) start.add(r.spell)
+    for (const id of racialSpells(client, characters.races.map((r) => r.id))) start.add(id)
+    for (const item of items) for (const s of item.spells ?? []) start.add(s.id)
+    for (const set of Object.values(tables.itemSets)) for (const b of set.bonuses) start.add(b.spell)
+    const listed = new Set(enchants.map((e) => e.id))
+    for (const spell of enchantSpells) {
+      if (!listed.has(spell.spell)) continue
+      start.add(spell.spell)
+      for (const e of client.enchantmentEffects(spell.enchantment)?.effects ?? []) {
+        if (ENCHANT_SPELL_TYPES.has(e.type) && e.arg) start.add(e.arg)
+      }
+    }
+    const kept = new Set(consumables.map((c) => c.id))
+    for (const row of consumableRows) {
+      if (!kept.has(Number(row.entry))) continue
+      for (let i = 1; i <= 5; i++) if (Number(row[`spellid_${i}`]) > 0) start.add(Number(row[`spellid_${i}`]))
+    }
+    for (const id of classTableSpells(classTables, characters.level)) start.add(id)
+    // Spells the server's C++ scripts cast, which no table or Spell.dbc field leads to.
+    const scripted = scriptSpells(readScriptSources(args.server!), (id) => client.hasSpell(id))
+    for (const r of scripted) start.add(r.spellId)
+    spellFile = buildSpellExport(
+      start,
+      (id) => client.exportSpell(id),
+      spellServer,
+      '',
+      classTables,
+      scripted,
+      client.spellAffects,
+    )
+    if (!classTables.classSpells || !classTables.progression || !classTables.resources) {
+      log('Some of the class tables in src/server/coa are missing from the server checkout: spells.json leaves them out. Re-run npm run data:fetch.')
+    }
+    log(
+      `Spells: ${Object.keys(spellFile.spells).length} spells for simulators from ${start.size} starting spells` +
+        (spellServer.bonus ? '' : ' (no spell_bonus_data in the world data: rebuild it to add the server tables)'),
+    )
+  }
+
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
   const dataVersion = createHash('sha256')
-    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, itemRefs, factions, characters, enchants, consumables }))
+    .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, procs, itemRefs, factions, characters, enchants, consumables }))
+    .update(spellFile ? JSON.stringify({ spells: spellFile.spells, server: spellFile.server }) : '')
     .digest('hex')
     .slice(0, 16)
+  const serverTag = serverCommit && liveTagAt(args.server!, serverCommit)
+  const release = releaseFor(serverTag, dataVersion, previousManifest(args.out!))
+  if (release) log(`Release ${release}`)
+  else log(`No release number: the server build (${serverCommit?.slice(0, 7) ?? 'the package alone'}) isn't a live-* tag.`)
+  if (spellFile) {
+    spellFile.dataVersion = dataVersion
+    if (release) spellFile.release = release
+  }
 
   const file: ItemDataFile = {
     schemaVersion: SCHEMA_VERSION,
     dataVersion,
+    ...(release && { release }),
     source: {
       archive: baseline.archive,
       sha256: baseline.sha256,
       sourceRevision: baseline.sourceRevision,
       ...(serverCommit && { serverCommit }),
+      ...(serverTag && { serverTag }),
       updatesApplied: !packageOnly,
     },
     phase: config.currentPhase,
     maps,
     items,
     ...tables,
+    ...(client && { procs }),
     itemRefs,
     factions,
     characters,
@@ -534,15 +637,18 @@ async function main() {
   mkdirSync(args.out!, { recursive: true })
   const itemsJson = JSON.stringify(file)
   writeFileSync(join(args.out!, 'items.json'), itemsJson)
+  const spellsJson = spellFile && JSON.stringify(spellFile)
+  if (spellsJson) writeFileSync(join(args.out!, 'spells.json'), spellsJson)
   writeFileSync(
     join(args.out!, 'manifest.json'),
     JSON.stringify(
       {
         schemaVersion: SCHEMA_VERSION,
         dataVersion,
+        ...(release && { release }),
         phase: config.currentPhase,
         source: file.source,
-        files: { items: 'items.json' },
+        files: { items: 'items.json', ...(spellsJson && { spells: 'spells.json' }) },
         counts: { items: items.length, enchants: enchants.length, consumables: consumables.length },
       },
       null,
@@ -629,6 +735,7 @@ async function main() {
     log(`Skipped stat types the server does not define (item:type): ${unknownStats.join(', ')}`)
   }
   log(`Wrote ${items.length} items (${(itemsJson.length / 1e6).toFixed(1)} MB), version ${dataVersion}`)
+  if (spellsJson) log(`Wrote ${Object.keys(spellFile!.spells).length} spells (${(spellsJson.length / 1e6).toFixed(1)} MB)`)
   log(
     `Gear rows: ${counts.gear}. Skipped: ${counts.belowQuality} below quality ${config.minQuality}, ` +
       `${counts.overLevelCap} over the level or item level cap or PvP, ` +

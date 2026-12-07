@@ -1,6 +1,8 @@
 import { splitDescription } from '../../src/data/gameText.ts'
 import { RESISTANCES, STAT_KEYS, type Item, type StatKey } from '../../src/data/schema.ts'
+import type { SpellProcInfo } from './clientData.ts'
 import type { Row } from './dumpArchive.ts'
+import { ITEM_SPELLTRIGGER_CHANCE_ON_HIT, itemHitProc } from './procs.ts'
 
 /** Inventory types we never include: not equipped, bags, quivers. */
 const EXCLUDED_INVENTORY_TYPES = new Set([0, 18, 27])
@@ -15,11 +17,13 @@ export function isGear(row: Row): boolean {
 
 /**
  * Converts an item_template row to the output shape, without sources or phase. Stat types the
- * server doesn't define (it ignores them) are skipped and passed to `onUnknownStat`.
+ * server doesn't define (it ignores them) are skipped and passed to `onUnknownStat`. With
+ * `spellProc` (Spell.dbc), chance-on-hit spells carry their proc rate.
  */
 export function toItem(
   row: Row,
   onUnknownStat: (itemId: number, statType: number) => void = () => {},
+  spellProc?: (spell: number) => SpellProcInfo | undefined,
 ): Omit<Item, 'sources' | 'phase'> {
   const stats: Partial<Record<StatKey, number>> = {}
   for (let i = 1; i <= 10; i++) {
@@ -93,7 +97,25 @@ export function toItem(
   const spells: NonNullable<Item['spells']> = []
   for (let i = 1; i <= 5; i++) {
     const id = num(row[`spellid_${i}`])
-    if (id > 0) spells.push({ id, trigger: num(row[`spelltrigger_${i}`]) })
+    if (id <= 0) continue
+    const trigger = num(row[`spelltrigger_${i}`])
+    const cooldown = num(row[`spellcooldown_${i}`] ?? -1)
+    const category = num(row[`spellcategory_${i}`] ?? 0)
+    const categoryCooldown = num(row[`spellcategorycooldown_${i}`] ?? -1)
+    const charges = num(row[`spellcharges_${i}`] ?? 0)
+    const proc =
+      trigger === ITEM_SPELLTRIGGER_CHANCE_ON_HIT && spellProc
+        ? itemHitProc({ ppmRate: num(row[`spellppmRate_${i}`]), cooldown, categoryCooldown }, spellProc(id))
+        : undefined
+    spells.push({
+      id,
+      trigger,
+      ...(proc && { proc }),
+      ...(cooldown !== -1 && { cooldown }),
+      ...(category !== 0 && { category }),
+      ...(categoryCooldown !== -1 && { categoryCooldown }),
+      ...(charges !== 0 && { charges }),
+    })
   }
   if (spells.length) item.spells = spells
 

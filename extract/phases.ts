@@ -15,6 +15,7 @@ import type { QuestInfo, RawSource } from './sources.ts'
  *   (its rewards) once the items it asks for are available too, and never if it asks for loot
  *   that nothing gives (as with crafting materials and vendor tokens). An item the quest hands out on
  *   accepting it only waits for the quest to be picked up.
+ * - An upgrade waits for the raid whose boss opens it (`gateMaps`).
  * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`).
  * - `overrides` pins specific sources by "type:id", for example "vendor:12785".
  *
@@ -118,8 +119,9 @@ export function createPhaseResolver(
     // Disenchanting works on gear that is always at hand.
     const placeable = requires.length > 0 || src.type === 'crafted' || src.via === 'disenchanting'
     let phase = raiseByItems(base(src.maps, placeable), requires)
-    // A craft a quest teaches waits for the quest.
+    // A craft a quest teaches waits for the quest, and an upgrade for the raid that opens it.
     if (src.quest !== undefined) phase = Math.max(phase, questPhase(src.quest))
+    if (src.gateMaps) phase = Math.max(phase, base(src.gateMaps, false))
     const difficultyPhase = src.difficulty ? (difficultyPhases[String(src.difficulty)] ?? firstPhase) : firstPhase
     return Math.max(phase, difficultyPhase)
   }

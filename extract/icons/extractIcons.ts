@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { CONSUMABLE_SLOT_ICONS } from '../../src/data/consumableIcons.ts'
 import type { ItemDataFile } from '../../src/data/schema.ts'
+import type { SpellDataFile } from '../../src/data/spellSchema.ts'
 import { decodeBlp } from './blp.ts'
 import { encodePng } from './png.ts'
 
@@ -38,9 +40,14 @@ export function iconPath(name: string): string {
 
 /**
  * Every icon the site shows: items, the items they refer to (materials, tokens, set pieces), and
- * the class, spec and race icons of the character creator, the planner's talent icons, and enchants.
+ * the class, spec and race icons of the character creator, the planner's talent icons, enchants,
+ * and consumables with the icons standing in for their empty slots.
+ * With `spells`, also each spell's icon in spells.json, for simulators.
  */
-export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters' | 'enchants'>): string[] {
+export function iconNames(
+  file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters' | 'enchants' | 'consumables'>,
+  spells?: Pick<SpellDataFile, 'spells'>,
+): string[] {
   const names = new Map<string, string>()
   const add = (icon: string | undefined) => {
     if (icon && !names.has(icon.toLowerCase())) names.set(icon.toLowerCase(), icon)
@@ -57,6 +64,9 @@ export function iconNames(file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'chara
   }
   for (const race of file.characters?.races ?? []) add(race.icon)
   for (const enchant of file.enchants ?? []) add(enchant.icon)
+  for (const consumable of file.consumables ?? []) add(consumable.icon)
+  for (const name of Object.values(CONSUMABLE_SLOT_ICONS)) add(name)
+  for (const spell of Object.values(spells?.spells ?? {})) add(spell.icon)
   return [...names.values()].sort()
 }
 

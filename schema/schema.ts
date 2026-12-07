@@ -205,6 +205,47 @@ export interface ItemSource {
   unlockedBy?: string
 }
 
+/**
+ * How often the server casts a proc, read from item_template, SpellItemEnchantment, Spell.dbc and
+ * the spell_proc and spell_enchant_proc_data tables. One of `ppm`, `chance` or `weapon` is set:
+ * - `ppm`: procs per minute; the chance per hit is the weapon's speed in seconds × ppm / 60 (×100
+ *   for a percentage). An aura's PPM on a spell event uses the spell's cast time, 1.5 s at least.
+ * - `chance`: a flat chance per eligible hit or event, in percent.
+ * - `weapon`: the server's normalized weapon chance: main hand speed in seconds × 1.8%, off hand
+ *   speed × 1.6% (about 1.08 and 0.96 procs per minute).
+ * Talents that change proc chances (SPELLMOD_CHANCE_OF_SUCCESS) aren't applied.
+ */
+export interface ProcRate {
+  ppm?: number
+  chance?: number
+  weapon?: true
+  /** Time after a proc before it can proc again, in milliseconds. */
+  cooldown?: number
+}
+
+/** An aura that procs: its rate and what can trigger it. */
+export interface AuraProc extends ProcRate {
+  /** The events that can trigger it: the server's PROC_FLAG_* bits (4 melee auto attack done, 0x10000 spell damage done, ...). */
+  procFlags: number
+  /** Procs before the aura is used up, when it has charges. */
+  charges?: number
+}
+
+/** A spell an item applies; see Item.spells. */
+export interface ItemSpell {
+  id: number
+  trigger: number
+  proc?: ProcRate
+  /** spellcooldown_N, when not -1. */
+  cooldown?: number
+  /** spellcategory_N, when not 0. */
+  category?: number
+  /** spellcategorycooldown_N, when not -1. */
+  categoryCooldown?: number
+  /** spellcharges_N, when not 0. */
+  charges?: number
+}
+
 export interface Item {
   id: number
   name: string
@@ -231,8 +272,19 @@ export interface Item {
   sockets?: number[]
   socketBonus?: number
   itemSet?: number
-  /** Spells the item applies: on equip, on use, chance on hit. */
-  spells?: { id: number; trigger: number }[]
+  /**
+   * Spells the item applies, by trigger: 0 on use, 1 on equip, 2 chance on hit. A chance on hit
+   * carries how often the server casts it (`proc`); an equip spell that procs has its rate in
+   * ItemDataFile.procs.
+   *
+   * The rest are the slot's item_template fields, left out at their defaults. As the server has it
+   * (Player::AddSpellAndCategoryCooldowns), when `cooldown` or `categoryCooldown` is there (0 or
+   * more) the item's `cooldown`, `category` and `categoryCooldown` are used, missing ones as 0 and
+   * -1; with neither, the spell's own (spells.json `recoveryTime`, `category`,
+   * `categoryRecoveryTime`). Milliseconds. `charges`: 0 unlimited; above 0 that many, the item
+   * kept; below 0 that many, the item used up with the last.
+   */
+  spells?: ItemSpell[]
   /**
    * Set when the item rolls a random enchant ("of the Bear"). The possible rolls are in
    * ItemDataFile.randomEnchants[group] (kind "property") or randomSuffixes[group] (kind "suffix").
@@ -299,6 +351,12 @@ export interface ItemDataFile {
   schemaVersion: number
   /** Hash of the item content. Changes whenever the data changes; the app uses it as a cache key. */
   dataVersion: string
+  /**
+   * The data's release: the server's live tag and which of our builds of it this is
+   * (`2026-11-28+2` for the second data built from `live-2026-11-28`). Missing when the data
+   * wasn't built from a live tag.
+   */
+  release?: string
   /** The world-database archive the data was extracted from. */
   source: {
     archive: string
@@ -306,6 +364,8 @@ export interface ItemDataFile {
     sourceRevision: string
     /** Commit of the server repository whose SQL updates were applied. */
     serverCommit?: string
+    /** The server's live-* tag on that commit, when it has one. */
+    serverTag?: string
     /** False when the data was read from the package alone, without the server's SQL updates. */
     updatesApplied: boolean
   }
@@ -315,6 +375,12 @@ export interface ItemDataFile {
   items: Item[]
   /** Tooltip text of every spell an item, enchantment or set bonus refers to, by spell ID. */
   spells: Record<number, string>
+  /**
+   * For the spells in `spells` that are auras which proc (Hand of Justice's equip spell, a set
+   * bonus with a chance on hit), how often they proc, by spell ID. Missing from data extracted
+   * before 2026-12-05 or from a world database without the spell_proc table.
+   */
+  procs?: Record<number, AuraProc>
   /** Socket bonuses and random enchant effects, by enchantment ID. */
   enchantments: Record<number, EnchantmentData>
   /** Possible rolls for each random property group, by group ID. */
@@ -373,6 +439,11 @@ export interface Consumable {
 export interface Enchant {
   /** The spell that applies it. */
   id: number
+  /**
+   * The SpellItemEnchantment it puts on the item: what the game's item links carry, so an add-on
+   * link (`*` in `g`) names the enchant by it.
+   */
+  enchantment?: number
   /** The spell's name ("Enchant Bracer - Superior Strength", "Lesser Arcanum of Voracity"). */
   name: string
   icon?: string
@@ -391,6 +462,11 @@ export interface Enchant {
   resistances?: Partial<Record<Resistance, number>>
   /** Spells it adds that aren't stats (a chance on hit); their text is in ItemDataFile.spells. */
   spells?: number[]
+  /**
+   * How often its chance-on-hit spells (Crusader's Holy Strength) are cast, by spell ID. An equip
+   * spell that procs has its rate in ItemDataFile.procs instead.
+   */
+  procs?: Record<number, ProcRate>
   /** Part of what it does isn't in `stats` (a proc, weapon damage, a percentage). */
   partial?: true
   /** Only characters with this profession at `rank` can use it (ring enchants: enchanters). */
@@ -438,6 +514,11 @@ export interface ClassInfo {
   /** Base health, mana and primary stats at `CharacterData.level`. */
   base: PrimaryStats & { health: number; mana: number }
   /**
+   * Per race (by race ID), added to `base` and the race's stats at `CharacterData.level`: CoAC's
+   * level-60 stats give each race and class pair its own totals. Missing when no race needs one.
+   */
+  raceStats?: Record<number, Partial<PrimaryStats>>
+  /**
    * Rating for 1% (1 point of skill for defense, 1 expertise) at `CharacterData.level`, from the
    * client's gtCombatRatings and the class's gtOCTClassCombatRatingScalar. Missing in data
    * extracted without them.
@@ -465,6 +546,50 @@ export interface ClassInfo {
    * 26 and 25, the level 60 budget.
    */
   talentPoints?: { class: number; spec: number }
+  /**
+   * The class's stances and long buffs it casts on itself (an hour's buff, an aura, a stance), at
+   * their rank at `CharacterData.level`: conditionals the player switches on, one at a time in each
+   * exclusive group. Missing in data extracted without them.
+   */
+  buffs?: ClassBuff[]
+}
+
+/** A stance or a long buff the class casts on itself, as a conditional. */
+export interface ClassBuff {
+  /** The spell's first rank: how characters and share links save it. */
+  id: number
+  /** The rank the class has at `CharacterData.level`: what it gives. */
+  spell: number
+  name: string
+  icon?: string
+  /** The rank's tooltip text. */
+  text?: string
+  /** A stance (it lasts until cancelled), rather than a buff with a duration. */
+  stance?: true
+  /**
+   * The exclusive groups it's in: only one buff of a group is up at a time (the server's spell
+   * groups, as a Greater buff and its buff; below zero, those a server script keeps, as the
+   * Guardian's formations).
+   */
+  groups?: number[]
+  /** What it gives the caster, counted while switched on. */
+  effects: TalentEffect[]
+  /** Talents that make it stronger, while they're learned. */
+  boosts?: BuffBoost[]
+}
+
+/**
+ * A talent that makes a class buff stronger: so much more of its effects at each rank, as the
+ * server's spell modifiers do (Bellowing Voice: shouts 20% stronger).
+ */
+export interface BuffBoost {
+  /** The talent (CharacterAdvancement entry), counted at the rank learned. */
+  talent: number
+  /** How much more at each rank: points, or percent with `percent`. */
+  ranks: number[]
+  percent?: true
+  /** The buff's effects it adds to, by their place in `effects`; absent for all of them. */
+  effects?: number[]
 }
 
 /** What a talent changes. Percentage-point targets (crit, hit, haste...) are always in percent. */

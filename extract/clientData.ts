@@ -9,7 +9,9 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src/data/schema.ts'
 import { SECTION_BREAK, stripSpellTags } from '../../src/data/gameText.ts'
+import type { ExportedSpell, SpellAffect } from '../../src/data/spellSchema.ts'
 import { DbcFile } from './dbc.ts'
+import { float32, readSpellEntry } from './spellEntry.ts'
 
 const SPELL = {
   attributes: 4,
@@ -22,6 +24,9 @@ const SPELL = {
   /** Inventory types the spell needs, as bits 1 << type (0: any). */
   equippedItemInventoryTypeMask: 70,
   iconId: 133,
+  recoveryTime: 29,
+  categoryRecoveryTime: 30,
+  procFlags: 34,
   procChance: 35,
   procCharges: 36,
   maxLevel: 37,
@@ -54,6 +59,16 @@ const SPELL = {
   description: 170,
   /** The SpellDescriptionVariables.dbc row naming values its text uses ($<scalingbp>). */
   descriptionVariables: 232,
+  /** SpellFamilyName: the class whose spell modifiers can reach the spell. */
+  familyName: 208,
+  /** SpellFamilyFlags: which of the family's spells it is, to its spell modifiers. */
+  familyFlags: [209, 210, 211],
+  /** EffectSpellClassMask: the family's spells an effect reaches (effect i's three words). */
+  effectClassMask: [
+    [122, 123, 124],
+    [125, 126, 127],
+    [128, 129, 130],
+  ],
 } as const
 /** How far from a whole number a level-scaled value can be from float error and still count as it. */
 const FLOAT_SLACK = 0.005
@@ -118,6 +133,14 @@ export interface EnchantmentInfo {
   spells: number[]
 }
 
+export interface SpellProcInfo {
+  procFlags: number
+  procChance: number
+  procCharges: number
+  recoveryTime: number
+  categoryRecoveryTime: number
+}
+
 export interface CraftSpell {
   spell: number
   item: number
@@ -158,6 +181,10 @@ export class ClientData {
   private readonly radii = new Map<number, number>()
   /** Optional: SpellRange.dbc, range index -> the furthest it reaches, at an enemy then at a friend. */
   private readonly ranges = new Map<number, [number, number]>()
+  /** The same three files in full, for the spell export; and SpellCastTimes.dbc. */
+  private readonly durationInfo = new Map<number, NonNullable<ExportedSpell['duration']>>()
+  private readonly rangeInfo = new Map<number, NonNullable<ExportedSpell['range']>>()
+  private readonly castTimes = new Map<number, NonNullable<ExportedSpell['castTime']>>()
   /** Optional: SpellDescriptionVariables.dbc, row ID -> its named values ($scalingbp=$m2*0.5). */
   private readonly descriptionVariables = new Map<number, Record<string, string>>()
   /** Optional: vendor prices, faction names and item icons. */
@@ -172,6 +199,8 @@ export class ClientData {
   private readonly randPropPointsIndex: Map<number, number> = new Map()
   /** Optional: SpellIcon.dbc, icon ID -> icon name. */
   private readonly spellIcons: Map<number, string> = new Map()
+  /** Optional: SpellAffect.dbc's rows, in the file's order; undefined without the file. */
+  readonly spellAffects?: SpellAffect[]
 
   /** Level used for level-scaled values in spell text ($PL, $ppl1): the planner's level cap. */
   playerLevel: number
@@ -190,7 +219,14 @@ export class ClientData {
     this.skillLineAbility = read('SkillLineAbility')
     if (existsSync(join(dir, 'SpellDuration.dbc'))) {
       const d = read('SpellDuration')
-      for (let r = 0; r < d.records; r++) this.durations.set(d.uint(r, 0), d.int(r, 1))
+      for (let r = 0; r < d.records; r++) {
+        this.durations.set(d.uint(r, 0), d.int(r, 1))
+        this.durationInfo.set(d.uint(r, 0), { base: d.int(r, 1), perLevel: d.int(r, 2), max: d.int(r, 3) })
+      }
+    }
+    if (existsSync(join(dir, 'SpellCastTimes.dbc'))) {
+      const d = read('SpellCastTimes')
+      for (let r = 0; r < d.records; r++) this.castTimes.set(d.uint(r, 0), { base: d.int(r, 1), perLevel: d.int(r, 2), min: d.int(r, 3) })
     }
     if (existsSync(join(dir, 'ItemRandomSuffix.dbc')) && existsSync(join(dir, 'RandPropPoints.dbc'))) {
       this.randomSuffix = read('ItemRandomSuffix')
@@ -221,13 +257,22 @@ export class ClientData {
         if (path) this.spellIcons.set(d.uint(r, 0), path.split(/[\\/]/).pop()!.replace(/\.blp$/i, ''))
       }
     }
+    if (existsSync(join(dir, 'SpellAffect.dbc'))) {
+      const d = read('SpellAffect')
+      this.spellAffects = []
+      for (let r = 0; r < d.records; r++) this.spellAffects.push({ modifier: d.uint(r, 1), affected: d.int(r, 2) })
+    }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')
       for (let r = 0; r < d.records; r++) this.radii.set(d.uint(r, 0), d.float(r, 1))
     }
     if (existsSync(join(dir, 'SpellRange.dbc'))) {
       const d = read('SpellRange')
-      for (let r = 0; r < d.records; r++) this.ranges.set(d.uint(r, 0), [d.float(r, 3), d.float(r, 4)])
+      for (let r = 0; r < d.records; r++) {
+        this.ranges.set(d.uint(r, 0), [d.float(r, 3), d.float(r, 4)])
+        const [minHostile, minFriend, maxHostile, maxFriend] = [1, 2, 3, 4].map((f) => float32(d.float(r, f))) as [number, number, number, number]
+        this.rangeInfo.set(d.uint(r, 0), { minHostile, maxHostile, minFriend, maxFriend })
+      }
     }
     if (existsSync(join(dir, 'SpellDescriptionVariables.dbc'))) {
       const d = read('SpellDescriptionVariables')
@@ -272,7 +317,7 @@ export class ClientData {
   spellEffects(
     id: number,
     level?: number,
-  ): { effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }[] {
+  ): { index: number; effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }[] {
     const row = this.spellIndex.get(id)
     if (row === undefined) return []
     return [0, 1, 2]
@@ -289,6 +334,8 @@ export class ClientData {
           base += Math.abs(points - whole) < FLOAT_SLACK ? whole : Math.trunc(points)
         }
         return {
+          /** Which of the spell's three effects it is (0 for the first). */
+          index: i,
           effect: this.spell.uint(row, SPELL.effect[i]!),
           aura: this.spell.uint(row, SPELL.aura[i]!),
           misc: this.spell.int(row, SPELL.miscValue[i]!),
@@ -320,6 +367,69 @@ export class ClientData {
       itemClass: this.spell.int(row, SPELL.equippedItemClass),
       itemSubClassMask: this.spell.int(row, SPELL.equippedItemSubClassMask),
     }
+  }
+
+  /** What Spell.dbc says about the spell as a proc, and its own cooldowns (milliseconds). */
+  spellProcInfo(id: number): SpellProcInfo | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    return {
+      procFlags: this.spell.uint(row, SPELL.procFlags),
+      procChance: this.spell.uint(row, SPELL.procChance),
+      procCharges: this.spell.uint(row, SPELL.procCharges),
+      recoveryTime: this.spell.uint(row, SPELL.recoveryTime),
+      categoryRecoveryTime: this.spell.uint(row, SPELL.categoryRecoveryTime),
+    }
+  }
+
+  /**
+   * The spell's whole Spell.dbc row for simulators, under SpellEntry's names, with its cast time,
+   * duration, range, radii and icon name looked up (when those files are there) and its rendered
+   * tooltip.
+   */
+  exportSpell(id: number): ExportedSpell | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    const spell: ExportedSpell = readSpellEntry(this.spell, row)
+    const castTime = this.castTimes.get(spell.castingTimeIndex ?? 0)
+    if (castTime) spell.castTime = castTime
+    const duration = this.durationInfo.get(spell.durationIndex ?? 0)
+    if (duration) spell.duration = duration
+    const range = this.rangeInfo.get(spell.rangeIndex ?? 0)
+    if (range) spell.range = range
+    if (spell.effectRadiusIndex) {
+      const radius = spell.effectRadiusIndex.map((i) => float32(this.radii.get(i) ?? 0)) as [number, number, number]
+      if (radius.some((r) => r)) spell.radius = radius
+    }
+    const text = this.spellText(id)
+    if (text) spell.text = text
+    const icon = this.spellIcon(id)
+    if (icon) spell.icon = icon
+    return spell
+  }
+
+  /** How long the spell's aura lasts, in milliseconds: -1 until cancelled, undefined for none. */
+  spellDuration(id: number): number | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    return this.durations.get(this.spell.uint(row, SPELL.durationIndex))
+  }
+
+  /** The spell's family (the class whose modifiers reach it) and its flags in it. */
+  spellFamily(id: number): { name: number; flags: [number, number, number] } | undefined {
+    const row = this.spellIndex.get(id)
+    if (row === undefined) return undefined
+    const [a, b, c] = SPELL.familyFlags.map((col) => this.spell.uint(row, col))
+    return { name: this.spell.uint(row, SPELL.familyName), flags: [a!, b!, c!] }
+  }
+
+  /** The family's spells the spell's effect (0 for the first) reaches, as family flags. */
+  spellClassMask(id: number, index: number): [number, number, number] {
+    const row = this.spellIndex.get(id)
+    const cols = SPELL.effectClassMask[index]
+    if (row === undefined || !cols) return [0, 0, 0]
+    const [a, b, c] = cols.map((col) => this.spell.uint(row, col))
+    return [a!, b!, c!]
   }
 
   /** How many times the spell's aura stacks: 1 when it doesn't. */

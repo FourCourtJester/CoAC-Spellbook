@@ -15,7 +15,7 @@ function fakeClient(enchantments: Record<number, Effect[]>, spells: Record<numbe
   } as unknown as ClientData
 }
 
-const aura = (aura: number, misc: number, value: number): SpellEffect => ({ effect: 6, aura, misc, miscB: 0, value, triggerSpell: 0, target: 1 })
+const aura = (aura: number, misc: number, value: number): SpellEffect => ({ index: 0, effect: 6, aura, misc, miscB: 0, value, triggerSpell: 0, target: 1 })
 
 describe('enchant effects', () => {
   it('counts plain stats, armor and resistances, skipping zeros', () => {
@@ -49,10 +49,17 @@ describe('enchant effects', () => {
       { 1: [{ type: 1, amount: 0, arg: 20007 }], 2: [{ type: 2, amount: 3, arg: 0 }], 3: [{ type: 3, amount: 0, arg: 400 }] },
       { 400: () => [aura(9999, 0, 4)] },
     )
-    expect(enchantEffects(client, 1, 60)).toEqual({ stats: {}, partial: true, spells: [20007] })
+    expect(enchantEffects(client, 1, 60)).toEqual({ stats: {}, partial: true, spells: [20007], procs: { 20007: { weapon: true } } })
     expect(enchantEffects(client, 2, 60)).toEqual({ stats: {}, partial: true })
     expect(enchantEffects(client, 3, 60)).toEqual({ stats: {}, partial: true, spells: [400] })
     expect(enchantEffects(client, 4, 60)).toBeUndefined()
+  })
+
+  it('gives a chance-on-hit spell its rate: spell_enchant_proc_data first, then its own chance', () => {
+    const client = fakeClient({ 1: [{ type: 1, amount: 0, arg: 20007 }], 2: [{ type: 1, amount: 15, arg: 7712 }] })
+    expect(enchantEffects(client, 1, 60, { customChance: 0, ppm: 1 })?.procs).toEqual({ 20007: { ppm: 1 } })
+    expect(enchantEffects(client, 2, 60)?.procs).toEqual({ 7712: { chance: 15 } })
+    expect(enchantEffects(client, 2, 60, { customChance: 20, ppm: 0 })?.procs).toEqual({ 7712: { chance: 20 } })
   })
 })
 

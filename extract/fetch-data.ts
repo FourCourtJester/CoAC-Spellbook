@@ -8,6 +8,7 @@
  * The repository and default ref come from config/data-source.json. It is a shallow, sparse
  * clone, so only those directories are downloaded. Running it again updates the checkout to the
  * latest commit of the ref. The world package's checksum is verified against its baseline.json.
+ * A live-* tag is kept on the checkout, so the extract can tell which live release it is.
  */
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -94,6 +95,8 @@ async function main() {
   git('checkout', '-q', '--force', '--detach', 'FETCH_HEAD')
   const commit = git('rev-parse', 'HEAD')
   console.log(`Checked out ${commit}`)
+  // Keep the live tag on the checkout: the extract numbers the data's release from it.
+  if (/^live-\d{4}-\d{2}-\d{2}(\.\d+)?$/.test(resolvedRef)) git('tag', '-f', resolvedRef, 'HEAD')
 
   const pkgDir = join(dir, 'data/coa-world')
   const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as {

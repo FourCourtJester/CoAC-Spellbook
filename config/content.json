@@ -7,7 +7,7 @@
   "phases": [
     { "phase": 0, "name": "Normal dungeons, the open world, vanilla crafting to 300", "levelCap": 60, "itemLevelCap": { "default": 65, "epic": 61 } },
     { "phase": 1, "name": "Heroic dungeons (including CoAC's custom dungeons), Mark of Triumph vendors" },
-    { "phase": 2, "name": "Mythic dungeons" },
+    { "phase": 2, "name": "Mythic dungeons", "itemLevelCap": { "default": 65, "epic": 64 } },
     { "phase": 3, "name": "Zul'Gurub, Setis and Azuregos" },
     { "phase": 4, "name": "Molten Core, Lord Kazzak, the Will of Soggoth, Korrim Snowgrave, Atal'zul" },
     { "phase": 5, "name": "Onyxia's Lair" },
@@ -46,7 +46,7 @@
     { "entries": [9414500, 9414500], "name": "Mark of Triumph Exchange (Markus, Mar'toge)", "npcs": [1414502, 1414503], "phase": 1, "itemLevelCap": false },
     { "entries": [1532172, 1532173], "name": "Terrance Denman (Ring Vendor)", "itemLevelCap": false },
     { "entries": [9414501, 9414516], "name": "Heroic dungeon items (Markus, Mar'toge)", "npcs": [1414502, 1414503], "phase": 1 },
-    { "entries": [9416001, 9416016], "name": "Mythic dungeon items (Edrim Skysong)", "npcs": [416000], "phase": 2 },
+    { "entries": [9416001, 9416016], "name": "Mythic dungeon items (Edrim Skysong)", "npcs": [416000], "phase": 2, "itemLevelCap": false },
     { "entries": [91000001, 91000004], "name": "Tier 1 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 4 },
     { "entries": [91000005, 91000008], "name": "Tier 2 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 6 }
   ],

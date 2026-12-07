@@ -60,3 +60,15 @@ export function readRacials(client: ClientData, races: number[], classes: number
   for (const list of out.values()) list.sort((a, b) => a.name.localeCompare(b.name))
   return out
 }
+
+/** Every spell on `races`' racial skill lines that the race learns with the skill, all ranks and classes. */
+export function racialSpells(client: ClientData, races: number[]): number[] {
+  const out = new Set<number>()
+  for (const row of client.skillLineAbilities()) {
+    const race = RACE_SKILL_LINES[row.skillLine]
+    if (race === undefined || !races.includes(race) || row.acquireMethod !== LEARNED_WITH_SKILL) continue
+    if (row.raceMask && !(row.raceMask & (1 << (race - 1)))) continue
+    if (client.hasSpell(row.spell)) out.add(row.spell)
+  }
+  return [...out].sort((a, b) => a - b)
+}
