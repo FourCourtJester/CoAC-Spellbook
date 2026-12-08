@@ -16,8 +16,9 @@ function fakeClient(): string {
   )
   // CoAC's custom patch overrides Spell.dbc but not ItemSet.dbc.
   writeFileSync(join(data, 'patch-Z.MPQ'), buildMpq({ 'DBFilesClient\\Spell.dbc': 'coa spell' }))
-  // A multi-letter patch the stock load order skips, holding one of the files.
-  writeFileSync(join(data, 'patch-ZZZT.MPQ'), buildMpq({ 'DBFilesClient\\ItemSet.dbc': 'other set', 'x.txt': 'x' }))
+  // Another realm's patch in a subfolder, which the load order skips, holding one of the files.
+  mkdirSync(join(data, 'area-52'))
+  writeFileSync(join(data, 'area-52', 'patch-D.MPQ'), buildMpq({ 'DBFilesClient\\ItemSet.dbc': 'other set', 'x.txt': 'x' }))
   return root
 }
 
@@ -34,8 +35,8 @@ describe('extractDbcFromClient', () => {
     ])
     expect(readFileSync(join(out, 'Spell.dbc'), 'utf8')).toBe('coa spell')
     expect(readFileSync(join(out, 'ItemSet.dbc'), 'utf8')).toBe('locale set')
-    expect(result.unrecognised).toEqual(['patch-ZZZT.MPQ'])
-    expect(result.alsoIn).toEqual([{ archive: 'patch-ZZZT.MPQ', files: ['ItemSet.dbc'] }])
+    expect(result.unrecognised).toEqual(['area-52/patch-D.MPQ'])
+    expect(result.alsoIn).toEqual([{ archive: 'area-52/patch-D.MPQ', files: ['ItemSet.dbc'] }])
   })
 
   it('accepts the Data folder directly', async () => {
