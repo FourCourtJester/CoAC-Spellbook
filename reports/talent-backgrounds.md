@@ -6,7 +6,7 @@ is wrong, name the right texture in config/talent-backgrounds.json, for example
 `{ "spec-5": "Interface\\TalentFrame\\BarbarianTactics" }` (a tiled texture without its
 -TopLeft suffix), and run the step again.
 
-91740 textures under Interface searched.
+91741 textures under Interface searched.
 
 | Tree | Key | Picked | Size | Other candidates |
 | --- | --- | --- | --- | --- |

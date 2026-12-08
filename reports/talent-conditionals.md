@@ -5,7 +5,7 @@ Conditionals (cast, proc at its most stacks, in a form) or keeps their debuff up
 top rank, by class and tree. "Worth a look" lists talents whose text reads like a temporary
 effect but which were found to do nothing conditional.
 
-164 conditional talents; 133 worth a look.
+164 conditional talents; 132 worth a look.
 
 ## Barbarian
 
@@ -381,7 +381,6 @@ Worth a look:
 
 Worth a look:
 
-- Cursed Blood (4906): Increases the damage dealt and spell power scaling of Bloodbolt, Bloodmoon Blast, and Crimson Tide by 20%. In addition, damage dealt by Bloodbolt now reduces all resistances by 35 and increases the target's Magic damage taken by 2% for 10 sec.
 - Heartbreak (11906): Unleash a powerful surge of blood, dealing 172 (+50% of Shadow spell power, +100% of Spirit) Shadow damage to an enemy, and healing 12 allies within 20 yds of the target for 162 (+30% of bonus healing, +100% of Spirit). Empowered: Increases your party and raid members attack or spell power by 95 for 20 sec, plus an additional 95 for you, scaling with level.
 - Adrenaline Boost (7679): Increases the critical strike chance of abilities that require Cursed Form on enemies above 75% or below 35% health by 20%. In addition, melee critical strikes now have a 50% chance to make your next Dark Liturgy or Bloodmoon Blast instant cast.
 
@@ -596,8 +595,8 @@ Worth a look:
 
 Worth a look:
 
-- Hand of Yogg-Saron (33926): Tether yourself to an ally for 15 sec, increasing all damage they deal and reducing all damage they take by 15%. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power), scaling with Insanity, and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
-- Horrific Revelations (33886): Every 1 sec while Hand of Yogg-Saron is active, you now trigger a Horrific Revelation on the target and generate 5 Insanity. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power), scaling with Insanity, and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
+- Hand of Yogg-Saron (33926): Tether yourself to an ally for 15 sec, increasing all damage they deal and reducing all damage they take by 15%. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power) and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
+- Horrific Revelations (33886): Every 1 sec while Hand of Yogg-Saron is active, you now trigger a Horrific Revelation on the target and generate 5 Insanity. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power) and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
 
 ## Starcaller
 
