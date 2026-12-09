@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ClientData, EnchantSpell } from './clientData.ts'
-import { enchantEffects, enchantShownText, enchantsGear, enchantTarget, enchantText } from './enchants.ts'
+import { enchantEffects, enchantShownText, equipSpellStats, enchantsGear, enchantTarget, enchantText } from './enchants.ts'
 
 type Effect = { type: number; amount: number; arg: number }
 type SpellEffect = ReturnType<ClientData['spellEffects']>[number]
@@ -97,5 +97,22 @@ describe('enchant targets', () => {
     expect(enchantShownText('|cff0066ff+3 Intellect|r', ['|cff0066ff+3 Intellect|r'])).toBe('+3 Intellect')
     expect(enchantShownText('+1 All Stats', ['Minor Stats'])).toBe('+1 All Stats')
     expect(enchantShownText('Crusader', ['Crusader QA aura'])).toBe('Crusader')
+  })
+})
+
+describe('equip spell stats', () => {
+  it('counts stats, armor and resistances, and flags what it cannot count', () => {
+    const client = fakeClient(
+      {},
+      {
+        // +10 Stamina and +20 Armor; +10 Fire Resistance; a proc.
+        1: () => [aura(29, 2, 10), aura(22, 1, 20)],
+        2: () => [aura(22, 4, 10)],
+        3: () => [aura(42, 0, 5)],
+      },
+    )
+    expect(equipSpellStats(client, 1, 60)).toEqual({ stats: { stamina: 10 }, armor: 20, counted: true })
+    expect(equipSpellStats(client, 2, 60)).toEqual({ stats: {}, resistances: { fire: 10 }, counted: true })
+    expect(equipSpellStats(client, 3, 60)).toEqual({ stats: {}, partial: true, counted: false })
   })
 })

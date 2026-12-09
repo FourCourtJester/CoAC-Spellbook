@@ -103,7 +103,7 @@ The files it extracts:
 | `SkillLineAbility.dbc` | yes | crafting professions |
 | `SpellItemEnchantment.dbc` | yes | socket bonuses, random enchants |
 | `ItemRandomProperties.dbc` | yes | random enchant rolls on crafted gear |
-| `ItemSet.dbc` | yes | set bonuses |
+| `ItemSet.dbc` | yes | set bonuses (the stats they give come from their spells in `Spell.dbc`) |
 | `ItemRandomSuffix.dbc`, `RandPropPoints.dbc` | optional | random suffix rolls and their values |
 | `SpellDuration.dbc`, `SpellRadius.dbc`, `SpellRange.dbc` | optional | durations, radii and ranges in spell text (otherwise "?") |
 | `SpellDescriptionVariables.dbc` | optional | named values in spell text, such as a talent's damage before scaling (otherwise "?") |
