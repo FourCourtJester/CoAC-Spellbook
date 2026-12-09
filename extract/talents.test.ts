@@ -54,6 +54,13 @@ describe('talent effects', () => {
     expect(effectToStats(133, 0, 10, noReq)).toEqual([{ target: 'health', value: 10, percent: true }])
   })
 
+  it('says what shows the game it is up: the cast buff, or the forms', () => {
+    expect(effectToStats(22, 1, 100, { ...noReq, passive: false }, 0, 77)).toEqual([{ target: 'armor', value: 100, notCounted: 'active', aura: 77 }])
+    expect(effectToStats(52, 0, 3, { ...noReq, stances: (1 << 0) | (1 << 4) })).toEqual([
+      { target: 'critMelee', value: 3, notCounted: 'form', forms: 0x11 },
+    ])
+  })
+
   it('leaves out what a cast spell does that is no buff: a penalty, a guaranteed crit or parry', () => {
     const cast = { ...noReq, passive: false }
     expect(effectToStats(138, 0, -20, cast)).toEqual([])
@@ -106,11 +113,11 @@ describe('debuffs on enemies', () => {
     } as unknown as ClientData
     expect(rankEffects(client, 1)).toEqual([
       { target: 'hitSpell', value: 3, debuff: true },
-      { target: 'strength', value: 10, notCounted: 'proc' },
+      { target: 'strength', value: 10, notCounted: 'proc', aura: 2 },
     ])
     expect(rankEffects(client, 3)).toEqual([])
     expect(rankEffects(client, 5)).toEqual([{ target: 'critSpell', value: 5, debuff: true }])
-    expect(rankEffects(client, 6)).toEqual([{ target: 'parry', value: 15, notCounted: 'proc', stacks: 5 }])
+    expect(rankEffects(client, 6)).toEqual([{ target: 'parry', value: 15, notCounted: 'proc', stacks: 5, aura: 7 }])
     expect(rankEffects(client, 8)).toEqual([])
   })
 })

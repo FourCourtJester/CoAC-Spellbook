@@ -59,6 +59,8 @@ export interface ConsumableEffects {
   effects: TalentEffect[]
   /** Weapon oils and stones: the weapons they go on (bits 1 << subclass); any when missing. */
   weapons?: number
+  /** Weapon oils and stones: the temporary SpellItemEnchantment. */
+  enchantment?: number
 }
 
 /** The stat effects of a buff's auras at `level`. */
@@ -139,7 +141,7 @@ export function consumableEffects(
     if (mask === WEAPON_FISHING_POLE) return undefined
     const stats = weaponEnchantEffects(client, enchant.misc, level)
     if (!useful(stats)) return undefined
-    return { kind: 'weapon', spell, effects: stats, ...(mask !== undefined && { weapons: mask }) }
+    return { kind: 'weapon', spell, effects: stats, enchantment: enchant.misc, ...(mask !== undefined && { weapons: mask }) }
   }
 
   if (subclass === SUBCLASS_ELIXIR || subclass === SUBCLASS_FLASK) {

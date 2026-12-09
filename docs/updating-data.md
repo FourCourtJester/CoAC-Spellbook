@@ -79,7 +79,8 @@ Do this once, and again whenever the CoAC client is patched. Skip it otherwise: 
    ```
 
    It reads every MPQ archive in the client's own load order (base archives, then locale, then
-   Blizzard patches, then custom patches such as CoAC's `patch-Z.MPQ`), takes each DBC file from the
+   Blizzard patches, then custom patches such as CoAC's `patch-Z.MPQ`, then custom patches with longer
+   names such as `patch-ZG.MPQ`, which CoAC's client also loads), takes each DBC file from the
    highest-priority archive that has it (the same copy the game uses), and writes them to
    `data/dbc/`. It then prints where each file came from and checks them:
 

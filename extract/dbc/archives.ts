@@ -7,6 +7,9 @@
  *   3. Blizzard patches: patch, patch-2, patch-3, then the locale's patch-<locale>, -2, -3.
  *   4. Custom patches (what private realms such as CoAC ship): Data/patch-4..9 then patch-A..Z,
  *      then the locale's patch-<locale>-4..9 and -A..Z.
+ *   5. CoAC's client also loads custom patches with longer names, after the one-letter ones: its
+ *      patch-ZG.MPQ renames "Ascension" to "Descension" in Spell.dbc, and the game shows that text
+ *      over patch-T.MPQ's. They go in name order (patch-ZG before patch-ZZ), the locale's last.
  *
  * Archives this doesn't recognise are reported, not used.
  */
@@ -46,6 +49,8 @@ export function orderArchives(listing: ArchiveListing): OrderedArchives {
   if (locale) wanted.push(`${locale}/patch-${locale}.MPQ`, `${locale}/patch-${locale}-2.MPQ`, `${locale}/patch-${locale}-3.MPQ`)
   for (const s of CUSTOM_SUFFIXES) wanted.push(`patch-${s}.MPQ`)
   if (locale) for (const s of CUSTOM_SUFFIXES) wanted.push(`${locale}/patch-${locale}-${s}.MPQ`)
+  wanted.push(...longerNames(mpqs, /^patch-([0-9a-z]{2,})\.mpq$/i))
+  if (locale) wanted.push(...longerNames(mpqs, new RegExp(`^${locale}/patch-${locale}-([0-9a-z]{2,})\\.mpq$`, 'i')))
 
   const order: string[] = []
   const used = new Set<string>()
@@ -61,4 +66,10 @@ export function orderArchives(listing: ArchiveListing): OrderedArchives {
     ...(locale && { locale }),
     unrecognised: mpqs.filter((f) => !used.has(f.toLowerCase())).sort(),
   }
+}
+
+/** Custom patches whose suffix is more than one character (patch-ZG.MPQ), in name order. */
+function longerNames(mpqs: string[], pattern: RegExp): string[] {
+  const suffix = (f: string) => pattern.exec(f)![1]!.toUpperCase()
+  return mpqs.filter((f) => pattern.test(f)).sort((a, b) => (suffix(a) < suffix(b) ? -1 : suffix(a) > suffix(b) ? 1 : 0))
 }

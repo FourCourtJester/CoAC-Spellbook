@@ -17,4 +17,14 @@ describe('orderArchives', () => {
     ])
     expect(result.unrecognised).toEqual(['backup.MPQ'])
   })
+
+  it('loads longer-named custom patches after the one-letter ones, in name order', () => {
+    const result = orderArchives({
+      files: ['patch-ZZ.MPQ', 'patch-T.MPQ', 'patch-zg.mpq', 'patch-Z.MPQ', 'patch-AB.MPQ', 'enUS/patch-enUS-ZG.MPQ', 'enUS/locale-enUS.MPQ', 'area-52/patch-D.MPQ'],
+    })
+    expect(result.order).toEqual([
+      'enUS/locale-enUS.MPQ', 'patch-T.MPQ', 'patch-Z.MPQ', 'patch-AB.MPQ', 'patch-zg.mpq', 'patch-ZZ.MPQ', 'enUS/patch-enUS-ZG.MPQ',
+    ])
+    expect(result.unrecognised).toEqual(['area-52/patch-D.MPQ'])
+  })
 })

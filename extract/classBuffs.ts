@@ -85,6 +85,16 @@ function rankAt(progression: CppRow[], classId: number, first: number, level: nu
   return best ? Number(best.spellId) : first
 }
 
+/** Every rank of a class's spell in the progression, past its first. */
+function ranksOf(progression: CppRow[], classId: number, first: number): number[] {
+  const ranks = new Set<number>()
+  for (const r of progression) {
+    if (Number(r.classId) === classId && Number(r.firstSpellId) === first) ranks.add(Number(r.spellId))
+  }
+  ranks.delete(first)
+  return [...ranks].sort((a, b) => a - b)
+}
+
 /** What a buff gives the caster, and which of its spell's effects each came from. */
 function buffEffects(client: ClientData, spell: number, level: number): { effects: TalentEffect[]; from: number[] } {
   const req = client.spellRequirements(spell)
@@ -220,6 +230,7 @@ export function readClassBuffs(
       const name = client.spellName(spell) ?? client.spellName(id) ?? `Spell ${id}`
       const icon = client.spellIcon(spell)
       const text = client.spellText(spell)
+      const auras = ranksOf(tables.progression ?? [], classId, id).filter((r) => r !== spell)
       buffs.push({
         id,
         spell,
@@ -230,14 +241,19 @@ export function readClassBuffs(
         ...(buffGroups && { groups: buffGroups }),
         effects,
         ...(boosts.length && { boosts }),
+        ...(auras.length && { auras }),
       })
     }
-    // A Greater copy giving what its buff gives is the same conditional.
-    const kept = buffs.filter(
-      (b) =>
-        !/^greater /i.test(b.name) ||
-        !buffs.some((o) => o !== b && !/^greater /i.test(o.name) && baseName(o.name) === baseName(b.name) && sameEffects(o.effects, b.effects)),
-    )
+    // A Greater copy giving what its buff gives is the same conditional: its auras say it's up.
+    const kept = buffs.filter((b) => {
+      if (!/^greater /i.test(b.name)) return true
+      const base = buffs.find(
+        (o) => o !== b && !/^greater /i.test(o.name) && baseName(o.name) === baseName(b.name) && sameEffects(o.effects, b.effects),
+      )
+      if (!base) return true
+      base.auras = [...new Set([...(base.auras ?? []), b.id, b.spell, ...(b.auras ?? [])])].sort((x, y) => x - y)
+      return false
+    })
     if (kept.length) out.set(classId, kept.sort((a, b) => Number(!!b.stance) - Number(!!a.stance) || a.name.localeCompare(b.name)))
   }
   return out
