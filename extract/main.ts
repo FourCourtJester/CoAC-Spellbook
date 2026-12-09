@@ -41,7 +41,7 @@ import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
 import { consumableEffects, readSpellGroups } from './consumables.ts'
 import { auraProc, readEnchantProcs, readSpellProcs } from './procs.ts'
-import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
+import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, equipSpellStats, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
 
 interface Baseline {
   archive: string
@@ -375,6 +375,21 @@ async function main() {
   const tables = client
     ? enrichItems(items, client, randomGroups)
     : { spells: {}, enchantments: {}, randomEnchants: {}, randomSuffixes: {}, itemSets: {} }
+  // Set bonuses: what of each is item stats at the level cap, for the planner to count.
+  if (client) {
+    let counted = 0
+    for (const set of Object.values(tables.itemSets)) {
+      for (const bonus of set.bonuses) {
+        const got = equipSpellStats(client, bonus.spell, level)
+        if (Object.keys(got.stats).length) bonus.stats = got.stats
+        if (got.armor) bonus.armor = got.armor
+        if (got.resistances) bonus.resistances = got.resistances
+        if (got.partial || !got.counted) bonus.partial = true
+        if (got.counted) counted++
+      }
+    }
+    log(`Set bonuses: ${counted} give stats the planner counts`)
+  }
 
   // Enchants: those with a source open in this phase, at the level cap's values.
   // An enchant an item applies (an armor kit, an arcanum, a signet) comes from wherever that item

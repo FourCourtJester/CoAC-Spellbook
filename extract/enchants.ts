@@ -38,6 +38,46 @@ function asItemStat(e: TalentEffect): { stat: StatKey } | { armor: true } | { re
   return stats.has(e.target) ? { stat: e.target as StatKey } : undefined
 }
 
+/** What an always-on equip spell gives, as item stats. */
+export interface EquipSpellStats {
+  stats: Partial<Record<StatKey, number>>
+  armor?: number
+  resistances?: Partial<Record<Resistance, number>>
+  /** Some of its auras aren't item stats (a percentage, a proc, a condition). */
+  partial?: true
+  /** Some of its auras are. */
+  counted: boolean
+}
+
+/**
+ * An equip spell's auras (an enchantment's, a set bonus's) as item stats at the player's `level`,
+ * as the server applies them while the item is worn.
+ */
+export function equipSpellStats(client: Pick<ClientData, 'spellEffects'>, spell: number, level: number): EquipSpellStats {
+  const out: EquipSpellStats = { stats: {}, counted: false }
+  const addStat = (k: StatKey, v: number) => (out.stats[k] = (out.stats[k] ?? 0) + v)
+  const always = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
+  for (const e of client.spellEffects(spell, level)) {
+    if (e.effect !== SPELL_EFFECT_APPLY_AURA) continue
+    const effects: TalentEffect[] =
+      e.aura === AURA_MOD_REGEN ? [{ target: 'healthRegen', value: e.value }] : effectToStats(e.aura, e.misc, e.value, always, e.miscB, spell)
+    if (!effects.length) {
+      out.partial = true
+      continue
+    }
+    for (const fx of effects) {
+      const as = asItemStat(fx)
+      if (!as) out.partial = true
+      else if ('all' in as) PRIMARY.forEach((k) => addStat(k, fx.value))
+      else if ('armor' in as) out.armor = (out.armor ?? 0) + fx.value
+      else if ('resistance' in as) (out.resistances ??= {})[as.resistance] = (out.resistances[as.resistance] ?? 0) + fx.value
+      else addStat(as.stat, fx.value)
+      out.counted ||= !!as
+    }
+  }
+  return out
+}
+
 /**
  * The stats an enchantment gives a character at `level`, and how often its chance-on-hit spells
  * proc (`procRow` is its spell_enchant_proc_data row).
@@ -76,31 +116,13 @@ export function enchantEffects(
         addStat(named.stat, named.value)
         continue
       }
-      // An equip spell is always on: count its auras as the player's level makes them.
-      const always = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
-      let counted = false
-      let missed = false
-      for (const e of client.spellEffects(arg, level)) {
-        if (e.effect !== SPELL_EFFECT_APPLY_AURA) continue
-        const effects: TalentEffect[] =
-          e.aura === AURA_MOD_REGEN ? [{ target: 'healthRegen', value: e.value }] : effectToStats(e.aura, e.misc, e.value, always, e.miscB, arg)
-        if (!effects.length) {
-          missed = true
-          continue
-        }
-        for (const fx of effects) {
-          const as = asItemStat(fx)
-          if (!as) missed = true
-          else if ('all' in as) PRIMARY.forEach((k) => addStat(k, fx.value))
-          else if ('armor' in as) out.armor = (out.armor ?? 0) + fx.value
-          else if ('resistance' in as) addResistance(as.resistance, fx.value)
-          else addStat(as.stat, fx.value)
-          counted ||= !!as
-        }
-      }
-      if (missed) {
+      const spell = equipSpellStats(client, arg, level)
+      for (const [k, v] of Object.entries(spell.stats) as [StatKey, number][]) addStat(k, v)
+      if (spell.armor) out.armor = (out.armor ?? 0) + spell.armor
+      for (const [r, v] of Object.entries(spell.resistances ?? {}) as [Resistance, number][]) addResistance(r, v)
+      if (spell.partial) {
         out.partial = true
-        if (!counted) addSpell(arg)
+        if (!spell.counted) addSpell(arg)
       }
     } else if ((type === ENCHANT_TYPE_COMBAT_SPELL || type === ENCHANT_TYPE_USE_SPELL) && arg) {
       // A chance on hit (Crusader) or a use: listed, not counted.

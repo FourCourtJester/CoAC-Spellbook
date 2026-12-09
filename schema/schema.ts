@@ -344,7 +344,22 @@ export interface ItemSetData {
   name: string
   items: number[]
   /** Spell granted once `pieces` items of the set are equipped. */
-  bonuses: { pieces: number; spell: number }[]
+  bonuses: SetBonus[]
+}
+
+/**
+ * A set bonus: its spell, granted once `pieces` items of the set are worn (every worn item counts,
+ * two of one ring included, as the server counts them), and what of it are item stats at the level
+ * cap. Stats are missing from data extracted before 2026-12-10.
+ */
+export interface SetBonus {
+  pieces: number
+  spell: number
+  stats?: Partial<Record<StatKey, number>>
+  armor?: number
+  resistances?: Partial<Record<Resistance, number>>
+  /** Some or all of it isn't item stats (a proc, a percentage, a condition): in its text only. */
+  partial?: true
 }
 
 export interface ItemDataFile {
