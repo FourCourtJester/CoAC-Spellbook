@@ -284,8 +284,8 @@ only ever drop rarely, like world drops, keep every source.
   vendor in Stormwind and Orgrimmar, listed only for this) are item level 64 in phase 1. Without
   `npcs` or `phase`, a vendor keeps its own spawns and phase.
 - **`pvpPhase`** and **`pvpStats`**: PvP gear waits for `pvpPhase`. Gear that needs an honor rank
-  is always PvP. Gear with a stat in `pvpStats` (resilience) only counts as PvP from vendors,
-  drops and quests: crafted PvP gear is always included. Set `pvpPhase` to the live phase to
+  is always PvP. Gear with a stat in `pvpStats` (resilience) only counts as PvP from vendors:
+  crafted gear, Worldforged pickups, drops and quest rewards with resilience are included. Set `pvpPhase` to the live phase to
   include all PvP gear.
 - **`excludeReferences`**: shared loot tables to ignore (for example 24003, the stock Outland
   greens).

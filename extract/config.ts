@@ -47,7 +47,8 @@ export interface ContentConfig {
   pvpPhase?: number
   /**
    * Stats that mark an item as PvP gear, for example resilienceRating. Such items wait for
-   * pvpPhase when they come from vendors, drops or quests; crafted ones are always included.
+   * pvpPhase when vendors sell them; from any other source (crafting, Worldforged pickups, drops,
+   * quests) they are included.
    */
   pvpStats: string[]
   /** Crafting from recipe items: which professions count, and the highest skill rank available. */
