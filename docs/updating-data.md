@@ -283,10 +283,11 @@ only ever drop rarely, like world drops, keep every source.
   above the loot cap: the Mark of Triumph Exchange's epics and Terrance Denman's rings (an ordinary
   vendor in Stormwind and Orgrimmar, listed only for this) are item level 64 in phase 1. Without
   `npcs` or `phase`, a vendor keeps its own spawns and phase.
-- **`pvpPhase`** and **`pvpStats`**: PvP gear waits for `pvpPhase`. Gear that needs an honor rank
-  is always PvP. Gear with a stat in `pvpStats` (resilience) only counts as PvP from vendors:
-  crafted gear, Worldforged pickups, drops and quest rewards with resilience are included. Set `pvpPhase` to the live phase to
-  include all PvP gear.
+- **`pvpPhase`** and **`pvpStats`** (not set): hold PvP gear back until `pvpPhase`. Gear that needs
+  an honor rank is always PvP (CoAC has none). Gear with a stat in `pvpStats` (resilience) only
+  counts as PvP from vendors: crafted gear, Worldforged pickups, drops and quest rewards with
+  resilience are included. Since 2026-12-11 neither is set, so PvP gear is included like any
+  other gear: the PvP vendors' Resilience gear passes the same phase and item level caps.
 - **`excludeReferences`**: shared loot tables to ignore (for example 24003, the stock Outland
   greens).
 - **`excludeVendorItems`**: items a vendor's list holds that it doesn't sell on the realm, by vendor
