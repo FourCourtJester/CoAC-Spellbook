@@ -27,6 +27,8 @@ import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
 import { talentConditionalsReport } from './talentReport.ts'
+import { itemScalingReport, readLadders } from './itemScaling.ts'
+import { DbcFile } from './dbc.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { racialSpells, readRacials } from './racials.ts'
@@ -190,7 +192,8 @@ async function main() {
   const unknownStats: string[] = []
   const refs = new Map<number, [name: string, quality: number, displayId: number, buyPrice: number]>()
   // PvP gear. Honor-rank gear is PvP whatever its source. Gear with a stat listed in pvpStats
-  // (resilience) only counts as PvP from vendors, drops and quests: crafting it is fine.
+  // (resilience) only counts as PvP from vendors: the PvP vendors sell it, while crafted gear,
+  // Worldforged pickups (Ring of Embered Thought), drops and quest rewards with it are not PvP.
   const pvpStatTypes = new Set(
     Object.entries(STAT_KEYS)
       .filter(([, key]) => config.pvpStats.includes(key))
@@ -235,7 +238,7 @@ async function main() {
     const uncapped = (s: RawSource) => crafted(s) || uncappedVendor(s) || uncappedSources.has(`${s.type}:${s.id}`)
     const phaseOfSource = (s: RawSource) => {
       let phase = sourcePhase(s)
-      if (pvpPhase !== undefined && s.type !== 'crafted') phase = Math.max(phase, pvpPhase)
+      if (pvpPhase !== undefined && s.type === 'vendor') phase = Math.max(phase, pvpPhase)
       if (!uncapped(s)) phase = Math.max(phase, capPhase)
       return phase
     }
@@ -748,6 +751,14 @@ async function main() {
   if (characters.classes.some((c) => c.talents?.length)) {
     writeFileSync('reports/talent-conditionals.md', talentConditionalsReport(characters.classes))
     log('Conditional talents listed in reports/talent-conditionals.md')
+  }
+
+  // Native item scaling: the gear that a level 60 looter gets above its stored item level.
+  const itemStatFile = join(args.dbc!, 'ItemStat.dbc')
+  if (existsSync(itemStatFile)) {
+    const ladders = readLadders(DbcFile.read(itemStatFile), new Set(items.map((i) => i.id)))
+    writeFileSync('reports/item-scaling.md', itemScalingReport(items, ladders))
+    log(`${ladders.size} items in the data have scaling ladders; see reports/item-scaling.md`)
   }
 
   if (unknownStats.length) {

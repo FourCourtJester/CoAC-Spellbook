@@ -15,7 +15,7 @@
     { "phase": 7, "name": "Ruins and Temple of Ahn'Qiraj" },
     { "phase": 8, "name": "Naxxramas" },
     { "phase": 90, "name": "Coming soon: content the server doesn't stage yet (the Emerald Dragons)" },
-    { "phase": 99, "name": "Not available: PvP (excluded for now), Outland, Northrend" }
+    { "phase": 99, "name": "Not available: Outland, Northrend, the battleground maps" }
   ],
   "difficultyPhases": {
     "$comment": "Lowest phase per difficulty: 1 Heroic, 2 Mythic, 3 Ascended. A drop is available from the later of its map's phase and this. Read from the server source on every update (Heroic: StageHeroicDungeons, Mythic and above: StageMythicDungeons).",
@@ -23,8 +23,6 @@
     "2": 2,
     "3": 2
   },
-  "pvpPhase": 99,
-  "pvpStats": ["resilienceRating"],
   "crafting": {
     "$comment": "Vanilla professions only (no Jewelcrafting or Inscription), up to skill 300. Mining is here for smelting: bars are materials for other crafts.",
     "skills": {
