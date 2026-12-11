@@ -182,11 +182,14 @@ function commitData() {
     console.log('Not a git checkout: nothing to commit.')
     return
   }
-  // The item data, icons and the game's tooltip texts decide whether there is anything worth
-  // committing; the other reports change with them.
-  const changed = git(['status', '--porcelain', '--', 'public/data', 'public/icons', 'public/talent-backgrounds', 'reports/client-tooltips.md']).out
+  // The item data, icons, the game's tooltip texts and the item scaling ladders decide whether there
+  // is anything worth committing; the other reports change with them.
+  const changed = git([
+    'status', '--porcelain', '--', 'public/data', 'public/icons', 'public/talent-backgrounds',
+    'reports/client-tooltips.md', 'reports/item-scaling.md',
+  ]).out
   if (!changed) {
-    console.log('The item data, icons and tooltip texts are unchanged: nothing to commit.')
+    console.log('The item data, icons, tooltip texts and item scaling are unchanged: nothing to commit.')
     return
   }
   const manifest = JSON.parse(readFileSync('public/data/manifest.json', 'utf8')) as {
@@ -201,7 +204,7 @@ function commitData() {
     `${manifest.counts.items} items, phase ${manifest.phase}, ` +
     `server ${manifest.source.serverCommit?.slice(0, 7) ?? 'unknown'}, data version ${manifest.dataVersion}`
   if (args['no-commit']) {
-    console.log(`The item data, icons or tooltip texts changed (${summary}). Not committed (--no-commit).`)
+    console.log(`The item data, icons, tooltip texts or item scaling changed (${summary}). Not committed (--no-commit).`)
     return
   }
 

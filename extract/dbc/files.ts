@@ -38,4 +38,6 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'CharacterAdvancementClassTypes', required: false, fields: 5, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementTabTypes', required: false, fields: 2, atLeast: true, use: 'talents (planner)' },
   { name: 'CharacterAdvancementEssence', required: false, fields: 9, atLeast: true, use: 'talent points (planner)' },
+  // CoAC's native item scaling ladders (src/server/coa/AscensionNativeItemScaling.cpp).
+  { name: 'ItemStat', required: false, fields: 39, atLeast: true, use: 'item scaling ladders (reports/item-scaling.md)' },
 ]

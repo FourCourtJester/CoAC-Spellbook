@@ -117,6 +117,7 @@ The files it extracts:
 | `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
 | `SpellAffect.dbc` | optional | which spells a modifier without a class mask changes (`spellAffects` in spells.json) |
 | `CharacterAdvancementEssence.dbc` | optional | the talent points at the level cap (otherwise the planner assumes 26 class and 25 spec points) |
+| `ItemStat.dbc` | optional | CoAC's item scaling ladders, for `reports/item-scaling.md` |
 
 To re-check the folder later without extracting again:
 
@@ -419,6 +420,17 @@ class's `raceStats` (a stat stops at zero, as on the server). The server reads t
 with `CoA.ClassLevelSixtyStats.Enable = 1` in coa.conf; its default is 0, but the live realm has it
 on (a Human Primalist's sheet matched them in December 2026), so the extraction always uses them
 when the database has them.
+
+## Item scaling
+
+CoAC scales loot and quest rewards per copy: the item keeps its ID, but each copy is stored with a
+level and takes that level's row of the item's ladder in the client's `ItemStat.dbc` (item level,
+stats, required level, sell price). A copy looted at level 60 gets the ladder's row for 65, or its
+top row when lower, so some gear shows a higher item level in game than in the item data (Ring of
+Embered Thought: 60 stored, 62 in game). Worldforged-tagged items are not scaled. After each
+extract with `ItemStat.dbc` in the folder, `reports/item-scaling.md` lists the gear in the data that
+a level 60 looter gets above its stored item level, with the stats it gets. The planner still shows
+the stored item.
 
 ## Conditional talents
 

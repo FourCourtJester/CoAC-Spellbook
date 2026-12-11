@@ -27,6 +27,8 @@ import { enrichItems } from './enrich.ts'
 import { isGear, toItem } from './items.ts'
 import { readCharacters } from './characters.ts'
 import { talentConditionalsReport } from './talentReport.ts'
+import { itemScalingReport, readLadders } from './itemScaling.ts'
+import { DbcFile } from './dbc.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { racialSpells, readRacials } from './racials.ts'
@@ -749,6 +751,14 @@ async function main() {
   if (characters.classes.some((c) => c.talents?.length)) {
     writeFileSync('reports/talent-conditionals.md', talentConditionalsReport(characters.classes))
     log('Conditional talents listed in reports/talent-conditionals.md')
+  }
+
+  // Native item scaling: the gear that a level 60 looter gets above its stored item level.
+  const itemStatFile = join(args.dbc!, 'ItemStat.dbc')
+  if (existsSync(itemStatFile)) {
+    const ladders = readLadders(DbcFile.read(itemStatFile), new Set(items.map((i) => i.id)))
+    writeFileSync('reports/item-scaling.md', itemScalingReport(items, ladders))
+    log(`${ladders.size} items in the data have scaling ladders; see reports/item-scaling.md`)
   }
 
   if (unknownStats.length) {
