@@ -1,14 +1,14 @@
 {
   "schemaVersion": 7,
-  "dataVersion": "1e4bfbdc71c79b9b",
-  "release": "2026-12-08.3+2",
+  "dataVersion": "07e6650efa316d4d",
+  "release": "2026-12-09+1",
   "phase": 1,
   "source": {
     "archive": "coa-world-20260912.zip",
     "sha256": "06a3a4d331c61cff569391369427308b70c3a5d9cdf790c44f78bbae72d8afe3",
     "sourceRevision": "8fefb6f0ae253c25014da13eab04ba2e3d0685c0",
-    "serverCommit": "e9559f6db0067d457b6e7190179ccb1de3fd9b17",
-    "serverTag": "live-2026-12-08.3",
+    "serverCommit": "4c257c58eca4a169405b65d2bce14e99d81229b0",
+    "serverTag": "live-2026-12-09",
     "updatesApplied": true
   },
   "files": {
