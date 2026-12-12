@@ -51,6 +51,8 @@ export const EXTRACT_TABLES = [
   'spell_proc_event',
   'spell_script_names',
   'spell_linked_spell',
+  // The auras spells put on the caster's pet (Wildwalker's Bestial Wrath), for the spell export.
+  'spell_pet_auras',
   'spell_group_stack_rules',
   'spell_dbc',
   'spell_ranks',

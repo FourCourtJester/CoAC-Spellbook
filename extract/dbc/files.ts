@@ -30,6 +30,7 @@ export const DBC_FILES: { name: string; required: boolean; fields: number; atLea
   { name: 'gtChanceToSpellCrit', required: false, fields: 1, use: 'spell crit from intellect (planner)' },
   { name: 'gtChanceToSpellCritBase', required: false, fields: 1, use: 'spell crit from intellect (planner)' },
   { name: 'gtRegenMPPerSpt', required: false, fields: 1, use: 'mana regen from spirit (planner)' },
+  { name: 'CreatureFamily', required: false, fields: 28, use: 'pet family spells (spells.json)' },
   { name: 'SpellIcon', required: false, fields: 2, use: 'talent icons (planner)' },
   // CoAC's: the spells a modifier without a class mask changes (SpellInfo::IsAffectedBySpellMod).
   { name: 'SpellAffect', required: false, fields: 3, atLeast: true, use: 'modifier targets (spells.json)' },

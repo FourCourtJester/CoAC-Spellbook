@@ -115,6 +115,7 @@ The files it extracts:
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
 | `gtChanceToMeleeCrit.dbc`, `gtChanceToMeleeCritBase.dbc`, `gtChanceToSpellCrit.dbc`, `gtChanceToSpellCritBase.dbc` | optional | crit chance from agility and intellect (spell crit in the stats) |
 | `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
+| `CreatureFamily.dbc` | optional | the pet families' skill lines: pets' passives and abilities in spells.json |
 | `SpellAffect.dbc` | optional | which spells a modifier without a class mask changes (`spellAffects` in spells.json) |
 | `CharacterAdvancementEssence.dbc` | optional | the talent points at the level cap (otherwise the planner assumes 26 class and 25 spec points) |
 | `ItemStat.dbc` | optional | CoAC's item scaling ladders, for `reports/item-scaling.md` |
@@ -509,13 +510,20 @@ enchants that can be had (the enchanting spell and the enchantment's proc, equip
 types 1, 3 and 7), the consumables' spells, and every spell the server's class tables name (below):
 class spells up to the level cap, every rank in the progression (above the cap too, since a
 simulator picks the rank by level), and the resource tables' spells, each ID of a
-`firstSpellId`–`lastSpellId` span included, and the spells the server's scripts cast (below). It
-then adds every spell those lead to:
+`firstSpellId`–`lastSpellId` span included, the spells the server's scripts cast (below), and
+the spells pets get from their family (`scripts/extract/petSpells.ts`): for each skill line of
+CreatureFamily.dbc, its SkillLineAbility rows learned with the skill (AcquireMethod 2) whose spell
+is passive at spell level 0 (`Pet::LearnPetPassives`) or has a spell level up to the level cap
+(`Pet::learnLevelupSpells`), only the highest rank of each, such as Claw, Bite and Smack at level 56
+and the Hunter Pet Scaling and Tamed Pet Passive spells. Without CreatureFamily.dbc these are left
+out. It then adds every spell those lead to:
 
 - each effect's `effectTriggerSpell` (trigger spell effects and auras, and learn spell, which names
   its spell there rather than in `effectMiscValue`),
 - `casterAuraSpell`, `targetAuraSpell`, `excludeCasterAuraSpell` and `excludeTargetAuraSpell`,
-- `spell_linked_spell`, both ways.
+- `spell_linked_spell`, both ways,
+- `spell_pet_auras`, from `spell` to the `aura` it puts on the caster's pet (Wildwalker's Bestial
+  Wrath, 803347, gives the pet 803349).
 
 **Each spell.** Spell.dbc's row under the server's `SpellEntry` names (DBCStructure.h), first
 letter lowered, from `scripts/extract/spellEntry.ts`. Effect fields are arrays of 3,
@@ -545,6 +553,7 @@ of its spell is in the file.
 | `procEvent` | `spell_proc_event` |
 | `scripts` | `spell_script_names` |
 | `linked` | `spell_linked_spell` (either side) |
+| `petAuras` | `spell_pet_auras` (either side): `pet` 0 is any pet |
 | `groups` | `{ members, rules }`: every row of each `spell_group` with a spell here (and the groups it names with a negative ID), and their `spell_group_stack_rules` |
 | `overrides` | `spell_dbc`, columns at zero or empty left out, and of the text columns only `_Lang_enUS` |
 | `ranks` | `spell_ranks`, so negative IDs can be read |

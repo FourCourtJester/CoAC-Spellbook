@@ -32,6 +32,7 @@ import { DbcFile } from './dbc.ts'
 import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { racialSpells, readRacials } from './racials.ts'
+import { petFamilySpells } from './petSpells.ts'
 import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
 import { readClassBuffs } from './classBuffs.ts'
 import { classTableSpells, readClassTables } from './classTables.ts'
@@ -599,6 +600,13 @@ async function main() {
       for (let i = 1; i <= 5; i++) if (Number(row[`spellid_${i}`]) > 0) start.add(Number(row[`spellid_${i}`]))
     }
     for (const id of classTableSpells(classTables, characters.level)) start.add(id)
+    // Pets' family spells at the level cap: passives, scaling and abilities (Claw, Bite, Smack).
+    if (client.petFamilySkillLines) {
+      const abilities = client.skillLineAbilities()
+      for (const id of petFamilySpells(client.petFamilySkillLines, abilities, (id) => client.exportSpell(id), characters.level)) start.add(id)
+    } else {
+      log('No CreatureFamily.dbc in the client data: spells.json leaves out the pets\' family spells. Re-run npm run update -- --client.')
+    }
     // Spells the server's C++ scripts cast, which no table or Spell.dbc field leads to.
     const scripted = scriptSpells(readScriptSources(args.server!), (id) => client.hasSpell(id))
     for (const r of scripted) start.add(r.spellId)
