@@ -1,6 +1,6 @@
 /**
- * The server's C++ tables of class spells, rank progression, custom resources, rotation rules,
- * talent replacements and taught abilities (src/server/coa), for spells.json. Each is a `constexpr std::array<Struct, N> Name = {{ {...}, ... }};`
+ * The server's C++ tables of class spells, trainer offers, rank progression, custom resources, rotation rules,
+ * talent replacements and taught abilities (src/server/coa, modules/mod-spellbook), for spells.json. Each is a `constexpr std::array<Struct, N> Name = {{ {...}, ... }};`
  * or a `constexpr Struct Name[] = { {...}, ... };`, so rows are read by the struct's field order,
  * with its defaults for fields a row leaves out.
  */
@@ -17,6 +17,8 @@ export const ROTATION_ASSIST = 'src/server/coa/CoARotationAssist.h'
 /** Spells a spec's talent swaps for another, by level, and spells a spec is taught with another. */
 export const TALENT_REPLACEMENT_DATA = 'src/server/coa/AscensionTalentReplacementData.h'
 export const TAUGHT_ABILITY_DATA = 'src/server/coa/AscensionTaughtAbilityData.h'
+/** Class trainer offers the generated class data never resolved (the Ranger's Weapon Crafts). */
+export const TRAINER_OFFER_DATA = 'modules/mod-spellbook/src/SpellbookOfferData.h'
 
 type Value = number | string | boolean
 /** A row with nested rows where a field is a `std::array` of another struct. */
@@ -205,6 +207,9 @@ export function readClassTables(serverDir: string): ClassTables {
   const taughtData = read(TAUGHT_ABILITY_DATA)
   const taughtAbilities = taughtData && readCppArray(taughtData, 'TaughtAbilities')
   if (taughtAbilities) out.taughtAbilities = taughtAbilities as unknown as TaughtAbility[]
+  const offerData = read(TRAINER_OFFER_DATA)
+  const trainerOffers = offerData && readCppArray(offerData, 'Offers')
+  if (trainerOffers) out.trainerOffers = trainerOffers
   return out
 }
 
@@ -212,7 +217,8 @@ export function readClassTables(serverDir: string): ClassTables {
 const RESOURCE_SPELL_FIELDS = ['spellId', 'resourceSpellId', 'thresholdSpellId', 'requiredAuraSpellId', 'forbiddenAuraSpellId', 'amountSpellId', 'preserveCostAuraSpellId']
 
 /**
- * Every spell the tables name, to start spells.json's closure from: class spells up to `maxLevel`,
+ * Every spell the tables name, to start spells.json's closure from: class spells and trainer
+ * offers up to `maxLevel`,
  * every rank in the progression (ranks above it too: a simulator picks the rank by level), the
  * resource tables' spells, each ID of a first-to-last span included, and the talent replacements'
  * and taught abilities' spells.
@@ -222,7 +228,7 @@ export function classTableSpells(tables: ClassTables, maxLevel: number): number[
   const add = (v: Value | undefined) => {
     if (typeof v === 'number' && v > 0) out.add(v)
   }
-  for (const r of tables.classSpells ?? []) if (Number(r.requiredLevel) <= maxLevel) add(r.spellId)
+  for (const r of [...(tables.classSpells ?? []), ...(tables.trainerOffers ?? [])]) if (Number(r.requiredLevel) <= maxLevel) add(r.spellId)
   for (const r of tables.progression ?? []) {
     add(r.firstSpellId)
     add(r.spellId)

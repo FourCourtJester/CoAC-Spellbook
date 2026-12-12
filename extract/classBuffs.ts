@@ -187,7 +187,8 @@ const sameEffects = (a: TalentEffect[], b: TalentEffect[]) => JSON.stringify(a) 
  * Each class's stances and long self buffs, by class ID: the class spells learned by `level` at
  * their rank there, with what they give, their exclusive groups (the server's spell groups whose
  * rule lets one be up at a time, and those its scripts keep, below zero) and the talents boosting
- * them. A Greater copy giving the same as its buff is left out.
+ * them. One giving nothing the planner counts is left out, unless it shares a group with one that
+ * does. A Greater copy giving the same as its buff is left out.
  */
 export function readClassBuffs(
   client: ClientData,
@@ -223,9 +224,10 @@ export function readClassBuffs(
       const read = buffEffects(client, spell, level)
       const corrected = CORRECTIONS[spell]
       const effects = corrected ?? read.effects
-      if (!effects.length) continue
-      const stance = duration === -1
       const buffGroups = exclusive.get(id) ?? (spell !== id ? exclusive.get(spell) : undefined)
+      // One with nothing counted is kept only as a choice among others (below).
+      if (!effects.length && !buffGroups) continue
+      const stance = duration === -1
       const boosts = corrected ? [] : buffBoosts(client, spell, read.from, talents.get(classId) ?? [])
       const name = client.spellName(spell) ?? client.spellName(id) ?? `Spell ${id}`
       const icon = client.spellIcon(spell)
@@ -244,11 +246,20 @@ export function readClassBuffs(
         ...(auras.length && { auras }),
       })
     }
-    // A Greater copy giving what its buff gives is the same conditional: its auras say it's up.
-    const kept = buffs.filter((b) => {
+    // A buff giving nothing counted stays when its group has buffs that do: which one is up is a
+    // choice the player makes, and talents and sims read it (Runic Tattoos: Air, for Wind Walker).
+    const counted = new Set(buffs.filter((b) => b.effects.length).flatMap((b) => b.groups ?? []))
+    const chosen = buffs.filter((b) => b.effects.length || b.groups!.some((g) => counted.has(g)))
+    // A Greater copy giving what its buff gives, or nothing counted, is the same conditional: its
+    // auras say it's up.
+    const kept = chosen.filter((b) => {
       if (!/^greater /i.test(b.name)) return true
-      const base = buffs.find(
-        (o) => o !== b && !/^greater /i.test(o.name) && baseName(o.name) === baseName(b.name) && sameEffects(o.effects, b.effects),
+      const base = chosen.find(
+        (o) =>
+          o !== b &&
+          !/^greater /i.test(o.name) &&
+          baseName(o.name) === baseName(b.name) &&
+          (!b.effects.length || sameEffects(o.effects, b.effects)),
       )
       if (!base) return true
       base.auras = [...new Set([...(base.auras ?? []), b.id, b.spell, ...(b.auras ?? [])])].sort((x, y) => x - y)

@@ -175,6 +175,7 @@ export function buildSpellExport(
   set('customAttributes', keep(server.customAttributes, 'spell_id'))
   // The class tables go in whole, every class's rows: start the export from classTableSpells.
   set('classSpells', classTables.classSpells)
+  set('trainerOffers', classTables.trainerOffers)
   set('progression', classTables.progression)
   set('resources', classTables.resources)
   set('rotationRules', classTables.rotationRules)

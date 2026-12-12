@@ -216,7 +216,8 @@ async function main() {
     // Every item's name, quality and display, for items the data refers to (set pieces,
     // crafting materials, tokens in prices) whether or not they are gear.
     refs.set(Number(row.entry), [String(row.name), Number(row.Quality), Number(row.displayid), Number(row.BuyPrice) || 0])
-    if (Number(row.class) === 0) consumableRows.push(row)
+    // Consumables, and trade goods for the Ranger's Weapon Crafts.
+    if (Number(row.class) === 0 || Number(row.class) === 7) consumableRows.push(row)
     if (!isGear(row)) return
     counts.gear++
     const id = Number(row.entry)
@@ -483,6 +484,9 @@ async function main() {
     const icon = client!.itemIcon(Number(row.displayid))
     const classMask = Number(row.AllowableClass)
     const enchantmentName = found.enchantment !== undefined ? client!.enchantment(found.enchantment)?.text : undefined
+    // A coating's chance on hit (a poison's damage), listed with its rate as an enchant's is.
+    const coating = found.enchantment !== undefined ? enchantEffects(client!, found.enchantment, level, enchantProcs?.get(found.enchantment)) : undefined
+    for (const spell of Object.keys(coating?.procs ?? {}).map(Number)) tables.spells[spell] ??= client!.spellText(spell)
     consumables.push({
       id,
       name: String(row.name),
@@ -495,6 +499,7 @@ async function main() {
       ...(found.kind !== 'weapon' && { buff: found.spell }),
       ...(found.enchantment !== undefined && { enchantment: found.enchantment }),
       ...(enchantmentName && { enchantmentName }),
+      ...(coating?.procs && { procs: coating.procs }),
       ...(classMask > 0 && { classMask }),
       ...(requiredLevel > 0 && { requiredLevel }),
       sources: collapseSources(priced.map(withQuestCost)),
@@ -599,6 +604,7 @@ async function main() {
       if (!kept.has(Number(row.entry))) continue
       for (let i = 1; i <= 5; i++) if (Number(row[`spellid_${i}`]) > 0) start.add(Number(row[`spellid_${i}`]))
     }
+    for (const c of consumables) for (const spell of Object.keys(c.procs ?? {})) start.add(Number(spell))
     for (const id of classTableSpells(classTables, characters.level)) start.add(id)
     // Pets' family spells at the level cap: passives, scaling and abilities (Claw, Bite, Smack).
     if (client.petFamilySkillLines) {

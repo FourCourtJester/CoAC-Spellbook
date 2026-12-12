@@ -590,6 +590,8 @@ export async function collectSources(
   const disenchantEntries = new Set<number>()
   const useSpells: { item: number; name: string; spell: number }[] = []
   const deprecated = new Set<number>()
+  /** Items only some classes can use (a positive AllowableClass): a Ranger's Weapon Crafts. */
+  const classItems = new Set<number>()
   const crafting = options.crafting
   /** Item class of every item, to tell quest items (12) and consumables (0) from loot. */
   const itemClass = new Map<number, number>()
@@ -624,6 +626,7 @@ export async function collectSources(
         notUpgradable.add(num(r.entry))
       }
     }
+    if (num(r.AllowableClass) > 0) classItems.add(num(r.entry))
     const quest = num(r.startquest)
     if (quest > 0) {
       let list = questStarters.get(quest)
@@ -784,10 +787,27 @@ export async function collectSources(
     }
     let fromRecipes = 0
     let fromTrainers = 0
+    let fromClassTrainers = 0
     for (const craft of options.craftSpells) {
       const skillLine = craft.skillLine
-      if (!skillLine || !crafting.skills[String(skillLine)]) continue
-      const profession = crafting.skills[String(skillLine)]!
+      const profession = skillLine ? crafting.skills[String(skillLine)] : undefined
+      if (!profession) {
+        // A class's own craft, which its class trainer teaches with no profession, making an item
+        // only some classes can use (a Ranger's Weapon Crafts, on the Bushcraft skill line). Not
+        // the stock classes' (a Warlock's Firestone, for any class): CoAC has none of them.
+        const trainer = trained.get(craft.spell)
+        if (!trainer || trainer.skill || !classItems.has(craft.item)) continue
+        const reagents = craft.reagents ?? []
+        add(craft.item, {
+          type: 'crafted',
+          id: craft.spell,
+          name: 'Class trainer',
+          maps: [],
+          ...(reagents.length > 0 && { reagents, requires: reagents.map((r) => r.id) }),
+        })
+        fromClassTrainers++
+        continue
+      }
       // The craft is no earlier than its recipe and every one of its materials.
       const reagents = craft.reagents ?? []
       const materials = reagents.length > 0 ? { reagents } : {}
@@ -880,7 +900,8 @@ export async function collectSources(
       }
     }
     log(
-      `Crafted items: ${fromRecipes} from recipes, ${fromTrainers} from trainers, ${fromQuests} taught by quests, ` +
+      `Crafted items: ${fromRecipes} from recipes, ${fromTrainers} from trainers, ${fromClassTrainers} from class trainers, ` +
+        `${fromQuests} taught by quests, ` +
         `${fromUse} made by using items`,
     )
   } else if (crafting) {

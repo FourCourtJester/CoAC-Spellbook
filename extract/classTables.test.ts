@@ -97,6 +97,32 @@ describe("the server's class tables", () => {
     expect(file.server.progression).toContainEqual({ classId: 31, firstSpellId: 805462, spellId: 572879, requiredLevel: 66 })
     expect(file.server.resources?.displays?.[0]).toMatchObject({ spellId: 680441, displayMaximum: 15 })
   })
+
+  it("reads mod-spellbook's trainer offers, and starts the export from them to the level", () => {
+    const offers = readCppArray(
+      `namespace SpellbookOfferData
+{
+    struct Offer
+    {
+        std::uint8_t ClassId;
+        std::uint8_t RequiredLevel;
+        std::uint32_t FirstSpellId;   // the rank this one upgrades, 0 when it is a first rank
+        std::uint32_t SpellId;
+    };
+    inline constexpr std::array<Offer, 2> Offers =
+    {{
+        { 21, 10, 0, 808027 },
+        { 21, 70, 0, 808878 },
+    }};
+}`,
+      'Offers',
+    )
+    expect(offers).toEqual([
+      { classId: 21, requiredLevel: 10, firstSpellId: 0, spellId: 808027 },
+      { classId: 21, requiredLevel: 70, firstSpellId: 0, spellId: 808878 },
+    ])
+    expect(classTableSpells({ trainerOffers: offers! }, 60)).toEqual([808027])
+  })
 })
 
 describe('rotation rules', () => {

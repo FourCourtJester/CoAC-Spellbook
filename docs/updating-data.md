@@ -332,6 +332,13 @@ After each extract, `reports/blocked-crafts.json` lists the materials with no so
 crafts each holds back. If a material there is actually obtainable in game, it's usually learned or
 gathered in a way the data doesn't record: add the craft to `extraCrafts`, or tell a developer.
 
+A craft a class trainer teaches with no profession (`ReqSkillLine` 0) is credited to "Class
+trainer" when the item it makes is for some classes only (a positive `AllowableClass`): the
+Ranger's Weapon Crafts, which their trainer offers through mod-spellbook. The stock classes'
+crafts (a Warlock's Firestone) are in the trainer tables too, but make items any class may use, and
+CoAC has no Warlocks, so they stay out. The Weapon Crafts need Crude Leather, which a Ranger gets
+from skinning a beast with Bushcraft (a script): it's in `extraSources`.
+
 ### Upgrades (Worldforged ranks and crafted tiers)
 
 Both kinds of upgrade are real items in the database, so they're listed as items with an
@@ -454,7 +461,10 @@ spells learned by level 60 at their rank there, keeps those lasting until cancel
 minutes or more that put an aura on the caster (or its party or raid), and reads what each aura
 gives as a talent's would. One-at-a-time groups come from the server's `spell_group` and
 `spell_group_stack_rules`, plus the lists in `SCRIPTED_GROUPS` for buffs a script swaps (a new
-one there needs its script named beside it). A buff a script changes is given by hand in
+one there needs its script named beside it). A buff giving nothing the planner counts is left
+out, unless it's one at a time with buffs that do: then it's kept as a choice with no effects, for
+talents and simulators that ask which is up (Runic Tattoos: Air, for Wind Walker). A Greater copy
+giving nothing counted goes with its buff. A buff a script changes is given by hand in
 `CORRECTIONS`. Talents boosting a buff are found from their passive spell modifiers on the
 buff's family; a talent whose modifier comes from a cooldown is left out.
 
@@ -480,6 +490,7 @@ The rates are kept in three places:
 |---|---|---|
 | `items[].spells[].proc` | An item's chance-on-hit spell (trigger 2). | The item's `spellppmRate`, `spellcooldown` and `spellcategorycooldown`, then Spell.dbc's chance and cooldowns. |
 | `enchants[].procs` | An enchantment's chance-on-hit spells, by spell ID. | `spell_enchant_proc_data` (by enchantment), then the enchantment's own amount. |
+| `consumables[].procs` | A weapon coating's chance-on-hit spells, by spell ID, as for an enchant. A coating with a chance on hit and no stats is kept only when one class makes it for itself (an item with a positive `AllowableClass`, such as the Ranger's Burning Toxin); a Rogue's poisons aren't. | As `enchants[].procs`. |
 | `procs` | Every proc aura in `spells` (equip spells such as Hand of Justice, set bonuses, enchantment spells), by spell ID. It adds `procFlags` (what can trigger it) and `charges`. | `spell_proc`, then Spell.dbc where the row leaves a value at 0. |
 
 `spell_proc` and `spell_enchant_proc_data` arrive with the world database. Your first update after
@@ -508,7 +519,7 @@ planner doesn't read it. Its shape is `SpellDataFile` in `src/data/spellSchema.t
 the spells of the items in `items.json`, every spell an item, enchantment or set bonus names, the
 enchants that can be had (the enchanting spell and the enchantment's proc, equip and use spells,
 types 1, 3 and 7), the consumables' spells, and every spell the server's class tables name (below):
-class spells up to the level cap, every rank in the progression (above the cap too, since a
+class spells and trainer offers up to the level cap, every rank in the progression (above the cap too, since a
 simulator picks the rank by level), and the resource tables' spells, each ID of a
 `firstSpellId`–`lastSpellId` span included, the spells the server's scripts cast (below), and
 the spells pets get from their family (`scripts/extract/petSpells.ts`): for each skill line of
@@ -559,7 +570,7 @@ of its spell is in the file.
 | `ranks` | `spell_ranks`, so negative IDs can be read |
 | `customAttributes` | `spell_custom_attr`: `attributes` is a mask of the server's `SPELL_ATTR0_CU_*` flags (`SpellInfo.h`). SpellMgr sets more in code, which aren't here |
 
-**Class tables.** Six keys come from C++ headers in the server source rather than the world
+**Class tables.** Seven keys come from C++ headers in the server source rather than the world
 database (`scripts/extract/classTables.ts`). Every class's rows are kept, each under its struct's
 field names in camelCase, with the struct's default where a row leaves a field out, enum values
 as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the checkout lacks leaves its key out.
@@ -567,6 +578,7 @@ as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the c
 | Key | Header and array |
 |---|---|
 | `classSpells` | `ClassSpells` in `AscensionCustomClassData.h`: `{ classId, requiredLevel, spellId }`, the spells a class learns by level |
+| `trainerOffers` | `Offers` in `modules/mod-spellbook/src/SpellbookOfferData.h`: `{ classId, requiredLevel, firstSpellId, spellId }`, the spells a class trainer offers (the Ranger's Weapon Crafts among them); `firstSpellId` is the rank it upgrades, 0 for a first rank |
 | `progression` | `Ranks` in `AscensionSpellProgressionData.h`: `{ classId, firstSpellId, spellId, requiredLevel }`, each rank of a class's spell |
 | `resources` | `AscensionCustomResourceData.h`: `displays` (`ResourceDisplays`), `thresholds` (`ResourceThresholdRules`), `gains` (`ResourceGainRules`), `nativePowerGains` (`NativePowerGainRules`) and `costs` (`ResourceCostRules`) |
 | `rotationRules` | `CoARotationAssist::Rules` in `CoARotationData.h`, struct `Rule` in `CoARotationAssist.h`: `{ specialization, spell, when, argument, threshold, selfOnly }`, the one-button `.rotation` command's priority list, each spec's rows in order (see `src/data/spellSchema.ts` for when each condition holds) |

@@ -58,6 +58,32 @@ describe('collectSources', () => {
     }
   })
 
+  it("credits a class's own craft to its class trainer, not a craft any class can use", async () => {
+    // A Ranger's Burning Toxin, on the Bushcraft skill line; a stock Warlock's Firestone, for anyone.
+    const archive = tables({
+      item_template: [
+        { entry: 1041702, name: 'Burning Toxin', class: 7, InventoryType: 0, AllowableClass: 1048576 },
+        { entry: 1254, name: 'Lesser Firestone', class: 0, InventoryType: 0, AllowableClass: -1 },
+      ],
+      trainer_spell: [
+        { TrainerId: 1, SpellId: 808027, ReqSkillLine: 0, ReqSkillRank: 0 },
+        { TrainerId: 2, SpellId: 6366, ReqSkillLine: 0, ReqSkillRank: 0 },
+      ],
+    })
+    const { sources } = await collectSources(archive, {
+      log: () => {},
+      crafting: { skills: { '164': 'Blacksmithing' }, maxSkillRank: 300 },
+      craftSpells: [
+        { spell: 808027, item: 1041702, skillLine: 2050, reagents: [{ id: 2000155, count: 1 }] },
+        { spell: 6366, item: 1254 },
+      ],
+    })
+    expect(sources.get(1041702)).toEqual([
+      { type: 'crafted', id: 808027, name: 'Class trainer', maps: [], reagents: [{ id: 2000155, count: 1 }], requires: [2000155] },
+    ])
+    expect(sources.get(1254)).toBeUndefined()
+  })
+
   it('takes sources the data lacks from the config', async () => {
     const { sources } = await collectSources(tables({}), {
       log: () => {},

@@ -104,6 +104,23 @@ describe('class buffs', () => {
     expect(names).toEqual(['Stance', 'Greater Shout', 'Shout'])
   })
 
+  it('keeps a buff giving nothing counted as a choice in a group with one that does', () => {
+    const more = {
+      ...spells,
+      // Faster running, one at a time with the shout; a Greater one; and one whose group gives nothing.
+      40: { name: 'Gust', effects: [{ aura: 31, value: 10 }], duration: -1 },
+      41: { name: 'Greater Shout', effects: [{ aura: 31, value: 10 }], duration: HOUR },
+      42: { name: 'Breeze', effects: [{ aura: 31, value: 10 }], duration: -1 },
+    }
+    const rows = [...tables.classSpells, ...[40, 41, 42].map((spellId) => ({ classId: 1, requiredLevel: 10, spellId }))]
+    const members = [...groups.members, { id: 7, spell_id: 40 }, { id: 7, spell_id: 41 }, { id: 9, spell_id: 42 }]
+    const buffs = readClassBuffs(fakeClient(more), { ...tables, classSpells: rows }, { ...groups, members, rules: [...groups.rules, { group_id: 9, stack_rule: 1 }] }, talents, 60).get(1)!
+    expect(buffs.map((b) => b.name)).toEqual(['Gust', 'Stance', 'Shout'])
+    expect(buffs[0]).toEqual({ id: 40, spell: 40, name: 'Gust', stance: true, groups: [7], effects: [] })
+    // The Greater copy giving nothing counted is the shout's.
+    expect(buffs[2]!.auras).toEqual([12, 13, 41])
+  })
+
   it('takes the rank up to the level', () => {
     const shout = readClassBuffs(fakeClient(spells), tables, groups, talents, 40).get(1)!.find((b) => b.id === 10)
     expect(shout).toMatchObject({ spell: 10, effects: [{ value: 10 }] })

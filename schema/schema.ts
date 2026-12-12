@@ -450,6 +450,11 @@ export interface Consumable {
    * ("Brilliant Wizard Oil (30 min)"), as an add-on export names it.
    */
   enchantmentName?: string
+  /**
+   * Weapon oils and stones: how often the enchantment's chance-on-hit spells are cast, by spell ID
+   * (a Ranger's Nerve Venom); their text is in ItemDataFile.spells. Not counted in the totals.
+   */
+  procs?: Record<number, ProcRate>
   /** Only these classes can use it (an allowableClass mask: Firestones, Spellstones); any when missing. */
   classMask?: number
   requiredLevel?: number
