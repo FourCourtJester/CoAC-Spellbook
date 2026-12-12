@@ -306,3 +306,48 @@ describe('readTalentPoints', () => {
     expect(readTalentPoints(mkdtempSync(join(tmpdir(), 'none-')), 60).size).toBe(0)
   })
 })
+
+describe("what the server really gives the character", () => {
+  type Effect = { index?: number; effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }
+  const make = (effects: Record<number, Effect[]>) =>
+    ({
+      spellEffects: (id: number) => (effects[id] ?? []).map((e, index) => ({ index, ...e })),
+      spellRequirements: () => ({ ...noReq, passive: true }),
+    }) as unknown as ClientData
+  const fx = (effect: number, aura: number, misc: number, value: number, miscB = 0): Effect => ({ effect, aura, misc, miscB, value, triggerSpell: 0, target: 1 })
+
+  it('leaves out a dummy aura, and an aura only for summons', () => {
+    const client = make({ 1: [fx(3, 99, 0, 50), fx(190, 52, 0, 10), fx(6, 29, 0, 5)] })
+    expect(rankEffects(client, 1)).toEqual([{ target: 'strength', value: 5 }])
+  })
+
+  it("reads a spell as the server's contracts rewrite it: Aggramar's Rage is Holy spell crit", () => {
+    const client = make({ 560650: [fx(6, 52, 0, 3)], 707535: [fx(6, 237, 4, 50)] })
+    expect(rankEffects(client, 560650)).toEqual([{ target: 'critSpell', value: 3, schools: 2, notCounted: 'school' }])
+    // Malice: Fire spell power from Agility, not attack power.
+    expect(rankEffects(client, 707535)).toEqual([{ target: 'spellPower', value: 50, from: 'agility', schools: 4, notCounted: 'school' }])
+  })
+
+  it("adds what a server script works out: Dreadful's crit rating, Power of Yogg-Saron's attack power", () => {
+    const client = make({ 680579: [fx(3, 0, 0, 100)], 806264: [fx(3, 0, 0, 250)] })
+    expect(rankEffects(client, 680579)).toEqual([{ target: 'critRating', value: 100, from: 'dodgeParryRating' }])
+    expect(rankEffects(client, 806264)).toEqual([{ target: 'attackPower', value: 250, from: 'critSpellRating' }])
+  })
+
+  it('turns attack power from armor and spell power from attack power into shares', () => {
+    expect(effectToStats(285, 1, 50, noReq)).toEqual([{ target: 'attackPower', value: 2, from: 'armor' }])
+    expect(effectToStats(237, 126, 20, noReq)).toEqual([{ target: 'spellPower', value: 20, from: 'attackPower' }])
+    expect(effectToStats(237, 2, 50, noReq)).toEqual([{ target: 'spellPower', value: 50, from: 'attackPower', schools: 2, notCounted: 'school' }])
+  })
+
+  it('marks spell bonuses with the schools they are for, and counts the rest as usual', () => {
+    expect(effectToStats(174, 32, 50, noReq, 0)).toEqual([{ target: 'spellPower', value: 50, from: 'strength', schools: 32, notCounted: 'school' }])
+    // Ascension's crit by school: the physical part counts for every attack.
+    expect(effectToStats(350, 1 | 4, 3, noReq)).toEqual([
+      { target: 'critMelee', value: 3 },
+      { target: 'critSpell', value: 3, schools: 4, notCounted: 'school' },
+    ])
+    // The server adds up spell hit whatever its MiscValue says (Cinderblade).
+    expect(effectToStats(55, 1792, 6, noReq)).toEqual([{ target: 'hitSpell', value: 6 }])
+  })
+})

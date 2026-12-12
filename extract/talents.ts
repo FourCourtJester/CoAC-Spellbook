@@ -52,8 +52,15 @@ const IDENTITY_KEEPING_GATES = new Set([4037, 4041])
  */
 const ESSENCE = { level: 1, key: 2, flags: 3, flagCount: 4, classPoints: 7, specPoints: 8 } as const
 
-const SPELL_EFFECT_APPLY_AURA = 6
 const SPELL_EFFECT_LEARN_SPELL = 36
+/**
+ * Spell effects that apply their aura (SPELL_EFFECT_APPLY_AURA, PERSISTENT_AREA_AURA, the area
+ * auras on party, raid, pet, friends, enemies and owner). An aura on any other effect does nothing
+ * by itself: a dummy (3) a server script reads its own way (Entropic Retaliation's block), or
+ * Ascension's APPLY_AURA_TO_SUMMONS (190), which only reaches the caster's summons (SpellAuras.cpp,
+ * Eye of N'zoth's crit for the tentacles).
+ */
+const AURA_EFFECTS = new Set([6, 27, 35, 65, 119, 128, 129, 143])
 /** SPELL_AURA_PROC_TRIGGER_SPELL: the aura casts its trigger spell when it procs. */
 const AURA_PROC_TRIGGER_SPELL = 42
 /** SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE: the same, with its own value. */
@@ -116,6 +123,25 @@ const SCRIPTED = new Set([560634, 92104])
  * (AscensionPrimalistTalents.cpp, primalist_focus_stats) adds the Stamina percent on Strength too.
  */
 const FOCUS = new Set([680936, 681477])
+/**
+ * Spells the server's contracts rewrite when it loads them (src/server/coa/*Contracts.cpp), by
+ * effect: Aggramar's Rage's crit becomes Holy spell crit (AscensionTemplarContracts.cpp), Malice's
+ * Fire spell power comes from Agility, not attack power (AscensionWitchHunterCompletion.cpp).
+ */
+const CONTRACTS: Record<number, Record<number, { aura: number; misc?: number; miscB?: number }>> = {
+  560650: { 0: { aura: 71, misc: 2 } },
+  561346: { 0: { aura: 71, misc: 2 } },
+  707535: { 0: { aura: 174, miscB: 1 } },
+}
+/**
+ * Spells whose amounts a server script sets from the character's ratings (AscensionCultist.cpp):
+ * Dreadful's crit rating is its dodge and parry ratings, Power of Yogg-Saron's attack power 2.5
+ * times its spell crit rating. Their own data says 0.
+ */
+const SCRIPTED_AMOUNTS: Record<number, TalentEffect[]> = {
+  680579: [{ target: 'critRating', value: 100, from: 'dodgeParryRating' }],
+  806264: [{ target: 'attackPower', value: 250, from: 'critSpellRating' }],
+}
 
 interface Requirements {
   /** A passive spell is always on; any other is a buff the player casts. */
@@ -144,6 +170,9 @@ function ratingStats(mask: number): StatKey[] {
 /** Chances in percent: a cast buff giving 100% of one guarantees the next few attacks, it isn't a stat buff. */
 const CHANCES = new Set<TalentTarget>(['critMelee', 'critSpell', 'hitMelee', 'hitSpell', 'dodge', 'parry', 'block'])
 
+/** What a bonus for some schools of magic can be. */
+const SPELL_TARGETS = new Set<TalentTarget>(['spellPower', 'critSpell', 'hitSpell'])
+
 /** Item class 2: weapons. */
 const ITEM_CLASS_WEAPON = 2
 
@@ -169,6 +198,13 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   const weapon = needsItem && weapons === undefined
   let out: TalentEffect[]
   let notCounted: TalentEffect['notCounted']
+  /** The schools of magic a spell bonus is for, when not all of them. */
+  let schools: number | undefined
+  const oneSchool = (mask: number) => {
+    if (allMagic(mask)) return
+    notCounted = 'school'
+    if (mask & MAGIC) schools = mask & MAGIC
+  }
   switch (aura) {
     case 29: // MOD_STAT
       out = misc < 0 ? [fx('allStats')] : STATS[misc] ? [fx(STATS[misc]!)] : []
@@ -236,12 +272,19 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       out = from('attackPower', misc)
       if (spell === BODY_BUILDER) out = out.map((e) => ({ ...e, special: 'bodyBuilder' }))
       break
+    case 285: // MOD_ATTACK_POWER_OF_ARMOR: a point of melee attack power for every `value` armor
+      out = value > 0 ? [{ target: 'attackPower', value: 100 / value, from: 'armor' }] : []
+      break
     case 212: // MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT
       out = from('rangedAttackPower', misc)
       break
     case 174: // MOD_SPELL_DAMAGE_OF_STAT_PERCENT: MiscValue the schools, MiscValueB the stat
       out = misc & MAGIC ? from('spellPower', miscB) : []
-      if (out.length && !allMagic(misc)) notCounted = 'school'
+      if (out.length) oneSchool(misc)
+      break
+    case 237: // MOD_SPELL_DAMAGE_OF_ATTACK_POWER: MiscValue the schools
+      out = misc & MAGIC ? [{ target: 'spellPower', value, from: 'attackPower' }] : []
+      if (out.length) oneSchool(misc)
       break
     case 175: // MOD_SPELL_HEALING_OF_STAT_PERCENT
       out = from('spellPower', misc >= 0 && misc < 5 ? misc : miscB)
@@ -251,7 +294,7 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       if ((misc & MAGIC) === 0) out = []
       else {
         out = [fx('spellPower')]
-        if (!allMagic(misc)) notCounted = 'school'
+        oneSchool(misc)
       }
       break
     case 345: // ASCENSION_MOD_SPELL_POWER_FLAT
@@ -287,22 +330,21 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       break
     case 350: // ASCENSION_MOD_CRIT_CHANCE, by school
       out = [...(misc & 1 ? [fx('critMelee')] : []), ...(misc & MAGIC ? [fx('critSpell')] : [])]
-      if (misc & MAGIC && !allMagic(misc)) notCounted = 'school'
+      if (misc & MAGIC) oneSchool(misc)
       break
     case 57: // MOD_SPELL_CRIT_CHANCE
       out = [fx('critSpell')]
       break
     case 71: // MOD_SPELL_CRIT_CHANCE_SCHOOL
       out = [fx('critSpell')]
-      if (!allMagic(misc)) notCounted = 'school'
+      oneSchool(misc)
       break
     case 54: // MOD_HIT_CHANCE
       out = [fx('hitMelee')]
       if (weapon) notCounted = 'weapon'
       break
-    case 55: // MOD_SPELL_HIT_CHANCE
+    case 55: // MOD_SPELL_HIT_CHANCE: the server adds them all up, whatever their MiscValue
       out = [fx('hitSpell')]
-      if (!allMagic(misc)) notCounted = 'school'
       break
     case 333: // ASCENSION_MOD_HIT_CHANCE_ALL_PCT
       out = [fx('hitMelee'), fx('hitSpell')]
@@ -339,6 +381,9 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   }
   // A zero is scaled by something the data doesn't say: leave it out.
   out = out.filter((e) => e.value !== 0)
+  // A bonus for some schools of magic: the planner shows it on their own lines. What else the aura
+  // gives (Ascension's crit by school, for physical attacks too) counts as usual.
+  if (schools !== undefined) out = out.map((e) => (SPELL_TARGETS.has(e.target) ? { ...e, schools } : e))
   if (out.length && SCRIPTED.has(spell)) notCounted = 'unmodelled'
   if (out.length && req.stances && !req.allowUnshifted) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
@@ -351,7 +396,7 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   // What says it's up in the game: the buff's aura, or the form.
   const up =
     notCounted === 'active' && spell ? { aura: spell } : notCounted === 'form' ? { forms: req.stances >>> 0 } : undefined
-  return out.map((e) => ({ ...e, notCounted, ...up }))
+  return out.map((e) => (notCounted === 'school' && !SPELL_TARGETS.has(e.target) ? e : { ...e, notCounted, ...up }))
 }
 
 /**
@@ -386,6 +431,13 @@ export function debuffToStats(aura: number, misc: number, value: number): Talent
   return targets.map((target) => ({ target, value, debuff: true }))
 }
 
+/** A spell's effects, as the server has them once its contracts have rewritten them. */
+function spellEffects(client: ClientData, spell: number) {
+  const contract = CONTRACTS[spell]
+  const effects = client.spellEffects(spell)
+  return contract ? effects.map((e) => ({ ...e, ...contract[e.index] })) : effects
+}
+
 /**
  * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches, the debuffs it
  * puts on enemies, directly or through a proc (Earthmother's Precision: Seismic Crash lowers the
@@ -394,14 +446,16 @@ export function debuffToStats(aura: number, misc: number, value: number): Talent
 export function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
-  const effects = client.spellEffects(spell).flatMap((e) => {
-    if (e.aura && ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
+  const effects = spellEffects(client, spell).flatMap((e) => {
+    if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
+    if (!e.aura || !AURA_EFFECTS.has(e.effect)) return []
+    if (ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
     if ((e.aura === AURA_PROC_TRIGGER_SPELL || e.aura === AURA_PROC_TRIGGER_SPELL_WITH_VALUE) && e.triggerSpell && depth < 2)
       return procEffects(client, e.triggerSpell)
-    if (e.effect === SPELL_EFFECT_APPLY_AURA || e.aura) return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
-    if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
-    return []
+    return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
   })
+  const scripted = SCRIPTED_AMOUNTS[spell]
+  if (scripted) effects.push(...scripted.map((e) => ({ ...e })))
   const stamina = FOCUS.has(spell) && effects.find((e) => e.target === 'stamina' && e.percent)
   if (stamina && !effects.some((e) => e.target === 'strength')) return [{ ...stamina, target: 'strength' }, ...effects]
   return effects
@@ -416,8 +470,8 @@ function procEffects(client: ClientData, spell: number): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
   const stacks = client.spellStacks(spell)
-  return client.spellEffects(spell).flatMap((e): TalentEffect[] => {
-    if (!e.aura) return []
+  return spellEffects(client, spell).flatMap((e): TalentEffect[] => {
+    if (!e.aura || !AURA_EFFECTS.has(e.effect)) return []
     if (ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
     if (!SELF_TARGETS.has(e.target) || e.aura === AURA_PROC_TRIGGER_SPELL) return []
     // Read as a buff the player casts, it leaves out what's no buff (a guaranteed crit).

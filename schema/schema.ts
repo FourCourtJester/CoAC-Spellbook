@@ -661,8 +661,13 @@ export type TalentTarget =
   /** A stat effect the planner doesn't model: listed, never counted. */
   | 'other'
 
-/** A stat another one is worked out from; `intellectMana` is the mana Intellect gives. */
-export type StatSource = keyof PrimaryStats | 'intellectMana'
+/**
+ * A stat another one is worked out from: a primary stat, or a total the server reads (scripts or
+ * auras taking a share of it). `intellectMana` is the mana Intellect gives; `armor` the character's
+ * armor; `attackPower` its melee attack power; `dodgeParryRating` its dodge and parry ratings added
+ * up; `critSpellRating` its spell crit rating.
+ */
+export type StatSource = keyof PrimaryStats | 'intellectMana' | 'armor' | 'attackPower' | 'dodgeParryRating' | 'critSpellRating'
 
 export interface TalentEffect {
   target: TalentTarget
@@ -678,6 +683,11 @@ export interface TalentEffect {
   from?: StatSource
   /** A server script changes how it counts: Body Builder only counts while Strength is below Agility. */
   special?: 'bodyBuilder'
+  /**
+   * Only for spells of these schools of magic (SpellSchoolMask: 2 Holy, 4 Fire... 126 all): spell
+   * power, crit or hit the planner shows on a line of the school's own, not in the general total.
+   */
+  schools?: number
   /**
    * Only with these weapons (bits 1 << weapon subclass): counted for the attacks made with a fitting
    * weapon, as the server does (Mace Specialization's expertise for a mace in the main hand, Gun
