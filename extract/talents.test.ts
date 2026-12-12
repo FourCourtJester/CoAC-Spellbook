@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
-import { debuffToStats, effectToStats, rankEffects, readTalentPoints, readTalents, treePosition, wieldOf } from './talents.ts'
+import { auraLinks, debuffToStats, effectToStats, rankEffects, readTalentPoints, readTalents, treePosition, wieldOf } from './talents.ts'
 import { makeDbc, treePositionFields, uintsAtByte } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
@@ -369,6 +369,23 @@ describe("what the server really gives the character", () => {
     const client = make({ 680579: [fx(3, 0, 0, 100)], 806264: [fx(3, 0, 0, 250)] })
     expect(rankEffects(client, 680579)).toEqual([{ target: 'critRating', value: 100, from: 'dodgeParryRating' }])
     expect(rankEffects(client, 806264)).toEqual([{ target: 'attackPower', value: 250, from: 'critSpellRating' }])
+  })
+
+  it("follows the auras the server links to a spell: King of the Mountain's attack power from Stamina", () => {
+    const client = make({ 570183: [fx(6, 4, 0, 0)], 570270: [fx(6, 268, 2, 30)] })
+    const links = auraLinks([
+      { spell_trigger: 570183, spell_effect: 570270, type: 2 },
+      { spell_trigger: 570183, spell_effect: 1, type: 0 },
+    ])
+    expect(links.get(570183)).toEqual([570270])
+    expect(rankEffects(client, 570183)).toEqual([])
+    expect(rankEffects(client, 570183, links)).toEqual([{ target: 'attackPower', value: 30, from: 'stamina' }])
+  })
+
+  it("adds Hellfire Resolve's Strength from block rating, and counts attack speed as melee haste", () => {
+    const client = make({ 573035: [fx(6, 23, 0, 0)] })
+    expect(rankEffects(client, 573035)).toContainEqual({ target: 'strength', value: 50, from: 'blockRating' })
+    expect(effectToStats(9, 0, 30, noReq)).toEqual([{ target: 'hasteMelee', value: 30 }])
   })
 
   it('turns attack power from armor and spell power from attack power into shares', () => {

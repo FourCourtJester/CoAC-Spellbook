@@ -37,7 +37,7 @@ import { readClassBuffs } from './classBuffs.ts'
 import { classTableSpells, readClassTables } from './classTables.ts'
 import { readScriptSources, scriptSpells } from './scriptSpells.ts'
 import { liveTagAt, previousManifest, releaseFor } from './release.ts'
-import { readTalentPoints, readTalents } from './talents.ts'
+import { auraLinks, readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
@@ -318,8 +318,10 @@ async function main() {
     classes: [],
     races: [],
   }
-  // Talent trees, from the client's talent catalog, and the points to spend in them.
-  const talents = client ? readTalents(args.dbc!, client, level) : new Map()
+  // Talent trees, from the client's talent catalog, and the points to spend in them, with the
+  // auras the server links to theirs.
+  const links = auraLinks(spellServer.linked)
+  const talents = client ? readTalents(args.dbc!, client, level, links) : new Map()
   const talentPoints = args.dbc ? readTalentPoints(args.dbc, level) : new Map()
   for (const cls of characters.classes) {
     const list = talents.get(cls.id)
@@ -333,6 +335,7 @@ async function main() {
       client,
       characters.races.map((r) => r.id),
       characters.classes.map((c) => c.id),
+      links,
     )
     for (const race of characters.races) {
       const traits = racials.get(race.id)

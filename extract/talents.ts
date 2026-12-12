@@ -177,6 +177,8 @@ interface Contract {
 const SCRIPTED_AMOUNTS: Record<number, TalentEffect[]> = {
   680579: [{ target: 'critRating', value: 100, from: 'dodgeParryRating' }],
   806264: [{ target: 'attackPower', value: 250, from: 'critSpellRating' }],
+  // Hellfire Resolve: Strength of half the block rating, through 573075 (AscensionXoroth.cpp).
+  573035: [{ target: 'strength', value: 50, from: 'blockRating' }],
   // Magic Shell (AscensionVenomancer.cpp): 15% to every attribute in Beetle Form, and hit rating of
   // 3% of all five attributes together.
   705970: [
@@ -396,6 +398,9 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       break
     case 138: // MOD_MELEE_HASTE
     case 192: // MOD_MELEE_RANGED_HASTE
+    // MOD_ATTACKSPEED (Vengeful Inspiration): the same speed, for the main hand's attacks only
+    // (HandleModAttackSpeed), counted with melee haste.
+    case 9:
       out = [fx('hasteMelee')]
       break
     case 65: // MOD_CASTING_SPEED_NOT_STACK
@@ -491,22 +496,45 @@ function spellEffects(client: ClientData, spell: number) {
   return [...effects, ...added].map((e) => ({ ...e, ...contract[e.index] })).sort((a, b) => a.index - b.index)
 }
 
+/** Auras the server puts up with a spell's own, by spell: spell_linked_spell's rows of type 2. */
+export type AuraLinks = ReadonlyMap<number, readonly number[]>
+const NO_LINKS: AuraLinks = new Map()
+const SPELL_LINK_AURA = 2
+
 /**
- * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches, the debuffs it
+ * The auras that come with another (spell_linked_spell, type 2: SPELL_LINK_AURA in SpellMgr.h).
+ * King of the Mountain's attack power from Stamina is its linked aura's (570183 brings 570270).
+ */
+export function auraLinks(rows: readonly Record<string, unknown>[] = []): AuraLinks {
+  const out = new Map<number, number[]>()
+  for (const row of rows) {
+    const [from, to, type] = [Number(row.spell_trigger), Number(row.spell_effect), Number(row.type)]
+    if (type !== SPELL_LINK_AURA || !(from > 0) || !(to > 0)) continue
+    let list = out.get(from)
+    if (!list) out.set(from, (list = []))
+    list.push(to)
+  }
+  return out
+}
+
+/**
+ * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches or the server
+ * links to it, the debuffs it
  * puts on enemies, directly or through a proc (Earthmother's Precision: Seismic Crash lowers the
  * enemy's resistance to spell hits), and the buffs its procs give the character (Parry Dance).
  */
-export function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
+export function rankEffects(client: ClientData, spell: number, links: AuraLinks = NO_LINKS, depth = 0): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
   const effects = spellEffects(client, spell).flatMap((e) => {
-    if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
+    if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, links, depth + 1)
     if (!e.aura || !AURA_EFFECTS.has(e.effect)) return []
     if (ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
     if ((e.aura === AURA_PROC_TRIGGER_SPELL || e.aura === AURA_PROC_TRIGGER_SPELL_WITH_VALUE) && e.triggerSpell && depth < 2)
       return procEffects(client, e.triggerSpell)
     return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
   })
+  if (depth < 2) for (const linked of links.get(spell) ?? []) effects.push(...rankEffects(client, linked, links, depth + 1))
   const scripted = SCRIPTED_AMOUNTS[spell]
   if (scripted) effects.push(...scripted.map((e) => ({ ...e })))
   const stamina = FOCUS.has(spell) && effects.find((e) => e.target === 'stamina' && e.percent)
@@ -564,7 +592,7 @@ export function wieldOf(client: ClientData, spells: number[]): Wield | undefined
  * Each class's talent trees at or below `level`: the class tree and every spec's, by class ID, in
  * the order they show. Empty when the catalog isn't in `dbcDir`.
  */
-export function readTalents(dbcDir: string, client: ClientData, level: number): Map<number, TalentInfo[]> {
+export function readTalents(dbcDir: string, client: ClientData, level: number, links: AuraLinks = NO_LINKS): Map<number, TalentInfo[]> {
   const out = new Map<number, TalentInfo[]>()
   const file = (name: string) => join(dbcDir, `${name}.dbc`)
   const names = ['CharacterAdvancement', 'CharacterAdvancementClassTypes', 'CharacterAdvancementTabTypes', 'ChrClasses', 'ChrSpecs']
@@ -624,7 +652,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       if (spell && client.hasSpell(spell)) spells.push(spell)
     }
     if (!spells.length) continue
-    const ranks: TalentRank[] = spells.map((spell) => ({ spell, text: client.spellText(spell), effects: rankEffects(client, spell) }))
+    const ranks: TalentRank[] = spells.map((spell) => ({ spell, text: client.spellText(spell), effects: rankEffects(client, spell, links) }))
     const classTree = spec === undefined
     const cost = adv.uint(r, classTree ? ADVANCEMENT.aeCost : ADVANCEMENT.teCost)
     const free = !adv.uint(r, ADVANCEMENT.aeCost) && !adv.uint(r, ADVANCEMENT.teCost)

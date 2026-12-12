@@ -667,9 +667,16 @@ export type TalentTarget =
  * A stat another one is worked out from: a primary stat, or a total the server reads (scripts or
  * auras taking a share of it). `intellectMana` is the mana Intellect gives; `armor` the character's
  * armor; `attackPower` its melee attack power; `dodgeParryRating` its dodge and parry ratings added
- * up; `critSpellRating` its spell crit rating.
+ * up; `critSpellRating` its spell crit rating; `blockRating` its block rating.
  */
-export type StatSource = keyof PrimaryStats | 'intellectMana' | 'armor' | 'attackPower' | 'dodgeParryRating' | 'critSpellRating'
+export type StatSource =
+  | keyof PrimaryStats
+  | 'intellectMana'
+  | 'armor'
+  | 'attackPower'
+  | 'dodgeParryRating'
+  | 'critSpellRating'
+  | 'blockRating'
 
 export interface TalentEffect {
   target: TalentTarget
