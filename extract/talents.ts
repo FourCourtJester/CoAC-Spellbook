@@ -52,8 +52,18 @@ const IDENTITY_KEEPING_GATES = new Set([4037, 4041])
  */
 const ESSENCE = { level: 1, key: 2, flags: 3, flagCount: 4, classPoints: 7, specPoints: 8 } as const
 
-const SPELL_EFFECT_APPLY_AURA = 6
 const SPELL_EFFECT_LEARN_SPELL = 36
+const SPELL_EFFECT_APPLY_AURA = 6
+/** The Venomancer's Beetle Form: a shapeshift past the 32 forms a stance mask holds, so known by its aura. */
+const BEETLE_FORM = 803183
+/**
+ * Spell effects that apply their aura (SPELL_EFFECT_APPLY_AURA, PERSISTENT_AREA_AURA, the area
+ * auras on party, raid, pet, friends, enemies and owner). An aura on any other effect does nothing
+ * by itself: a dummy (3) a server script reads its own way (Entropic Retaliation's block), or
+ * Ascension's APPLY_AURA_TO_SUMMONS (190), which only reaches the caster's summons (SpellAuras.cpp,
+ * Eye of N'zoth's crit for the tentacles).
+ */
+const AURA_EFFECTS = new Set([6, 27, 35, 65, 119, 128, 129, 143])
 /** SPELL_AURA_PROC_TRIGGER_SPELL: the aura casts its trigger spell when it procs. */
 const AURA_PROC_TRIGGER_SPELL = 42
 /** SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE: the same, with its own value. */
@@ -116,6 +126,66 @@ const SCRIPTED = new Set([560634, 92104])
  * (AscensionPrimalistTalents.cpp, primalist_focus_stats) adds the Stamina percent on Strength too.
  */
 const FOCUS = new Set([680936, 681477])
+/**
+ * Spells the server's contracts rewrite when it loads them (src/server/coa/*Contracts.cpp), by
+ * effect: Aggramar's Rage's crit becomes Holy spell crit (AscensionTemplarContracts.cpp), Malice's
+ * Fire spell power comes from Agility, not attack power (AscensionWitchHunterCompletion.cpp). An
+ * effect of 0 removes it; an index the spell doesn't have is added (an aura, unless it says).
+ */
+const CONTRACTS: Record<number, Record<number, Contract>> = {
+  560650: { 0: { aura: 71, misc: 2 } },
+  561346: { 0: { aura: 71, misc: 2 } },
+  707535: { 0: { aura: 174, miscB: 1 } },
+  // Struck by the Sun: 30% more Holy and Fire damage, not spell power (AscensionSunClericContracts.cpp).
+  300723: { 2: { aura: 79, misc: 6 } },
+  // Cobalt-Plated Armor's armor is the Undead minions' (AscensionNecromancerContracts.cpp).
+  300945: { 0: { effect: 0 } },
+  // Foul Invocation raises total Stamina; Fortified Body's health is 6%, not 10%.
+  804371: { 1: { aura: 137 } },
+  300515: { 1: { value: 6 } },
+  // Bone Ward's 10% Stamina is an aura on the server, not a summons' effect.
+  681529: { 2: { effect: 6 } },
+  // Xorothian Strength raises Intellect too; Combusting Blade's Intellect is of the base stat and gear's
+  // (AscensionXorothContracts.cpp).
+  300382: { 1: { aura: 137, misc: 3, value: 5 } },
+  570100: { 1: { aura: 137, misc: 3, value: 10 } },
+  704999: { 0: { effect: 6, aura: 80, misc: 3, value: 5 } },
+  // Huntress Training: 8% of Intellect (AscensionStarcallerContracts.cpp).
+  92133: { 0: { value: 8 } },
+  // Inventor's Tool Belt: you and your pet can't miss (AscensionTinkerContracts.cpp).
+  560742: { 1: { aura: 54, value: 100 }, 2: { aura: 55, value: 100 } },
+  // Dark Penance's attribute is Agility; Monster Hunting's haste is there once, not twice
+  // (AscensionWitchHunterCompletion.cpp).
+  805533: { 2: { misc: 1 } },
+  807907: { 2: { misc: 1 } },
+  300872: { 1: { effect: 0 } },
+  // Magic Shell: in SCRIPTED_AMOUNTS (AscensionVenomancerContracts.cpp, AscensionVenomancer.cpp).
+  705970: { 0: { effect: 0 }, 1: { effect: 0 }, 2: { effect: 0 } },
+}
+interface Contract {
+  effect?: number
+  aura?: number
+  misc?: number
+  miscB?: number
+  value?: number
+}
+/**
+ * Spells whose amounts a server script sets from the character's ratings (AscensionCultist.cpp):
+ * Dreadful's crit rating is its dodge and parry ratings, Power of Yogg-Saron's attack power 2.5
+ * times its spell crit rating. Their own data says 0.
+ */
+const SCRIPTED_AMOUNTS: Record<number, TalentEffect[]> = {
+  680579: [{ target: 'critRating', value: 100, from: 'dodgeParryRating' }],
+  806264: [{ target: 'attackPower', value: 250, from: 'critSpellRating' }],
+  // Hellfire Resolve: Strength of half the block rating, through 573075 (AscensionXoroth.cpp).
+  573035: [{ target: 'strength', value: 50, from: 'blockRating' }],
+  // Magic Shell (AscensionVenomancer.cpp): 15% to every attribute in Beetle Form, and hit rating of
+  // 3% of all five attributes together.
+  705970: [
+    { target: 'allStats', value: 15, percent: true, notCounted: 'form', aura: BEETLE_FORM },
+    ...(['strength', 'agility', 'stamina', 'intellect', 'spirit'] as const).map((from) => ({ target: 'hitRating' as const, value: 3, from })),
+  ],
+}
 
 interface Requirements {
   /** A passive spell is always on; any other is a buff the player casts. */
@@ -144,14 +214,17 @@ function ratingStats(mask: number): StatKey[] {
 /** Chances in percent: a cast buff giving 100% of one guarantees the next few attacks, it isn't a stat buff. */
 const CHANCES = new Set<TalentTarget>(['critMelee', 'critSpell', 'hitMelee', 'hitSpell', 'dodge', 'parry', 'block'])
 
+/** What a bonus for some schools of magic can be. */
+const SPELL_TARGETS = new Set<TalentTarget>(['spellPower', 'critSpell', 'hitSpell'])
+
 /** Item class 2: weapons. */
 const ITEM_CLASS_WEAPON = 2
 
 /**
  * What one spell effect does to stats, if anything the planner knows. A crit, hit or expertise
- * bonus needing a kind of weapon keeps the weapons, for the planner to count when one fits; one
- * needing other gear (a shield), or one school of magic, is listed but not counted; so is anything
- * in a form.
+ * bonus needing a kind of weapon keeps the weapons, for the planner to count when one fits; any other
+ * keeps them to count while such a weapon is held. One needing other gear (a shield), or one school
+ * of magic, is listed but not counted; so is anything in a form.
  */
 export function effectToStats(aura: number, misc: number, value: number, req: Requirements, miscB = 0, spell = 0): TalentEffect[] {
   const fx = (target: TalentTarget, v = value, percent?: boolean): TalentEffect => ({
@@ -169,6 +242,13 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   const weapon = needsItem && weapons === undefined
   let out: TalentEffect[]
   let notCounted: TalentEffect['notCounted']
+  /** The schools of magic a spell bonus is for, when not all of them. */
+  let schools: number | undefined
+  const oneSchool = (mask: number) => {
+    if (allMagic(mask)) return
+    notCounted = 'school'
+    if (mask & MAGIC) schools = mask & MAGIC
+  }
   switch (aura) {
     case 29: // MOD_STAT
       out = misc < 0 ? [fx('allStats')] : STATS[misc] ? [fx(STATS[misc]!)] : []
@@ -236,12 +316,19 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       out = from('attackPower', misc)
       if (spell === BODY_BUILDER) out = out.map((e) => ({ ...e, special: 'bodyBuilder' }))
       break
+    case 285: // MOD_ATTACK_POWER_OF_ARMOR: a point of melee attack power for every `value` armor
+      out = value > 0 ? [{ target: 'attackPower', value: 100 / value, from: 'armor' }] : []
+      break
     case 212: // MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT
       out = from('rangedAttackPower', misc)
       break
     case 174: // MOD_SPELL_DAMAGE_OF_STAT_PERCENT: MiscValue the schools, MiscValueB the stat
       out = misc & MAGIC ? from('spellPower', miscB) : []
-      if (out.length && !allMagic(misc)) notCounted = 'school'
+      if (out.length) oneSchool(misc)
+      break
+    case 237: // MOD_SPELL_DAMAGE_OF_ATTACK_POWER: MiscValue the schools
+      out = misc & MAGIC ? [{ target: 'spellPower', value, from: 'attackPower' }] : []
+      if (out.length) oneSchool(misc)
       break
     case 175: // MOD_SPELL_HEALING_OF_STAT_PERCENT
       out = from('spellPower', misc >= 0 && misc < 5 ? misc : miscB)
@@ -251,7 +338,7 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       if ((misc & MAGIC) === 0) out = []
       else {
         out = [fx('spellPower')]
-        if (!allMagic(misc)) notCounted = 'school'
+        oneSchool(misc)
       }
       break
     case 345: // ASCENSION_MOD_SPELL_POWER_FLAT
@@ -275,6 +362,9 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
     case 123: // MOD_TARGET_RESISTANCE: spell penetration lowers the target's resistance
       out = misc & MAGIC && value < 0 ? [fx('spellPenetration', -value)] : []
       break
+    case 280: // MOD_ARMOR_PENETRATION_PCT
+      out = [fx('armorPenetration')]
+      break
     case 158: // MOD_SHIELD_BLOCKVALUE
       out = [fx('blockValue')]
       break
@@ -287,28 +377,30 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
       break
     case 350: // ASCENSION_MOD_CRIT_CHANCE, by school
       out = [...(misc & 1 ? [fx('critMelee')] : []), ...(misc & MAGIC ? [fx('critSpell')] : [])]
-      if (misc & MAGIC && !allMagic(misc)) notCounted = 'school'
+      if (misc & MAGIC) oneSchool(misc)
       break
     case 57: // MOD_SPELL_CRIT_CHANCE
       out = [fx('critSpell')]
       break
     case 71: // MOD_SPELL_CRIT_CHANCE_SCHOOL
       out = [fx('critSpell')]
-      if (!allMagic(misc)) notCounted = 'school'
+      oneSchool(misc)
       break
     case 54: // MOD_HIT_CHANCE
       out = [fx('hitMelee')]
       if (weapon) notCounted = 'weapon'
       break
-    case 55: // MOD_SPELL_HIT_CHANCE
+    case 55: // MOD_SPELL_HIT_CHANCE: the server adds them all up, whatever their MiscValue
       out = [fx('hitSpell')]
-      if (!allMagic(misc)) notCounted = 'school'
       break
     case 333: // ASCENSION_MOD_HIT_CHANCE_ALL_PCT
       out = [fx('hitMelee'), fx('hitSpell')]
       break
     case 138: // MOD_MELEE_HASTE
     case 192: // MOD_MELEE_RANGED_HASTE
+    // MOD_ATTACKSPEED (Vengeful Inspiration): the same speed, for the main hand's attacks only
+    // (HandleModAttackSpeed), counted with melee haste.
+    case 9:
       out = [fx('hasteMelee')]
       break
     case 65: // MOD_CASTING_SPEED_NOT_STACK
@@ -339,10 +431,15 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   }
   // A zero is scaled by something the data doesn't say: leave it out.
   out = out.filter((e) => e.value !== 0)
+  // A bonus for some schools of magic: the planner shows it on their own lines. What else the aura
+  // gives (Ascension's crit by school, for physical attacks too) counts as usual.
+  if (schools !== undefined) out = out.map((e) => (SPELL_TARGETS.has(e.target) ? { ...e, schools } : e))
   if (out.length && SCRIPTED.has(spell)) notCounted = 'unmodelled'
   if (out.length && req.stances && !req.allowUnshifted) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
-  if (weapons !== undefined && [52, 54, 240].includes(aura)) out = out.map((e) => ({ ...e, weapons }))
+  // Crit, hit and expertise count for the attacks made with a fitting weapon; anything else in full
+  // while one is held anywhere (Player::HasItemFitToSpellRequirements).
+  if (weapons !== undefined) out = out.map((e) => ([52, 54, 240].includes(aura) ? { ...e, weapons } : { ...e, held: weapons }))
   // A buff you cast is a conditional buff the player can switch on, health and armor included
   // (Protective Roar, Rock Barrier, Golem Form). Not a buff: a penalty (enemies' haste or hit in an
   // area, read as the caster's), or a guaranteed crit, parry or block for the next few attacks.
@@ -351,7 +448,7 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   // What says it's up in the game: the buff's aura, or the form.
   const up =
     notCounted === 'active' && spell ? { aura: spell } : notCounted === 'form' ? { forms: req.stances >>> 0 } : undefined
-  return out.map((e) => ({ ...e, notCounted, ...up }))
+  return out.map((e) => (notCounted === 'school' && !SPELL_TARGETS.has(e.target) ? e : { ...e, notCounted, ...up }))
 }
 
 /**
@@ -386,22 +483,60 @@ export function debuffToStats(aura: number, misc: number, value: number): Talent
   return targets.map((target) => ({ target, value, debuff: true }))
 }
 
+/** A spell's effects, as the server has them once its contracts have rewritten them. */
+function spellEffects(client: ClientData, spell: number) {
+  const contract = CONTRACTS[spell]
+  // At the character's level: some amounts grow with it (Incinerator's spell penetration).
+  const effects = client.spellEffects(spell, client.playerLevel)
+  if (!contract) return effects
+  const added = Object.keys(contract)
+    .map(Number)
+    .filter((index) => !effects.some((e) => e.index === index))
+    .map((index) => ({ index, effect: SPELL_EFFECT_APPLY_AURA, aura: 0, misc: 0, miscB: 0, value: 0, triggerSpell: 0, target: 1 }))
+  return [...effects, ...added].map((e) => ({ ...e, ...contract[e.index] })).sort((a, b) => a.index - b.index)
+}
+
+/** Auras the server puts up with a spell's own, by spell: spell_linked_spell's rows of type 2. */
+export type AuraLinks = ReadonlyMap<number, readonly number[]>
+const NO_LINKS: AuraLinks = new Map()
+const SPELL_LINK_AURA = 2
+
 /**
- * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches, the debuffs it
+ * The auras that come with another (spell_linked_spell, type 2: SPELL_LINK_AURA in SpellMgr.h).
+ * King of the Mountain's attack power from Stamina is its linked aura's (570183 brings 570270).
+ */
+export function auraLinks(rows: readonly Record<string, unknown>[] = []): AuraLinks {
+  const out = new Map<number, number[]>()
+  for (const row of rows) {
+    const [from, to, type] = [Number(row.spell_trigger), Number(row.spell_effect), Number(row.type)]
+    if (type !== SPELL_LINK_AURA || !(from > 0) || !(to > 0)) continue
+    let list = out.get(from)
+    if (!list) out.set(from, (list = []))
+    list.push(to)
+  }
+  return out
+}
+
+/**
+ * The stat effects of a spell (a talent's rank, a racial), of any spell it teaches or the server
+ * links to it, the debuffs it
  * puts on enemies, directly or through a proc (Earthmother's Precision: Seismic Crash lowers the
  * enemy's resistance to spell hits), and the buffs its procs give the character (Parry Dance).
  */
-export function rankEffects(client: ClientData, spell: number, depth = 0): TalentEffect[] {
+export function rankEffects(client: ClientData, spell: number, links: AuraLinks = NO_LINKS, depth = 0): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
-  const effects = client.spellEffects(spell).flatMap((e) => {
-    if (e.aura && ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
+  const effects = spellEffects(client, spell).flatMap((e) => {
+    if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, links, depth + 1)
+    if (!e.aura || !AURA_EFFECTS.has(e.effect)) return []
+    if (ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
     if ((e.aura === AURA_PROC_TRIGGER_SPELL || e.aura === AURA_PROC_TRIGGER_SPELL_WITH_VALUE) && e.triggerSpell && depth < 2)
       return procEffects(client, e.triggerSpell)
-    if (e.effect === SPELL_EFFECT_APPLY_AURA || e.aura) return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
-    if (e.effect === SPELL_EFFECT_LEARN_SPELL && e.triggerSpell && depth < 2) return rankEffects(client, e.triggerSpell, depth + 1)
-    return []
+    return effectToStats(e.aura, e.misc, e.value, req, e.miscB, spell)
   })
+  if (depth < 2) for (const linked of links.get(spell) ?? []) effects.push(...rankEffects(client, linked, links, depth + 1))
+  const scripted = SCRIPTED_AMOUNTS[spell]
+  if (scripted) effects.push(...scripted.map((e) => ({ ...e })))
   const stamina = FOCUS.has(spell) && effects.find((e) => e.target === 'stamina' && e.percent)
   if (stamina && !effects.some((e) => e.target === 'strength')) return [{ ...stamina, target: 'strength' }, ...effects]
   return effects
@@ -416,8 +551,8 @@ function procEffects(client: ClientData, spell: number): TalentEffect[] {
   const req = client.spellRequirements(spell)
   if (!req) return []
   const stacks = client.spellStacks(spell)
-  return client.spellEffects(spell).flatMap((e): TalentEffect[] => {
-    if (!e.aura) return []
+  return spellEffects(client, spell).flatMap((e): TalentEffect[] => {
+    if (!e.aura || !AURA_EFFECTS.has(e.effect)) return []
     if (ENEMY_TARGETS.has(e.target)) return debuffToStats(e.aura, e.misc, e.value)
     if (!SELF_TARGETS.has(e.target) || e.aura === AURA_PROC_TRIGGER_SPELL) return []
     // Read as a buff the player casts, it leaves out what's no buff (a guaranteed crit).
@@ -457,7 +592,7 @@ export function wieldOf(client: ClientData, spells: number[]): Wield | undefined
  * Each class's talent trees at or below `level`: the class tree and every spec's, by class ID, in
  * the order they show. Empty when the catalog isn't in `dbcDir`.
  */
-export function readTalents(dbcDir: string, client: ClientData, level: number): Map<number, TalentInfo[]> {
+export function readTalents(dbcDir: string, client: ClientData, level: number, links: AuraLinks = NO_LINKS): Map<number, TalentInfo[]> {
   const out = new Map<number, TalentInfo[]>()
   const file = (name: string) => join(dbcDir, `${name}.dbc`)
   const names = ['CharacterAdvancement', 'CharacterAdvancementClassTypes', 'CharacterAdvancementTabTypes', 'ChrClasses', 'ChrSpecs']
@@ -517,7 +652,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number): 
       if (spell && client.hasSpell(spell)) spells.push(spell)
     }
     if (!spells.length) continue
-    const ranks: TalentRank[] = spells.map((spell) => ({ spell, text: client.spellText(spell), effects: rankEffects(client, spell) }))
+    const ranks: TalentRank[] = spells.map((spell) => ({ spell, text: client.spellText(spell), effects: rankEffects(client, spell, links) }))
     const classTree = spec === undefined
     const cost = adv.uint(r, classTree ? ADVANCEMENT.aeCost : ADVANCEMENT.teCost)
     const free = !adv.uint(r, ADVANCEMENT.aeCost) && !adv.uint(r, ADVANCEMENT.teCost)

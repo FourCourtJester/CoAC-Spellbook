@@ -643,6 +643,8 @@ export type TalentTarget =
   /** The share of Spirit's mana regeneration that continues while casting, in percent. */
   | 'manaRegenCasting'
   | 'spellPenetration'
+  /** The share of the target's armor ignored, in percent (Mace Training). */
+  | 'armorPenetration'
   | 'blockValue'
   | 'hitMelee'
   | 'hitSpell'
@@ -661,8 +663,20 @@ export type TalentTarget =
   /** A stat effect the planner doesn't model: listed, never counted. */
   | 'other'
 
-/** A stat another one is worked out from; `intellectMana` is the mana Intellect gives. */
-export type StatSource = keyof PrimaryStats | 'intellectMana'
+/**
+ * A stat another one is worked out from: a primary stat, or a total the server reads (scripts or
+ * auras taking a share of it). `intellectMana` is the mana Intellect gives; `armor` the character's
+ * armor; `attackPower` its melee attack power; `dodgeParryRating` its dodge and parry ratings added
+ * up; `critSpellRating` its spell crit rating; `blockRating` its block rating.
+ */
+export type StatSource =
+  | keyof PrimaryStats
+  | 'intellectMana'
+  | 'armor'
+  | 'attackPower'
+  | 'dodgeParryRating'
+  | 'critSpellRating'
+  | 'blockRating'
 
 export interface TalentEffect {
   target: TalentTarget
@@ -679,11 +693,22 @@ export interface TalentEffect {
   /** A server script changes how it counts: Body Builder only counts while Strength is below Agility. */
   special?: 'bodyBuilder'
   /**
+   * Only for spells of these schools of magic (SpellSchoolMask: 2 Holy, 4 Fire... 126 all): spell
+   * power, crit or hit the planner shows on a line of the school's own, not in the general total.
+   */
+  schools?: number
+  /**
    * Only with these weapons (bits 1 << weapon subclass): counted for the attacks made with a fitting
    * weapon, as the server does (Mace Specialization's expertise for a mace in the main hand, Gun
    * Specialization's crit for a gun in the ranged slot).
    */
   weapons?: number
+  /**
+   * Only while the character holds one of these weapons (bits 1 << weapon subclass) in the main hand,
+   * off hand or ranged slot: then counted in full, as the server keeps the aura while any equipped
+   * weapon fits (Sword Training's haste with a sword in either hand).
+   */
+  held?: number
   /**
    * A debuff the character puts on enemies (+3% chance to hit them with spells): counted while the
    * player says it's kept up on the target.

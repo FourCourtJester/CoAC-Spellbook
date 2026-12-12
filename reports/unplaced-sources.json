@@ -112,6 +112,22 @@
     ]
   },
   {
+    "source": "vendor:179541",
+    "name": "Harrison Jones",
+    "gearItems": 16,
+    "itemLevels": [
+      1,
+      10
+    ],
+    "examples": [
+      "73567 Adventurer's Scaled Shoulders",
+      "135062 Adventurer's Scaled Claps",
+      "135063 Adventurer's Scaled Helm",
+      "135064 Adventurer's Scaled Gloves",
+      "135065 Adventurer's Scaled Legplates"
+    ]
+  },
+  {
     "source": "vendor:179538",
     "name": "Millhouse Manastorm",
     "gearItems": 12,

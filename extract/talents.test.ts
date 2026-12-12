@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
-import { debuffToStats, effectToStats, rankEffects, readTalentPoints, readTalents, treePosition, wieldOf } from './talents.ts'
+import { auraLinks, debuffToStats, effectToStats, rankEffects, readTalentPoints, readTalents, treePosition, wieldOf } from './talents.ts'
 import { makeDbc, treePositionFields, uintsAtByte } from './testDbc.ts'
 
 const noReq = { passive: true, stances: 0, itemClass: -1, itemSubClassMask: 0 }
@@ -304,5 +304,104 @@ describe('readTalentPoints', () => {
     expect(points.has(1)).toBe(false)
     expect(readTalentPoints(dir, 10).get(12)).toEqual({ class: 1, spec: 0 })
     expect(readTalentPoints(mkdtempSync(join(tmpdir(), 'none-')), 60).size).toBe(0)
+  })
+})
+
+describe("what the server really gives the character", () => {
+  type Effect = { index?: number; effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }
+  const make = (effects: Record<number, Effect[]>) =>
+    ({
+      spellEffects: (id: number) => (effects[id] ?? []).map((e, index) => ({ index, ...e })),
+      spellRequirements: () => ({ ...noReq, passive: true }),
+    }) as unknown as ClientData
+  const fx = (effect: number, aura: number, misc: number, value: number, miscB = 0): Effect => ({ effect, aura, misc, miscB, value, triggerSpell: 0, target: 1 })
+
+  it('leaves out a dummy aura, and an aura only for summons', () => {
+    const client = make({ 1: [fx(3, 99, 0, 50), fx(190, 52, 0, 10), fx(6, 29, 0, 5)] })
+    expect(rankEffects(client, 1)).toEqual([{ target: 'strength', value: 5 }])
+  })
+
+  it("reads a spell as the server's contracts rewrite it: Aggramar's Rage is Holy spell crit", () => {
+    const client = make({ 560650: [fx(6, 52, 0, 3)], 707535: [fx(6, 237, 4, 50)] })
+    expect(rankEffects(client, 560650)).toEqual([{ target: 'critSpell', value: 3, schools: 2, notCounted: 'school' }])
+    // Malice: Fire spell power from Agility, not attack power.
+    expect(rankEffects(client, 707535)).toEqual([{ target: 'spellPower', value: 50, from: 'agility', schools: 4, notCounted: 'school' }])
+  })
+
+  it("removes, adds and rewrites effects as the server's contracts do", () => {
+    const client = make({
+      300872: [fx(65, 192, 0, 10), fx(65, 192, 0, 10)],
+      300382: [fx(6, 137, 0, 5)],
+      300515: [fx(65, 118, 127, 6), fx(6, 133, 0, 10)],
+      681529: [fx(6, 42, 0, 0), fx(6, 101, 1, 50), fx(190, 137, 2, 10)],
+      300945: [fx(6, 22, 1, 1200)],
+    })
+    // Monster Hunting's second haste is gone; Xorothian Strength gains Intellect.
+    expect(rankEffects(client, 300872)).toEqual([{ target: 'hasteMelee', value: 10 }])
+    expect(rankEffects(client, 300382)).toEqual([
+      { target: 'strength', value: 5, percent: true },
+      { target: 'intellect', value: 5, percent: true },
+    ])
+    expect(rankEffects(client, 300515)).toEqual([{ target: 'health', value: 6, percent: true }])
+    // Bone Ward's Stamina is an aura on the server; Cobalt-Plated Armor is the minions'.
+    expect(rankEffects(client, 681529).map((e) => e.target)).toEqual(['armor', 'stamina'])
+    expect(rankEffects(client, 300945)).toEqual([])
+  })
+
+  it('counts Magic Shell as the server works it out: attributes in Beetle Form, hit rating from all five', () => {
+    const client = make({ 705970: [fx(6, 107, 12, 15), fx(6, 220, 224, 3), fx(6, 220, 224, 3, 1)] })
+    const effects = rankEffects(client, 705970)
+    expect(effects[0]).toEqual({ target: 'allStats', value: 15, percent: true, notCounted: 'form', aura: 803183 })
+    expect(effects.slice(1).map((e) => [e.target, e.value, e.from])).toEqual(
+      ['strength', 'agility', 'stamina', 'intellect', 'spirit'].map((from) => ['hitRating', 3, from]),
+    )
+  })
+
+  it('counts a weapon training bonus other than crit, hit or expertise while the weapon is held', () => {
+    const swords = { stances: 0, itemClass: 2, itemSubClassMask: 1 << 7 }
+    expect(effectToStats(138, 0, 2, swords)).toEqual([{ target: 'hasteMelee', value: 2, held: 0x80 }])
+    expect(effectToStats(280, 0, 16, { ...noReq, itemClass: 2, itemSubClassMask: 1 << 4 })).toEqual([
+      { target: 'armorPenetration', value: 16, held: 0x10 },
+    ])
+  })
+
+  it("adds what a server script works out: Dreadful's crit rating, Power of Yogg-Saron's attack power", () => {
+    const client = make({ 680579: [fx(3, 0, 0, 100)], 806264: [fx(3, 0, 0, 250)] })
+    expect(rankEffects(client, 680579)).toEqual([{ target: 'critRating', value: 100, from: 'dodgeParryRating' }])
+    expect(rankEffects(client, 806264)).toEqual([{ target: 'attackPower', value: 250, from: 'critSpellRating' }])
+  })
+
+  it("follows the auras the server links to a spell: King of the Mountain's attack power from Stamina", () => {
+    const client = make({ 570183: [fx(6, 4, 0, 0)], 570270: [fx(6, 268, 2, 30)] })
+    const links = auraLinks([
+      { spell_trigger: 570183, spell_effect: 570270, type: 2 },
+      { spell_trigger: 570183, spell_effect: 1, type: 0 },
+    ])
+    expect(links.get(570183)).toEqual([570270])
+    expect(rankEffects(client, 570183)).toEqual([])
+    expect(rankEffects(client, 570183, links)).toEqual([{ target: 'attackPower', value: 30, from: 'stamina' }])
+  })
+
+  it("adds Hellfire Resolve's Strength from block rating, and counts attack speed as melee haste", () => {
+    const client = make({ 573035: [fx(6, 23, 0, 0)] })
+    expect(rankEffects(client, 573035)).toContainEqual({ target: 'strength', value: 50, from: 'blockRating' })
+    expect(effectToStats(9, 0, 30, noReq)).toEqual([{ target: 'hasteMelee', value: 30 }])
+  })
+
+  it('turns attack power from armor and spell power from attack power into shares', () => {
+    expect(effectToStats(285, 1, 50, noReq)).toEqual([{ target: 'attackPower', value: 2, from: 'armor' }])
+    expect(effectToStats(237, 126, 20, noReq)).toEqual([{ target: 'spellPower', value: 20, from: 'attackPower' }])
+    expect(effectToStats(237, 2, 50, noReq)).toEqual([{ target: 'spellPower', value: 50, from: 'attackPower', schools: 2, notCounted: 'school' }])
+  })
+
+  it('marks spell bonuses with the schools they are for, and counts the rest as usual', () => {
+    expect(effectToStats(174, 32, 50, noReq, 0)).toEqual([{ target: 'spellPower', value: 50, from: 'strength', schools: 32, notCounted: 'school' }])
+    // Ascension's crit by school: the physical part counts for every attack.
+    expect(effectToStats(350, 1 | 4, 3, noReq)).toEqual([
+      { target: 'critMelee', value: 3 },
+      { target: 'critSpell', value: 3, schools: 4, notCounted: 'school' },
+    ])
+    // The server adds up spell hit whatever its MiscValue says (Cinderblade).
+    expect(effectToStats(55, 1792, 6, noReq)).toEqual([{ target: 'hitSpell', value: 6 }])
   })
 })

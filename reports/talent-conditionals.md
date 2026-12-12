@@ -5,7 +5,7 @@ Conditionals (cast, proc at its most stacks, in a form) or keeps their debuff up
 top rank, by class and tree. "Worth a look" lists talents whose text reads like a temporary
 effect but which were found to do nothing conditional.
 
-164 conditional talents; 132 worth a look.
+165 conditional talents; 132 worth a look.
 
 ## Barbarian
 
@@ -15,11 +15,8 @@ effect but which were found to do nothing conditional.
 | --- | --- | --- | --- |
 | Knockout Artist | 1 | Proc | +30 hasteMelee |
 | Drunken Brawler | 1 | Proc, 10 stacks | +20 dodge |
+| Born Killer | 1 | Proc, 10 stacks | +50 armorPenetration |
 | Outrage | 1 | Cast | +20 critMelee, +20 critSpell, +20 hasteMelee |
-
-Worth a look:
-
-- Born Killer (5373): Killing an enemy that yields experience or honor now grants you 5% increased armor penetration and 10% increased movement speed for 5 sec, stacking 10 times.
 
 ### Headhunting
 
@@ -71,7 +68,7 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
-| Arcane Brew | 1 | Cast | +30 spellPower, +30 spirit |
+| Arcane Brew | 1 | Cast | +73 spellPower, +73 spirit |
 
 Worth a look:
 
@@ -82,15 +79,12 @@ Worth a look:
 
 ### Shadowhunting
 
-| Talent | Ranks | Kind | Top rank |
-| --- | --- | --- | --- |
-| Berserking | 1 | Proc, 3 stacks | +9 hasteMelee |
-
 Worth a look:
 
 - Umbral Glaive (7103): Level 30 Passive Ranged attacks now have a 10% chance to transform Hex of Malice into Umbral Glaive for 10 sec. Chance increased by your ranged critical strike rating. --- Umbral Glaive Throw a glaive that curses an enemy and up to 2 nearby enemies, leeching 3 (+10% of ranged attack power) health, repeating every 1 sec for 6 sec. Refreshes the duration of Hex of Malice. Scales with modifiers to Hex of Malice.
 - Darkspear Traditionalist (7031): Emanate a powerful aura, granting 10% increased melee and ranged haste to party and raid members. Does not stack with similar effects. Periodic damage dealt by Hex of Malice now has a 20% chance to collect a Spirit. --- Spirit Regenerates 7 health and mana, repeating every 4 sec for 12 sec, stacking 5 times.
 - Eye of Kimbul (4572): Critical strikes now apply Eye of Kimbul to enemies for 15 sec. --- Eye of Kimbul Increases your damage dealt and critical strike chance against this target by 1%, stacking 5 times. While affected, enemies cannot stealth or turn invisible.
+- Berserking (29978): Periodic damage dealt now has a 25% chance to increase the haste of your Serpent Wards by 3% for 15 sec, stacking up to 3 times.
 - Viper Ward (5235): Transforms Call of Sseratus into Viper Ward. --- Viper Ward Summons a powerful and fast-attacking Viper Ward at target location for 20 sec. Viper Wards have a 50% chance to unleash a Hexfire Blast, dealing 216 (+15% of ranged attack power) Fire damage to an enemy. Chance increased based on your ranged critical strike rating.
 - Frenzied Spirits (7355): Consumes your Spirits to increase your ranged critical strike rating by 10, critical damage by 5%, and causing you to heal for 2% of all damage dealt for each Spirit consumed. In addition, you gain 1 Spirit every 1 sec while active. Lasts for 4 sec per Spirit consumed.
 
@@ -148,10 +142,10 @@ Worth a look:
 
 ### Houndmaster
 
-| Talent | Ranks | Kind | Top rank |
-| --- | --- | --- | --- |
-| Decimate | 1 | Cast | +30 hasteMelee |
-| Defender of Darkshire | 1 | Proc | +15 hasteMelee |
+Worth a look:
+
+- Decimate (30188): Empowers your Shadow Hounds for 20 sec, granting them 30% increased damage and haste and allowing them to ignore Armor.
+- Defender of Darkshire (7416): Critical strikes with ranged auto attacks now increase the melee haste of your Shadow Hounds by 15% for 5 sec.
 
 ### Black Knight
 
@@ -179,6 +173,7 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Charge | 1 | Cast | +30 hasteSpell |
+| Stormcloak | 1 | Cast | +1% of intellect as armor |
 
 Worth a look:
 
@@ -228,13 +223,13 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
+| Burning Blade | 1 | Cast | +30 armorPenetration |
+| Demonic Frenzy | 1 | Proc | +20 hasteMelee |
 | Hellknight | 1 | Proc, 5 stacks | +5 critMelee, +5 critSpell |
 
 Worth a look:
 
-- Burning Blade (7889): Ignite your weapon, causing you to send out searing fire with each melee critical strike, dealing 270 (+32.5% of attack power) Fire damage in a line and increasing your Armor penetration by 30% while active. Lasts for 6 attacks. Lasts for 1 additional attack per Demonfire consumed.
 - Conqueror's Will (7929): Increases the critical strike chance of all party and raid members by 3%. Does not stack with similar effects. In addition, Physical critical strikes now increase the target's Physical damage taken by 4% for 20 sec.
-- Demonic Frenzy (29280): Casting Sever now increases your attack speed by 20% for 10 sec. Casting Gore extends the duration of this effect by 3 sec.
 
 ### Hellfire
 
@@ -253,7 +248,6 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Demon King | 1 | Proc, 10 stacks | +100 parry |
-| Legion's Presence | 1 | Cast | +50% health |
 
 Worth a look:
 
@@ -276,7 +270,7 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
-| Resilient | 1 | Proc | +290 health |
+| Resilient | 1 | Proc | +308 health |
 
 Worth a look:
 
@@ -290,7 +284,7 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Hero's March | 1 | Cast | +15 hasteMelee |
-| Knight's Song | 1 | Proc | +400 armor |
+| Knight's Song | 1 | Proc | +1150 armor |
 | Minstrel | 1 | Proc, 3 stacks | +9 hasteMelee, +9 hasteSpell |
 | Song of Steel | 1 | Cast | +95 attackPower, +95 spellPower |
 | Champion's Presence | 1 | Cast | +30 hasteSpell, +30 hasteMelee |
@@ -492,18 +486,17 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
-| Tundra Warriors | 1 | Proc, 3 stacks | +12 critMelee, +12 critSpell |
 | Icecrown | 1 | Debuff | +1 critSpell |
 
 ### Animation
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
-| Ghoul Mastery | 1 | Proc | +40 hasteMelee |
 | Mindless Fury | 1 | Proc, 5 stacks | +5 hasteMelee, +50 hasteSpell |
 
 Worth a look:
 
+- Ghoul Mastery (7119): Damage dealt by your Ghouls now has a 15% chance to transform them into a Frenzied Ghoul. --- Frenzied Ghoul Transformed into a Frenzied Ghoul, increasing haste by 40% for 10 sec. Immune to movement slowing effects.
 - Depravity (5766): Increases the melee haste of your Undead minions by 5% and gives their critical melee auto attacks a 50% chance to trigger Bone Club, dealing 40% of the damage dealt as Shadow Damage.
 - Plague Horde (4238): Damage dealt by your Undead minions now has a 10% chance to cast Plague Horde on themselves for 5 sec and emit Zombie Plague, dealing 78 (+10% of spell power) Plague damage to their target. --- Plague Horde Enrage for 5 sec, increasing their critical strike chance by 10%.
 
@@ -720,12 +713,9 @@ Worth a look:
 
 ### Demolition
 
-| Talent | Ranks | Kind | Top rank |
-| --- | --- | --- | --- |
-| Machine Synergy | 1 | Proc, 3 stacks | +9 hasteSpell, +9 hasteMelee |
-
 Worth a look:
 
+- Machine Synergy (5991): Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret. --- Machine Synergy Increases damage dealt by 5% and haste by 3%, stacking 3 times, for 6 sec.
 - Rocket Turrets (30579): Allows Machine Synergy to stack 2 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher. --- Machine Synergy Increases damage dealt by 5% and haste by 3%, stacking 3 times, for 6 sec.
 
 ### Invention
@@ -783,12 +773,12 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
+| Magic Shell | 1 | In a form | +15% allStats |
 | Alacrity | 1 | Proc, 8 stacks | +8 dodge |
 | Molt | 1 | Proc, 10 stacks | +50% intellect |
 
 Worth a look:
 
-- Magic Shell (9280): Level 20 Passive Increases all primary attributes by 15% while in Beetle Form. In addition, increases your hit rating by 3% of all primary attributes.
 - Spider Lord (6113): Augments Beetle Form into a Spider Lord, reducing damage taken by 5%, and while Locust Swarm is active your summons now gain 30% increased haste and damage. Casting Hivebreak and Carapace Crash now has a 40% chance, and melee auto attacks now have a 15% chance, to summon 1 Scarab to aid you in combat for 12 sec.
 
 ### Vizier
@@ -830,6 +820,7 @@ Worth a look:
 | --- | --- | --- | --- |
 | Bolstered Form | 1 | Cast | +30% armor, +30 parry |
 | Essence Binder | 1 | Proc | +15% strength |
+| Hard Bargain | 1 | Proc | +30 hasteMelee |
 
 Worth a look:
 
@@ -843,7 +834,7 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Heavy Handed | 1 | Proc | +10% armor |
-| Rock Barrier | 1 | Cast | +100 armor |
+| Rock Barrier | 1 | Cast | +980 armor |
 | Protective Roar | 1 | Cast | +10% health |
 | Earthmother's Precision | 1 | Debuff | +3 hitSpell |
 
@@ -858,14 +849,14 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Savage Frenzy | 1 | Cast | +30 hasteMelee |
-| Rylak's Blessing | 1 | Proc, 2 stacks | +4 critMelee, +4 critSpell |
+| Sharpened Claws | 1 | Proc, 3 stacks | +15 armorPenetration |
 | Frenzied Roar | 1 | Cast | +20 hasteMelee |
+| Legacy of Rexxar | 1 | Proc, 3 stacks | +6 hasteMelee |
 
 Worth a look:
 
 - Primal Weapons (9212): Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might. --- Primal Weapon: Bestial Might While wielding a one-handed weapon, your Physical critical strikes enrage you and any active pet for 8 sec, increasing the haste of your next 2 attacks by 10% and their next 2 attacks by 80%. --- Primal Weapon: Primal Might While wielding a two-handed weapon, your attack power is increased by 10%, you generate 3 Rage every 5 sec, and the damage you deal with Wildclaw is increased by 25%.
-- Sharpened Claws (7330): Your direct critical strikes now increase your and your pet's Armor penetration by 5% for 10 sec, stacking 3 times.
-- Legacy of Rexxar (29385): Critical strikes with Primal Shred grant you and your pet Misha's Rage for 12 sec, causing auto attacks to deal an additional 85 (+12.5% of attack power) Physical damage. Critical strikes with Rylak's Bite grant you and your pet Leokk's Fury, increasing melee haste by 2% for 12 sec, stacking 3 times. Critical strikes with Wildclaw grant you and your pet Huffer's Speed, increasing movement speed by 8% for 12 sec, stacking 3 times.
+- Rylak's Blessing (30972): Damage dealt by Rylak's Bite now increases your pet's damage and critical strike chance by 2%, stacking 2 times, for 10 sec.
 
 ### Mountain King
 
@@ -887,8 +878,9 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
-| Golem Form | 1 | Cast | +50% armor |
+| Golem Form | 1 | Cast | +50% armor, +20 hasteMelee, +20 hasteSpell |
 | Earth Pummeling | 1 | Debuff | +3 critSpell |
+| Rupturer | 1 | Proc, 15 stacks | +15 hasteSpell |
 
 Worth a look:
 

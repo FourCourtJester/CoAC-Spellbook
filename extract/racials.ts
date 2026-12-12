@@ -6,7 +6,7 @@
  */
 import type { RaceTrait } from '../../src/data/schema.ts'
 import type { ClientData } from './clientData.ts'
-import { rankEffects } from './talents.ts'
+import { type AuraLinks, rankEffects } from './talents.ts'
 
 /** Each race's skill lines (SkillLine.dbc) and the race (ChrRaces.dbc). */
 const RACE_SKILL_LINES: Record<number, number> = {
@@ -32,7 +32,7 @@ export const classBit = (classId: number) => (1 << (classId - 1)) >>> 0
  * The racial passives of `races` that change stats, for the playable `classes`. A trait only some
  * of them have keeps its class mask. Spells the player casts are left out.
  */
-export function readRacials(client: ClientData, races: number[], classes: number[]): Map<number, RaceTrait[]> {
+export function readRacials(client: ClientData, races: number[], classes: number[], links?: AuraLinks): Map<number, RaceTrait[]> {
   const out = new Map<number, RaceTrait[]>()
   const playable = classes.reduce((m, c) => (m | classBit(c)) >>> 0, 0)
   for (const row of client.skillLineAbilities()) {
@@ -42,7 +42,7 @@ export function readRacials(client: ClientData, races: number[], classes: number
     if (row.raceMask && !(row.raceMask & (1 << (race - 1)))) continue
     const classMask = row.classMask ? (row.classMask & playable) >>> 0 : playable
     if (!classMask || !client.hasSpell(row.spell)) continue
-    const effects = rankEffects(client, row.spell).filter((e) => e.notCounted !== 'active' && e.notCounted !== 'proc')
+    const effects = rankEffects(client, row.spell, links).filter((e) => e.notCounted !== 'active' && e.notCounted !== 'proc')
     if (!effects.length) continue
     const name = client.spellName(row.spell) ?? `Spell ${row.spell}`
     const icon = client.spellIcon(row.spell)
