@@ -161,6 +161,8 @@ describe('enchant spells', () => {
     { 0: 11, 39: 70, 71: 6, 95: 189, 110: 1 << 5, 74: 1, 80: 14, 77: floatBits(0.2), 136: 'Hit' },
     // "+9 Spirit": 5 at level 30 and 0.1333 a level to 60, which as a float comes to 3.999.
     { 0: 12, 37: 60, 38: 30, 39: 30, 71: 6, 95: 29, 110: 4, 74: 1, 80: 4, 77: floatBits(0.1333), 136: 'Spirit' },
+    // Incinerator: -30 at spell level 20 and base level 30, half a point less a level.
+    { 0: 13, 38: 30, 39: 20, 71: 6, 95: 123, 74: 1, 80: -31, 77: floatBits(-0.5), 136: 'Incinerator', 170: 'Spell penetration ${$abs($ppl1)}.' },
   ]
   writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
   writeFileSync(join(dir, 'SpellItemEnchantment.dbc'), makeDbc(38, [{ 0: 5, 2: 3, 11: 11, 14: '+15 Hit Rating', 35: 333, 36: 250, 37: 40 }]))
@@ -194,6 +196,13 @@ describe('enchant spells', () => {
   it('counts a level-scaled value a hair under a whole number as that number', () => {
     expect(client.spellEffects(12, 60)[0]?.value).toBe(9)
     expect(client.spellEffects(12, 45)[0]?.value).toBe(7)
+  })
+
+  it('counts the levels from the base level when it is above the spell level, as the server does', () => {
+    // 30 levels from base level 30 to 60, not 40 from spell level 20: -30 - 15 = -45.
+    expect(client.spellEffects(13, 60)[0]?.value).toBe(-45)
+    expect(client.spellEffects(13, 30)[0]?.value).toBe(-30)
+    expect(client.spellText(13)).toBe('Spell penetration 15.')
   })
 })
 

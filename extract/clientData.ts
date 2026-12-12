@@ -307,7 +307,8 @@ export class ClientData {
    * The spell's three effects: effect type, aura type, misc values, and the value it applies. With
    * `level`, values that grow with the caster's level are worked out for it, as the server does
    * (SpellInfo::CalcValue): the level, held between the spell's base and max levels, less its
-   * spell level, times the points per level, truncated, added to the base points.
+   * spell level or base level (whichever is higher), times the points per level, truncated, added
+   * to the base points.
    *
    * One difference, for now: a product within a hair of a whole number counts as that number. The
    * points per level are 32-bit floats (0.1333 for 2 in 15 levels), so 30 levels of them come to
@@ -328,7 +329,9 @@ export class ClientData {
           const maxLevel = this.spell.uint(row, SPELL.maxLevel)
           let l = Math.max(level, this.spell.uint(row, SPELL.baseLevel))
           if (maxLevel > 0) l = Math.min(l, maxLevel)
-          l -= this.spell.uint(row, SPELL.spellLevel)
+          // Counted from the spell's level, or its base level when that's higher (SpellInfo.cpp):
+          // Incinerator, of spell level 20 and base level 30, is 45 spell penetration at 60.
+          l -= Math.max(this.spell.uint(row, SPELL.baseLevel), this.spell.uint(row, SPELL.spellLevel))
           const points = l * perLevel
           const whole = Math.round(points)
           base += Math.abs(points - whole) < FLOAT_SLACK ? whole : Math.trunc(points)
@@ -539,14 +542,14 @@ export class ClientData {
         return this.playerLevel
       case 'ppl': {
         // Per-level scaling, as the server applies it: points per level times the player's level
-        // clamped to the spell's level range, counted from the spell's own level.
+        // clamped to the spell's level range, counted from its spell or base level, whichever is higher.
         const perLevel = this.spell.float(row, SPELL.pointsPerLevel[i]!)
         const maxLevel = this.spell.uint(row, SPELL.maxLevel)
         const baseLevel = this.spell.uint(row, SPELL.baseLevel)
         let level = this.playerLevel
         if (maxLevel && level > maxLevel) level = maxLevel
         if (level < baseLevel) level = baseLevel
-        return Math.round(perLevel * (level - this.spell.uint(row, SPELL.spellLevel)) * 100) / 100
+        return Math.round(perLevel * (level - Math.max(baseLevel, this.spell.uint(row, SPELL.spellLevel))) * 100) / 100
       }
       case 'u':
         return this.spell.uint(row, SPELL.stackAmount) || 1
