@@ -154,6 +154,22 @@ describe('buildSpellExport', () => {
     expect(file.server.scripts).toBeUndefined()
   })
 
+  it("follows spell_pet_auras to the aura a spell puts on the pet, one way", () => {
+    const pets = {
+      petAuras: [
+        { spell: 1, effectId: 1, pet: 0, aura: 40 },
+        { spell: 41, effectId: 0, pet: 0, aura: 1 },
+        { spell: 50, effectId: 0, pet: 0, aura: 51 },
+      ],
+    }
+    const out = buildSpellExport([1], (id) => book[id] ?? (id >= 40 ? { id } : undefined), pets, '')
+    expect(Object.keys(out.spells).map(Number).sort((a, b) => a - b)).toEqual([1, 2, 3, 40])
+    expect(out.server.petAuras).toEqual([
+      { spell: 1, effectId: 1, pet: 0, aura: 40 },
+      { spell: 41, effectId: 0, pet: 0, aura: 1 },
+    ])
+  })
+
   it('keeps whole stacking groups, and the groups they name', () => {
     expect(file.server.groups?.members.map((r) => [r.id, r.spell_id])).toEqual([
       [1, 3],

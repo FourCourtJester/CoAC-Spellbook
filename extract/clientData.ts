@@ -117,6 +117,8 @@ const EXTENDED_COST = { honor: 1, arena: 2, items: [4, 5, 6, 7, 8], counts: [9, 
 const FACTION_NAME = 23
 /** ItemDisplayInfo.dbc: the first inventory icon name. */
 const DISPLAY_ICON = 5
+/** CreatureFamily.dbc: the family's two skill lines (DBCStructure.h, CreatureFamilyEntry). */
+const CREATURE_FAMILY = { skillLines: [5, 6] } as const
 const SKILL_LINE_ABILITY = { skillLine: 1, spell: 2, raceMask: 3, classMask: 4, supercededBy: 8, acquireMethod: 9 } as const
 
 /** CoAC stats that items carry as equip spells named like "PvE Power (+38)". */
@@ -201,6 +203,8 @@ export class ClientData {
   private readonly spellIcons: Map<number, string> = new Map()
   /** Optional: SpellAffect.dbc's rows, in the file's order; undefined without the file. */
   readonly spellAffects?: SpellAffect[]
+  /** Optional: CreatureFamily.dbc's skill lines (two per family, zero dropped); undefined without the file. */
+  readonly petFamilySkillLines?: number[]
 
   /** Level used for level-scaled values in spell text ($PL, $ppl1): the planner's level cap. */
   playerLevel: number
@@ -261,6 +265,12 @@ export class ClientData {
       const d = read('SpellAffect')
       this.spellAffects = []
       for (let r = 0; r < d.records; r++) this.spellAffects.push({ modifier: d.uint(r, 1), affected: d.int(r, 2) })
+    }
+    if (existsSync(join(dir, 'CreatureFamily.dbc'))) {
+      const d = read('CreatureFamily')
+      const lines = new Set<number>()
+      for (let r = 0; r < d.records; r++) for (const f of CREATURE_FAMILY.skillLines) if (d.uint(r, f)) lines.add(d.uint(r, f))
+      this.petFamilySkillLines = [...lines]
     }
     if (existsSync(join(dir, 'SpellRadius.dbc'))) {
       const d = read('SpellRadius')

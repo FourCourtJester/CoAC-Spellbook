@@ -15,6 +15,7 @@ export interface SpellServerTables {
   procEvent?: Row[]
   scripts?: Row[]
   linked?: Row[]
+  petAuras?: Row[]
   groupMembers?: Row[]
   groupRules?: Row[]
   overrides?: Row[]
@@ -28,6 +29,7 @@ const TABLES: Record<keyof SpellServerTables, string> = {
   procEvent: 'spell_proc_event',
   scripts: 'spell_script_names',
   linked: 'spell_linked_spell',
+  petAuras: 'spell_pet_auras',
   groupMembers: 'spell_group',
   groupRules: 'spell_group_stack_rules',
   overrides: 'spell_dbc',
@@ -69,7 +71,7 @@ function overrideRow(row: Row): ServerRow {
 
 /**
  * The spells `start` leads to, by their own fields (trigger spells, required and excluded auras)
- * and spell_linked_spell both ways, with the server rows that apply to them. A negative spell ID in
+ * spell_linked_spell both ways and spell_pet_auras, with the server rows that apply to them. A negative spell ID in
  * a server table stands for every rank of the spell (spell_ranks), so a row is kept when any rank
  * is in the export. The server's class tables (classTables.ts) are copied whole, and the scripts' spells (scriptSpells.ts) and SpellAffect.dbc's rows for those in the export. `lookup` gives a spell's client row; a spell the client lacks (one spell_dbc
  * adds) is followed through the server tables only.
@@ -113,6 +115,13 @@ export function buildSpellExport(
     addLink(b, a)
   }
 
+  // spell_pet_auras: the aura a spell puts on the caster's pet, one way.
+  for (const row of server.petAuras ?? []) {
+    const a = num(row.spell)
+    const b = num(row.aura)
+    if (a > 0 && b > 0) addLink(a, b)
+  }
+
   const reached = new Set<number>()
   const spells: Record<number, ExportedSpell> = {}
   const queue = [...start].filter((id) => id > 0)
@@ -142,6 +151,7 @@ export function buildSpellExport(
     'linked',
     server.linked?.filter((r) => touches(num(r.spell_trigger)) || touches(num(r.spell_effect))).map(exportRow),
   )
+  set('petAuras', server.petAuras?.filter((r) => touches(num(r.spell)) || touches(num(r.aura))).map(exportRow))
   if (server.groupMembers) {
     // A group with a spell here, and the groups those name (a negative spell_id is a group).
     const groups = new Set(server.groupMembers.filter((r) => num(r.spell_id) > 0 && touches(num(r.spell_id))).map((r) => num(r.id)))

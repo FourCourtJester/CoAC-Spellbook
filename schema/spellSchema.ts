@@ -267,6 +267,8 @@ export interface SpellDataFile {
     scripts?: ServerRow[]
     /** spell_linked_spell: spells cast, applied or removed together. */
     linked?: ServerRow[]
+    /** spell_pet_auras: the aura (`aura`) a spell (`spell`) puts on the caster's pet; `pet` 0 is any pet. */
+    petAuras?: ServerRow[]
     /** spell_group (members) and spell_group_stack_rules (rules) for groups with a spell here. */
     groups?: { members: ServerRow[]; rules: ServerRow[] }
     /** spell_dbc: server rows that add to or replace client spells. */
