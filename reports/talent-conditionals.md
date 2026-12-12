@@ -5,7 +5,7 @@ Conditionals (cast, proc at its most stacks, in a form) or keeps their debuff up
 top rank, by class and tree. "Worth a look" lists talents whose text reads like a temporary
 effect but which were found to do nothing conditional.
 
-160 conditional talents; 134 worth a look.
+165 conditional talents; 132 worth a look.
 
 ## Barbarian
 
@@ -173,6 +173,7 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Charge | 1 | Cast | +30 hasteSpell |
+| Stormcloak | 1 | Cast | +1% of intellect as armor |
 
 Worth a look:
 
@@ -223,12 +224,12 @@ Worth a look:
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
 | Burning Blade | 1 | Cast | +30 armorPenetration |
+| Demonic Frenzy | 1 | Proc | +20 hasteMelee |
 | Hellknight | 1 | Proc, 5 stacks | +5 critMelee, +5 critSpell |
 
 Worth a look:
 
 - Conqueror's Will (7929): Increases the critical strike chance of all party and raid members by 3%. Does not stack with similar effects. In addition, Physical critical strikes now increase the target's Physical damage taken by 4% for 20 sec.
-- Demonic Frenzy (29280): Casting Sever now increases your attack speed by 20% for 10 sec. Casting Gore extends the duration of this effect by 3 sec.
 
 ### Hellfire
 
@@ -819,6 +820,7 @@ Worth a look:
 | --- | --- | --- | --- |
 | Bolstered Form | 1 | Cast | +30% armor, +30 parry |
 | Essence Binder | 1 | Proc | +15% strength |
+| Hard Bargain | 1 | Proc | +30 hasteMelee |
 
 Worth a look:
 
@@ -849,12 +851,12 @@ Worth a look:
 | Savage Frenzy | 1 | Cast | +30 hasteMelee |
 | Sharpened Claws | 1 | Proc, 3 stacks | +15 armorPenetration |
 | Frenzied Roar | 1 | Cast | +20 hasteMelee |
+| Legacy of Rexxar | 1 | Proc, 3 stacks | +6 hasteMelee |
 
 Worth a look:
 
 - Primal Weapons (9212): Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might. --- Primal Weapon: Bestial Might While wielding a one-handed weapon, your Physical critical strikes enrage you and any active pet for 8 sec, increasing the haste of your next 2 attacks by 10% and their next 2 attacks by 80%. --- Primal Weapon: Primal Might While wielding a two-handed weapon, your attack power is increased by 10%, you generate 3 Rage every 5 sec, and the damage you deal with Wildclaw is increased by 25%.
 - Rylak's Blessing (30972): Damage dealt by Rylak's Bite now increases your pet's damage and critical strike chance by 2%, stacking 2 times, for 10 sec.
-- Legacy of Rexxar (29385): Critical strikes with Primal Shred grant you and your pet Misha's Rage for 12 sec, causing auto attacks to deal an additional 85 (+12.5% of attack power) Physical damage. Critical strikes with Rylak's Bite grant you and your pet Leokk's Fury, increasing melee haste by 2% for 12 sec, stacking 3 times. Critical strikes with Wildclaw grant you and your pet Huffer's Speed, increasing movement speed by 8% for 12 sec, stacking 3 times.
 
 ### Mountain King
 
@@ -876,8 +878,9 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
-| Golem Form | 1 | Cast | +50% armor |
+| Golem Form | 1 | Cast | +50% armor, +20 hasteMelee, +20 hasteSpell |
 | Earth Pummeling | 1 | Debuff | +3 critSpell |
+| Rupturer | 1 | Proc, 15 stacks | +15 hasteSpell |
 
 Worth a look:
 
