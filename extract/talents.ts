@@ -53,6 +53,9 @@ const IDENTITY_KEEPING_GATES = new Set([4037, 4041])
 const ESSENCE = { level: 1, key: 2, flags: 3, flagCount: 4, classPoints: 7, specPoints: 8 } as const
 
 const SPELL_EFFECT_LEARN_SPELL = 36
+const SPELL_EFFECT_APPLY_AURA = 6
+/** The Venomancer's Beetle Form: a shapeshift past the 32 forms a stance mask holds, so known by its aura. */
+const BEETLE_FORM = 803183
 /**
  * Spell effects that apply their aura (SPELL_EFFECT_APPLY_AURA, PERSISTENT_AREA_AURA, the area
  * auras on party, raid, pet, friends, enemies and owner). An aura on any other effect does nothing
@@ -126,12 +129,45 @@ const FOCUS = new Set([680936, 681477])
 /**
  * Spells the server's contracts rewrite when it loads them (src/server/coa/*Contracts.cpp), by
  * effect: Aggramar's Rage's crit becomes Holy spell crit (AscensionTemplarContracts.cpp), Malice's
- * Fire spell power comes from Agility, not attack power (AscensionWitchHunterCompletion.cpp).
+ * Fire spell power comes from Agility, not attack power (AscensionWitchHunterCompletion.cpp). An
+ * effect of 0 removes it; an index the spell doesn't have is added (an aura, unless it says).
  */
-const CONTRACTS: Record<number, Record<number, { aura: number; misc?: number; miscB?: number }>> = {
+const CONTRACTS: Record<number, Record<number, Contract>> = {
   560650: { 0: { aura: 71, misc: 2 } },
   561346: { 0: { aura: 71, misc: 2 } },
   707535: { 0: { aura: 174, miscB: 1 } },
+  // Struck by the Sun: 30% more Holy and Fire damage, not spell power (AscensionSunClericContracts.cpp).
+  300723: { 2: { aura: 79, misc: 6 } },
+  // Cobalt-Plated Armor's armor is the Undead minions' (AscensionNecromancerContracts.cpp).
+  300945: { 0: { effect: 0 } },
+  // Foul Invocation raises total Stamina; Fortified Body's health is 6%, not 10%.
+  804371: { 1: { aura: 137 } },
+  300515: { 1: { value: 6 } },
+  // Bone Ward's 10% Stamina is an aura on the server, not a summons' effect.
+  681529: { 2: { effect: 6 } },
+  // Xorothian Strength raises Intellect too; Combusting Blade's Intellect is of the base stat and gear's
+  // (AscensionXorothContracts.cpp).
+  300382: { 1: { aura: 137, misc: 3, value: 5 } },
+  570100: { 1: { aura: 137, misc: 3, value: 10 } },
+  704999: { 0: { effect: 6, aura: 80, misc: 3, value: 5 } },
+  // Huntress Training: 8% of Intellect (AscensionStarcallerContracts.cpp).
+  92133: { 0: { value: 8 } },
+  // Inventor's Tool Belt: you and your pet can't miss (AscensionTinkerContracts.cpp).
+  560742: { 1: { aura: 54, value: 100 }, 2: { aura: 55, value: 100 } },
+  // Dark Penance's attribute is Agility; Monster Hunting's haste is there once, not twice
+  // (AscensionWitchHunterCompletion.cpp).
+  805533: { 2: { misc: 1 } },
+  807907: { 2: { misc: 1 } },
+  300872: { 1: { effect: 0 } },
+  // Magic Shell: in SCRIPTED_AMOUNTS (AscensionVenomancerContracts.cpp, AscensionVenomancer.cpp).
+  705970: { 0: { effect: 0 }, 1: { effect: 0 }, 2: { effect: 0 } },
+}
+interface Contract {
+  effect?: number
+  aura?: number
+  misc?: number
+  miscB?: number
+  value?: number
 }
 /**
  * Spells whose amounts a server script sets from the character's ratings (AscensionCultist.cpp):
@@ -141,6 +177,12 @@ const CONTRACTS: Record<number, Record<number, { aura: number; misc?: number; mi
 const SCRIPTED_AMOUNTS: Record<number, TalentEffect[]> = {
   680579: [{ target: 'critRating', value: 100, from: 'dodgeParryRating' }],
   806264: [{ target: 'attackPower', value: 250, from: 'critSpellRating' }],
+  // Magic Shell (AscensionVenomancer.cpp): 15% to every attribute in Beetle Form, and hit rating of
+  // 3% of all five attributes together.
+  705970: [
+    { target: 'allStats', value: 15, percent: true, notCounted: 'form', aura: BEETLE_FORM },
+    ...(['strength', 'agility', 'stamina', 'intellect', 'spirit'] as const).map((from) => ({ target: 'hitRating' as const, value: 3, from })),
+  ],
 }
 
 interface Requirements {
@@ -178,9 +220,9 @@ const ITEM_CLASS_WEAPON = 2
 
 /**
  * What one spell effect does to stats, if anything the planner knows. A crit, hit or expertise
- * bonus needing a kind of weapon keeps the weapons, for the planner to count when one fits; one
- * needing other gear (a shield), or one school of magic, is listed but not counted; so is anything
- * in a form.
+ * bonus needing a kind of weapon keeps the weapons, for the planner to count when one fits; any other
+ * keeps them to count while such a weapon is held. One needing other gear (a shield), or one school
+ * of magic, is listed but not counted; so is anything in a form.
  */
 export function effectToStats(aura: number, misc: number, value: number, req: Requirements, miscB = 0, spell = 0): TalentEffect[] {
   const fx = (target: TalentTarget, v = value, percent?: boolean): TalentEffect => ({
@@ -318,6 +360,9 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
     case 123: // MOD_TARGET_RESISTANCE: spell penetration lowers the target's resistance
       out = misc & MAGIC && value < 0 ? [fx('spellPenetration', -value)] : []
       break
+    case 280: // MOD_ARMOR_PENETRATION_PCT
+      out = [fx('armorPenetration')]
+      break
     case 158: // MOD_SHIELD_BLOCKVALUE
       out = [fx('blockValue')]
       break
@@ -387,7 +432,9 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
   if (out.length && SCRIPTED.has(spell)) notCounted = 'unmodelled'
   if (out.length && req.stances && !req.allowUnshifted) notCounted = 'form'
   if (out.length && req.passive === false) notCounted = 'active'
-  if (weapons !== undefined && [52, 54, 240].includes(aura)) out = out.map((e) => ({ ...e, weapons }))
+  // Crit, hit and expertise count for the attacks made with a fitting weapon; anything else in full
+  // while one is held anywhere (Player::HasItemFitToSpellRequirements).
+  if (weapons !== undefined) out = out.map((e) => ([52, 54, 240].includes(aura) ? { ...e, weapons } : { ...e, held: weapons }))
   // A buff you cast is a conditional buff the player can switch on, health and armor included
   // (Protective Roar, Rock Barrier, Golem Form). Not a buff: a penalty (enemies' haste or hit in an
   // area, read as the caster's), or a guaranteed crit, parry or block for the next few attacks.
@@ -434,8 +481,14 @@ export function debuffToStats(aura: number, misc: number, value: number): Talent
 /** A spell's effects, as the server has them once its contracts have rewritten them. */
 function spellEffects(client: ClientData, spell: number) {
   const contract = CONTRACTS[spell]
-  const effects = client.spellEffects(spell)
-  return contract ? effects.map((e) => ({ ...e, ...contract[e.index] })) : effects
+  // At the character's level: some amounts grow with it (Incinerator's spell penetration).
+  const effects = client.spellEffects(spell, client.playerLevel)
+  if (!contract) return effects
+  const added = Object.keys(contract)
+    .map(Number)
+    .filter((index) => !effects.some((e) => e.index === index))
+    .map((index) => ({ index, effect: SPELL_EFFECT_APPLY_AURA, aura: 0, misc: 0, miscB: 0, value: 0, triggerSpell: 0, target: 1 }))
+  return [...effects, ...added].map((e) => ({ ...e, ...contract[e.index] })).sort((a, b) => a.index - b.index)
 }
 
 /**

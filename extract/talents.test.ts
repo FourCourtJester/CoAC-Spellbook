@@ -328,6 +328,43 @@ describe("what the server really gives the character", () => {
     expect(rankEffects(client, 707535)).toEqual([{ target: 'spellPower', value: 50, from: 'agility', schools: 4, notCounted: 'school' }])
   })
 
+  it("removes, adds and rewrites effects as the server's contracts do", () => {
+    const client = make({
+      300872: [fx(65, 192, 0, 10), fx(65, 192, 0, 10)],
+      300382: [fx(6, 137, 0, 5)],
+      300515: [fx(65, 118, 127, 6), fx(6, 133, 0, 10)],
+      681529: [fx(6, 42, 0, 0), fx(6, 101, 1, 50), fx(190, 137, 2, 10)],
+      300945: [fx(6, 22, 1, 1200)],
+    })
+    // Monster Hunting's second haste is gone; Xorothian Strength gains Intellect.
+    expect(rankEffects(client, 300872)).toEqual([{ target: 'hasteMelee', value: 10 }])
+    expect(rankEffects(client, 300382)).toEqual([
+      { target: 'strength', value: 5, percent: true },
+      { target: 'intellect', value: 5, percent: true },
+    ])
+    expect(rankEffects(client, 300515)).toEqual([{ target: 'health', value: 6, percent: true }])
+    // Bone Ward's Stamina is an aura on the server; Cobalt-Plated Armor is the minions'.
+    expect(rankEffects(client, 681529).map((e) => e.target)).toEqual(['armor', 'stamina'])
+    expect(rankEffects(client, 300945)).toEqual([])
+  })
+
+  it('counts Magic Shell as the server works it out: attributes in Beetle Form, hit rating from all five', () => {
+    const client = make({ 705970: [fx(6, 107, 12, 15), fx(6, 220, 224, 3), fx(6, 220, 224, 3, 1)] })
+    const effects = rankEffects(client, 705970)
+    expect(effects[0]).toEqual({ target: 'allStats', value: 15, percent: true, notCounted: 'form', aura: 803183 })
+    expect(effects.slice(1).map((e) => [e.target, e.value, e.from])).toEqual(
+      ['strength', 'agility', 'stamina', 'intellect', 'spirit'].map((from) => ['hitRating', 3, from]),
+    )
+  })
+
+  it('counts a weapon training bonus other than crit, hit or expertise while the weapon is held', () => {
+    const swords = { stances: 0, itemClass: 2, itemSubClassMask: 1 << 7 }
+    expect(effectToStats(138, 0, 2, swords)).toEqual([{ target: 'hasteMelee', value: 2, held: 0x80 }])
+    expect(effectToStats(280, 0, 16, { ...noReq, itemClass: 2, itemSubClassMask: 1 << 4 })).toEqual([
+      { target: 'armorPenetration', value: 16, held: 0x10 },
+    ])
+  })
+
   it("adds what a server script works out: Dreadful's crit rating, Power of Yogg-Saron's attack power", () => {
     const client = make({ 680579: [fx(3, 0, 0, 100)], 806264: [fx(3, 0, 0, 250)] })
     expect(rankEffects(client, 680579)).toEqual([{ target: 'critRating', value: 100, from: 'dodgeParryRating' }])
