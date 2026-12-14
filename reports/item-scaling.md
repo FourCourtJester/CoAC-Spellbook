@@ -5,9 +5,9 @@ From the client's ItemStat.dbc, by the data update. CoAC scales loot and quest r
 ladder's row for level 65, or the ladder's top row when lower. The planner shows the stored item.
 Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are not scaled.
 
-- Gear in the data: 11897
-- Scalable with a ladder: 4881
-- Above its stored item level at level 60: 4856
+- Gear in the data: 11901
+- Scalable with a ladder: 4885
+- Above its stored item level at level 60: 4860
   - +1: 33
   - +2: 50
   - +3: 58
@@ -50,7 +50,7 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
   - +40: 98
   - +41: 70
   - +42: 72
-  - +43: 65
+  - +43: 69
   - +44: 59
   - +45: 107
   - +46: 45
@@ -4873,6 +4873,10 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 221306 Wolfmane Wristwraps | 2 | 20 / 10 | 65 / 60 | 5s 0c | agility 5, stamina 5 |
 | 222310 Craftman's Trousers | 2 | 20 / 10 | 65 / 60 | 5s 0c | agility 8, strength 8 |
 | 225311 Cleric's Boots | 2 | 21 / 10 | 65 / 60 | 5s 0c | spirit 2, stamina 9, spellPower 5 |
+| 355151 Woven Band | 2 | 22 / 17 | 65 / 60 | 0c | agility 5, hitRating 5, critRating 5 |
+| 355152 Theramore Signet | 2 | 22 / 17 | 65 / 60 | 0c | strength 5, critRating 5, expertiseRating 5 |
+| 355153 Spellstone Ring | 2 | 22 / 17 | 65 / 60 | 0c | intellect 6, critRating 6, spellPower 6 |
+| 355154 Thorned Circlet | 2 | 22 / 17 | 65 / 60 | 0c | spirit 5, hasteRating 5, spellPower 5 |
 | 406010 Sneeds Sawed-Off | 2 | 22 / 18 | 65 / 60 | 42s 30c | agility 4, intellect 2 |
 | 559176 Tempered Steel Sword | 2 | 7 / 3 | 65 / 60 | 57s 52c | agility 5, strength 5 |
 | 559177 Grim Mace | 2 | 7 / 3 | 65 / 60 | 9s 67c |  |
