@@ -5,7 +5,7 @@ From the client's ItemStat.dbc, by the data update. CoAC scales loot and quest r
 ladder's row for level 65, or the ladder's top row when lower. The planner shows the stored item.
 Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are not scaled.
 
-- Gear in the data: 11901
+- Gear in the data: 11904
 - Scalable with a ladder: 4885
 - Above its stored item level at level 60: 4860
   - +1: 33
