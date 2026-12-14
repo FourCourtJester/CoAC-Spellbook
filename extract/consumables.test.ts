@@ -118,4 +118,22 @@ describe('consumables', () => {
     // No item class named: any weapon, but a damage bonus alone isn't a stat.
     expect(consumableEffects(client, groups, item(8, 34), 60)).toBeUndefined()
   })
+
+  it("keeps a coating only one class makes for its chance on hit, not other classes' poisons", () => {
+    const client = fakeClient(
+      { 40: [{ effect: 54, misc: 3 }] },
+      { 40: { itemClass: 2 } },
+      // Chance on hit (type 1): cast spell 570244.
+      { 3: [{ type: 1, amount: 0, arg: 570244 }] },
+    )
+    const groups = new Map<number, number[]>()
+    // A Ranger's Weapon Craft: a trade good only Rangers may use.
+    const coating: Row = { class: '7', subclass: '15', spellid_1: '40', AllowableClass: '1048576' }
+    expect(consumableEffects(client, groups, coating, 60)).toEqual({ kind: 'weapon', spell: 40, effects: [], enchantment: 3 })
+    // A Rogue's poison (every class but some) or an oil anyone may use: no stats, so left out.
+    expect(consumableEffects(client, groups, { ...coating, AllowableClass: '-1528' }, 60)).toBeUndefined()
+    expect(consumableEffects(client, groups, { ...item(8, 40), AllowableClass: '-1' }, 60)).toBeUndefined()
+    // A trade good is only ever a coating.
+    expect(consumableEffects(fakeClient({ 41: [statAura(0, 25)] }), groups, { class: '7', subclass: '2', spellid_1: '41' }, 60)).toBeUndefined()
+  })
 })

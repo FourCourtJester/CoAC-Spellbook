@@ -153,6 +153,12 @@ export interface ClassTables {
   /** `ClassSpells` (AscensionCustomClassData.h): the spells a class learns by level. */
   classSpells?: CppRow[]
   /**
+   * `SpellbookOfferData::Offers` (mod-spellbook): spells a class trainer sells that `classSpells`
+   * leaves out (the Ranger's Weapon Crafts), by classId, requiredLevel, firstSpellId (the rank it
+   * upgrades, 0 for a first rank) and spellId.
+   */
+  trainerOffers?: CppRow[]
+  /**
    * `Ranks` (AscensionSpellProgressionData.h): the rank of `firstSpellId` a class has from
    * `requiredLevel`, above level 60 too.
    */

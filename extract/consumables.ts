@@ -2,7 +2,8 @@
  * Consumables whose buffs change stats: flasks and elixirs, food, and weapon oils and stones. Which
  * of them stack is the server's spell_group table (SpellMgr): group 1 is the battle elixirs, group 2
  * the guardian elixirs, a flask is in both, and group 1001 is CoAC's Well Fed. A weapon oil or stone
- * enchants the weapon for a while (Spell.dbc effect 54), one per hand.
+ * enchants the weapon for a while (Spell.dbc effect 54), one per hand. A coating one class makes
+ * for itself (the Ranger's Weapon Crafts, trade goods) is kept for its chance on hit alone.
  */
 import { STAT_KEYS, RESISTANCES, type ConsumableKind, type StatKey, type TalentEffect } from '../../src/data/schema.ts'
 import type { ClientData } from './clientData.ts'
@@ -11,6 +12,7 @@ import { effectToStats } from './talents.ts'
 
 const ITEM_CLASS_CONSUMABLE = 0
 const ITEM_CLASS_WEAPON = 2
+const ITEM_CLASS_TRADE_GOODS = 7
 /** Spell.dbc's EquippedItemClass when a spell names none. */
 const ANY_ITEM_CLASS = -1
 const SUBCLASS_ELIXIR = 2
@@ -25,6 +27,7 @@ const AURA_MOD_REGEN = 84
 const GROUP_BATTLE = 1
 const GROUP_GUARDIAN = 2
 const GROUP_WELL_FED = 1001
+const ENCHANT_TYPE_COMBAT_SPELL = 1
 const ENCHANT_TYPE_EQUIP_SPELL = 3
 const ENCHANT_TYPE_RESISTANCE = 4
 const ENCHANT_TYPE_STAT = 5
@@ -117,7 +120,9 @@ const useful = (effects: TalentEffect[]) =>
 /**
  * What a consumable (an item_template row) does for stats at `level`, if it's one the planner
  * offers: a flask, a battle or guardian elixir, food with a Well Fed buff, or an oil or stone for
- * weapons.
+ * weapons. A weapon coating only one class can use whose enchantment has a chance on hit counts
+ * though it gives no stats: simulators play the proc out (the Ranger's Weapon Crafts, which are
+ * trade goods, not consumables).
  */
 export function consumableEffects(
   client: ClientData,
@@ -125,7 +130,8 @@ export function consumableEffects(
   row: Row,
   level: number,
 ): ConsumableEffects | undefined {
-  if (Number(row.class) !== ITEM_CLASS_CONSUMABLE) return undefined
+  const itemClass = Number(row.class)
+  if (itemClass !== ITEM_CLASS_CONSUMABLE && itemClass !== ITEM_CLASS_TRADE_GOODS) return undefined
   const subclass = Number(row.subclass)
   const spell = Number(row.spellid_1)
   if (!spell) return undefined
@@ -140,10 +146,14 @@ export function consumableEffects(
     const mask = req.itemSubClassMask === -1 || req.itemSubClassMask === 0 ? undefined : req.itemSubClassMask >>> 0
     if (mask === WEAPON_FISHING_POLE) return undefined
     const stats = weaponEnchantEffects(client, enchant.misc, level)
-    if (!useful(stats)) return undefined
+    const ownCoating =
+      Number(row.AllowableClass) > 0 &&
+      !!client.enchantmentEffects(enchant.misc)?.effects.some((e) => e.type === ENCHANT_TYPE_COMBAT_SPELL && e.arg)
+    if (!useful(stats) && !ownCoating) return undefined
     return { kind: 'weapon', spell, effects: stats, enchantment: enchant.misc, ...(mask !== undefined && { weapons: mask }) }
   }
 
+  if (itemClass !== ITEM_CLASS_CONSUMABLE) return undefined
   if (subclass === SUBCLASS_ELIXIR || subclass === SUBCLASS_FLASK) {
     const own = groups.get(spell) ?? []
     const battle = own.includes(GROUP_BATTLE)

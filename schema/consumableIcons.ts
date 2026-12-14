@@ -9,4 +9,5 @@ export const CONSUMABLE_SLOT_ICONS = {
   food: 'INV_Misc_Fork&Knife',
   mainHand: 'INV_Stone_02',
   offHand: 'INV_Stone_02',
+  ranged: 'INV_Stone_02',
 } as const
