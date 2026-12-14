@@ -150,6 +150,24 @@ describe('class buffs', () => {
     ])
   })
 
+  it('keeps stances giving nothing counted as a choice among themselves', () => {
+    // The Cultist's Presences: procs the planner doesn't count, one up at a time by a script.
+    const presences = {
+      803035: { name: "Presence of Y'Shaarj", effects: [{ aura: 42 }], duration: -1 },
+      803037: { name: "Presence of N'Zoth", effects: [{ aura: 42 }], duration: -1 },
+      803082: { name: 'Presence of Yogg-Saron', effects: [{ aura: 231 }], duration: -1 },
+      803339: { name: "Presence of C'Thun", effects: [{ aura: 42 }], duration: -1 },
+      // A long buff giving nothing counted in the same kind of group stays out.
+      561386: { name: "Whispers of N'Zoth", effects: [{ aura: 42 }], duration: HOUR },
+    }
+    const rows = [803035, 803037, 803082, 803339, 561386].map((spellId) => ({ classId: 25, requiredLevel: 1, spellId }))
+    const buffs = readClassBuffs(fakeClient({ ...spells, ...presences }), { classSpells: rows }, {}, new Map(), 60).get(25)!
+    expect(buffs.map((b) => b.name).sort()).toEqual(["Presence of C'Thun", "Presence of N'Zoth", "Presence of Y'Shaarj", 'Presence of Yogg-Saron'])
+    const group = buffs[0]!.groups![0]!
+    expect(group).toBeLessThan(0)
+    for (const b of buffs) expect(b).toMatchObject({ stance: true, groups: [group], effects: [] })
+  })
+
   it("follows nested spell groups, and leaves out groups whose rule lets them stack", () => {
     const members = [
       { id: 1, spell_id: -2 },

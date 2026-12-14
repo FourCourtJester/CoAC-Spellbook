@@ -35,6 +35,10 @@ const SCRIPTED_GROUPS: number[][] = [
   [504707, 504720, 680387, 681314],
   // Guardian formations (AscensionClassMechanics.cpp, GUARDIAN_FORMATIONS).
   [800317, 803417],
+  // Cultist Presences of Y'Shaarj, N'Zoth, Yogg-Saron and C'Thun, and the Whispers
+  // (AscensionCultistAuras.cpp).
+  [803035, 803037, 803082, 803339],
+  [561386, 561387, 561389, 561390, 561391, 561392, 572637, 572791, 572819, 572905, 573067],
 ]
 
 /**
@@ -188,7 +192,7 @@ const sameEffects = (a: TalentEffect[], b: TalentEffect[]) => JSON.stringify(a) 
  * their rank there, with what they give, their exclusive groups (the server's spell groups whose
  * rule lets one be up at a time, and those its scripts keep, below zero) and the talents boosting
  * them. One giving nothing the planner counts is left out, unless it shares a group with one that
- * does. A Greater copy giving the same as its buff is left out.
+ * does or with other stances. A Greater copy giving the same as its buff is left out.
  */
 export function readClassBuffs(
   client: ClientData,
@@ -246,10 +250,13 @@ export function readClassBuffs(
         ...(auras.length && { auras }),
       })
     }
-    // A buff giving nothing counted stays when its group has buffs that do: which one is up is a
-    // choice the player makes, and talents and sims read it (Runic Tattoos: Air, for Wind Walker).
+    // A buff giving nothing counted stays when its group has buffs that do, or when it's one of a
+    // group of stances: which one is up is a choice the player makes, and talents and sims read it
+    // (Runic Tattoos: Air, for Wind Walker; the Cultist's Presences, whose procs Hourglass sims).
     const counted = new Set(buffs.filter((b) => b.effects.length).flatMap((b) => b.groups ?? []))
-    const chosen = buffs.filter((b) => b.effects.length || b.groups!.some((g) => counted.has(g)))
+    const stances = buffs.filter((b) => b.stance).flatMap((b) => b.groups ?? [])
+    const choice = (g: number) => counted.has(g) || stances.filter((s) => s === g).length > 1
+    const chosen = buffs.filter((b) => b.effects.length || b.groups!.some(choice))
     // A Greater copy giving what its buff gives, or nothing counted, is the same conditional: its
     // auras say it's up.
     const kept = chosen.filter((b) => {
