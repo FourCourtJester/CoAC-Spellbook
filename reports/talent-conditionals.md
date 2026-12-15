@@ -5,7 +5,7 @@ Conditionals (cast, proc at its most stacks, in a form) or keeps their debuff up
 top rank, by class and tree. "Worth a look" lists talents whose text reads like a temporary
 effect but which were found to do nothing conditional.
 
-165 conditional talents; 132 worth a look.
+165 conditional talents; 133 worth a look.
 
 ## Barbarian
 
@@ -455,7 +455,8 @@ Worth a look:
 
 Worth a look:
 
-- Wonders of Time (29670): Increases the spell haste of all party and raid members by 3%. Does not stack with similar effects. Additionally, all healing done now has a 10% chance to grant you Endless Sands. --- Endless Sands Cast time of your next Reverse Wounds within 15 sec is reduced by 20%, stacking up to 5 times.
+- Aeon of Renewal (9181): Reduces Epoch's healing by 25%, increases its critical strike chance by 25%, and Epoch now heals for an additional 25% of the amount healed every sec for 3 sec. Shares a cooldown with other Aeon spells. Healing done by this ability cannot critically hit.
+- Wonders of Time (29670): Increases the spell haste of all party and raid members by 3%. Does not stack with similar effects. Additionally, all direct healing done now has a 10% chance to grant you Endless Sands. --- Endless Sands Cast time of your next Reverse Wounds within 15 sec is reduced by 20%, stacking up to 5 times.
 
 ### Artificer
 
@@ -709,7 +710,7 @@ Worth a look:
 
 Worth a look:
 
-- I'm The Creator Now (6829): Damage dealt by your summons now has a 40% chance to increase your attack power and spell power by 9 for 30 sec, stacking 3 times.
+- I'm The Creator Now (6829): Damage dealt by your summons now has a 40% chance to increase your attack power and spell power by 20 for 30 sec, stacking 3 times.
 
 ### Demolition
 
@@ -766,7 +767,7 @@ Worth a look:
 
 Worth a look:
 
-- Widow's Kiss (31201): Every 3rd Venom Fang becomes Widow's Kiss, dealing increased damage and granting you increased haste. --- Widow's Kiss Applies 1 Brood Mark Bite an enemy for 91 (+50% of Shadow spell power, +30% of attack power) Shadow damage, increasing your haste by 20% for 4 sec. Scales with modifiers to Venom Fang.
+- Widow's Kiss (31201): Every 3rd Venom Fang becomes Widow's Kiss, dealing increased damage and granting you increased haste. --- Widow's Kiss Applies 1 Brood Mark Bite an enemy for 371 (+50% of Shadow spell power, +30% of attack power) Shadow damage, increasing your haste by 20% for 4 sec. Scales with modifiers to Venom Fang.
 - Vulnerability (9325): Level 40 Passive While Blight Venom is active, your auto attacks now have a 10% chance to apply it. In addition, your offensive critical strikes now increase the target's spell damage taken by 10% for 15 sec.
 
 ### Fortitude
@@ -841,7 +842,7 @@ Worth a look:
 Worth a look:
 
 - Boulder Dash (29252): Raise a boulder out of the ground and encase yourself within it, preventing you from attacking or casting spells. For 10 sec, you roll forward at 70% increased movement speed, dealing 1 (+50% of attack power, +100% of spell power) Physical damage to enemies you roll over, and you are immune to crowd control effects.
-- Stonefaced (6305): Casting Seismic abilities now also grants 2 stacks of Earth's Rage. --- Earth's Rage Increases movement speed by 4% and haste by 3% for 8 sec, stacking 5 times.
+- Stonefaced (6305): Casting Seismic abilities now also grants 2 stacks of Earth's Rage. --- Earth's Rage Increases movement speed by 4% and melee haste by 3% for 8 sec, stacking 5 times.
 - Grove Guardian (7108): Mark a location as your Grove for 20 sec. Allies within gain 30% movement speed and are healed for 404 (+25% of attack power) every 5 sec, removing 1 poison and disease effect. Enemies within are slowed by 30% and take 504 (+45% of attack power) Nature damage every 5 sec and are rooted for 2 sec.
 
 ### Wildwalker
