@@ -17,6 +17,8 @@ export const ROTATION_ASSIST = 'src/server/coa/CoARotationAssist.h'
 /** Spells a spec's talent swaps for another, by level, and spells a spec is taught with another. */
 export const TALENT_REPLACEMENT_DATA = 'src/server/coa/AscensionTalentReplacementData.h'
 export const TAUGHT_ABILITY_DATA = 'src/server/coa/AscensionTaughtAbilityData.h'
+/** The spells, skills and proficiencies the live realm's custom classes are given at login. */
+export const LIVE_BASELINE_DATA = 'src/server/coa/AscensionLiveBaselineData.h'
 /** Class trainer offers the generated class data never resolved (the Ranger's Weapon Crafts). */
 export const TRAINER_OFFER_DATA = 'modules/mod-spellbook/src/SpellbookOfferData.h'
 
@@ -166,6 +168,21 @@ export function readTalentReplacements(source: string): TalentReplacement[] | un
       ...(Number(minAuraStacks) > 0 && { minAuraStacks: Number(minAuraStacks) }),
     }
   })
+}
+
+/**
+ * The proficiency spells each custom class is given at login (`AscensionLiveBaseline::Proficiencies`).
+ * The server teaches these and takes away any other proficiency a class's talents don't grant
+ * (AscensionCompat's SynchronizeProficiencies), so a weapon skill such as Thrown can come from here
+ * alone. Undefined when the checkout lacks the header or the array.
+ */
+export function readBaselineProficiencies(serverDir: string): { classId: number; spellId: number }[] | undefined {
+  const path = join(serverDir, LIVE_BASELINE_DATA)
+  if (!existsSync(path)) return undefined
+  return readCppArray(readFileSync(path, 'utf8'), 'Proficiencies')?.map((r) => ({
+    classId: Number(r.classId),
+    spellId: Number(r.spellId),
+  }))
 }
 
 /**
