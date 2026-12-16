@@ -1,6 +1,6 @@
 {
   "$comment": "Controls which content the extraction includes. Phases are the server's release stages (Ascension.CallboardCache.ReleaseStage, 0-8): set currentPhase to the live stage. An item is included when one of its sources is available in a phase <= currentPhase: its map's phase, raised by its difficulty, its quest chain, its recipe or container, and within the level and item level caps. The stage of each raid and world boss map, and of Heroic and Mythic difficulty, is read from the server source on every update (src/server/coa/AscensionRaidReleasePolicy.h) and overrides the values here. Maps not listed use defaultPhase. Override currentPhase for one run with: npm run data:extract -- --phase N",
-  "currentPhase": 2,
+  "currentPhase": 1,
   "defaultPhase": 99,
   "unplacedSources": "exclude",
   "minQuality": 2,
