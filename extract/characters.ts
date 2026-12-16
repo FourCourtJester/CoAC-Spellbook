@@ -108,6 +108,8 @@ export async function readCharacters(
   client?: ClassClientInfo,
   /** Each spell's effect types (Spell.dbc), to tell which classes can parry and block. */
   effectTypes?: (spell: number) => number[],
+  /** The proficiency spells the server gives each custom class at login (AscensionLiveBaselineData.h). */
+  baseline?: { classId: number; spellId: number }[],
 ): Promise<CharacterData | undefined> {
   if (!archive.has('player_class_stats') || !archive.has('playercreateinfo')) return undefined
   const custom = new Map<number, { name: string; power: number; fallback: number; primaryStat: string }>()
@@ -152,8 +154,8 @@ export async function readCharacters(
       byRace[num(r.Race)] = nonZero
     })
   }
-  // Proficiency spells: those every character of the class starts with (by class mask), and those
-  // the class learns by the level cap.
+  // Proficiency spells: those every character of the class starts with (by class mask), those
+  // the class learns by the level cap, and those the server gives the class at login.
   const spellsByClass = new Map<number, Set<number>>()
   const addSpell = (cls: number, spell: number) => {
     let set = spellsByClass.get(cls)
@@ -171,6 +173,7 @@ export async function readCharacters(
       if (num(r.required_level) <= level) addSpell(num(r.class), num(r.spell_id))
     })
   }
+  for (const { classId, spellId } of baseline ?? []) if (custom.has(classId)) addSpell(classId, spellId)
 
   const raceStats = new Map<number, PrimaryStats>()
   if (archive.has('player_race_stats')) {

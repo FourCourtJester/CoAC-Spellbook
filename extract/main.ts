@@ -35,7 +35,7 @@ import { racialSpells, readRacials } from './racials.ts'
 import { petFamilySpells } from './petSpells.ts'
 import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
 import { readClassBuffs } from './classBuffs.ts'
-import { classTableSpells, readClassTables } from './classTables.ts'
+import { classTableSpells, readBaselineProficiencies, readClassTables } from './classTables.ts'
 import { readScriptSources, scriptSpells } from './scriptSpells.ts'
 import { liveTagAt, previousManifest, releaseFor } from './release.ts'
 import { auraLinks, readTalentPoints, readTalents } from './talents.ts'
@@ -315,7 +315,9 @@ async function main() {
   const spellServer = client ? await readSpellServerTables(archive) : {}
   const level = capPhase?.levelCap ?? 60
   const effectTypes = client ? (spell: number) => client.spellEffects(spell).map((e) => e.effect) : undefined
-  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!), effectTypes)) ?? {
+  const baselineProficiencies = readBaselineProficiencies(args.server!)
+  if (!baselineProficiencies) log('AscensionLiveBaselineData.h has no Proficiencies in the server checkout: class weapon skills come from the class spell tables alone.')
+  const characters = (await readCharacters(archive, level, readClassClientInfo(args.dbc!), effectTypes, baselineProficiencies)) ?? {
     level,
     classes: [],
     races: [],

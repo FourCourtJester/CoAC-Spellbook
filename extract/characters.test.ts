@@ -100,6 +100,26 @@ describe('readCharacters', () => {
     expect(data?.classes[0]?.raceStats).toEqual({ 2: { strength: 4, stamina: -1 } })
   })
 
+  it("adds the proficiencies the server gives a class at login, such as the Primalist's Thrown", async () => {
+    const data = await readCharacters(
+      tables({
+        playercreateinfo: [{ race: 1, class: 31 }],
+        player_class_stats: [stats(31, 60, 73)],
+        ascension_custom_class: [{ class: 31, name: 'Primalist', fallback_class: 11, power_type: 0 }],
+        ascension_custom_class_spell: [{ class: 31, spell_id: 264, required_level: 1 }],
+      }),
+      60,
+      undefined,
+      undefined,
+      [
+        { classId: 31, spellId: 2567 },
+        { classId: 31, spellId: 5009 },
+        { classId: 32, spellId: 201 }, // another class's
+      ],
+    )
+    expect(data?.classes[0]?.proficiency?.weapons).toEqual([2, 16, 19])
+  })
+
   it('returns nothing for a database build without the tables', async () => {
     expect(await readCharacters(tables({}), 60)).toBeUndefined()
   })
