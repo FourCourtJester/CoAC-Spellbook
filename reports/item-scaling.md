@@ -5,12 +5,12 @@ From the client's ItemStat.dbc, by the data update. CoAC scales loot and quest r
 ladder's row for level 65, or the ladder's top row when lower. The planner shows the stored item.
 Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are not scaled.
 
-- Gear in the data: 11904
-- Scalable with a ladder: 4885
-- Above its stored item level at level 60: 4860
-  - +1: 33
-  - +2: 50
-  - +3: 58
+- Gear in the data: 13126
+- Scalable with a ladder: 4890
+- Above its stored item level at level 60: 4865
+  - +1: 34
+  - +2: 52
+  - +3: 60
   - +4: 74
   - +5: 87
   - +6: 63
@@ -108,6 +108,7 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 2100 Precisely Calibrated Boomstick | 4 | 48 / 43 | 65 / 60 | 1g 53s 38c | agility 14 |
 | 2163 Shadowblade | 4 | 53 / 48 | 65 / 60 | 2g 91s 94c |  |
 | 2164 Gut Ripper | 4 | 45 / 40 | 65 / 60 | 3g 38s 95c |  |
+| 2243 Hand of Edward the Odd | 4 | 62 / 57 | 65 / 60 | 5g 48s 20c | intellect 15, spirit 14 |
 | 2244 Krol Blade | 4 | 56 / 51 | 65 / 60 | 4g 32s 15c | strength 7, stamina 6, critRating 14 |
 | 2245 Helm of Narv | 4 | 59 / 54 | 65 / 60 | 1g 72s 73c | agility 13, spirit 18, stamina 32 |
 | 2246 Myrmidon's Signet | 4 | 58 / 53 | 65 / 60 | 1g 50s 0c | agility 7, strength 10, stamina 17 |
@@ -133,6 +134,10 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 14551 Edgemaster's Handguards | 4 | 49 / 44 | 65 / 60 | 1g 32s 52c | hitRating 19, expertiseRating 17 |
 | 14552 Stockade Pauldrons | 4 | 55 / 50 | 65 / 60 | 1g 67s 88c | spirit 10, stamina 20, defenseRating 15 |
 | 14553 Sash of Mercy | 4 | 61 / 56 | 65 / 60 | 1g 7s 3c | spirit 10, stamina 14, spellPower 28 |
+| 14554 Cloudkeeper Legplates | 4 | 62 / 57 | 65 / 60 | 3g 4s 92c | agility 20, strength 20, stamina 20 |
+| 14555 Alcor's Sunrazor | 4 | 63 / 58 | 65 / 60 | 5g 90s 83c |  |
+| 14557 The Lion Horn of Stormwind | 4 | 63 / 58 | 65 / 60 | 89s 40c | stamina 15, hitRating 10 |
+| 14558 Lady Maye's Pendant | 4 | 64 / 59 | 65 / 60 | 1g 5s 0c | intellect 17, spirit 10, stamina 10 |
 | 17007 Stonerender Gauntlets | 4 | 51 / 46 | 65 / 60 | 1g 46s 22c | intellect 9, spirit 20, stamina 10 |
 | 17780 Blade of Eternal Darkness | 4 | 54 / 49 | 65 / 60 | 2g 92s 48c |  |
 | 34227 Deadman's Hand | 4 | 36 / 29 | 65 / 60 | 1g 24s 0c | stamina 10 |
