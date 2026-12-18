@@ -1,20 +1,20 @@
 # Role icons
 
 Written by `npm run data:icons` (step 5 of `npm run update`): `public/icons/role_<role>.png`, cut from
-the group finder's role texture where the client's `GetTexCoordsForRole` (else the game's) puts each
+the group finder's role texture where the client's `GetTexCoordsForRole` (else CoAC's layout) puts each
 role. To use another texture for a role, name it in `config/role-icons.json`, e.g.
 `{ "support": "Interface\\Icons\\Spell_Holy_PowerInfusion" }`.
 
 | Role | Source | Size |
 | --- | --- | --- |
-| tank | `Interface\LFGFrame\UI-LFG-ICON-ROLES (TANK)` | 76×76 |
-| healer | `Interface\LFGFrame\UI-LFG-ICON-ROLES (HEALER)` | 76×76 |
-| damage | `Interface\LFGFrame\UI-LFG-ICON-ROLES (DAMAGER)` | 76×76 |
-| support | `Interface\Icons\Ability_Warrior_RallyingCry.blp` | 64×64 |
+| tank | `Interface\LFGFrame\UI-LFG-ICON-ROLES (TANK)` | 66×66 |
+| healer | `Interface\LFGFrame\UI-LFG-ICON-ROLES (HEALER)` | 66×66 |
+| damage | `Interface\LFGFrame\UI-LFG-ICON-ROLES (DAMAGER)` | 66×66 |
+| support | `Interface\LFGFrame\UI-LFG-ICON-ROLES (SUPPORT)` | 66×66 |
 
 ## GetTexCoordsForRole in the client
 
-Not found in the group finder's Lua; the game's cells are used.
+Not found in the group finder's Lua; CoAC's layout is used.
 
 ## Textures named for a role or support
 
