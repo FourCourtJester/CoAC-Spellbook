@@ -1933,18 +1933,6 @@
     ]
   },
   {
-    "source": "object:179564",
-    "name": "Gordok Tribute",
-    "gearItems": 1,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "18538 Treant's Bane"
-    ]
-  },
-  {
     "source": "crafted:18655",
     "name": "Schematic: Major Recombobulator",
     "gearItems": 1,

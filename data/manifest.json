@@ -1,7 +1,7 @@
 {
   "schemaVersion": 7,
-  "dataVersion": "2b36515bea89a846",
-  "release": "2026-12-17.2+3",
+  "dataVersion": "f1a4c57d0dae1067",
+  "release": "2026-12-17.2+4",
   "phase": 2,
   "source": {
     "archive": "coa-world-20260912.zip",
@@ -16,7 +16,7 @@
     "spells": "spells.json"
   },
   "counts": {
-    "items": 13154,
+    "items": 13145,
     "enchants": 200,
     "consumables": 131
   }
