@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ExportedSpell } from '../../src/data/spellSchema.ts'
-import { scriptSpells, stripComments, wholeNumbers } from './scriptSpells.ts'
+import { scriptSpells, spellNumbers, stripComments, wholeNumbers } from './scriptSpells.ts'
 import { buildSpellExport } from './spellExport.ts'
 
 // Cut down from src/server/coa/AscensionPrimalistTalents.cpp and AscensionPrimalistSeismicResources.cpp.
@@ -26,6 +26,18 @@ describe("the server scripts' spells", () => {
     expect(stripComments(TALENTS)).toContain('"http://example.com/802886"')
     expect(wholeNumbers(stripComments(TALENTS))).toEqual([802885, 15000, 802886])
     expect(wholeNumbers('a12345 123456789 012345 1234 x_681354')).toEqual([])
+  })
+
+  it('skips the numbers named or passed as NPCs, items, sounds and visuals', () => {
+    const code = [
+      'NPC_WAR_FALCON = 50393,',
+      'constexpr uint32 ITEM_CHARTER = 802885;',
+      'corpse->SendPlaySpellVisual(10290);',
+      'map->SummonCreature(50171, pos);',
+      'SPELL_PET_STING = 56626,',
+      'player->CastSpell(player, 567572, true);',
+    ].join('\n')
+    expect(spellNumbers(code)).toEqual([56626, 567572])
   })
 
   it('keeps the numbers that are spells, with their files, and starts spells.json from them', () => {

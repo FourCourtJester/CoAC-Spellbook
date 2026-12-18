@@ -598,7 +598,9 @@ as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the c
 Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives
 (`scripts/extract/scriptSpells.ts`). Every `.cpp` and `.h` there is read with its comments
 stripped, and every whole number of 5 to 7 digits that Spell.dbc has is kept, with the files it's
-in. Left out are the class-table headers above, whose IDs come in through those keys, and
+in, but for those a constant names as an NPC, item, quest, sound or the like (`NPC_WAR_FALCON =
+50393`) or a call takes as one (`SummonCreature(50171, ...)`, `SendPlaySpellVisual(10290)`). Left
+out are the class-table headers above, whose IDs come in through those keys, and
 the files in `NOT_COMBAT`, whose numbers are creature, display, item or checkpoint IDs, mount and
 pet spells, or the server's tests: many of them are also spell IDs, and together they would add
 about 10,000 spells no simulator casts. A spell another file names still comes in. They're listed
@@ -629,7 +631,12 @@ client data, so `npm run update -- --no-client` doesn't write it.
   (`class`, `trainer`), a talent's spell or a spell it teaches (`talent`), a spec's taught spell or
   replacement (`taught`, `replacement`), cast by another spell (`proc`, `triggered`, `linked`, with
   `from`), or named by the class's C++ scripts on the server (`script`, only for spells in a spell
-  group).
+  group). A script provider beside another way its class gets the aura is how that way works
+  (Frenzy's script beside the Frenzy talent): it's folded into those providers, its files in their
+  `scripts`. A script that casts the aura only while the player has a talent or spell names it in
+  `SCRIPT_GATES` (Devotion of Khaz'goroth, Weaver Form, Vizier Form, Holy Water Tonic), so its
+  provider has that talent and spec, or that class spell's level, with the gate in `from`. The script
+  providers left are class-wide: the Primalist pet abilities' scaling and the Templar's zone Tithes.
 - `groups`: every row of `spell_group` with its `spell_group_stack_rules` rule, and the planner's
   scripted sets (negative IDs). For exclusiveSameEffect groups, `auraTypes` are the aura types the
   server counts: set for CoA's raid groups 2000180-2000184 (which count only party and raid auras,

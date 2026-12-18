@@ -4,6 +4,7 @@ import type { ClientData } from './clientData.ts'
 import {
   auraCategory,
   effectTarget,
+  foldScripts,
   harmful,
   patchValues,
   readRaidAuras,
@@ -292,6 +293,23 @@ describe('raid auras', () => {
   it('maps class names to script files', () => {
     expect(scriptPrefixes('Witch Hunter')).toEqual(['AscensionWitchHunter'])
     expect(scriptPrefixes('Knight of Xoroth')).toEqual(['AscensionKnightofXoroth', 'AscensionXoroth'])
+  })
+
+  it('folds a class script into the other ways its class gets the aura', () => {
+    const talent = { classId: 2, className: 'Barbarian', talent: 7, talentName: 'Frenzy', specs: [3], via: 'talent' as const }
+    const script = { classId: 2, className: 'Barbarian', via: 'script' as const, scripts: ['AscensionBarbarian.cpp'] }
+    const other = { classId: 4, className: 'Ranger', via: 'script' as const, scripts: ['AscensionRanger.cpp'] }
+    expect(foldScripts([talent, script, other])).toEqual([{ ...talent, scripts: ['AscensionBarbarian.cpp'] }, other])
+    const twin = { ...script, scripts: ['AscensionBarbarianTalents.cpp'], level: 20 }
+    expect(foldScripts([script, twin])).toEqual([{ ...script, scripts: ['AscensionBarbarian.cpp', 'AscensionBarbarianTalents.cpp'], level: 20 }])
+  })
+
+  it('folds a gated script only into its talent', () => {
+    const talent = { classId: 2, className: 'Barbarian', talent: 7, talentName: 'Frenzy', via: 'talent' as const }
+    const otherTalent = { ...talent, talent: 8, talentName: 'Rage' }
+    const gated = { ...talent, via: 'script' as const, from: 99, scripts: ['AscensionBarbarian.cpp'] }
+    expect(foldScripts([otherTalent, gated])).toEqual([otherTalent, gated])
+    expect(foldScripts([talent, otherTalent, gated])).toEqual([{ ...talent, scripts: ['AscensionBarbarian.cpp'] }, otherTalent])
   })
 })
 
