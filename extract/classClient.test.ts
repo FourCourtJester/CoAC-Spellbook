@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { readClassClientInfo } from './classClient.ts'
+import { readClassClientInfo, specRole } from './classClient.ts'
 
 /** A one-field float DBC, as the gt tables are. */
 function floatDbc(values: number[]): Buffer {
@@ -40,5 +40,60 @@ describe('crit tables', () => {
 
   it('leaves crit out without the files', () => {
     expect(readClassClientInfo(mkdtempSync(join(tmpdir(), 'none-'))).crit).toBeUndefined()
+  })
+})
+
+/** A DBC of 4-byte fields: numbers as they are, strings as offsets into the string block. */
+function dbc(fields: number, rows: Record<number, number | string>[]): Buffer {
+  const strings: Buffer[] = [Buffer.from('\0')]
+  let size = 1
+  const offset = (text: string) => {
+    const at = size
+    strings.push(Buffer.from(`${text}\0`))
+    size += Buffer.byteLength(text) + 1
+    return at
+  }
+  const body = Buffer.alloc(rows.length * fields * 4)
+  rows.forEach((row, r) => {
+    for (const [c, v] of Object.entries(row)) body.writeUInt32LE(typeof v === 'string' ? offset(v) : v, (r * fields + Number(c)) * 4)
+  })
+  const header = Buffer.alloc(20)
+  header.write('WDBC', 0)
+  header.writeUInt32LE(rows.length, 4)
+  header.writeUInt32LE(fields, 8)
+  header.writeUInt32LE(fields * 4, 12)
+  header.writeUInt32LE(size, 16)
+  return Buffer.concat([header, body, ...strings])
+}
+
+describe('spec roles', () => {
+  it('ranks support over tank and healer, and damage last', () => {
+    expect(specRole({ melee: true, support: true })).toBe('support')
+    expect(specRole({ tank: true })).toBe('tank')
+    expect(specRole({ healer: true })).toBe('healer')
+    expect(specRole({ melee: true, caster: true })).toBe('damage')
+    expect(specRole({})).toBeUndefined()
+  })
+
+  it("reads each spec's role from ChrSpecs.dbc's flags", () => {
+    const dir = mkdtempSync(join(tmpdir(), 'specs-'))
+    const spec = (id: number, name: string, flags: number[]) => ({
+      0: id,
+      1: 'GUARDIAN',
+      29: name,
+      63: id,
+      ...Object.fromEntries(flags.map((c) => [c, 1])),
+    })
+    writeFileSync(
+      join(dir, 'ChrSpecs.dbc'),
+      dbc(65, [spec(19, 'Gladiator', [11]), spec(20, 'Inspiration', [11, 16]), spec(21, 'Vanguard', [14]), spec(22, 'Odd', [])]),
+    )
+    const specs = readClassClientInfo(dir).specs.get('GUARDIAN')!
+    expect(specs.map((s) => [s.name, s.role])).toEqual([
+      ['Gladiator', 'damage'],
+      ['Inspiration', 'support'],
+      ['Vanguard', 'tank'],
+      ['Odd', undefined],
+    ])
   })
 })

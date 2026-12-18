@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { CritCurve, RatingKind, SpecInfo } from '../../src/data/schema.ts'
+import type { CritCurve, RatingKind, SpecInfo, SpecRole } from '../../src/data/schema.ts'
 import { DbcFile } from './dbc.ts'
 
 /** ChrClasses.dbc: ID, and the class token ("BARBARIAN") the specs and colours use. */
@@ -10,6 +10,20 @@ const CLASS = { id: 0, token: 55 } as const
  * the spec's order within its class.
  */
 const SPEC = { id: 0, classToken: 1, token: 2, icon: 3, primaryStat: 8, power: 18, name: 29, description: 46, order: 63 } as const
+/**
+ * ChrSpecs.dbc's role flags: melee, ranged and caster damage, tank, healer and support. A support
+ * spec is flagged for damage too (except Grovekeeper), and none is both a tank and a healer.
+ */
+const ROLE_FLAGS = { melee: 11, ranged: 12, caster: 13, tank: 14, healer: 15, support: 16 } as const
+
+/** A spec's role from its flags: support, tank or healer if flagged, else damage if any damage flag is set. */
+export function specRole(flags: Partial<Record<keyof typeof ROLE_FLAGS, boolean>>): SpecRole | undefined {
+  if (flags.support) return 'support'
+  if (flags.tank) return 'tank'
+  if (flags.healer) return 'healer'
+  if (flags.melee || flags.ranged || flags.caster) return 'damage'
+  return undefined
+}
 
 /** The server's CombatRating index of each rating (SharedDefines.h); resilience is CR_CRIT_TAKEN_MELEE. */
 export const COMBAT_RATINGS: Record<RatingKind, number> = {
@@ -78,6 +92,9 @@ export function readClassClientInfo(dbcDir: string): ClassClientInfo {
       const description = d.string(r, SPEC.description)
       const primaryStat = d.string(r, SPEC.primaryStat)
       const specToken = d.string(r, SPEC.token)
+      const role = d.fields > ROLE_FLAGS.support
+        ? specRole(Object.fromEntries(Object.entries(ROLE_FLAGS).map(([k, c]) => [k, d.uint(r, c) === 1])))
+        : undefined
       ordered.push({
         token: d.string(r, SPEC.classToken),
         order: d.uint(r, SPEC.order),
@@ -87,6 +104,7 @@ export function readClassClientInfo(dbcDir: string): ClassClientInfo {
           ...(specToken && { token: specToken }),
           ...(icon && { icon }),
           ...(primaryStat && primaryStat !== 'None' && { primaryStat }),
+          ...(role && { role }),
           ...(description && { description }),
         },
       })
