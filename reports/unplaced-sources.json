@@ -741,20 +741,6 @@
     ]
   },
   {
-    "source": "vendor:9990343",
-    "name": "",
-    "gearItems": 3,
-    "itemLevels": [
-      14,
-      60
-    ],
-    "examples": [
-      "354085 Serpentbane Ring",
-      "354447 Faded Promise Ring",
-      "500823 Verdant Ember Loop"
-    ]
-  },
-  {
     "source": "drop:23682",
     "name": "Headless Horseman",
     "gearItems": 3,
@@ -1417,6 +1403,19 @@
     "examples": [
       "196707 Slayer's Philosopher Stone",
       "196708 Slayer's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "vendor:9990343",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      14,
+      60
+    ],
+    "examples": [
+      "354085 Serpentbane Ring",
+      "500823 Verdant Ember Loop"
     ]
   },
   {
@@ -2831,18 +2830,6 @@
     ],
     "examples": [
       "354158 Arkonite Orb"
-    ]
-  },
-  {
-    "source": "object:254495",
-    "name": "Memento Ring",
-    "gearItems": 1,
-    "itemLevels": [
-      60,
-      60
-    ],
-    "examples": [
-      "354447 Faded Promise Ring"
     ]
   },
   {
