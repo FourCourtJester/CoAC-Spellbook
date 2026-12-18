@@ -333,19 +333,7 @@ export class ClientData {
     if (row === undefined) return []
     return [0, 1, 2]
       .map((i) => {
-        let base = this.spell.int(row, SPELL.basePoints[i]!)
-        const perLevel = this.spell.float(row, SPELL.pointsPerLevel[i]!)
-        if (level !== undefined && perLevel !== 0) {
-          const maxLevel = this.spell.uint(row, SPELL.maxLevel)
-          let l = Math.max(level, this.spell.uint(row, SPELL.baseLevel))
-          if (maxLevel > 0) l = Math.min(l, maxLevel)
-          // Counted from the spell's level, or its base level when that's higher (SpellInfo.cpp):
-          // Incinerator, of spell level 20 and base level 30, is 45 spell penetration at 60.
-          l -= Math.max(this.spell.uint(row, SPELL.baseLevel), this.spell.uint(row, SPELL.spellLevel))
-          const points = l * perLevel
-          const whole = Math.round(points)
-          base += Math.abs(points - whole) < FLOAT_SLACK ? whole : Math.trunc(points)
-        }
+        const base = this.spell.int(row, SPELL.basePoints[i]!) + (level === undefined ? 0 : this.levelPoints(row, i, level))
         return {
           /** Which of the spell's three effects it is (0 for the first). */
           index: i,
@@ -361,6 +349,25 @@ export class ClientData {
         }
       })
       .filter((e) => e.effect !== 0)
+  }
+
+  /**
+   * What an effect gains from per-level scaling at a level: the points per level times the levels
+   * past the spell's level, or its base level when that's higher (SpellInfo.cpp), with the level
+   * held to the spell's range and the product truncated. Incinerator, of spell level 20 and base
+   * level 30, is 45 spell penetration at 60.
+   */
+  private levelPoints(row: number, i: number, level: number): number {
+    const perLevel = this.spell.float(row, SPELL.pointsPerLevel[i]!)
+    if (perLevel === 0) return 0
+    const baseLevel = this.spell.uint(row, SPELL.baseLevel)
+    const maxLevel = this.spell.uint(row, SPELL.maxLevel)
+    let l = Math.max(level, baseLevel)
+    if (maxLevel > 0) l = Math.min(l, maxLevel)
+    l -= Math.max(baseLevel, this.spell.uint(row, SPELL.spellLevel))
+    const points = l * perLevel
+    const whole = Math.round(points)
+    return Math.abs(points - whole) < FLOAT_SLACK ? whole : Math.trunc(points)
   }
 
   /** What the spell needs to work: a shapeshift form, or a kind of equipped item. */
@@ -486,11 +493,15 @@ export class ClientData {
     const row = this.spellIndex.get(id)
     if (row === undefined) return ''
     const raw = this.spell.string(row, SPELL.description) || this.spell.string(row, SPELL.name)
+    const variables = this.descriptionVariables.get(this.spell.uint(row, SPELL.descriptionVariables))
+    // The values are shown as the server gives them, with their per-level scaling, unless the
+    // text adds that itself (${$m1+$ppl1}), as the client's own tooltips leave it out.
+    const scaled = !/\$\d*ppl/i.test(raw + Object.values(variables ?? {}).join(' '))
     const text = formatSpellText(
       raw,
-      (spellId, token, index, inFormula) => this.spellValue(spellId ?? id, token, index, inFormula),
+      (spellId, token, index, inFormula) => this.spellValue(spellId ?? id, token, index, inFormula, scaled),
       (spellId) => (depth < 3 ? this.plainSpellText(spellId, depth + 1) : ''),
-      this.descriptionVariables.get(this.spell.uint(row, SPELL.descriptionVariables)),
+      variables,
     )
     this.textCache.set(id, text)
     return text
@@ -499,25 +510,28 @@ export class ClientData {
   /**
    * A variable's value. Inside a ${} formula the client reads $d as seconds and $t1 as
    * milliseconds (${$d*1000/$t1} is the number of ticks); in text they read "4 sec" and "1".
+   * Values keep their sign in a formula (${-$m1} of a -20 is 20) and drop it in text. With `scaled`
+   * they include the per-level scaling at the player's level, as the server applies it.
    */
-  private spellValue(id: number, token: string, index: number, inFormula = false): number | string | undefined {
+  private spellValue(id: number, token: string, index: number, inFormula = false, scaled = false): number | string | undefined {
     const row = this.spellIndex.get(id)
     if (row === undefined) return undefined
     const i = Math.min(Math.max(index, 1), 3) - 1
-    const base = this.spell.int(row, SPELL.basePoints[i]!)
+    const base = this.spell.int(row, SPELL.basePoints[i]!) + (scaled ? this.levelPoints(row, i, this.playerLevel) : 0)
     const dice = this.spell.int(row, SPELL.dieSides[i]!)
+    const sign = (n: number) => (inFormula ? n : Math.abs(n))
     // The client reads most variables in either case ($61731S1 is $61731s1); $M (the top of the
     // range) and $PL are the exceptions.
     const t = token === 'M' || token === 'PL' ? token : token.toLowerCase()
     switch (t) {
       case 's':
       case 'm': {
-        const min = Math.abs(base + 1)
-        const max = Math.abs(base + dice)
+        const min = sign(base + 1)
+        const max = sign(base + dice)
         return t === 's' && dice > 1 && max !== min ? `${min} to ${max}` : min
       }
       case 'M':
-        return Math.abs(base + Math.max(dice, 1))
+        return sign(base + Math.max(dice, 1))
       case 'd': {
         const ms = this.durations.get(this.spell.uint(row, SPELL.durationIndex))
         if (ms === undefined || ms < 0) return undefined
@@ -551,15 +565,10 @@ export class ClientData {
       case 'pl':
         return this.playerLevel
       case 'ppl': {
-        // Per-level scaling, as the server applies it: points per level times the player's level
-        // clamped to the spell's level range, counted from its spell or base level, whichever is higher.
-        const perLevel = this.spell.float(row, SPELL.pointsPerLevel[i]!)
-        const maxLevel = this.spell.uint(row, SPELL.maxLevel)
-        const baseLevel = this.spell.uint(row, SPELL.baseLevel)
-        let level = this.playerLevel
-        if (maxLevel && level > maxLevel) level = maxLevel
-        if (level < baseLevel) level = baseLevel
-        return Math.round(perLevel * (level - Math.max(baseLevel, this.spell.uint(row, SPELL.spellLevel))) * 100) / 100
+        // Per-level scaling alone, as the server applies it (a text that has this doesn't get its
+        // values scaled as well). Signed: ${-($m1+$ppl1)} turns a debuff's two negatives around.
+        const points = this.levelPoints(row, i, this.playerLevel)
+        return inFormula ? points : Math.abs(points)
       }
       case 'u':
         return this.spell.uint(row, SPELL.stackAmount) || 1
@@ -1045,8 +1054,11 @@ function scaledValue(formula: string, decimals?: string) {
         .replace(/\[\d+\]/g, String(unknown)),
     )
   const known = !/\[\d+\]/.test(formula)
-  const base = known ? at(undefined, 0) : undefined
-  if (known && base === undefined) return undefined
+  // Values keep their sign in a formula and the result shows without it: the devs negate a debuff's
+  // value (${-$m1}), and Blizzard's own ${$25070m1+$25070ppl1} of a -2 reads 2%.
+  const signed = known ? at(undefined, 0) : undefined
+  if (known && signed === undefined) return undefined
+  const base = signed === undefined ? undefined : Math.abs(signed)
   const shown = base === undefined ? '?' : decimals ? base.toFixed(Number(decimals.slice(1))) : String(display(base))
   const share = (stat: string, unknown: number) => {
     const [without, withStat] = [at(undefined, unknown), at(stat, unknown)]
