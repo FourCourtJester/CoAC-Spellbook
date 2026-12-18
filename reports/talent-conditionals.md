@@ -81,7 +81,7 @@ Worth a look:
 
 Worth a look:
 
-- Umbral Glaive (7103): Level 30 Passive Ranged attacks now have a 10% chance to transform Hex of Malice into Umbral Glaive for 10 sec. Chance increased by your ranged critical strike rating. --- Umbral Glaive Throw a glaive that curses an enemy and up to 2 nearby enemies, leeching 3 (+10% of ranged attack power) health, repeating every 1 sec for 6 sec. Refreshes the duration of Hex of Malice. Scales with modifiers to Hex of Malice.
+- Umbral Glaive (7103): Level 30 Passive Ranged attacks now have a 10% chance to transform Hex of Malice into Umbral Glaive for 10 sec. Chance increased by your ranged critical strike rating. --- Umbral Glaive Throw a glaive that curses an enemy and up to 2 nearby enemies, leeching 16 (+10% of ranged attack power) health, repeating every 1 sec for 6 sec. Refreshes the duration of Hex of Malice. Scales with modifiers to Hex of Malice.
 - Darkspear Traditionalist (7031): Emanate a powerful aura, granting 10% increased melee and ranged haste to party and raid members. Does not stack with similar effects. Periodic damage dealt by Hex of Malice now has a 20% chance to collect a Spirit. --- Spirit Regenerates 7 health and mana, repeating every 4 sec for 12 sec, stacking 5 times.
 - Eye of Kimbul (4572): Critical strikes now apply Eye of Kimbul to enemies for 15 sec. --- Eye of Kimbul Increases your damage dealt and critical strike chance against this target by 1%, stacking 5 times. While affected, enemies cannot stealth or turn invisible.
 - Berserking (29978): Periodic damage dealt now has a 25% chance to increase the haste of your Serpent Wards by 3% for 15 sec, stacking up to 3 times.
@@ -202,7 +202,7 @@ Worth a look:
 
 Worth a look:
 
-- Gift of Air (6418): Casting Kiss of the Clouds now empowers your Air Elemental with Gift of Air for 30 sec. In addition, your critical strikes now extend the duration of your Tailwind by 1.5 sec. --- Gift of Air Increases damage dealt by 20%, spell haste by 15%, and heals for 50 every 2 sec.
+- Gift of Air (6418): Casting Kiss of the Clouds now empowers your Air Elemental with Gift of Air for 30 sec. In addition, your critical strikes now extend the duration of your Tailwind by 1.5 sec. --- Gift of Air Increases damage dealt by 20%, spell haste by 15%, and heals for 88 every 2 sec.
 - Comforting Winds (7837): Your damage dealt now increases the haste of your Air Elemental by 2% for 10 sec, stacking 5 times. Damage dealt by your Air Elemental now increases your haste by 2% for 10 sec, stacking 5 times.
 
 ### Maelstrom
@@ -264,7 +264,7 @@ Worth a look:
 
 Worth a look:
 
-- Press the Attack (34403): Raise your shield and press the attack, dealing 75% Weapon Damage plus 83 to enemies in front of you and draining 10 Energy every 0.5 sec. Lasts 5 sec. While active you gain 100% increased block chance and you may block, dodge, and parry while channeling. You cannot use other abilities while Press the Attack is active.
+- Press the Attack (34403): Raise your shield and press the attack, dealing 75% Weapon Damage plus 82 to enemies in front of you and draining 10 Energy every 0.5 sec. Lasts 5 sec. While active you gain 100% increased block chance and you may block, dodge, and parry while channeling. You cannot use other abilities while Press the Attack is active.
 
 ### Vanguard
 
@@ -329,7 +329,7 @@ Worth a look:
 
 Worth a look:
 
-- Staffguard (29717): Casting Sacred Swing now grants you Staffguard, absorbing 125 (+30% of Stamina) damage, scaling with Stamina, parry and dodge rating, for 8 sec.
+- Staffguard (29717): Casting Sacred Swing now grants you Staffguard, absorbing 305 (+30% of Stamina) damage, scaling with Stamina, parry and dodge rating, for 8 sec.
 - Sacred Resistance (34385): Casting Reckoning now increases your Armor by 15% for 15 sec.
 - Tome of Light (30615): Grants a shield equal to 100% of your maximum health for 30 sec, resets the cooldown of Barrier of Light and Tranquil Circle, and grants an additional effect for each. --- Tome of Light: Barrier of Light Your next Barrier of Light within 30 sec removes the Oathkeeper stagger debuff. --- Tome of Light: Tranquil Circle Your next Tranquil Circle within 30 sec triggers instantly.
 
@@ -589,8 +589,8 @@ Worth a look:
 
 Worth a look:
 
-- Hand of Yogg-Saron (33926): Tether yourself to an ally for 15 sec, increasing all damage they deal and reducing all damage they take by 15%. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power) and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
-- Horrific Revelations (33886): Every 1 sec while Hand of Yogg-Saron is active, you now trigger a Horrific Revelation on the target and generate 5 Insanity. --- Horrific Revelation Heals a friendly target for 144 (+67.85% of spell power) and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
+- Hand of Yogg-Saron (33926): Tether yourself to an ally for 15 sec, increasing all damage they deal and reducing all damage they take by 15%. --- Horrific Revelation Heals a friendly target for 294 (+67.85% of spell power) and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
+- Horrific Revelations (33886): Every 1 sec while Hand of Yogg-Saron is active, you now trigger a Horrific Revelation on the target and generate 5 Insanity. --- Horrific Revelation Heals a friendly target for 294 (+67.85% of spell power) and increases their critical strike chance by 1%, stacking 15 times, for 15 sec.
 
 ## Starcaller
 
@@ -645,8 +645,8 @@ Worth a look:
 
 Worth a look:
 
-- Astral Blade (30669): Drains 25% Maximum Mana Strike an enemy with precision, dealing 106 (+10% of maximum mana, +100% of spell power, +100% of attack power) Arcane damage, increased further based on your maximum mana. Increases your dealt to the enemy by 15% for 5 sec.
-- Sentinel Glaive (29492): Throw a sentinel glaive at an enemy, dealing Weapon Damage plus 105 as Arcane damage, increased further based on your maximum mana, and increasing their resource costs by 15% for 8 sec.
+- Astral Blade (30669): Drains 25% Maximum Mana Strike an enemy with precision, dealing 474 (+10% of maximum mana, +100% of spell power, +100% of attack power) Arcane damage, increased further based on your maximum mana. Increases your dealt to the enemy by 15% for 5 sec.
+- Sentinel Glaive (29492): Throw a sentinel glaive at an enemy, dealing Weapon Damage plus 195 as Arcane damage, increased further based on your maximum mana, and increasing their resource costs by 15% for 8 sec.
 
 ## Sun Cleric
 
@@ -654,7 +654,7 @@ Worth a look:
 
 Worth a look:
 
-- Nysoni's Blessing (30154): Dawn will now provide an additional effect based on your specialization. --- Seraphim's Light Grants a shield absorbing 1000 (+50% of Stamina, +75% of Intellect, +25% of Strength) health for 15 sec, scaling with Stamina, Intellect, and Strength. --- Pious Flames Increases your damage dealt by 10% for 6 sec. --- Holy Blessing Increases your critical strike chance by 10% for 8 sec. --- Power of the Val'kyr Increases melee haste by 10% and your movement speed cannot be reduced below 115% for 6 sec.
+- Nysoni's Blessing (30154): Dawn will now provide an additional effect based on your specialization. --- Seraphim's Light Grants a shield absorbing 1078 (+50% of Stamina, +75% of Intellect, +25% of Strength) health for 15 sec, scaling with Stamina, Intellect, and Strength. --- Pious Flames Increases your damage dealt by 10% for 6 sec. --- Holy Blessing Increases your critical strike chance by 10% for 8 sec. --- Power of the Val'kyr Increases melee haste by 10% and your movement speed cannot be reduced below 115% for 6 sec.
 
 ### Piety
 
@@ -696,7 +696,7 @@ Worth a look:
 
 - Dawnguard (34010): Fulfilling a Vow now increases your block chance by 2% for 15 sec, stacking 5 times.
 - The Chosen King (30674): Casting Hammer of Kings now also increases your critical strike chance by 10% for 10 sec.
-- Justicar's Wrath (30569): Bring holy wrath down upon an enemy, dealing 508 (+55% of spell power, +25% of attack power) High Threat Holy damage and increasing the target's spell damage taken by 10% for 15 sec.
+- Justicar's Wrath (30569): Bring holy wrath down upon an enemy, dealing 515 (+55% of spell power, +25% of attack power) High Threat Holy damage and increasing the target's spell damage taken by 10% for 15 sec.
 - Sacred Vessel (7655): Expending Angelic Presence increases your critical strike chance and healing by 1% for 20 sec, stacking up to 10 times. Additional applications do not refresh the duration.
 - Sun Strider (7651): Critical strikes with Gavels or Dawnbreak now increases the healing of your next Illumination within 20 sec by 15%, stacking up to 3 times. Consuming the stacks increases your critical block chance and movement speed by 10% for 8 sec.
 
@@ -873,7 +873,7 @@ Worth a look:
 - Resources of the Earth (7500): Increases your critical strike chance by 4% and your citical strikes now grant allies Replenishment. --- Replenishment Replenishes 5% of maximum mana per 5 sec for 15 sec.
 - Mountain Avatar (13216): Level 50 Passive Damage dealt by Geode Barrage or Geodes now has a 5% chance to grant you Earthen Avatar for 5 sec. If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec. --- Earthen Avatar Become an avatar of the earth, increasing your damage dealt and reducing your damage taken by 15%, and increasing your melee haste by 20% for 20 sec. Immune to stuns, roots, and snares for the duration. Usable while stunned.
 - Quaking Thane (11418): Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage. --- Thane's Rage Increases your attack power by 20% of your Stamina and your Stamina by 10% of your Strength for 15 sec.
-- Seismic Smash (7498): Raise the earth in a line in front of you with molten fury, dealing 94 (+22% of attack power, +50% of Stamina) Physical damage and granting you Thane's Rage and Aftershock. Shares a cooldown with other Seismic spells. --- Thane's Rage Increases your attack power by 20% of your Stamina and your Stamina by 10% of your Strength for 15 sec. --- Aftershock Your next Geode Barrage or Earthquake within 15 sec is now instant cast and costs 75% less.
+- Seismic Smash (7498): Raise the earth in a line in front of you with molten fury, dealing 104 (+22% of attack power, +50% of Stamina) Physical damage and granting you Thane's Rage and Aftershock. Shares a cooldown with other Seismic spells. --- Thane's Rage Increases your attack power by 20% of your Stamina and your Stamina by 10% of your Strength for 15 sec. --- Aftershock Your next Geode Barrage or Earthquake within 15 sec is now instant cast and costs 75% less.
 
 ### Geomancy
 
@@ -938,7 +938,7 @@ Worth a look:
 
 Worth a look:
 
-- Elemental Carvings (4202): Level 30 Passive Fist of the Ancients now unleashes an elemental carving at random. Fire Carving: Increases your Armor penetration by 15% for 6 sec. Water Carving: Restores 300 mana over 6 sec. Earth Carving: Restores 3% missing health every 1 sec for 6 sec. Air Carving: Increases your melee haste by 10% for 6 sec.
+- Elemental Carvings (4202): Level 30 Passive Fist of the Ancients now unleashes an elemental carving at random. Fire Carving: Increases your Armor penetration by 15% for 6 sec. Water Carving: Restores 432 mana over 6 sec. Earth Carving: Restores 3% missing health every 1 sec for 6 sec. Air Carving: Increases your melee haste by 10% for 6 sec.
 
 ### Riftblade
 
