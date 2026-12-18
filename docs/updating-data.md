@@ -636,6 +636,21 @@ client data, so `npm run update -- --no-client` doesn't write it.
   `areaOnly`), the commonest one among the group's spells for the others.
 - `clashes`: every pair of auras that can't both be on a unit, by a group rule or a specific slot.
   `sameCasterOnly` pairs clash only when one player casts both.
+- `tracks`: each support spec's track (its free CharacterAdvancement choices), by tier: the
+  `choiceGroup`, the `level` it opens at, and its two options. Each option has its talent, every
+  spell it gives (its own, then those cast in turn, aura or not, with name, icon, text, cooldown,
+  duration and groups) and its `family`: hit, crit, armor, haste, power, burstHaste, damageTaken or
+  raidCooldown. `familyGroup` is the server's 2113xxx group when the option's spells are in it; the
+  server leaves a few out (Banner of Swiftness, Knight's Song, Heartbreak), and those stack with
+  the family's others. raidCooldown options leave Exhaustion (`lockout`) on their targets. The
+  server keeps one pick per tier.
+- `talentChoices`: the talent trees' either-or spots (two talents in one row and column), which the
+  game's talent window lets a character learn one of.
+
+A few aura values are the server's rather than Spell.dbc's: the support tracks' damage-taken
+debuffs are changed when the server loads them (`SERVER_VALUE_PATCHES` in `raidAuras.ts`, with the
+scripts that do it). The tracks' spells are followed four casts deep, through force casts too; the
+other auras two.
 
 The rules follow the server's `Aura::CanStackWith`, `SpellMgr::CheckSpellGroupStackRules` and
 `SpellInfo::LoadSpellSpecific`. Left out: consumables, racials, items, and what totems and pets cast

@@ -20,14 +20,59 @@ import {
   type AuraTarget,
   type GroupRule,
   type RaidAura,
+  type SupportTrack,
+  type TalentChoice,
+  type TrackFamily,
+  type TrackOption,
+  type TrackSpell,
 } from '../../src/data/auraSchema.ts'
 import type { TalentInfo } from '../../src/data/schema.ts'
+import { choicePairs } from '../../src/planner/talentTree.ts'
 import type { ClassTables, CppRow, ExportedSpell, ScriptSpell } from '../../src/data/spellSchema.ts'
 import { auraName } from './auraNames.ts'
 import { rankAt, SCRIPTED_GROUPS } from './classBuffs.ts'
 import type { ClientData } from './clientData.ts'
 import type { Row } from './dumpArchive.ts'
 import type { SpellServerTables } from './spellExport.ts'
+
+/**
+ * Aura values the server changes when it loads the spell (OnLoadSpellCustomAttr in its scripts),
+ * by spell and aura type. The support tracks' enemy debuffs are -2% damage taken in Spell.dbc and
+ * +2% on the server: To The Bone (AscensionBarbarianCompletion.cpp), Dissonance
+ * (AscensionGuardianCompletion.cpp), Doused (AscensionPrimalistDouse.cpp) and Flurry
+ * (AscensionStormbringerPet.cpp). Gutpiercer (803505) has no such patch, so it keeps -2%.
+ */
+export const SERVER_VALUE_PATCHES: Record<number, Record<number, number>> = {
+  803513: { 87: 2 },
+  803721: { 87: 2 },
+  803514: { 87: 2 },
+  807464: { 87: 2 },
+}
+
+/** The support tracks' families: the server's spell group for each (spell_group_stack_rules). */
+const TRACK_FAMILY_GROUPS: [number, TrackFamily][] = [
+  [2113012, 'hit'],
+  [2113005, 'crit'],
+  [2113003, 'armor'],
+  [2113008, 'haste'],
+  [2113001, 'power'],
+  [2113009, 'burstHaste'],
+]
+/** The family an option's friendly aura effects put it in, when its spells are in none of the groups. */
+const TRACK_FAMILY_CATEGORIES: Partial<Record<AuraCategory, TrackFamily>> = {
+  hit: 'hit',
+  crit: 'crit',
+  armor: 'armor',
+  haste: 'haste',
+  attackPower: 'power',
+  spellPower: 'power',
+}
+/** Exhaustion: what the support tracks' level 50 raid cooldowns leave on each target. */
+const EXHAUSTION = 573255
+/** Followed for the tracks' spells too: SPELL_EFFECT_FORCE_CAST and TRIGGER_SPELL_WITH_VALUE. */
+const TRACK_CAST_EFFECTS = new Set([140, 142])
+/** How deep the tracks' spells are followed (Flurry's debuff is four casts from the talent). */
+const TRACK_DEPTH = 4
 
 /** The effects that put an aura on a unit (SpellEffectInfo::IsUnitOwnedAuraEffect) or the ground. */
 export const AURA_EFFECTS = new Set([6, 27, 35, 65, 119, 128, 129, 143, 190])
@@ -509,6 +554,13 @@ export function sameEffectGroup(
   return undefined
 }
 
+/** The effects with the server's load-time value changes (SERVER_VALUE_PATCHES). */
+export function patchValues<T extends { aura: number; value: number }>(spell: number, list: T[]): T[] {
+  const patch = SERVER_VALUE_PATCHES[spell]
+  if (!patch) return list
+  return list.map((e) => (patch[e.aura] === undefined ? e : { ...e, value: patch[e.aura]! }))
+}
+
 const providerKey = ({ level: _level, ...rest }: AuraProvider) => JSON.stringify(rest)
 
 interface Source {
@@ -541,7 +593,7 @@ export function readRaidAuras(
   const effectsOf = new Map<number, Effect[]>()
   const effects = (spell: number) => {
     let list = effectsOf.get(spell)
-    if (!list) effectsOf.set(spell, (list = client.spellEffects(spell, level)))
+    if (!list) effectsOf.set(spell, (list = patchValues(spell, client.spellEffects(spell, level))))
     return list
   }
   const auraEffects = (spell: number) => effects(spell).filter((e) => AURA_EFFECTS.has(e.effect) && e.aura)
@@ -693,6 +745,49 @@ export function readRaidAuras(
     wave = next
   }
 
+  // The support tracks' options (free choices) and every spell each gives, followed deeper than the
+  // others and through force casts too; what they reach that the rest didn't joins the sources.
+  type Link = { spell: number; via?: 'triggered' | 'proc' | 'linked'; from?: number }
+  const trackCasts = (spell: number) => [
+    ...effects(spell)
+      .filter((e) => TRACK_CAST_EFFECTS.has(e.effect) && e.triggerSpell && e.triggerSpell !== spell && client.hasSpell(e.triggerSpell))
+      .map((e) => ({ spell: e.triggerSpell, via: 'triggered' as const })),
+    ...(triggered(spell) as { spell: number; via: 'triggered' | 'proc' | 'linked' }[]),
+  ]
+  const chainOf = (talent: TalentInfo): Link[] => {
+    const out: Link[] = []
+    const seen = new Set<number>()
+    let wave: Link[] = [...new Set(talent.ranks.map((r) => r.spell))].map((spell) => ({ spell }))
+    for (let depth = 0; depth <= TRACK_DEPTH && wave.length; depth++) {
+      const next: Link[] = []
+      for (const link of wave) {
+        if (seen.has(link.spell) || !client.hasSpell(link.spell)) continue
+        seen.add(link.spell)
+        out.push(link)
+        if (depth < TRACK_DEPTH) for (const t of trackCasts(link.spell)) next.push({ ...t, from: link.spell })
+      }
+      wave = next
+    }
+    return out
+  }
+  const trackTalents: { classId: number; spec: number; talent: TalentInfo; chain: Link[] }[] = []
+  for (const [classId, list] of talents) {
+    for (const t of list) {
+      if (!t.choiceGroup || t.spec === undefined) continue
+      trackTalents.push({ classId, spec: t.spec, talent: t, chain: chainOf(t) })
+    }
+  }
+  const sourced = new Set(sources.map((s) => `${s.spell}:${s.provider.talent}`))
+  for (const { classId, talent, chain } of trackTalents) {
+    const fields = { talent: talent.id, talentName: talent.name, ...withSpecs([talent.spec!]) }
+    for (const link of chain) {
+      const key = `${link.spell}:${talent.id}`
+      if (!link.via || sourced.has(key)) continue
+      sourced.add(key)
+      sources.push({ spell: link.spell, first: first(link.spell), provider: provider(classId, link.via, { ...fields, from: link.from }) })
+    }
+  }
+
   // Which sources count: an aura the spell puts on units; a passive's only when it reaches others
   // (else it's the talent itself); a triggered spell's when it reaches others or is in a group.
   const rows = new Map<number, SpellRow | undefined>()
@@ -827,6 +922,8 @@ export function readRaidAuras(
   // The groups: the server's every one, and the scripted ones auras here are in.
   const out: Record<number, AuraGroup> = {}
   const names = (spells: number[]) => spells.map((s) => client.spellName(s) ?? `Spell ${s}`)
+  const descriptions = new Map<number, string>()
+  for (const r of server.groupRules ?? []) if (r.description) descriptions.set(Number(r.group_id), String(r.description))
   for (const [id, rows] of [...groups.direct].sort((a, b) => a[0] - b[0])) {
     const ruleId = groups.rules.get(id)
     const spells = rows.filter((s) => s > 0)
@@ -841,11 +938,108 @@ export function readRaidAuras(
       ...(subgroups.length && { subgroups }),
       ...(types && { auraTypes: types, auraTypeNames: types.map(auraName) }),
       ...(RAID_GROUP_AURAS[id] && { areaOnly: true as const }),
+      ...(descriptions.has(id) && { description: descriptions.get(id) }),
     }
   }
   SCRIPTED_GROUPS.forEach((spells, i) => {
     out[-1 - i] = { id: -1 - i, rule: 'scripted', spells, spellNames: names(spells) }
   })
+
+  // The support tracks: each spec's free choices by level, and each option's spells and family.
+  const auraIds = new Set(auras.map((a) => a.id))
+  const auraOf = new Map(auras.map((a) => [a.id, a]))
+  const trackSpell = (link: Link): TrackSpell => {
+    const { spell } = link
+    const icon = client.spellIcon(spell)
+    const text = client.spellText(spell)
+    const cd = client.spellProcInfo(spell)
+    const duration = client.spellDuration(spell)
+    const spellGroups = groups.ofSpell.get(first(spell))
+    return {
+      id: spell,
+      name: client.spellName(spell) ?? `Spell ${spell}`,
+      ...(icon && { icon }),
+      ...(text && { text }),
+      ...(link.via && { via: link.via, from: link.from }),
+      ...(cd?.recoveryTime && { cooldown: cd.recoveryTime }),
+      ...(cd?.categoryRecoveryTime && { categoryCooldown: cd.categoryRecoveryTime }),
+      ...(duration !== undefined && { duration }),
+      ...(passive(spell) && { passive: true as const }),
+      ...(spellGroups?.length && { groups: spellGroups }),
+      ...(auraIds.has(first(spell)) && { aura: first(spell) }),
+    }
+  }
+  const family = (chain: Link[]): Pick<TrackOption, 'family' | 'familyGroup' | 'lockout'> => {
+    for (const [group, family] of TRACK_FAMILY_GROUPS) {
+      if (chain.some((l) => groups.has(first(l.spell), group))) return { family, familyGroup: group }
+    }
+    if (chain.some((l) => l.spell === EXHAUSTION)) return { family: 'raidCooldown', lockout: EXHAUSTION }
+    const fx = chain.flatMap((l) => auraOf.get(first(l.spell))?.effects ?? [])
+    if (fx.some((e) => e.hostile && e.aura === 87)) return { family: 'damageTaken' }
+    for (const e of fx) {
+      const found = !e.hostile && TRACK_FAMILY_CATEGORIES[e.category]
+      if (found) return { family: found }
+    }
+    return {}
+  }
+  const tracks: SupportTrack[] = []
+  const bySpec = new Map<string, typeof trackTalents>()
+  for (const t of trackTalents) {
+    const key = `${t.classId}:${t.spec}`
+    bySpec.set(key, [...(bySpec.get(key) ?? []), t])
+  }
+  for (const list of bySpec.values()) {
+    const { classId, spec } = list[0]!
+    const tiers = new Map<number, TrackOption[]>()
+    const levels = new Map<number, number>()
+    for (const { talent, chain } of list) {
+      const group = talent.choiceGroup!
+      levels.set(group, Math.min(levels.get(group) ?? Infinity, talent.level ?? 0))
+      tiers.set(group, [
+        ...(tiers.get(group) ?? []),
+        {
+          talent: talent.id,
+          name: talent.name,
+          ...(talent.icon && { icon: talent.icon }),
+          spells: chain.map(trackSpell),
+          ...family(chain),
+        },
+      ])
+    }
+    tracks.push({
+      classId,
+      className: className.get(classId) ?? `Class ${classId}`,
+      spec,
+      specName: specName.get(spec) ?? `Spec ${spec}`,
+      tiers: [...tiers]
+        .map(([choiceGroup, options]) => ({ choiceGroup, level: levels.get(choiceGroup)!, options: options.sort((a, b) => a.talent - b.talent) }))
+        .sort((a, b) => a.level - b.level || a.choiceGroup - b.choiceGroup),
+    })
+  }
+  tracks.sort((a, b) => a.classId - b.classId || a.spec - b.spec)
+
+  // The trees' either-or spots: the class tree's, and each spec's.
+  const talentChoices: TalentChoice[] = []
+  for (const [classId, list] of [...talents].sort((a, b) => a[0] - b[0])) {
+    const specs = [undefined, ...[...new Set(list.map((t) => t.spec).filter((s) => s !== undefined))].sort((a, b) => a - b)]
+    for (const spec of specs) {
+      const tree = list.filter((t) => t.spec === spec && !t.choiceGroup)
+      const pairs = choicePairs(tree)
+      for (const [id, other] of pairs) {
+        if (id > other.id) continue
+        const pair = [tree.find((t) => t.id === id)!, other]
+        talentChoices.push({
+          classId,
+          className: className.get(classId) ?? `Class ${classId}`,
+          ...(spec !== undefined && { spec, specName: specName.get(spec) ?? `Spec ${spec}` }),
+          row: other.row!,
+          column: other.column!,
+          talents: pair.map((t) => ({ id: t.id, name: t.name, ...(t.icon && { icon: t.icon }), spells: t.ranks.map((r) => r.spell) })),
+        })
+      }
+    }
+  }
+  talentChoices.sort((a, b) => a.classId - b.classId || (a.spec ?? 0) - (b.spec ?? 0) || a.row - b.row || a.column - b.column)
 
   return {
     schemaVersion: AURA_SCHEMA_VERSION,
@@ -855,6 +1049,8 @@ export function readRaidAuras(
     groups: out,
     auras,
     clashes,
+    tracks,
+    talentChoices,
   }
 }
 

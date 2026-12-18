@@ -62,6 +62,8 @@ export interface AuraGroup {
    * counted, so a talent's personal copy of the stat isn't (SpellMgr::IsEffectInSameEffectStackGroup).
    */
   areaOnly?: true
+  /** The server's note on the group (spell_group_stack_rules.description), when it has one. */
+  description?: string
 }
 
 /**
@@ -223,6 +225,89 @@ export interface AuraClash {
   sameCasterOnly?: true
 }
 
+/**
+ * What a support track option gives, which the other support specs' options in the same family
+ * give too:
+ * - hit, crit, armor, haste: the stat for the raid.
+ * - power: attack power and spell power for the raid.
+ * - burstHaste: a haste burst for the raid, which leaves a debuff that stops the next.
+ * - damageTaken: a debuff that makes an enemy take more damage.
+ * - raidCooldown: a cooldown that empowers the raid for a while and leaves Exhaustion (`lockout`)
+ *   on each target, which stops any of the family landing again until it fades.
+ */
+export type TrackFamily = 'hit' | 'crit' | 'armor' | 'haste' | 'power' | 'burstHaste' | 'damageTaken' | 'raidCooldown'
+
+/** A spell a support track option gives: the talent's own, or one cast by those in turn. */
+export interface TrackSpell {
+  id: number
+  name: string
+  icon?: string
+  text?: string
+  /** How it comes: missing for the talent's own spell; else cast by `from`. */
+  via?: 'triggered' | 'proc' | 'linked'
+  from?: number
+  /** Its cooldown, and its category's, in ms; missing when none. */
+  cooldown?: number
+  categoryCooldown?: number
+  /** How long it lasts in ms; -1 until cancelled; missing when Spell.dbc gives none. */
+  duration?: number
+  passive?: true
+  /** The spell groups it's in (with those holding them), ascending; see `AuraDataFile.groups`. */
+  groups?: number[]
+  /** Its first rank's entry in `auras`, when it puts an aura there. */
+  aura?: number
+}
+
+export interface TrackOption {
+  /** TalentInfo.id in items.json. */
+  talent: number
+  name: string
+  icon?: string
+  /** Every spell it gives: its own first, then each one those cast, in the order they're reached. */
+  spells: TrackSpell[]
+  family?: TrackFamily
+  /**
+   * The server's spell group for the family (2113xxx), when one of the option's spells is in it.
+   * Missing when the server keeps the option out of the group, as it does for a few: then the
+   * option stacks with the family's others.
+   */
+  familyGroup?: number
+  /** For raidCooldown: the Exhaustion aura each target is left with. */
+  lockout?: number
+}
+
+/** One pick of a support track: a free choice (CharacterAdvancement group) of one of two options. */
+export interface TrackTier {
+  choiceGroup: number
+  /** The level it opens at. */
+  level: number
+  options: TrackOption[]
+}
+
+/** A support spec's track: its free choices, by level. The server keeps one pick per tier. */
+export interface SupportTrack {
+  classId: number
+  className: string
+  spec: number
+  specName: string
+  tiers: TrackTier[]
+}
+
+/**
+ * Two talents the game's talent window draws in one spot of a tree (an octagon): a character
+ * learns one of them, not both. The server doesn't check it; the window does.
+ */
+export interface TalentChoice {
+  classId: number
+  className: string
+  /** The spec whose tree it's in; missing for the class tree. */
+  spec?: number
+  specName?: string
+  row: number
+  column: number
+  talents: { id: number; name: string; icon?: string; spells: number[] }[]
+}
+
 export interface AuraDataFile {
   schemaVersion: number
   /** The items.json dataVersion these auras go with. */
@@ -235,4 +320,8 @@ export interface AuraDataFile {
   auras: RaidAura[]
   /** Every pair of auras here that the server keeps from stacking, by group or spell slot. */
   clashes: AuraClash[]
+  /** The support specs' tracks. */
+  tracks: SupportTrack[]
+  /** The talent trees' either-or picks (the support tracks' are in `tracks`). */
+  talentChoices: TalentChoice[]
 }

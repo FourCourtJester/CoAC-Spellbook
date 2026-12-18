@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import type { TalentInfo } from '../../src/data/schema.ts'
 import type { ClientData } from './clientData.ts'
-import { auraCategory, effectTarget, harmful, readRaidAuras, scriptPrefixes, SpellGroups, sameEffectGroup, spellSpecific } from './raidAuras.ts'
+import {
+  auraCategory,
+  effectTarget,
+  harmful,
+  patchValues,
+  readRaidAuras,
+  scriptPrefixes,
+  SpellGroups,
+  sameEffectGroup,
+  spellSpecific,
+} from './raidAuras.ts'
 
 interface FakeSpell {
   name: string
@@ -16,6 +26,7 @@ interface FakeSpell {
   attributesEx3?: number
   range?: number
   radius?: [number, number, number]
+  cooldown?: number
 }
 
 /** A client with just the spells a test names. */
@@ -42,6 +53,7 @@ function fakeClient(spells: Record<number, FakeSpell>): ClientData {
     },
     spellRequirements: (id: number) => (spells[id] ? { passive: !!spells[id]!.passive } : undefined),
     spellDuration: (id: number) => spells[id]?.duration,
+    spellProcInfo: (id: number) => (spells[id] ? { recoveryTime: spells[id]!.cooldown ?? 0, categoryRecoveryTime: 0 } : undefined),
     spellStacks: () => 0,
     spellName: (id: number) => spells[id]?.name,
     spellIcon: () => undefined,
@@ -49,8 +61,8 @@ function fakeClient(spells: Record<number, FakeSpell>): ClientData {
   } as unknown as ClientData
 }
 
-const talent = (id: number, spells: number[], spec?: number): TalentInfo =>
-  ({ id, name: `Talent ${id}`, ...(spec && { spec }), ranks: spells.map((spell) => ({ spell, text: '', effects: [] })) }) as TalentInfo
+const talent = (id: number, spells: number[], spec?: number, extra: Partial<TalentInfo> = {}): TalentInfo =>
+  ({ id, name: `Talent ${id}`, ...(spec && { spec }), ranks: spells.map((spell) => ({ spell, text: '', effects: [] })), ...extra }) as TalentInfo
 
 describe('spell groups', () => {
   // Group 1 holds 10 and group 2; group 2 holds 20 and 21. Group 3 holds 10 and 20 too.
@@ -280,5 +292,112 @@ describe('raid auras', () => {
   it('maps class names to script files', () => {
     expect(scriptPrefixes('Witch Hunter')).toEqual(['AscensionWitchHunter'])
     expect(scriptPrefixes('Knight of Xoroth')).toEqual(['AscensionKnightofXoroth', 'AscensionXoroth'])
+  })
+})
+
+describe('support tracks', () => {
+  const spells: Record<number, FakeSpell> = {
+    // A hit aura, in the server's hit family group.
+    10: { name: 'Hit Aura', passive: true, effects: [{ effect: 35, aura: 54, value: 1 }] },
+    // A haste banner the server leaves out of the haste group: a force cast of a raid aura.
+    20: { name: 'Banner', effects: [{ effect: 140, triggerSpell: 21 }], cooldown: 30000 },
+    21: { name: 'Banner Aura', effects: [{ effect: 35, aura: 192, value: 5 }] },
+    // A debuff, cast by a proc of a force-cast aura, -2% damage taken in Spell.dbc, +2% on the server.
+    30: { name: 'Debuff Talent', passive: true, effects: [{ effect: 140, triggerSpell: 31 }] },
+    31: { name: 'Debuff Proc', passive: true, effects: [{ aura: 42, triggerSpell: 32 }] },
+    32: { name: 'Debuff Hit', effects: [{ effect: 2 }] },
+    803513: { name: 'To The Bone', effects: [{ aura: 22, misc: 126, value: -20, target: 6 }, { aura: 87, misc: 126, value: -2, target: 6 }] },
+    // A raid cooldown with no aura of its own, which leaves Exhaustion.
+    40: { name: 'Cooldown', effects: [{ effect: 142, triggerSpell: 41 }], cooldown: 60000 },
+    41: { name: 'Cooldown Aura', effects: [{ aura: 231, triggerSpell: 42, target: 21 }, { effect: 64, triggerSpell: 573255, target: 21 }] },
+    42: { name: 'Cooldown Hit', effects: [{ effect: 2 }] },
+    573255: { name: 'Exhaustion', effects: [{ aura: 4, target: 21 }] },
+    // Two talents in one spot of the class tree.
+    50: { name: 'Left', passive: true, effects: [{ aura: 29, value: 5 }] },
+    51: { name: 'Right', passive: true, effects: [{ aura: 29, value: 5 }] },
+  }
+  const client = fakeClient(spells)
+  const server = {
+    groupMembers: [{ id: 2113012, spell_id: 10 }],
+    groupRules: [{ group_id: 2113012, stack_rule: 1, description: 'CoA class auras: hit:all' }],
+    linked: [{ spell_trigger: 32, spell_effect: 803513, type: 0 }],
+  }
+  const choice = (id: number, spell: number, group: number, level: number) => talent(id, [spell], 11, { choiceGroup: group, level })
+  const talents = new Map([
+    [
+      1,
+      [
+        choice(1, 10, 500, 20),
+        choice(2, 20, 500, 20),
+        choice(3, 30, 600, 40),
+        choice(4, 40, 600, 40),
+        talent(5, [50], undefined, { row: 2, column: 1 }),
+        talent(6, [51], undefined, { row: 2, column: 1 }),
+      ],
+    ],
+  ])
+  const classes = [{ id: 1, name: 'Guardian', specs: [{ id: 11, name: 'Inspiration' }] }]
+  const file = readRaidAuras(client, {}, server, talents, classes, 60, { dataVersion: 'v' })
+  const tiers = file.tracks[0]!.tiers
+  const option = (talent: number) => tiers.flatMap((t) => t.options).find((o) => o.talent === talent)
+
+  it('lists each support spec\'s tiers by level, with both options', () => {
+    expect(file.tracks).toHaveLength(1)
+    expect(file.tracks[0]).toMatchObject({ classId: 1, className: 'Guardian', spec: 11, specName: 'Inspiration' })
+    expect(tiers.map((t) => [t.choiceGroup, t.level, t.options.map((o) => o.talent)])).toEqual([
+      [500, 20, [1, 2]],
+      [600, 40, [3, 4]],
+    ])
+  })
+
+  it('gives every spell an option reaches, aura or not, with cooldowns and groups', () => {
+    expect(option(2)?.spells).toEqual([
+      { id: 20, name: 'Banner', cooldown: 30000 },
+      { id: 21, name: 'Banner Aura', via: 'triggered', from: 20, aura: 21 },
+    ])
+    expect(option(1)?.spells).toEqual([{ id: 10, name: 'Hit Aura', passive: true, groups: [2113012], aura: 10 }])
+    expect(option(3)?.spells.map((s) => [s.id, s.via])).toEqual([
+      [30, undefined],
+      [31, 'triggered'],
+      [32, 'proc'],
+      [803513, 'linked'],
+    ])
+    expect(option(4)?.spells.map((s) => s.id)).toEqual([40, 41, 42, 573255])
+  })
+
+  it('puts each option in its family', () => {
+    expect(option(1)).toMatchObject({ family: 'hit', familyGroup: 2113012 })
+    expect(option(2)).toMatchObject({ family: 'haste' })
+    expect(option(2)?.familyGroup).toBeUndefined()
+    expect(option(3)).toMatchObject({ family: 'damageTaken' })
+    expect(option(4)).toMatchObject({ family: 'raidCooldown', lockout: 573255 })
+  })
+
+  it('reads the debuffs past the usual depth, with the server\'s value', () => {
+    const debuff = file.auras.find((a) => a.id === 803513)
+    expect(debuff?.effects.map((e) => [e.value, e.category])).toEqual([
+      [-20, 'resistanceReduction'],
+      [2, 'damageTaken'],
+    ])
+    expect(debuff?.providers).toEqual([
+      { classId: 1, className: 'Guardian', talent: 3, talentName: 'Talent 3', specs: [11], specNames: ['Inspiration'], via: 'linked', from: 32 },
+    ])
+    expect(patchValues(1, [{ aura: 87, value: -2 }])).toEqual([{ aura: 87, value: -2 }])
+  })
+
+  it('lists the trees\' either-or spots, and the groups\' descriptions', () => {
+    expect(file.talentChoices).toEqual([
+      {
+        classId: 1,
+        className: 'Guardian',
+        row: 2,
+        column: 1,
+        talents: [
+          { id: 5, name: 'Talent 5', spells: [50] },
+          { id: 6, name: 'Talent 6', spells: [51] },
+        ],
+      },
+    ])
+    expect(file.groups[2113012]?.description).toBe('CoA class auras: hit:all')
   })
 })
