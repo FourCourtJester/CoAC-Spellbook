@@ -512,6 +512,9 @@ export interface Enchant {
 /** The five primary stats. */
 export type PrimaryStats = Record<'strength' | 'agility' | 'stamina' | 'intellect' | 'spirit', number>
 
+/** A spec's role in a group. Its icon is `icons/role_<role>.png`. */
+export type SpecRole = 'tank' | 'healer' | 'damage' | 'support'
+
 export interface SpecInfo {
   id: number
   name: string
@@ -519,6 +522,11 @@ export interface SpecInfo {
   token?: string
   icon?: string
   primaryStat?: string
+  /**
+   * Its role, from the client's ChrSpecs.dbc. A support spec (one with a support track) is
+   * "support" though most also deal damage.
+   */
+  role?: SpecRole
   description?: string
 }
 

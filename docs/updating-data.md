@@ -111,7 +111,7 @@ The files it extracts:
 | `Faction.dbc` | optional | faction names for required reputation |
 | `ItemDisplayInfo.dbc` | optional | item icon names |
 | `ChrClasses.dbc`, `ChrRaces.dbc` | optional | class and race pickers |
-| `ChrSpecs.dbc` | optional | specs and their icons |
+| `ChrSpecs.dbc` | optional | specs, their icons and their roles (tank, healer, damage or support) |
 | `gtCombatRatings.dbc`, `gtOCTClassCombatRatingScalar.dbc` | optional | rating conversions and percentages in the stats |
 | `gtChanceToMeleeCrit.dbc`, `gtChanceToMeleeCritBase.dbc`, `gtChanceToSpellCrit.dbc`, `gtChanceToSpellCritBase.dbc` | optional | crit chance from agility and intellect (spell crit in the stats) |
 | `CharacterAdvancement.dbc`, `CharacterAdvancementClassTypes.dbc`, `CharacterAdvancementTabTypes.dbc`, `SpellIcon.dbc` | optional | CoAC's talent trees (the planner's Talents view, with their icons) |
@@ -399,6 +399,22 @@ npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
 ```
 
 Icons it can't find are listed at the end; the site shows the game's question mark for them.
+
+### Role icons
+
+Each spec's `role` in `items.json` comes from ChrSpecs.dbc's flags: support if the spec is flagged
+for support (the six specs with a support track), else tank or healer if flagged, else damage. The
+icon step writes one icon per role, `public/icons/role_tank.png`, `role_healer.png`,
+`role_damage.png` and `role_support.png`, cut from the group finder's
+`Interface\LFGFrame\UI-LFG-ICON-ROLES`. CoAC's version is 256×256 with four 66px badges in a 2×2
+grid: the green flag (support, the group finder's fourth role), healer, tank and damage. The
+client's `GetTexCoordsForRole` would override those cells if its Lua defined it (it doesn't today).
+`reports/role-icons.md` lists each pick, the cells the client defines and the textures named for a
+role; `--dump-role-textures` saves those textures as PNGs in `reports/role-textures/` to look at. To use another texture for a role, name it in `config/role-icons.json`:
+
+```json
+{ "support": "Interface\\Icons\\Spell_Holy_PowerInfusion" }
+```
 
 ### Talent tree backgrounds
 

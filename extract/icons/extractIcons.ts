@@ -86,16 +86,17 @@ export interface IconResult {
 /**
  * Writes `<outDir>/<name>.png` for each icon, reading `Interface\Icons\<name>.blp` with `read`.
  * Files whose bytes are unchanged are left alone, so git sees only real changes, and PNGs for
- * icons no longer used are removed.
+ * icons no longer used are removed, except the files in `others` (written by another step).
  */
 export function writeIcons(
   names: string[],
   read: (inner: string) => Uint8Array | undefined,
   outDir: string,
+  others: Iterable<string> = [],
 ): IconResult {
   mkdirSync(outDir, { recursive: true })
   const result: IconResult = { written: 0, unchanged: 0, removed: 0, missing: [], failed: [] }
-  const keep = new Set<string>()
+  const keep = new Set<string>(others)
   for (const name of names) {
     const blp = read(iconPath(name))
     if (!blp) {

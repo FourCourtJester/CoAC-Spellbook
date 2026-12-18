@@ -1,6 +1,7 @@
 /**
  * Extracts the icons the item data and the spell export use from a CoAC client's MPQ archives
- * into public/icons, as PNGs, and the talent trees' backgrounds into public/talent-backgrounds.
+ * into public/icons, as PNGs, with the group finder's role icons (role_<role>.png), and the talent
+ * trees' backgrounds into public/talent-backgrounds.
  * Run it after the item extraction, which decides which icons are needed.
  *
  *   npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
@@ -9,13 +10,16 @@
  * replaced are the ones the game shows. The game must be closed.
  */
 import './dbc/production.ts'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import type { ItemDataFile } from '../src/data/schema.ts'
 import type { SpellDataFile } from '../src/data/spellSchema.ts'
 import { openClient } from './dbc/clientArchives.ts'
 import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
 import { iconNames, writeIcons } from './icons/extractIcons.ts'
+import { decodeBlp } from './icons/blp.ts'
+import { encodePng } from './icons/png.ts'
+import { roleIconFile, roleIconReport, ROLES, writeRoleIcons } from './icons/roleIcons.ts'
 import { backgroundReport, writeTreeBackgrounds } from './icons/treeBackgrounds.ts'
 
 const { values: args, positionals } = parseArgs({
@@ -25,6 +29,8 @@ const { values: args, positionals } = parseArgs({
     spells: { type: 'string', default: 'public/data/spells.json' },
     out: { type: 'string', default: 'public/icons' },
     backgrounds: { type: 'string', default: 'public/talent-backgrounds' },
+    // Saves every texture named for a role to reports/role-textures, to choose role icons from.
+    'dump-role-textures': { type: 'boolean', default: false },
   },
   allowPositionals: true,
 })
@@ -45,7 +51,8 @@ async function main() {
 
   const client = await openClient(toLocalPath(given))
   try {
-    const result = writeIcons(names, (inner) => client.read(inner)?.data, args.out!)
+    const source = { search: (mask: string) => client.search(mask), read: (inner: string) => client.read(inner)?.data }
+    const result = writeIcons(names, source.read, args.out!, ROLES.map(roleIconFile))
     console.log(
       `${result.written} written, ${result.unchanged} unchanged, ${result.removed} removed (no longer used)`,
     )
@@ -54,14 +61,32 @@ async function main() {
     }
     for (const f of result.failed) console.log(`Could not decode ${f.name}: ${f.error}`)
 
+    const roleOverridesFile = 'config/role-icons.json'
+    const roleOverrides = existsSync(roleOverridesFile) ? (JSON.parse(readFileSync(roleOverridesFile, 'utf8')) as Record<string, string>) : {}
+    const roles = writeRoleIcons(source, args.out!, roleOverrides)
+    writeFileSync('reports/role-icons.md', roleIconReport(roles))
+    if (args['dump-role-textures']) {
+      mkdirSync('reports/role-textures', { recursive: true })
+      for (const path of roles.candidates) {
+        const data = source.read(path)
+        if (!data) continue
+        try {
+          const img = decodeBlp(data)
+          const name = path.replace(/^Interface\\/i, '').replace(/\.blp$/i, '').replace(/\\/g, '_')
+          writeFileSync(`reports/role-textures/${name}.png`, encodePng(img))
+          console.log(`Saved ${path} (${img.width}×${img.height})`)
+        } catch (err) {
+          console.log(`Could not decode ${path}: ${err instanceof Error ? err.message : err}`)
+        }
+      }
+    }
+    console.log(
+      `Role icons: ${roles.picked.map((p) => `${p.role} ${p.size ? `from ${p.source}` : `not written (${p.error})`}`).join('; ')}; see reports/role-icons.md`,
+    )
+
     const overridesFile = 'config/talent-backgrounds.json'
     const overrides = existsSync(overridesFile) ? (JSON.parse(readFileSync(overridesFile, 'utf8')) as Record<string, string>) : {}
-    const trees = writeTreeBackgrounds(
-      file,
-      { search: (mask) => client.search(mask), read: (inner) => client.read(inner)?.data },
-      args.backgrounds!,
-      overrides,
-    )
+    const trees = writeTreeBackgrounds(file, source, args.backgrounds!, overrides)
     writeFileSync('reports/talent-backgrounds.md', backgroundReport(trees))
     const found = trees.picked.filter((p) => p.source).length
     console.log(
