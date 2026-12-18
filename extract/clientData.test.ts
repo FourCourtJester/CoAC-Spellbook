@@ -184,7 +184,8 @@ describe('enchant spells', () => {
   })
 
   it('reads a variable in capitals as in lower case', () => {
-    expect(client.spellText(10)).toBe('Increases hit rating by 15.')
+    // $11S1 is $11s1, at the planner's level 60: 15 less 0.2 for each of 10 levels.
+    expect(client.spellText(10)).toBe('Increases hit rating by 13.')
   })
 
   it("scales a spell's values with the level only when asked", () => {
@@ -203,6 +204,49 @@ describe('enchant spells', () => {
     expect(client.spellEffects(13, 60)[0]?.value).toBe(-45)
     expect(client.spellEffects(13, 30)[0]?.value).toBe(-30)
     expect(client.spellText(13)).toBe('Spell penetration 15.')
+  })
+})
+
+describe('spell text values at the level', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'client-'))
+  const spells: Record<number, number | string>[] = [
+    // Protector's Hand: 390 Armor at spell level 30 and 25 a level, 1140 at 60, as the server gives it.
+    { 0: 30, 38: 30, 39: 30, 71: 6, 95: 22, 74: 1, 80: 389, 77: floatBits(25), 136: 'Armor', 170: 'Increases Armor by $s1.' },
+    // Weakening Venom adds its scaling itself, and negates the debuff's two negative values.
+    { 0: 31, 38: 12, 39: 12, 71: 6, 95: 99, 74: 1, 80: -24, 77: floatBits(-4.4), 136: 'Venom', 170: 'Reduces attack power by ${-($m1+$ppl1)}.' },
+    // Gutpiercer: ${-($m1+0)} of a -20 is 20.
+    { 0: 32, 71: 6, 95: 22, 74: 1, 80: -21, 136: 'Curse', 170: 'Reduces resistances by ${-($m1+0)}.' },
+    // A cooldown cut of -2 sec reads 2, as Blizzard's own tooltips show it.
+    { 0: 33, 71: 6, 95: 107, 74: 1, 80: -2001, 136: 'Quick', 170: 'Reduces the cooldown by ${$m1/1000} sec.' },
+    // Legionfel Pact: 0.66 a level for 59 levels is 38.94, which the server truncates to 38.
+    { 0: 34, 37: 60, 38: 1, 39: 1, 71: 6, 95: 22, 74: 1, 80: -1, 77: floatBits(0.66), 136: 'Pact', 170: 'Fire resistance by $ppl1.' },
+    // Forbidden Ritual: 225 to 237 at spell level 17, 5 a level to 22, as a range.
+    { 0: 35, 37: 22, 38: 17, 39: 17, 71: 6, 95: 69, 74: 12, 80: 224, 77: floatBits(5), 136: 'Ritual', 170: 'Absorbs $s1 damage.' },
+  ]
+  writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
+  for (const name of ['SpellItemEnchantment', 'ItemRandomProperties', 'ItemSet', 'SkillLineAbility']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
+  const client = new ClientData(dir)
+
+  it('shows values with their per-level scaling, as the server applies it', () => {
+    expect(client.spellText(30)).toBe('Increases Armor by 1140.')
+    expect(client.spellEffects(30, 60)[0]?.value).toBe(1140)
+    expect(client.spellText(35)).toBe('Absorbs 250 to 261 damage.')
+  })
+
+  it("doesn't scale the values of a text that adds the scaling itself", () => {
+    // -23 and -211 (4.4 for 48 levels, truncated), negated.
+    expect(client.spellText(31)).toBe('Reduces attack power by 234.')
+    expect(client.spellEffects(31, 60)[0]?.value).toBe(-234)
+  })
+
+  it('keeps the sign of values in a formula and shows the result without it', () => {
+    expect(client.spellText(32)).toBe('Reduces resistances by 20.')
+    expect(client.spellText(33)).toBe('Reduces the cooldown by 2 sec.')
+  })
+
+  it('truncates the per-level scaling as the server does', () => {
+    expect(client.spellText(34)).toBe('Fire resistance by 38.')
+    expect(client.spellEffects(34, 60)[0]?.value).toBe(38)
   })
 })
 
