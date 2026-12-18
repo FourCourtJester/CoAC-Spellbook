@@ -209,7 +209,8 @@ npm run data:fetch -- --ref live-2026-11-28
 
 ### Versions
 
-The data carries three numbers, in `manifest.json` and at the top of `items.json` and `spells.json`:
+The data carries three numbers, in `manifest.json` and at the top of `items.json`, `spells.json` and
+`auras.json`:
 
 | Field | What it is | Changes when |
 | --- | --- | --- |
@@ -608,6 +609,37 @@ mask) pass the filter: the file says which spells the scripts name, not which th
 These tables arrive with the world database: the first update after they were added rebuilds it on
 its own. SpellCastTimes.dbc is new too, so cast times need one update that reads the client
 (`npm run update` without `--no-client`).
+
+## Aura export (for raid planners)
+
+The extract also writes `public/data/auras.json` for raid planners (Vanguard): every buff and
+debuff the classes put on units, with the server's rules for which of them stack. The shape is in
+`src/data/auraSchema.ts`, built by `scripts/extract/raidAuras.ts`. Like `spells.json` it needs the
+client data, so `npm run update -- --no-client` doesn't write it.
+
+- `auras`: one per spell, by its first rank (`id`), at its rank at the level cap (`spell`). Each has
+  its `kind` (buff, debuff or mixed), `target` and `targets` (self, pet, owner, ally, allyArea,
+  party, raid, enemy, enemyArea), `range` and `radius` in yards, `duration` in ms (-1 lasts until
+  cancelled), the server `groups` it's in, its `specific` slot (seals, auras, curses, stings...),
+  whether several casters each keep one on a unit (`stacksFromSeveralCasters`), and its `effects`:
+  each aura type by number and name, its value, who it lands on and a `category` (armorReduction,
+  damageTaken, critTaken, hitTaken, hit, crit, haste...). An effect in an exclusiveSameEffect group
+  names it in `sameEffectGroup`: of the effects in one such group on a unit, only the largest counts.
+- `providers`: the class, the specs and the talent behind each aura, and how: a class spell
+  (`class`, `trainer`), a talent's spell or a spell it teaches (`talent`), a spec's taught spell or
+  replacement (`taught`, `replacement`), cast by another spell (`proc`, `triggered`, `linked`, with
+  `from`), or named by the class's C++ scripts on the server (`script`, only for spells in a spell
+  group).
+- `groups`: every row of `spell_group` with its `spell_group_stack_rules` rule, and the planner's
+  scripted sets (negative IDs). For exclusiveSameEffect groups, `auraTypes` are the aura types the
+  server counts: set for CoA's raid groups 2000180-2000184 (which count only party and raid auras,
+  `areaOnly`), the commonest one among the group's spells for the others.
+- `clashes`: every pair of auras that can't both be on a unit, by a group rule or a specific slot.
+  `sameCasterOnly` pairs clash only when one player casts both.
+
+The rules follow the server's `Aura::CanStackWith`, `SpellMgr::CheckSpellGroupStackRules` and
+`SpellInfo::LoadSpellSpecific`. Left out: consumables, racials, items, and what totems and pets cast
+as creatures. The extract logs the raid groups' spells no class gives.
 
 ## Troubleshooting
 

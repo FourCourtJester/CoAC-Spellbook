@@ -1,0 +1,238 @@
+/**
+ * public/data/auras.json: the buffs and debuffs the classes put on players and enemies, with the
+ * server's rules for which of them stack. Written by the data update next to items.json, with the
+ * same dataVersion. The planner doesn't read it; Vanguard (the raid planner) does. See
+ * docs/updating-data.md.
+ */
+
+export const AURA_SCHEMA_VERSION = 1
+
+/**
+ * Who an aura lands on, broadest last within each side:
+ * - self: the caster only.
+ * - pet: the caster's pet; owner: the pet's master (a pet's spell).
+ * - ally: one friendly target the caster picks; allyArea: friendly units around a point or the
+ *   caster, party or not.
+ * - party: the caster's party; raid: the caster's raid.
+ * - enemy: one enemy; enemyArea: enemies around a point, the caster or the target.
+ */
+export type AuraTarget = 'self' | 'pet' | 'owner' | 'ally' | 'allyArea' | 'party' | 'raid' | 'enemy' | 'enemyArea'
+
+/**
+ * spell_group_stack_rules, as the server applies them (SpellMgr::CheckSpellGroupStackRules,
+ * Aura::CanStackWith):
+ * - default: no rule; the group is only a part of others (see `AuraGroup.subgroups`).
+ * - exclusive: one of the group's auras on a unit at a time, whoever cast them; the newer replaces.
+ * - exclusiveFromSameCaster: one per caster; different casters' stack.
+ * - exclusiveSameEffect: they all stay on, but of the effects the group counts (`auraTypes`), only
+ *   the largest (by absolute value) of the group's applies. See `AuraEffect.sameEffectGroup`.
+ * - exclusiveHighest: one at a time; a weaker one can't replace a stronger.
+ * - exclusiveStrongest: one at a time; the strongest is kept.
+ * - scripted: no spell group; a server script removes the others when one is cast (below zero).
+ */
+export type GroupRule =
+  | 'default'
+  | 'exclusive'
+  | 'exclusiveFromSameCaster'
+  | 'exclusiveSameEffect'
+  | 'exclusiveHighest'
+  | 'exclusiveStrongest'
+  | 'scripted'
+
+export interface AuraGroup {
+  id: number
+  rule: GroupRule
+  /** The stack_rule number (0 to 5); missing for a group without a rule row or a scripted one. */
+  ruleId?: number
+  /** The group's own spells (first ranks), without its subgroups'. */
+  spells: number[]
+  /** The spells' names, in the same order. */
+  spellNames: string[]
+  /** Groups whose spells belong to this one too (spell_group rows with a negative spell_id). */
+  subgroups?: number[]
+  /**
+   * For exclusiveSameEffect: the aura types (numbers) the group counts. The server sets them for
+   * its raid groups 2000180-2000184 and takes the commonest aura type of the group's spells for
+   * the others.
+   */
+  auraTypes?: number[]
+  auraTypeNames?: string[]
+  /**
+   * For the raid groups 2000180-2000184: only area-aura effects (party, raid and the like) are
+   * counted, so a talent's personal copy of the stat isn't (SpellMgr::IsEffectInSameEffectStackGroup).
+   */
+  areaOnly?: true
+}
+
+/**
+ * What an effect does, for telling raid buffs apart. The value's sign and the effect's target say
+ * which way: armorReduction and damageTaken are debuffs on enemies, for instance, and hit with a
+ * negative value on an enemy makes it miss more.
+ */
+export type AuraCategory =
+  | 'armor'
+  | 'armorReduction'
+  | 'resistance'
+  | 'resistanceReduction'
+  | 'penetration'
+  | 'damageTaken'
+  | 'damageReduction'
+  | 'critTaken'
+  | 'hitTaken'
+  | 'hit'
+  | 'crit'
+  | 'haste'
+  | 'attackSpeedSlow'
+  | 'castSpeedSlow'
+  | 'attackPower'
+  | 'attackPowerReduction'
+  | 'spellPower'
+  | 'damageDone'
+  | 'damageDoneReduction'
+  | 'stats'
+  | 'rating'
+  | 'expertise'
+  | 'healing'
+  | 'healingReduction'
+  | 'regen'
+  | 'dot'
+  | 'hot'
+  | 'absorb'
+  | 'threat'
+  | 'movement'
+  | 'control'
+  | 'spellModifier'
+  | 'proc'
+  | 'dummy'
+  | 'other'
+
+export interface AuraEffect {
+  /** Which of the spell's three effects (0 for the first). */
+  index: number
+  /** The aura type: its number, and the server's name for it (SpellAuraDefines.h). */
+  aura: number
+  auraName: string
+  /** The effect's misc value: a school mask for resistances and damage, a stat, a rating mask. */
+  misc: number
+  miscB?: number
+  /** The amount at the level cap (a percent for _PCT and _PERCENT auras). */
+  value: number
+  target: AuraTarget
+  /** Lands on enemies. */
+  hostile?: true
+  /** Applied by an area-aura effect (party, raid, friend, enemy, pet, owner). */
+  area?: true
+  category: AuraCategory
+  /**
+   * The exclusiveSameEffect group that counts this effect: of all the auras on a unit with
+   * effects in the same group, only the largest value (absolute) applies.
+   */
+  sameEffectGroup?: number
+  /** For proc auras: the spell the proc casts. */
+  triggerSpell?: number
+}
+
+/**
+ * How a class gets an aura:
+ * - class: a spell the class learns by level (or from its trainer: trainer).
+ * - talent: a talent's spell, or a spell its rank teaches.
+ * - taught: a spell a spec's spell or talent teaches (TaughtAbilities).
+ * - replacement: a spec's talent replacing one of the class's spells (TalentReplacements).
+ * - proc, triggered, linked: cast by another aura's proc, by another spell's effect, or with
+ *   another spell (spell_linked_spell); `from` is that spell.
+ * - script: the class's C++ scripts on the server cast it (`scripts` names the files). Only spells
+ *   in one of the server's spell groups are read this way.
+ */
+export interface AuraProvider {
+  classId: number
+  className: string
+  /** The specs that get it; missing for every spec of the class. */
+  specs?: number[]
+  specNames?: string[]
+  /** The talent that grants it (TalentInfo.id in items.json), when one does. */
+  talent?: number
+  talentName?: string
+  via: 'class' | 'trainer' | 'talent' | 'taught' | 'replacement' | 'proc' | 'triggered' | 'linked' | 'script'
+  from?: number
+  /** For script: the server's files (src/server/coa) that name the spell. */
+  scripts?: string[]
+  /** The level the class learns it at, when the tables give one. */
+  level?: number
+}
+
+/** The spell-specific slots the server keeps one of (SpellInfo::GetSpellSpecific). */
+export interface AuraSpecific {
+  /** The server's SpellSpecificType, lower-cased without its prefix: 'seal', 'aspect', 'curse'... */
+  type: string
+  /**
+   * any: one of this type on a unit, whoever cast it (armors, presences, elemental shields).
+   * sameCaster: one of this type per caster (seals, auras, stings, curses, aspects).
+   */
+  scope: 'any' | 'sameCaster'
+  /** A talent that lets the caster keep a second one (Sting Specialist, Curseweaver). */
+  exceptTalentSpell?: number
+}
+
+export interface RaidAura {
+  /** The first rank: what spell groups list. */
+  id: number
+  /** The rank at the level cap. */
+  spell: number
+  name: string
+  icon?: string
+  text?: string
+  /** buff: every aura effect lands on friendly units; debuff: on enemies; mixed: some of each. */
+  kind: 'buff' | 'debuff' | 'mixed'
+  /** Its broadest target: an enemy one for a debuff or mixed aura, a friendly one for a buff. */
+  target: AuraTarget
+  /** Every target its aura effects have, in AuraTarget order. */
+  targets: AuraTarget[]
+  /** Cast range in yards: the friendly range for a buff, the hostile one otherwise; 0 for self. */
+  range: number
+  /** The largest radius of its aura effects, in yards; missing when none has one. */
+  radius?: number
+  /** How long it lasts in ms; -1 until cancelled; missing when Spell.dbc gives none. */
+  duration?: number
+  /** A passive: always on while learned (a talent's aura). */
+  passive?: true
+  /** The most stacks it builds to. */
+  maxStacks?: number
+  /**
+   * Whether copies from several casters stay on one unit together (DoTs and HoTs do). False: a
+   * second caster's replaces the first's.
+   */
+  stacksFromSeveralCasters: boolean
+  specific?: AuraSpecific
+  /** The spell groups it's in (with the groups that hold those), ascending; see `groups`. */
+  groups?: number[]
+  providers: AuraProvider[]
+  effects: AuraEffect[]
+}
+
+/**
+ * Two auras that can't both be on a unit, as the server works it out for the pair
+ * (Aura::CanStackWith): from any two casters (`sameCasterOnly` missing) or only from one caster.
+ */
+export interface AuraClash {
+  /** The two first ranks, lower first. */
+  auras: [number, number]
+  /** The group whose rule decides, when one does; else `specific` does. */
+  group?: number
+  rule?: GroupRule
+  specific?: string
+  sameCasterOnly?: true
+}
+
+export interface AuraDataFile {
+  schemaVersion: number
+  /** The items.json dataVersion these auras go with. */
+  dataVersion: string
+  release?: string
+  /** The level cap the values are worked out at. */
+  level: number
+  /** Every group an aura here is in, by ID. */
+  groups: Record<number, AuraGroup>
+  auras: RaidAura[]
+  /** Every pair of auras here that the server keeps from stacking, by group or spell slot. */
+  clashes: AuraClash[]
+}
