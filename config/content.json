@@ -7,9 +7,9 @@
   "phases": [
     { "phase": 0, "name": "Normal dungeons, the open world, vanilla crafting to 300", "levelCap": 60, "itemLevelCap": { "default": 65, "epic": 61 } },
     { "phase": 1, "name": "Heroic dungeons (including CoAC's custom dungeons), Mark of Triumph vendors" },
-    { "phase": 2, "name": "Mythic dungeons", "itemLevelCap": { "default": 65, "epic": 64 } },
-    { "phase": 3, "name": "Zul'Gurub, Setis and Azuregos" },
-    { "phase": 4, "name": "Molten Core, Lord Kazzak, the Will of Soggoth, Korrim Snowgrave, Atal'zul" },
+    { "phase": 2, "name": "Mythic dungeons, Setis and Azuregos", "itemLevelCap": { "default": 65, "epic": 64 } },
+    { "phase": 3, "name": "Zul'Gurub" },
+    { "phase": 4, "name": "Molten Core, Lord Kazzak, the Will of Soggoth, Kaldros, Korrim Snowgrave, Atal'zul" },
     { "phase": 5, "name": "Onyxia's Lair" },
     { "phase": 6, "name": "Blackwing Lair" },
     { "phase": 7, "name": "Ruins and Temple of Ahn'Qiraj" },
@@ -49,10 +49,10 @@
     { "entries": [91000005, 91000008], "name": "Tier 2 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 6 }
   ],
   "sourcePhases": {
-    "$comment": "The open-world spawns of the world bosses follow their encounter's stage: Azuregos (6109) and Setis (14471) with Zul'Gurub (3), Lord Kazzak (12397) with Molten Core (4). The four Emerald Dragons aren't staged by the server yet (90). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub (3). The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas, 8). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj (7). Quest 5265 (The Argent Hold) isn't in CoAC's level 60 content.",
+    "$comment": "The open-world spawns of the world bosses follow their encounter's stage: Azuregos (6109) and Setis (14471) with Mythic dungeons (2), Lord Kazzak (12397) with Molten Core (4). The four Emerald Dragons aren't staged by the server yet (90). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub (3). The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas, 8). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj (7). Quest 5265 (The Argent Hold) isn't in CoAC's level 60 content.",
     "quest:5265": 99,
-    "drop:6109": 3,
-    "drop:14471": 3,
+    "drop:6109": 2,
+    "drop:14471": 2,
     "drop:14887": 90,
     "drop:14888": 90,
     "drop:14889": 90,
@@ -103,10 +103,11 @@
     { "id": 531, "name": "Temple of Ahn'Qiraj", "type": "raid", "phase": 7 },
     { "id": 533, "name": "Naxxramas", "type": "raid", "phase": 8 },
 
-    { "id": 880, "name": "The Scarab Wall (Setis)", "type": "raid", "phase": 3 },
-    { "id": 881, "name": "Azuregos encounter", "type": "raid", "phase": 3 },
+    { "id": 880, "name": "The Scarab Wall (Setis)", "type": "raid", "phase": 2 },
+    { "id": 881, "name": "Azuregos encounter", "type": "raid", "phase": 2 },
     { "id": 882, "name": "Lord Kazzak encounter", "type": "raid", "phase": 4 },
     { "id": 883, "name": "The Will of Soggoth encounter", "type": "raid", "phase": 4 },
+    { "id": 884, "name": "Kaldros encounter", "type": "raid", "phase": 4 },
     { "id": 889, "name": "Snowgrave's Cavern", "type": "raid", "phase": 4 },
     { "id": 890, "name": "Zul'Mashar (Atal'zul)", "type": "raid", "phase": 4 },
 

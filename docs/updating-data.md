@@ -231,18 +231,24 @@ opening the ones before it:
 |---|---|
 | 0 | Normal dungeons, the open world, vanilla crafting |
 | 1 | Heroic dungeons, Mark of Triumph vendors |
-| 2 | Mythic dungeons |
-| 3 | Zul'Gurub, Setis, Azuregos |
-| 4 | Molten Core, Lord Kazzak, the Will of Soggoth, Korrim Snowgrave, Atal'zul |
+| 2 | Mythic dungeons, Setis, Azuregos |
+| 3 | Zul'Gurub |
+| 4 | Molten Core, Lord Kazzak, the Will of Soggoth, Kaldros, Korrim Snowgrave, Atal'zul |
 | 5 | Onyxia's Lair |
 | 6 | Blackwing Lair |
 | 7 | Ruins and Temple of Ahn'Qiraj |
 | 8 | Naxxramas |
 
-90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". Which stage
+90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". The planner's
+top bar numbers phases as players do (coac-logs): normal and Heroic dungeons are Phase 0 and each
+stage after is one less than its server number, so Mythic (stage 2) shows as Phase 1
+(`src/data/phase.ts`). The config and data keep the server's numbers. Which stage
 opens each raid and world boss map, and Heroic and Mythic difficulty, is **read from the server
 source on every update** (`src/server/coa/AscensionRaidReleasePolicy.h`), so those follow CoAC
-without editing the config; the extract step says if the config's values differed. The ones you
+without editing the config; the extract step says if the config's values differed. The same header
+says which loot tables the server only rolls in some stages (`IsLootReferenceReleased`, such as the
+Treasures of Azeroth world boss pools), and the extraction leaves out those the current phase
+doesn't roll. The ones you
 will change:
 
 - **`currentPhase`**: the live stage. When the server moves to the next stage, raise it by one.
