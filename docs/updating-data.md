@@ -406,11 +406,11 @@ Each spec's `role` in `items.json` comes from ChrSpecs.dbc's flags: support if t
 for support (the six specs with a support track), else tank or healer if flagged, else damage. The
 icon step writes one icon per role, `public/icons/role_tank.png`, `role_healer.png`,
 `role_damage.png` and `role_support.png`, cut from the group finder's
-`Interface\LFGFrame\UI-LFG-ICON-ROLES` where the client's `GetTexCoordsForRole` puts each role (the
-game's cells if the client's Lua doesn't define it). The base game has no support role, so support
-is the client's own cell if it defines one, else a texture whose name says support, else the
-Rallying Cry icon. `reports/role-icons.md` lists each pick, the cells the client defines and the
-textures named for a role. To use another texture for a role, name it in `config/role-icons.json`:
+`Interface\LFGFrame\UI-LFG-ICON-ROLES`. CoAC's version is 256×256 with four 66px badges in a 2×2
+grid: the green flag (support, the group finder's fourth role), healer, tank and damage. The
+client's `GetTexCoordsForRole` would override those cells if its Lua defined it (it doesn't today).
+`reports/role-icons.md` lists each pick, the cells the client defines and the textures named for a
+role; `--dump-role-textures` saves those textures as PNGs in `reports/role-textures/` to look at. To use another texture for a role, name it in `config/role-icons.json`:
 
 ```json
 { "support": "Interface\\Icons\\Spell_Holy_PowerInfusion" }

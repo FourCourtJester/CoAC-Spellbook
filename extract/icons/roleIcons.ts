@@ -14,11 +14,15 @@ export const ROLE_TEXTURE = 'Interface\\LFGFrame\\UI-LFG-ICON-ROLES.blp'
 /** A cell of a texture: left, right, top and bottom, as fractions of its size (a texCoord). */
 export type TexCoords = [number, number, number, number]
 
-/** The game's GetTexCoordsForRole (FrameXML\LFGFrame.lua), used where the client's Lua doesn't say. */
+/**
+ * The cells of CoAC's role texture (256×256, four 66px badges in a 2×2 grid), used where the
+ * client's Lua doesn't say. The flag is support: the group finder shows it as the fourth role.
+ */
 export const DEFAULT_ROLE_COORDS: Record<string, TexCoords> = {
-  TANK: [0, 19 / 64, 22 / 64, 41 / 64],
-  HEALER: [20 / 64, 39 / 64, 1 / 64, 20 / 64],
-  DAMAGER: [39 / 64, 58 / 64, 22 / 64, 41 / 64],
+  SUPPORT: [0, 66 / 256, 0, 66 / 256],
+  HEALER: [67 / 256, 133 / 256, 0, 66 / 256],
+  TANK: [0, 66 / 256, 67 / 256, 133 / 256],
+  DAMAGER: [67 / 256, 133 / 256, 67 / 256, 133 / 256],
 }
 
 /** The names the client's Lua may give each role. */
@@ -28,12 +32,6 @@ const ROLE_KEYS: Record<SpecRole, string[]> = {
   damage: ['DAMAGER', 'DAMAGE', 'DPS'],
   support: ['SUPPORT'],
 }
-
-/**
- * The support icon when the client has none: the base game has no support role. Rallying Cry is
- * the client's own art for rallying a group.
- */
-export const SUPPORT_FALLBACK = 'Interface\\Icons\\Ability_Warrior_RallyingCry.blp'
 
 /** The PNG of a role's icon in public/icons. */
 export function roleIconFile(role: SpecRole): string {
@@ -82,18 +80,16 @@ export interface RoleIconResult {
   /** The cells the client's Lua gives, by role name, and the file. */
   luaCoords: Record<string, TexCoords>
   luaFile?: string
-  /** Textures whose path names a role or support, to pick a better support icon from. */
+  /** Textures whose path names a role or support, to pick another icon from. */
   candidates: string[]
   /** Lines of the group finder's Lua that name a "SUPPORT" role. */
   supportLines: string[]
 }
 
 /**
- * Writes `<outDir>/role_<role>.png` for the four roles. Tank, healer and damage are cells of the
- * group finder's role texture, where the client's GetTexCoordsForRole (else the game's) puts them;
- * support is its cell if the client defines one, else a texture named for a support role, else
- * SUPPORT_FALLBACK. `overrides` names a role's texture (a path, used whole). A role whose texture
- * can't be read keeps the file it has.
+ * Writes `<outDir>/role_<role>.png` for the four roles: cells of the group finder's role texture,
+ * where the client's GetTexCoordsForRole (else DEFAULT_ROLE_COORDS) puts them. `overrides` names a
+ * role's texture (a path, used whole). A role whose texture can't be read keeps the file it has.
  */
 export function writeRoleIcons(client: RoleIconSource, outDir: string, overrides: Partial<Record<SpecRole, string>> = {}): RoleIconResult {
   const result: RoleIconResult = { picked: [], written: 0, unchanged: 0, luaCoords: {}, candidates: [], supportLines: [] }
@@ -116,7 +112,6 @@ export function writeRoleIcons(client: RoleIconSource, outDir: string, overrides
     .filter((p) => /role|support/i.test(p.split('\\').at(-1)!))
     .sort()
   const coords = { ...DEFAULT_ROLE_COORDS, ...result.luaCoords }
-  const supportTexture = result.candidates.find((p) => /support/i.test(p.split('\\').at(-1)!))
 
   let sheet: Image | undefined
   let sheetError: string | undefined
@@ -151,12 +146,9 @@ export function writeRoleIcons(client: RoleIconSource, outDir: string, overrides
     } else if (key) {
       source = `${ROLE_TEXTURE.replace(/\.blp$/i, '')} (${key})`
       image = () => cropCell(roleSheet(), coords[key]!)
-    } else if (role === 'support' && supportTexture) {
-      source = supportTexture
-      image = () => whole(supportTexture)
     } else {
-      source = SUPPORT_FALLBACK
-      image = () => whole(SUPPORT_FALLBACK)
+      result.picked.push({ role, error: 'no cell for it in the role texture' })
+      continue
     }
     let img: Image
     try {
@@ -185,7 +177,7 @@ export function roleIconReport(result: RoleIconResult): string {
     '# Role icons',
     '',
     'Written by `npm run data:icons` (step 5 of `npm run update`): `public/icons/role_<role>.png`, cut from',
-    'the group finder\'s role texture where the client\'s `GetTexCoordsForRole` (else the game\'s) puts each',
+    'the group finder\'s role texture where the client\'s `GetTexCoordsForRole` (else CoAC\'s layout) puts each',
     'role. To use another texture for a role, name it in `config/role-icons.json`, e.g.',
     '`{ "support": "Interface\\\\Icons\\\\Spell_Holy_PowerInfusion" }`.',
     '',
@@ -196,8 +188,8 @@ export function roleIconReport(result: RoleIconResult): string {
     '## GetTexCoordsForRole in the client',
     '',
     ...(result.luaFile
-      ? [`\`${result.luaFile}\`:`, '', ...Object.entries(result.luaCoords).map(([k, c]) => `- ${k}: ${c.map((n) => Math.round(n * 64 * 100) / 100 + '/64').join(', ')}`)]
-      : ['Not found in the group finder\'s Lua; the game\'s cells are used.']),
+      ? [`\`${result.luaFile}\`:`, '', ...Object.entries(result.luaCoords).map(([k, c]) => `- ${k}: ${c.map((n) => Math.round(n * 256 * 100) / 100 + '/256').join(', ')}`)]
+      : ['Not found in the group finder\'s Lua; CoAC\'s layout is used.']),
     '',
     '## Textures named for a role or support',
     '',

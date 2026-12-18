@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { writeIcons } from './extractIcons.ts'
-import { cropCell, DEFAULT_ROLE_COORDS, parseRoleCoords, roleIconReport, ROLE_TEXTURE, SUPPORT_FALLBACK, writeRoleIcons } from './roleIcons.ts'
+import { cropCell, DEFAULT_ROLE_COORDS, parseRoleCoords, roleIconReport, ROLE_TEXTURE, writeRoleIcons } from './roleIcons.ts'
 
 /** An uncompressed BLP2 whose pixel at (x, y) is `pixel(x, y)` as BGRA. */
 function blp(width: number, height: number, pixel: (x: number, y: number) => number[]): Uint8Array {
@@ -53,14 +53,14 @@ describe('role icons', () => {
   it('cuts a cell in whole pixels, scaled to the texture', () => {
     const img = { width: 128, height: 128, rgba: new Uint8Array(128 * 128 * 4) }
     const cell = cropCell(img, DEFAULT_ROLE_COORDS.HEALER!)
-    expect([cell.width, cell.height]).toEqual([38, 38])
+    expect([cell.width, cell.height]).toEqual([33, 33])
     expect(() => cropCell(img, [0.9, 1.2, 0, 0.5])).toThrow(/outside/)
   })
 
-  const sheet = blp(64, 64, (x, y) => [x, y, 0, 255])
+  const sheet = blp(256, 256, (x, y) => [x, y, 0, 255])
   const icon = blp(4, 4, () => [0, 0, 255, 255])
 
-  it("cuts tank, healer and damage from the role texture, and support from the client's cell when it has one", () => {
+  it("cuts each role from the role texture, where the client's Lua puts it", () => {
     const files: Record<string, Uint8Array> = {
       [ROLE_TEXTURE.toLowerCase()]: sheet,
       'interface\\framexml\\lfgframe.lua': new Uint8Array(Buffer.from(LFG_LUA)),
@@ -71,34 +71,31 @@ describe('role icons', () => {
       dir,
     )
     expect(result.picked.map((p) => [p.role, p.size])).toEqual([
-      ['tank', '19×19'],
-      ['healer', '19×19'],
-      ['damage', '19×19'],
-      ['support', '16×16'],
+      ['tank', '76×76'],
+      ['healer', '66×66'],
+      ['damage', '66×66'],
+      ['support', '64×64'],
     ])
     expect(result.luaFile).toBe('interface\\framexml\\lfgframe.lua')
     expect(result.supportLines).toHaveLength(1)
     expect(readdirSync(dir).sort()).toEqual(['role_damage.png', 'role_healer.png', 'role_support.png', 'role_tank.png'])
-    // Without the client's support cell or the fallback icon, the support icon already written stays.
-    const again = writeRoleIcons({ search: () => [], read: (p) => files[p.toLowerCase()] }, dir)
-    expect(again.unchanged).toBe(3)
-    expect(again.picked.find((p) => p.role === 'support')).toMatchObject({ source: SUPPORT_FALLBACK, error: expect.stringMatching(/in no archive/) })
-    expect(size(join(dir, 'role_support.png'))).toEqual([16, 16])
-    expect(roleIconReport(again)).toContain('| support | `Interface\\Icons\\Ability_Warrior_RallyingCry.blp` | not written')
+    // When the texture can't be read, the icons already written stay.
+    const again = writeRoleIcons({ search: () => [], read: () => undefined }, dir)
+    expect(again.written + again.unchanged).toBe(0)
+    expect(again.picked.every((p) => /in no archive/.test(p.error ?? ''))).toBe(true)
+    expect(size(join(dir, 'role_support.png'))).toEqual([64, 64])
+    expect(roleIconReport(again)).toContain('| support | `Interface\\LFGFrame\\UI-LFG-ICON-ROLES (SUPPORT)` | not written')
   })
 
-  it('takes support from a texture named for it, else the fallback icon, and follows overrides', () => {
-    const named = { [ROLE_TEXTURE.toLowerCase()]: sheet, 'interface\\lfgframe\\ui-lfg-role-support.blp': icon }
+  it("uses CoAC's layout when the client's Lua doesn't say, and follows overrides", () => {
+    const files: Record<string, Uint8Array> = { [ROLE_TEXTURE.toLowerCase()]: sheet, 'interface\\icons\\spell_holy_powerinfusion.blp': icon }
     const dir = mkdtempSync(join(tmpdir(), 'roles-'))
-    const source = (files: Record<string, Uint8Array>) => ({
-      search: (mask: string) => (mask.endsWith('.blp') ? Object.keys(files) : []),
-      read: (p: string) => files[p.toLowerCase()],
+    const source = { search: () => [], read: (p: string) => files[p.toLowerCase()] }
+    expect(writeRoleIcons(source, dir).picked.map((p) => p.size)).toEqual(['66×66', '66×66', '66×66', '66×66'])
+    expect(writeRoleIcons(source, dir, { support: 'Interface\\Icons\\Spell_Holy_PowerInfusion' }).picked[3]).toMatchObject({
+      source: 'Interface\\Icons\\Spell_Holy_PowerInfusion',
+      size: '4×4',
     })
-    expect(writeRoleIcons(source(named), dir).picked[3]).toMatchObject({ source: 'interface\\lfgframe\\ui-lfg-role-support.blp', size: '4×4' })
-    const fallback = { [ROLE_TEXTURE.toLowerCase()]: sheet, [SUPPORT_FALLBACK.toLowerCase()]: blp(8, 8, () => [1, 2, 3, 255]) }
-    expect(writeRoleIcons(source(fallback), dir).picked[3]).toMatchObject({ source: SUPPORT_FALLBACK, size: '8×8' })
-    const overridden = { ...fallback, 'interface\\icons\\spell_holy_powerinfusion.blp': icon }
-    expect(writeRoleIcons(source(overridden), dir, { support: 'Interface\\Icons\\Spell_Holy_PowerInfusion' }).picked[3]).toMatchObject({ size: '4×4' })
   })
 
   it("keeps the role icons when the icon step removes icons no longer used", () => {
