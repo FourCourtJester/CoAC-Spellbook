@@ -261,7 +261,9 @@ will change:
   the Archmage (epic, item level 68) is live in phase 1, and neither are vendor lists marked
   `"itemLevelCap": false` (see `vendorLists` below), nor sources listed in `uncappedSources`
   (`"quest:8574"`, written like `sourcePhases`): use it when the game hands out gear above the cap
-  on purpose, as the Silithus quest Stalwart's Battlegear does (epic bracers, item level 62). Both carry forward to later phases, so
+  on purpose, as the Silithus quest Stalwart's Battlegear does (epic bracers, item level 62), nor
+  loot on the maps in `uncappedMaps` (the world boss encounters, 880 to 890, whose bosses drop their
+  own gear at item level 66 to 71; their open-world spawns are in `uncappedSources`). Both carry forward to later phases, so
   **give a phase its own caps when the server opens it**: without that, Mythic epics stay held to 61. A hint for
   the epic cap: the server's own table for its random world loot (`Bloodforged.EpicMaxItemLevelByStage`)
   is 61, 61, 64, 65, then 70 for stages 0 to 4 and up. To keep a single item above a cap, add its ID

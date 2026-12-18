@@ -86,6 +86,8 @@ export interface ContentConfig {
    * sourcePhases ("quest:8574"). Vendor lists say so with their own itemLevelCap: false.
    */
   uncappedSources: string[]
+  /** Maps whose loot is above the item level cap: the world boss encounters drop their own gear. */
+  uncappedMaps: number[]
   /** Maps of creatures the data can't place (bosses summoned mid-encounter), by creature entry. */
   creatureMaps: Record<string, number[]>
   /** Item IDs never included. */
@@ -122,6 +124,7 @@ export function loadContentConfig(path: string): ContentConfig {
       ),
     ),
     uncappedSources: (raw.uncappedSources ?? []).filter((s: unknown) => typeof s === 'string' && !s.startsWith('$')),
+    uncappedMaps: (raw.uncappedMaps ?? []).filter((m: unknown) => typeof m === 'number'),
     excludeItems: raw.excludeItems ?? [],
   }
   for (const extra of config.extraSources) {
