@@ -239,7 +239,10 @@ opening the ones before it:
 | 7 | Ruins and Temple of Ahn'Qiraj |
 | 8 | Naxxramas |
 
-90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". Which stage
+90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". The planner's
+top bar numbers phases as players do (coac-logs): normal and Heroic dungeons are Phase 0 and each
+stage after is one less than its server number, so Mythic (stage 2) shows as Phase 1
+(`src/data/phase.ts`). The config and data keep the server's numbers. Which stage
 opens each raid and world boss map, and Heroic and Mythic difficulty, is **read from the server
 source on every update** (`src/server/coa/AscensionRaidReleasePolicy.h`), so those follow CoAC
 without editing the config; the extract step says if the config's values differed. The same header
