@@ -62,6 +62,7 @@ interface LootRow {
   groupId: number
 }
 
+const LOOT_MODE_DEFAULT = 1
 const GO_TYPE_CHEST = 3
 const GO_TYPE_FISHINGHOLE = 25
 const MAX_REFERENCE_DEPTH = 8
@@ -74,6 +75,9 @@ function num(v: unknown): number {
 async function loadLoot(archive: TableSource, table: string): Promise<Map<number, LootRow[]>> {
   const out = new Map<number, LootRow[]>()
   await archive.readTable(table, (r) => {
+    // A row drops only in the loot modes its LootMode bits name; 1 is the default. The others are
+    // hard modes and the world bosses' Heroic mode (Setis' "(heroic)" items), which CoAC doesn't open.
+    if (r.LootMode !== undefined && r.LootMode !== null && (num(r.LootMode) & LOOT_MODE_DEFAULT) === 0) return
     const entry = num(r.Entry)
     let list = out.get(entry)
     if (!list) out.set(entry, (list = []))

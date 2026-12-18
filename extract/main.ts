@@ -29,12 +29,13 @@ import { readCharacters } from './characters.ts'
 import { talentConditionalsReport } from './talentReport.ts'
 import { itemScalingReport, readLadders } from './itemScaling.ts'
 import { DbcFile } from './dbc.ts'
-import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
+import { isLootReferenceReleased, type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { racialSpells, readRacials } from './racials.ts'
 import { petFamilySpells } from './petSpells.ts'
 import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
 import { readClassBuffs } from './classBuffs.ts'
+import { readRaidAuras } from './raidAuras.ts'
 import { classTableSpells, readBaselineProficiencies, readClassTables } from './classTables.ts'
 import { readScriptSources, scriptSpells } from './scriptSpells.ts'
 import { liveTagAt, previousManifest, releaseFor } from './release.ts'
@@ -106,6 +107,27 @@ function applyReleaseStages(config: ContentConfig, stages: ReleaseStages | undef
   )
 }
 
+/**
+ * Leaves out the loot tables the server doesn't roll in the current phase, such as the Treasures of
+ * Azeroth world boss pools: Setis and Azuregos at the Mythic and Zul'Gurub stages, every world boss
+ * from Molten Core on.
+ */
+function excludeUnreleasedLoot(config: ContentConfig, stages: ReleaseStages | undefined) {
+  if (!stages) return
+  const excluded: number[] = []
+  for (const { reference } of stages.lootReferences) {
+    if (isLootReferenceReleased(stages, reference, config.currentPhase)) continue
+    excluded.push(reference)
+    if (!config.excludeReferences.includes(reference)) config.excludeReferences.push(reference)
+  }
+  if (stages.lootReferences.length) {
+    log(
+      `Staged loot tables: ${stages.lootReferences.length}` +
+        (excluded.length ? `; not rolled in phase ${config.currentPhase}: ${excluded.join(', ')}` : ', all rolled in this phase'),
+    )
+  }
+}
+
 async function main() {
   const pkgDir = join(args.server!, 'data/coa-world')
   if (!existsSync(join(pkgDir, 'baseline.json'))) {
@@ -118,11 +140,15 @@ async function main() {
   const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as Baseline
   const config = loadContentConfig(args.config!)
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
-  applyReleaseStages(config, readReleaseStages(args.server!))
+  const releaseStages = readReleaseStages(args.server!)
+  applyReleaseStages(config, releaseStages)
+  excludeUnreleasedLoot(config, releaseStages)
   const phaseOf = mapPhaseLookup(config)
   const levelPhase = levelPhaseLookup(config)
   const itemLevelPhase = itemLevelPhaseLookup(config)
   const uncappedSources = new Set(config.uncappedSources)
+  const uncappedMaps = new Set(config.uncappedMaps)
+  const uncappedMapSource = (s: RawSource) => s.maps.length > 0 && s.maps.every((m) => uncappedMaps.has(m))
   const packageOnly = args['package-only']
 
   let archive: TableSource
@@ -237,7 +263,8 @@ async function main() {
     const crafted = (s: RawSource) => s.type === 'crafted' || (s.type === 'upgrade' && s.name?.endsWith('upgrade kit'))
     const uncappedVendor = (s: RawSource) =>
       s.type === 'vendor' && config.vendorLists.some((l) => l.itemLevelCap === false && s.id >= l.entries[0] && s.id <= l.entries[1])
-    const uncapped = (s: RawSource) => crafted(s) || uncappedVendor(s) || uncappedSources.has(`${s.type}:${s.id}`)
+    const uncapped = (s: RawSource) =>
+      crafted(s) || uncappedVendor(s) || uncappedMapSource(s) || uncappedSources.has(`${s.type}:${s.id}`)
     const phaseOfSource = (s: RawSource) => {
       let phase = sourcePhase(s)
       if (pvpPhase !== undefined && s.type === 'vendor') phase = Math.max(phase, pvpPhase)
@@ -354,6 +381,25 @@ async function main() {
     for (const cls of characters.classes) {
       const list = buffs.get(cls.id)
       if (list?.length) cls.buffs = list
+    }
+  }
+  // Every buff and debuff the classes put on units, with the server's stacking rules, for Vanguard.
+  const scriptRefs = client ? scriptSpells(readScriptSources(args.server!), (id) => client.hasSpell(id)) : []
+  const auraFile = client
+    ? readRaidAuras(client, classTables, spellServer, talents, characters.classes, level, { dataVersion: '' }, scriptRefs)
+    : undefined
+  if (auraFile) {
+    const kinds = auraFile.auras.reduce<Record<string, number>>((n, a) => ((n[a.kind] = (n[a.kind] ?? 0) + 1), n), {})
+    log(
+      `Auras: ${auraFile.auras.length} for raid planners (${Object.entries(kinds).map(([k, n]) => `${n} ${k}s`).join(', ')}), ` +
+        `${Object.keys(auraFile.groups).length} spell groups, ${auraFile.clashes.length} clashing pairs`,
+    )
+    const ids = new Set(auraFile.auras.map((a) => a.id))
+    for (const id of [2000180, 2000181, 2000182, 2000183, 2000184]) {
+      const group = auraFile.groups[id]
+      if (!group) continue
+      const missing = group.spells.filter((s) => !ids.has(s))
+      if (missing.length) log(`  Raid group ${id}: no class gives ${missing.map((s) => `${s}`).join(', ')}`)
     }
   }
   if (characters.classes.length) {
@@ -616,7 +662,7 @@ async function main() {
       log('No CreatureFamily.dbc in the client data: spells.json leaves out the pets\' family spells. Re-run npm run update -- --client.')
     }
     // Spells the server's C++ scripts cast, which no table or Spell.dbc field leads to.
-    const scripted = scriptSpells(readScriptSources(args.server!), (id) => client.hasSpell(id))
+    const scripted = scriptRefs
     for (const r of scripted) start.add(r.spellId)
     spellFile = buildSpellExport(
       start,
@@ -640,6 +686,7 @@ async function main() {
   const dataVersion = createHash('sha256')
     .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, procs, itemRefs, factions, characters, enchants, consumables }))
     .update(spellFile ? JSON.stringify({ spells: spellFile.spells, server: spellFile.server }) : '')
+    .update(auraFile ? JSON.stringify({ groups: auraFile.groups, auras: auraFile.auras, clashes: auraFile.clashes }) : '')
     .digest('hex')
     .slice(0, 16)
   const serverTag = serverCommit && liveTagAt(args.server!, serverCommit)
@@ -649,6 +696,10 @@ async function main() {
   if (spellFile) {
     spellFile.dataVersion = dataVersion
     if (release) spellFile.release = release
+  }
+  if (auraFile) {
+    auraFile.dataVersion = dataVersion
+    if (release) auraFile.release = release
   }
 
   const file: ItemDataFile = {
@@ -680,6 +731,8 @@ async function main() {
   writeFileSync(join(args.out!, 'items.json'), itemsJson)
   const spellsJson = spellFile && JSON.stringify(spellFile)
   if (spellsJson) writeFileSync(join(args.out!, 'spells.json'), spellsJson)
+  const aurasJson = auraFile && JSON.stringify(auraFile)
+  if (aurasJson) writeFileSync(join(args.out!, 'auras.json'), aurasJson)
   writeFileSync(
     join(args.out!, 'manifest.json'),
     JSON.stringify(
@@ -689,7 +742,7 @@ async function main() {
         ...(release && { release }),
         phase: config.currentPhase,
         source: file.source,
-        files: { items: 'items.json', ...(spellsJson && { spells: 'spells.json' }) },
+        files: { items: 'items.json', ...(spellsJson && { spells: 'spells.json' }), ...(aurasJson && { auras: 'auras.json' }) },
         counts: { items: items.length, enchants: enchants.length, consumables: consumables.length },
       },
       null,
@@ -785,6 +838,7 @@ async function main() {
   }
   log(`Wrote ${items.length} items (${(itemsJson.length / 1e6).toFixed(1)} MB), version ${dataVersion}`)
   if (spellsJson) log(`Wrote ${Object.keys(spellFile!.spells).length} spells (${(spellsJson.length / 1e6).toFixed(1)} MB)`)
+  if (aurasJson) log(`Wrote ${auraFile!.auras.length} auras (${(aurasJson.length / 1e6).toFixed(1)} MB)`)
   log(
     `Gear rows: ${counts.gear}. Skipped: ${counts.belowQuality} below quality ${config.minQuality}, ` +
       `${counts.overLevelCap} over the level or item level cap or PvP, ` +

@@ -14,6 +14,23 @@ export interface ReleaseStages {
   maps: Map<number, number>
   heroic?: number
   mythic?: number
+  /**
+   * Loot tables (reference_loot_template entries) the server only rolls in some stages, such as
+   * the Treasures of Azeroth world boss pools: from `from`, and before `until` when it has one.
+   */
+  lootReferences: LootReferenceStage[]
+}
+
+export interface LootReferenceStage {
+  reference: number
+  from: number
+  until?: number
+}
+
+/** Whether the server rolls a loot table in a stage, by its `IsLootReferenceReleased` rule. */
+export function isLootReferenceReleased(stages: ReleaseStages, reference: number, stage: number): boolean {
+  const gate = stages.lootReferences.find((r) => r.reference === reference)
+  return !gate || (stage >= gate.from && (gate.until === undefined || stage < gate.until))
 }
 
 /**
@@ -29,9 +46,19 @@ export function parseReleasePolicy(source: string): ReleaseStages {
     const stage = constants.get(m[2]!)
     if (map !== undefined && stage !== undefined && !maps.has(map)) maps.set(map, stage)
   }
+  // IsLootReferenceReleased: `if (reference == X) return releasedStage >= StageA [&& releasedStage < StageB];`
+  const lootReferences: LootReferenceStage[] = []
+  const gate = /if\s*\(\s*reference\s*==\s*(\w+)\s*\)\s*return\s+releasedStage\s*>=\s*(\w+)\s*(?:&&\s*releasedStage\s*<\s*(\w+)\s*)?;/g
+  for (const m of source.matchAll(gate)) {
+    const reference = constants.get(m[1]!) ?? Number(m[1])
+    const from = constants.get(m[2]!) ?? Number(m[2])
+    const until = m[3] === undefined ? undefined : (constants.get(m[3]) ?? Number(m[3]))
+    if (Number.isNaN(reference) || Number.isNaN(from) || (until !== undefined && Number.isNaN(until))) continue
+    lootReferences.push({ reference, from, ...(until !== undefined && { until }) })
+  }
   const heroic = constants.get('StageHeroicDungeons')
   const mythic = constants.get('StageMythicDungeons')
-  return { maps, ...(heroic !== undefined && { heroic }), ...(mythic !== undefined && { mythic }) }
+  return { maps, lootReferences, ...(heroic !== undefined && { heroic }), ...(mythic !== undefined && { mythic }) }
 }
 
 /** The release stages from a server checkout, or undefined when it doesn't have the file. */

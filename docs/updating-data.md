@@ -209,7 +209,8 @@ npm run data:fetch -- --ref live-2026-11-28
 
 ### Versions
 
-The data carries three numbers, in `manifest.json` and at the top of `items.json` and `spells.json`:
+The data carries three numbers, in `manifest.json` and at the top of `items.json`, `spells.json` and
+`auras.json`:
 
 | Field | What it is | Changes when |
 | --- | --- | --- |
@@ -231,18 +232,24 @@ opening the ones before it:
 |---|---|
 | 0 | Normal dungeons, the open world, vanilla crafting |
 | 1 | Heroic dungeons, Mark of Triumph vendors |
-| 2 | Mythic dungeons |
-| 3 | Zul'Gurub, Setis, Azuregos |
-| 4 | Molten Core, Lord Kazzak, the Will of Soggoth, Korrim Snowgrave, Atal'zul |
+| 2 | Mythic dungeons, Setis, Azuregos |
+| 3 | Zul'Gurub |
+| 4 | Molten Core, Lord Kazzak, the Will of Soggoth, Kaldros, Korrim Snowgrave, Atal'zul |
 | 5 | Onyxia's Lair |
 | 6 | Blackwing Lair |
 | 7 | Ruins and Temple of Ahn'Qiraj |
 | 8 | Naxxramas |
 
-90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". Which stage
+90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". The planner's
+top bar numbers phases as players do (coac-logs): normal and Heroic dungeons are Phase 0 and each
+stage after is one less than its server number, so Mythic (stage 2) shows as Phase 1
+(`src/data/phase.ts`). The config and data keep the server's numbers. Which stage
 opens each raid and world boss map, and Heroic and Mythic difficulty, is **read from the server
 source on every update** (`src/server/coa/AscensionRaidReleasePolicy.h`), so those follow CoAC
-without editing the config; the extract step says if the config's values differed. The ones you
+without editing the config; the extract step says if the config's values differed. The same header
+says which loot tables the server only rolls in some stages (`IsLootReferenceReleased`, such as the
+Treasures of Azeroth world boss pools), and the extraction leaves out those the current phase
+doesn't roll. The ones you
 will change:
 
 - **`currentPhase`**: the live stage. When the server moves to the next stage, raise it by one.
@@ -255,7 +262,9 @@ will change:
   the Archmage (epic, item level 68) is live in phase 1, and neither are vendor lists marked
   `"itemLevelCap": false` (see `vendorLists` below), nor sources listed in `uncappedSources`
   (`"quest:8574"`, written like `sourcePhases`): use it when the game hands out gear above the cap
-  on purpose, as the Silithus quest Stalwart's Battlegear does (epic bracers, item level 62). Both carry forward to later phases, so
+  on purpose, as the Silithus quest Stalwart's Battlegear does (epic bracers, item level 62), nor
+  loot on the maps in `uncappedMaps` (the world boss encounters, 880 to 890, whose bosses drop their
+  own gear at item level 66 to 71; their open-world spawns are in `uncappedSources`). Both carry forward to later phases, so
   **give a phase its own caps when the server opens it**: without that, Mythic epics stay held to 61. A hint for
   the epic cap: the server's own table for its random world loot (`Bloodforged.EpicMaxItemLevelByStage`)
   is 61, 61, 64, 65, then 70 for stages 0 to 4 and up. To keep a single item above a cap, add its ID
@@ -600,6 +609,37 @@ mask) pass the filter: the file says which spells the scripts name, not which th
 These tables arrive with the world database: the first update after they were added rebuilds it on
 its own. SpellCastTimes.dbc is new too, so cast times need one update that reads the client
 (`npm run update` without `--no-client`).
+
+## Aura export (for raid planners)
+
+The extract also writes `public/data/auras.json` for raid planners (Vanguard): every buff and
+debuff the classes put on units, with the server's rules for which of them stack. The shape is in
+`src/data/auraSchema.ts`, built by `scripts/extract/raidAuras.ts`. Like `spells.json` it needs the
+client data, so `npm run update -- --no-client` doesn't write it.
+
+- `auras`: one per spell, by its first rank (`id`), at its rank at the level cap (`spell`). Each has
+  its `kind` (buff, debuff or mixed), `target` and `targets` (self, pet, owner, ally, allyArea,
+  party, raid, enemy, enemyArea), `range` and `radius` in yards, `duration` in ms (-1 lasts until
+  cancelled), the server `groups` it's in, its `specific` slot (seals, auras, curses, stings...),
+  whether several casters each keep one on a unit (`stacksFromSeveralCasters`), and its `effects`:
+  each aura type by number and name, its value, who it lands on and a `category` (armorReduction,
+  damageTaken, critTaken, hitTaken, hit, crit, haste...). An effect in an exclusiveSameEffect group
+  names it in `sameEffectGroup`: of the effects in one such group on a unit, only the largest counts.
+- `providers`: the class, the specs and the talent behind each aura, and how: a class spell
+  (`class`, `trainer`), a talent's spell or a spell it teaches (`talent`), a spec's taught spell or
+  replacement (`taught`, `replacement`), cast by another spell (`proc`, `triggered`, `linked`, with
+  `from`), or named by the class's C++ scripts on the server (`script`, only for spells in a spell
+  group).
+- `groups`: every row of `spell_group` with its `spell_group_stack_rules` rule, and the planner's
+  scripted sets (negative IDs). For exclusiveSameEffect groups, `auraTypes` are the aura types the
+  server counts: set for CoA's raid groups 2000180-2000184 (which count only party and raid auras,
+  `areaOnly`), the commonest one among the group's spells for the others.
+- `clashes`: every pair of auras that can't both be on a unit, by a group rule or a specific slot.
+  `sameCasterOnly` pairs clash only when one player casts both.
+
+The rules follow the server's `Aura::CanStackWith`, `SpellMgr::CheckSpellGroupStackRules` and
+`SpellInfo::LoadSpellSpecific`. Left out: consumables, racials, items, and what totems and pets cast
+as creatures. The extract logs the raid groups' spells no class gives.
 
 ## Troubleshooting
 

@@ -1,0 +1,284 @@
+import { describe, expect, it } from 'vitest'
+import type { TalentInfo } from '../../src/data/schema.ts'
+import type { ClientData } from './clientData.ts'
+import { auraCategory, effectTarget, harmful, readRaidAuras, scriptPrefixes, SpellGroups, sameEffectGroup, spellSpecific } from './raidAuras.ts'
+
+interface FakeSpell {
+  name: string
+  effects?: { effect?: number; aura?: number; misc?: number; value?: number; target?: number; triggerSpell?: number }[]
+  targetB?: [number, number, number]
+  passive?: boolean
+  duration?: number
+  family?: number
+  flags?: [number, number, number]
+  dispel?: number
+  attributesEx?: number
+  attributesEx3?: number
+  range?: number
+  radius?: [number, number, number]
+}
+
+/** A client with just the spells a test names. */
+function fakeClient(spells: Record<number, FakeSpell>): ClientData {
+  return {
+    hasSpell: (id: number) => id in spells,
+    spellEffects: (id: number) =>
+      (spells[id]?.effects ?? []).map((e, index) => ({ index, effect: 6, aura: 0, misc: 0, miscB: 0, value: 0, triggerSpell: 0, target: 1, ...e })),
+    exportSpell: (id: number) => {
+      const s = spells[id]
+      if (!s) return undefined
+      return {
+        id,
+        name: s.name,
+        ...(s.family && { spellFamilyName: s.family }),
+        ...(s.flags && { spellFamilyFlags: s.flags }),
+        ...(s.dispel && { dispel: s.dispel }),
+        ...(s.attributesEx && { attributesEx: s.attributesEx }),
+        ...(s.attributesEx3 && { attributesEx3: s.attributesEx3 }),
+        ...(s.targetB && { effectImplicitTargetB: s.targetB }),
+        ...(s.radius && { radius: s.radius }),
+        ...(s.range && { range: { minHostile: 0, maxHostile: s.range, minFriend: 0, maxFriend: s.range } }),
+      }
+    },
+    spellRequirements: (id: number) => (spells[id] ? { passive: !!spells[id]!.passive } : undefined),
+    spellDuration: (id: number) => spells[id]?.duration,
+    spellStacks: () => 0,
+    spellName: (id: number) => spells[id]?.name,
+    spellIcon: () => undefined,
+    spellText: () => '',
+  } as unknown as ClientData
+}
+
+const talent = (id: number, spells: number[], spec?: number): TalentInfo =>
+  ({ id, name: `Talent ${id}`, ...(spec && { spec }), ranks: spells.map((spell) => ({ spell, text: '', effects: [] })) }) as TalentInfo
+
+describe('spell groups', () => {
+  // Group 1 holds 10 and group 2; group 2 holds 20 and 21. Group 3 holds 10 and 20 too.
+  const groups = new SpellGroups(
+    [
+      { id: 1, spell_id: 10 },
+      { id: 1, spell_id: -2 },
+      { id: 2, spell_id: 20 },
+      { id: 2, spell_id: 21 },
+      { id: 3, spell_id: 10 },
+      { id: 3, spell_id: 20 },
+    ],
+    [
+      { group_id: 1, stack_rule: 0 },
+      { group_id: 2, stack_rule: 2 },
+      { group_id: 3, stack_rule: 1 },
+    ],
+  )
+
+  it('flattens nested groups', () => {
+    expect(groups.ofSpell.get(20)).toEqual([1, 2, 3])
+    expect([...groups.spellsOf.get(1)!]).toEqual([10, 20, 21])
+  })
+
+  it('takes the first rule set, skipping a group whose subgroup holds both', () => {
+    // 20 and 21: group 1 is skipped (both in its subgroup 2), so group 2's rule.
+    expect(groups.rule(20, 21)).toEqual({ group: 2, rule: 2 })
+    // 10 and 20: group 1's rule is 0, so group 3's.
+    expect(groups.rule(10, 20)).toEqual({ group: 3, rule: 1 })
+    expect(groups.rule(10, 21)).toBeUndefined()
+  })
+
+  it('works out a same-effect group by its commonest aura type, haste counted as one', () => {
+    const same = new SpellGroups(
+      [
+        { id: 5, spell_id: 50 },
+        { id: 5, spell_id: 51 },
+        { id: 5, spell_id: 52 },
+      ],
+      [{ group_id: 5, stack_rule: 3 }],
+    )
+    const auras: Record<number, number[]> = { 50: [192], 51: [140, 29], 52: [138, 29] }
+    expect(same.sameEffectAuras(5, (s) => auras[s] ?? [])).toEqual([138, 192, 140])
+    expect(same.sameEffectAuras(2000182, () => [])).toEqual([192, 216])
+  })
+
+  it('counts only area auras in the raid groups', () => {
+    const raid = new SpellGroups(
+      [
+        { id: 2000181, spell_id: 60 },
+        { id: 7, spell_id: 60 },
+      ],
+      [
+        { group_id: 2000181, stack_rule: 3 },
+        { group_id: 7, stack_rule: 3 },
+      ],
+    )
+    const types = new Map([
+      [2000181, [290, 52, 57]],
+      [7, [52]],
+    ])
+    expect(sameEffectGroup(raid, types, 60, { effect: 65, aura: 52 })).toBe(2000181)
+    expect(sameEffectGroup(raid, types, 60, { effect: 6, aura: 52 })).toBe(7)
+    expect(sameEffectGroup(raid, types, 60, { effect: 6, aura: 29 })).toBeUndefined()
+  })
+})
+
+describe('effects', () => {
+  it('finds who an aura lands on', () => {
+    expect(effectTarget({ effect: 6, aura: 29, value: 5, target: 1 }, 0)).toBe('self')
+    expect(effectTarget({ effect: 65, aura: 29, value: 5, target: 1 }, 0)).toBe('raid')
+    expect(effectTarget({ effect: 35, aura: 29, value: 5, target: 1 }, 0)).toBe('party')
+    expect(effectTarget({ effect: 6, aura: 29, value: 5, target: 21 }, 0)).toBe('ally')
+    expect(effectTarget({ effect: 6, aura: 22, value: -500, target: 6 }, 0)).toBe('enemy')
+    // A point, then the enemies around it.
+    expect(effectTarget({ effect: 6, aura: 87, value: 10, target: 18 }, 15)).toBe('enemyArea')
+    // Any unit: by what it does, or by spell_custom_attr.
+    expect(effectTarget({ effect: 6, aura: 87, value: 10, target: 25 }, 0)).toBe('enemy')
+    expect(effectTarget({ effect: 6, aura: 87, value: 10, target: 25 }, 0, false)).toBe('ally')
+    expect(effectTarget({ effect: 27, aura: 3, value: 10, target: 18 }, 0)).toBe('enemyArea')
+  })
+
+  it('tells harmful auras by their value', () => {
+    expect(harmful(87, 10)).toBe(true)
+    expect(harmful(87, -10)).toBe(false)
+    expect(harmful(29, -10)).toBe(true)
+    expect(harmful(3, 0)).toBe(true)
+  })
+
+  it('sorts effects into categories', () => {
+    expect(auraCategory(22, 1, -500, true)).toBe('armorReduction')
+    expect(auraCategory(101, 1, 25, false)).toBe('armor')
+    expect(auraCategory(22, 126, 50, false)).toBe('resistance')
+    expect(auraCategory(87, 127, 4, true)).toBe('damageTaken')
+    expect(auraCategory(87, 127, -10, false)).toBe('damageReduction')
+    expect(auraCategory(186, 0, 3, true)).toBe('hitTaken')
+    expect(auraCategory(57, 0, 5, false)).toBe('crit')
+    expect(auraCategory(192, 0, -20, true)).toBe('attackSpeedSlow')
+    expect(auraCategory(216, 0, -30, true)).toBe('castSpeedSlow')
+    expect(auraCategory(192, 0, 10, false)).toBe('haste')
+    expect(auraCategory(99, 0, -100, true)).toBe('attackPowerReduction')
+  })
+})
+
+describe('spell specific slots', () => {
+  const row = (family: number, flags: [number, number, number], extra: object = {}) => ({
+    id: 1,
+    family,
+    flags,
+    dispel: 0,
+    attributesEx: 0,
+    attributesEx3: 0,
+    auraInterruptFlags: 0,
+    targetB: [0, 0, 0] as [number, number, number],
+    radius: [0, 0, 0] as [number, number, number],
+    ...extra,
+  })
+  it('reads the server types', () => {
+    expect(spellSpecific(row(10, [0, 0, 0x20]), [], 1)).toBe('aura')
+    expect(spellSpecific(row(9, [0, 0, 0], { dispel: 4 }), [], 1)).toBe('sting')
+    expect(spellSpecific(row(5, [0, 0, 0], { dispel: 2 }), [], 1)).toBe('curse')
+    expect(spellSpecific(row(15, [0, 0, 0], { id: 48263 }), [], 1)).toBe('presence')
+    expect(spellSpecific(row(0, [0, 0, 0]), [], 1)).toBeUndefined()
+  })
+})
+
+describe('raid auras', () => {
+  const spells: Record<number, FakeSpell> = {
+    // A raid shout, in the raid AP group.
+    100: { name: 'Shout', effects: [{ effect: 65, aura: 166, value: 10 }], duration: 120000 },
+    // A debuff from a talent, on the enemy, at 30 yards.
+    200: { name: 'Sunder', effects: [{ aura: 22, misc: 1, value: -500, target: 6 }], duration: 30000, range: 30 },
+    // Its other rank.
+    201: { name: 'Sunder', effects: [{ aura: 22, misc: 1, value: -700, target: 6 }], duration: 30000, range: 30 },
+    // A rival armor debuff, exclusive with it.
+    300: { name: 'Expose', effects: [{ aura: 22, misc: 1, value: -600, target: 6 }], duration: 30000, range: 5 },
+    // A passive that procs a party buff, and a self-only passive.
+    400: { name: 'Inspire', passive: true, effects: [{ aura: 42, triggerSpell: 401 }] },
+    401: { name: 'Inspired', effects: [{ effect: 35, aura: 54, value: 3 }], duration: 10000 },
+    500: { name: 'Toughness', passive: true, effects: [{ aura: 29, value: 5 }] },
+    // Two auras of a paladin-style family, one per caster.
+    600: { name: 'Aura A', family: 10, flags: [0, 0, 0x20], effects: [{ effect: 35, aura: 22, misc: 1, value: 100 }] },
+    601: { name: 'Aura B', family: 10, flags: [0, 0, 0x20], effects: [{ effect: 35, aura: 22, misc: 126, value: 100 }] },
+    // A spell a server script casts.
+    700: { name: 'Scripted', passive: true, effects: [{ effect: 65, aura: 192, value: 10 }] },
+  }
+  const client = fakeClient(spells)
+  const tables = {
+    classSpells: [
+      { classId: 1, requiredLevel: 10, spellId: 100 },
+      { classId: 2, requiredLevel: 20, spellId: 300 },
+      { classId: 2, requiredLevel: 1, spellId: 400 },
+      { classId: 2, requiredLevel: 1, spellId: 500 },
+      { classId: 3, requiredLevel: 1, spellId: 600 },
+      { classId: 3, requiredLevel: 1, spellId: 601 },
+    ],
+  }
+  const server = {
+    groupMembers: [
+      { id: 2000180, spell_id: 100 },
+      { id: 8, spell_id: 200 },
+      { id: 8, spell_id: 300 },
+      { id: 2000182, spell_id: 700 },
+    ],
+    groupRules: [
+      { group_id: 2000180, stack_rule: 3 },
+      { group_id: 8, stack_rule: 1 },
+      { group_id: 2000182, stack_rule: 3 },
+    ],
+    ranks: [
+      { first_spell_id: 200, spell_id: 200, rank: 1 },
+      { first_spell_id: 200, spell_id: 201, rank: 2 },
+    ],
+  }
+  const talents = new Map([[1, [talent(9, [200, 201], 11)]]])
+  const classes = [
+    { id: 1, name: 'Warrior', specs: [{ id: 11, name: 'Arms' }] },
+    { id: 2, name: 'Rogue' },
+    { id: 3, name: 'Knight of Light' },
+  ]
+  const file = readRaidAuras(client, tables, server, talents, classes, 60, { dataVersion: 'v' }, [{ spellId: 700, files: ['AscensionLight.cpp'] }])
+  const aura = (id: number) => file.auras.find((a) => a.id === id)
+
+  it('reads buffs and debuffs with their targets, providers and groups', () => {
+    expect(file.auras.map((a) => a.id)).toEqual([100, 200, 300, 401, 600, 601, 700])
+    expect(aura(100)).toMatchObject({
+      kind: 'buff',
+      target: 'raid',
+      groups: [2000180],
+      providers: [{ classId: 1, className: 'Warrior', via: 'class', level: 10 }],
+      effects: [{ category: 'attackPower', sameEffectGroup: 2000180, area: true }],
+    })
+    // The talent's top rank, for its spec.
+    expect(aura(200)).toMatchObject({
+      spell: 201,
+      kind: 'debuff',
+      target: 'enemy',
+      range: 30,
+      providers: [{ classId: 1, talent: 9, talentName: 'Talent 9', specs: [11], specNames: ['Arms'], via: 'talent' }],
+      effects: [{ category: 'armorReduction', value: -700, hostile: true }],
+    })
+    // Cast by a passive's proc; the self-only passive left out.
+    expect(aura(401)?.providers).toEqual([{ classId: 2, className: 'Rogue', via: 'proc', from: 400 }])
+    expect(aura(401)?.effects[0]?.category).toBe('hit')
+    expect(aura(500)).toBeUndefined()
+    expect(aura(700)?.providers).toEqual([{ classId: 3, className: 'Knight of Light', via: 'script', scripts: ['AscensionLight.cpp'] }])
+  })
+
+  it('finds the pairs that clash', () => {
+    expect(file.clashes).toContainEqual({ auras: [200, 300], group: 8, rule: 'exclusive' })
+    expect(file.clashes).toContainEqual({ auras: [600, 601], specific: 'aura', sameCasterOnly: true })
+    expect(file.clashes.some((c) => c.auras.includes(100))).toBe(false)
+  })
+
+  it('says which auras several casters keep one each of', () => {
+    expect(aura(200)?.stacksFromSeveralCasters).toBe(false)
+    expect(aura(600)?.stacksFromSeveralCasters).toBe(false)
+    expect(aura(600)?.specific).toEqual({ type: 'aura', scope: 'sameCaster' })
+  })
+
+  it('lists the groups with their rules', () => {
+    expect(file.groups[8]).toMatchObject({ rule: 'exclusive', ruleId: 1, spells: [200, 300], spellNames: ['Sunder', 'Expose'] })
+    expect(file.groups[2000180]).toMatchObject({ rule: 'exclusiveSameEffect', auraTypes: [166, 167], areaOnly: true })
+    expect(file.groups[-1]?.rule).toBe('scripted')
+  })
+
+  it('maps class names to script files', () => {
+    expect(scriptPrefixes('Witch Hunter')).toEqual(['AscensionWitchHunter'])
+    expect(scriptPrefixes('Knight of Xoroth')).toEqual(['AscensionKnightofXoroth', 'AscensionXoroth'])
+  })
+})

@@ -28,7 +28,7 @@ const MOD_EFFECT: Record<number, number> = { 3: 0, 12: 1, 23: 2 }
  * Buffs a server script lets one of be up at a time, which no spell group says: casting one
  * removes the others. Each list is a group of its own, numbered below zero.
  */
-const SCRIPTED_GROUPS: number[][] = [
+export const SCRIPTED_GROUPS: number[][] = [
   // Felsworn pacts (AscensionFelswornAuras.cpp, Pact).
   [800029, 800031, 803343, 804764],
   // Pyromancer skins (AscensionPyromancerAuras.cpp).
@@ -80,7 +80,7 @@ export function exclusiveGroups(members: Row[] = [], rules: Row[] = []): Map<num
 }
 
 /** The rank of a class's spell it has at `level`: the progression's highest up to it. */
-function rankAt(progression: CppRow[], classId: number, first: number, level: number): number {
+export function rankAt(progression: CppRow[], classId: number, first: number, level: number): number {
   let best: CppRow | undefined
   for (const r of progression) {
     if (Number(r.classId) !== classId || Number(r.firstSpellId) !== first || Number(r.requiredLevel) > level) continue
