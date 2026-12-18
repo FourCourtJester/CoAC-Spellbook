@@ -156,7 +156,10 @@ export interface AuraProvider {
   talentName?: string
   via: 'class' | 'trainer' | 'talent' | 'taught' | 'replacement' | 'proc' | 'triggered' | 'linked' | 'script'
   from?: number
-  /** For script: the server's files (src/server/coa) that name the spell. */
+  /**
+   * The server's class scripts (src/server/coa) that cast it: for script, those naming the spell; on
+   * another provider, a script folded into it (Frenzy's script beside the Frenzy talent).
+   */
   scripts?: string[]
   /** The level the class learns it at, when the tables give one. */
   level?: number

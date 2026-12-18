@@ -40,13 +40,29 @@ import type { SpellServerTables } from './spellExport.ts'
  * by spell and aura type. The support tracks' enemy debuffs are -2% damage taken in Spell.dbc and
  * +2% on the server: To The Bone (AscensionBarbarianCompletion.cpp), Dissonance
  * (AscensionGuardianCompletion.cpp), Doused (AscensionPrimalistDouse.cpp) and Flurry
- * (AscensionStormbringerPet.cpp). Gutpiercer (803505) has no such patch, so it keeps -2%.
+ * (AscensionStormbringerPet.cpp). Gutpiercer (803505) has no such patch (none in live-2026-12-18;
+ * AscensionRangerTalents.cpp only applies it), so it keeps -2% as the server does, though its
+ * tooltip says it raises damage taken.
  */
 export const SERVER_VALUE_PATCHES: Record<number, Record<number, number>> = {
   803513: { 87: 2 },
   803721: { 87: 2 },
   803514: { 87: 2 },
   807464: { 87: 2 },
+}
+
+/**
+ * The spell a class script checks before it casts an aura, by the aura's spell: the talent or class
+ * spell that really gives it. Devotion of Khaz'goroth is kept up while the Templar has its talent
+ * (AscensionTemplar.cpp, `HasAura(560096)`); Weaver Form and Vizier Form are taught while the
+ * Venomancer has their talents (AscensionVenomancer.cpp); Holy Water Tonic's buff follows the tonic
+ * (AscensionWitchHunterTonics.cpp, after casting 802826).
+ */
+export const SCRIPT_GATES: Record<number, number> = {
+  567572: 560096,
+  804980: 706940,
+  800912: 504798,
+  803535: 802826,
 }
 
 /** The support tracks' families: the server's spell group for each (spell_group_stack_rules). */
@@ -696,6 +712,15 @@ export function readRaidAuras(
   }
 
   // Spells a class's C++ scripts cast (AscensionTemplar.cpp and the like), when the server groups them.
+  // A gated one (SCRIPT_GATES) goes to its gate's talent, or its class spell's level; past the level,
+  // to no one.
+  const gateFields = (classId: number, gate: number): Partial<AuraProvider> | undefined => {
+    const talent: Partial<AuraProvider> = talentFields(classId, gate)
+    if (talent.talent) return { ...talent, from: gate }
+    const row = (tables.classSpells ?? []).find((r) => Number(r.classId) === classId && Number(r.spellId) === gate)
+    if (row && Number(row.requiredLevel) > level) return undefined
+    return { from: gate, ...(row && { level: Number(row.requiredLevel) }) }
+  }
   const scriptClasses = classes.map((c) => ({ id: c.id, prefixes: scriptPrefixes(c.name) }))
   for (const r of scripts) {
     if (!groups.ofSpell.has(first(r.spellId))) continue
@@ -705,7 +730,10 @@ export function readRaidAuras(
       if (cls.length === 1) byClass.set(cls[0]!.id, [...(byClass.get(cls[0]!.id) ?? []), file])
     }
     for (const [classId, files] of byClass) {
-      sources.push({ spell: r.spellId, first: first(r.spellId), provider: provider(classId, 'script', { scripts: files }) })
+      const gate = SCRIPT_GATES[r.spellId] ?? SCRIPT_GATES[first(r.spellId)]
+      const fields = gate ? gateFields(classId, gate) : {}
+      if (fields === undefined) continue
+      sources.push({ spell: r.spellId, first: first(r.spellId), provider: provider(classId, 'script', { ...fields, scripts: files }) })
     }
   }
 
@@ -829,6 +857,11 @@ export function readRaidAuras(
     if (!same) had.providers.push(s.provider)
     else if (s.provider.level !== undefined && (same.level === undefined || s.provider.level < same.level)) same.level = s.provider.level
   }
+
+  // A class script beside another way the class gets the aura is how that way works (Frenzy's
+  // script beside the Frenzy talent): its files go on those providers instead. Script providers of
+  // one class left on their own become one.
+  for (const entry of byFirst.values()) entry.providers = foldScripts(entry.providers)
 
   // Same-effect groups' aura types, from their spells' aura effects.
   const auraTypes = new Map<number, number[]>()
@@ -1052,6 +1085,34 @@ export function readRaidAuras(
     tracks,
     talentChoices,
   }
+}
+
+/**
+ * Providers with each one from a class script (`scripts`: the script itself, or what it casts in
+ * turn) folded into the others of its class: an ungated one into every one of them, a gated one into
+ * those of its talent. Its files join theirs. Those left that differ only in their files and level
+ * become one.
+ */
+export function foldScripts(providers: AuraProvider[]): AuraProvider[] {
+  const out = providers.map((p) => ({ ...p }))
+  const scripted = new Set(out.filter((p) => p.scripts?.length))
+  const addFiles = (into: AuraProvider, from: AuraProvider) => {
+    into.scripts = [...new Set([...(into.scripts ?? []), ...(from.scripts ?? [])])].sort()
+  }
+  const bare = ({ scripts: _s, level: _l, ...rest }: AuraProvider) => JSON.stringify(rest)
+  for (const p of scripted) {
+    const others = out.filter((q) => q.classId === p.classId && !scripted.has(q))
+    const into = p.talent !== undefined || p.specs ? others.filter((q) => p.talent !== undefined && q.talent === p.talent) : others
+    const twin = into.length ? undefined : out.find((q) => q !== p && scripted.has(q) && bare(q) === bare(p))
+    if (!into.length && !twin) continue
+    for (const q of into) addFiles(q, p)
+    if (twin) {
+      addFiles(twin, p)
+      if (p.level !== undefined && (twin.level === undefined || p.level < twin.level)) twin.level = p.level
+    }
+    out.splice(out.indexOf(p), 1)
+  }
+  return out
 }
 
 /** The file name starts of a class's server scripts: AscensionWitchHunter, and AscensionXoroth for Knight of Xoroth. */

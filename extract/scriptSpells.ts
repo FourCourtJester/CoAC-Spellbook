@@ -1,8 +1,8 @@
 /**
  * Spells the server's C++ scripts cast (src/server/coa): IDs written in the code that no table or
  * Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives. Every whole number
- * of 5 to 7 digits in the sources is a candidate; the ones Spell.dbc has are kept, which drops the
- * masks, timers, items and NPCs.
+ * of 5 to 7 digits in the sources is a candidate, but for those named or passed as NPCs, items and
+ * the like; the ones Spell.dbc has are kept, which drops the masks, timers and the rest.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -44,6 +44,21 @@ export function wholeNumbers(code: string): number[] {
   return [...code.matchAll(/(?<![\w.])([1-9]\d{4,6})(?:[uU]?[lL]{0,2}|[lL]{0,2}[uU])(?![\w.])/g)].map((m) => Number(m[1]))
 }
 
+/**
+ * What comes right before a number on its line when the number is something else that may share a
+ * spell's ID: a constant named for an NPC, item, quest, sound or visual (`NPC_WAR_FALCON = 50393`), or
+ * the argument of a call that takes one (`SendPlaySpellVisual(10290)`, `SummonCreature(`).
+ */
+const NOT_SPELL_BEFORE =
+  /(?:\b(?:NPC|CREATURE|DISPLAY|MODEL|SOUND|VISUAL|GO|GAMEOBJECT|ITEM|QUEST|AREA|ZONE|MAP|ENTRY|FACTION)_\w*\s*=\s*|\b(?:SendPlaySpellVisual|PlayDirectSound|PlayDistanceSound|SetDisplayId|SetNativeDisplayId|SummonCreature|SummonGameObject|FindNearestCreature|FindNearestGameObject|GetItemCount|HasItemCount|AddItem|DestroyItemCount)\s*\(\s*)$/
+
+/** wholeNumbers, without the ones NOT_SPELL_BEFORE says are something else. */
+export function spellNumbers(code: string): number[] {
+  return [...code.matchAll(/(?<![\w.])([1-9]\d{4,6})(?:[uU]?[lL]{0,2}|[lL]{0,2}[uU])(?![\w.])/g)]
+    .filter((m) => !NOT_SPELL_BEFORE.test(code.slice(code.lastIndexOf('\n', m.index) + 1, m.index)))
+    .map((m) => Number(m[1]))
+}
+
 /** Each `.cpp` and `.h` under src/server/coa but the table headers and NOT_COMBAT, by path relative to it. */
 export function readScriptSources(serverDir: string): { file: string; text: string }[] {
   const root = join(serverDir, SCRIPT_DIR)
@@ -70,7 +85,7 @@ export function readScriptSources(serverDir: string): { file: string; text: stri
 export function scriptSpells(sources: { file: string; text: string }[], isSpell: (id: number) => boolean): ScriptSpell[] {
   const files = new Map<number, Set<string>>()
   for (const { file, text } of sources) {
-    for (const id of wholeNumbers(stripComments(text))) {
+    for (const id of spellNumbers(stripComments(text))) {
       let set = files.get(id)
       if (!set) files.set(id, (set = new Set()))
       set.add(file)
