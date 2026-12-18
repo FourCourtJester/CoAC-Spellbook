@@ -29,7 +29,7 @@ import { readCharacters } from './characters.ts'
 import { talentConditionalsReport } from './talentReport.ts'
 import { itemScalingReport, readLadders } from './itemScaling.ts'
 import { DbcFile } from './dbc.ts'
-import { type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
+import { isLootReferenceReleased, type ReleaseStages, readReleaseStages, RELEASE_POLICY } from './releaseStages.ts'
 import { readClassClientInfo } from './classClient.ts'
 import { racialSpells, readRacials } from './racials.ts'
 import { petFamilySpells } from './petSpells.ts'
@@ -106,6 +106,27 @@ function applyReleaseStages(config: ContentConfig, stages: ReleaseStages | undef
   )
 }
 
+/**
+ * Leaves out the loot tables the server doesn't roll in the current phase, such as the Treasures of
+ * Azeroth world boss pools: Setis and Azuregos at the Mythic and Zul'Gurub stages, every world boss
+ * from Molten Core on.
+ */
+function excludeUnreleasedLoot(config: ContentConfig, stages: ReleaseStages | undefined) {
+  if (!stages) return
+  const excluded: number[] = []
+  for (const { reference } of stages.lootReferences) {
+    if (isLootReferenceReleased(stages, reference, config.currentPhase)) continue
+    excluded.push(reference)
+    if (!config.excludeReferences.includes(reference)) config.excludeReferences.push(reference)
+  }
+  if (stages.lootReferences.length) {
+    log(
+      `Staged loot tables: ${stages.lootReferences.length}` +
+        (excluded.length ? `; not rolled in phase ${config.currentPhase}: ${excluded.join(', ')}` : ', all rolled in this phase'),
+    )
+  }
+}
+
 async function main() {
   const pkgDir = join(args.server!, 'data/coa-world')
   if (!existsSync(join(pkgDir, 'baseline.json'))) {
@@ -118,7 +139,9 @@ async function main() {
   const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as Baseline
   const config = loadContentConfig(args.config!)
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
-  applyReleaseStages(config, readReleaseStages(args.server!))
+  const releaseStages = readReleaseStages(args.server!)
+  applyReleaseStages(config, releaseStages)
+  excludeUnreleasedLoot(config, releaseStages)
   const phaseOf = mapPhaseLookup(config)
   const levelPhase = levelPhaseLookup(config)
   const itemLevelPhase = itemLevelPhaseLookup(config)
