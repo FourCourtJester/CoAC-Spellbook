@@ -10,13 +10,15 @@
  * replaced are the ones the game shows. The game must be closed.
  */
 import './dbc/production.ts'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import type { ItemDataFile } from '../src/data/schema.ts'
 import type { SpellDataFile } from '../src/data/spellSchema.ts'
 import { openClient } from './dbc/clientArchives.ts'
 import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
 import { iconNames, writeIcons } from './icons/extractIcons.ts'
+import { decodeBlp } from './icons/blp.ts'
+import { encodePng } from './icons/png.ts'
 import { roleIconFile, roleIconReport, ROLES, writeRoleIcons } from './icons/roleIcons.ts'
 import { backgroundReport, writeTreeBackgrounds } from './icons/treeBackgrounds.ts'
 
@@ -27,6 +29,8 @@ const { values: args, positionals } = parseArgs({
     spells: { type: 'string', default: 'public/data/spells.json' },
     out: { type: 'string', default: 'public/icons' },
     backgrounds: { type: 'string', default: 'public/talent-backgrounds' },
+    // Saves every texture named for a role to reports/role-textures, to choose role icons from.
+    'dump-role-textures': { type: 'boolean', default: false },
   },
   allowPositionals: true,
 })
@@ -61,6 +65,21 @@ async function main() {
     const roleOverrides = existsSync(roleOverridesFile) ? (JSON.parse(readFileSync(roleOverridesFile, 'utf8')) as Record<string, string>) : {}
     const roles = writeRoleIcons(source, args.out!, roleOverrides)
     writeFileSync('reports/role-icons.md', roleIconReport(roles))
+    if (args['dump-role-textures']) {
+      mkdirSync('reports/role-textures', { recursive: true })
+      for (const path of roles.candidates) {
+        const data = source.read(path)
+        if (!data) continue
+        try {
+          const img = decodeBlp(data)
+          const name = path.replace(/^Interface\\/i, '').replace(/\.blp$/i, '').replace(/\\/g, '_')
+          writeFileSync(`reports/role-textures/${name}.png`, encodePng(img))
+          console.log(`Saved ${path} (${img.width}×${img.height})`)
+        } catch (err) {
+          console.log(`Could not decode ${path}: ${err instanceof Error ? err.message : err}`)
+        }
+      }
+    }
     console.log(
       `Role icons: ${roles.picked.map((p) => `${p.role} ${p.size ? `from ${p.source}` : `not written (${p.error})`}`).join('; ')}; see reports/role-icons.md`,
     )
