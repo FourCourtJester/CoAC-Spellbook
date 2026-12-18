@@ -1,7 +1,7 @@
 {
   "schemaVersion": 7,
-  "dataVersion": "f1a4c57d0dae1067",
-  "release": "2026-12-17.2+4",
+  "dataVersion": "1882291d66d9c827",
+  "release": "2026-12-17.2+5",
   "phase": 2,
   "source": {
     "archive": "coa-world-20260912.zip",
@@ -13,7 +13,8 @@
   },
   "files": {
     "items": "items.json",
-    "spells": "spells.json"
+    "spells": "spells.json",
+    "auras": "auras.json"
   },
   "counts": {
     "items": 13145,
