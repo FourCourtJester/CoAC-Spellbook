@@ -13,6 +13,7 @@ import {
   sameEffectGroup,
   spellSpecific,
 } from './raidAuras.ts'
+import { isLargestOnly, LARGEST_ONLY } from './largestOnly.ts'
 
 interface FakeSpell {
   name: string
@@ -291,6 +292,12 @@ describe('raid auras', () => {
     expect(aura(701)).toBeUndefined()
   })
 
+  it('lists the largest-only aura types', () => {
+    expect(file.largestOnly).toBe(LARGEST_ONLY)
+    // The fixture's auras are attack power, armor and hit: they add up.
+    expect(file.auras.flatMap((a) => a.effects).some((e) => e.largestOnly)).toBe(false)
+  })
+
   it('reads a trainer chain as one aura at its top rank by the level', () => {
     expect(aura(800)).toMatchObject({ spell: 802, providers: [{ classId: 1, via: 'trainer', level: 28 }] })
     expect(aura(800)?.effects[0]?.value).toBe(-160)
@@ -441,5 +448,27 @@ describe('support tracks', () => {
       },
     ])
     expect(file.groups[2113012]?.description).toBe('CoA class auras: hit:all')
+  })
+})
+
+describe('largest-only aura types', () => {
+  it('marks the sides the server counts only the largest of', () => {
+    expect(isLargestOnly(118, -50)).toBe(true)
+    expect(isLargestOnly(118, 10)).toBe(true)
+    expect(isLargestOnly(31, 40)).toBe(true)
+    expect(isLargestOnly(31, -40)).toBe(false)
+    expect(isLargestOnly(33, -50)).toBe(true)
+    expect(isLargestOnly(143, 20)).toBe(true)
+    expect(isLargestOnly(143, 0)).toBe(false)
+    // Healing done: the caster's ones multiply.
+    expect(isLargestOnly(136, -50)).toBe(false)
+    expect(isLargestOnly(29, 10)).toBe(false)
+  })
+
+  it('names each type with how it is compared', () => {
+    expect(LARGEST_ONLY.find((t) => t.aura === 234)).toMatchObject({ auraName: 'MECHANIC_DURATION_MOD_NOT_STACK', per: 'misc', sign: 'negative' })
+    expect(LARGEST_ONLY.find((t) => t.aura === 194)).toMatchObject({ auraName: 'MOD_TARGET_ABSORB_SCHOOL', per: 'school', sign: 'positive' })
+    expect(new Set(LARGEST_ONLY.map((t) => t.aura)).size).toBe(LARGEST_ONLY.length)
+    expect(LARGEST_ONLY.every((t) => !t.auraName.startsWith('AURA_'))).toBe(true)
   })
 })

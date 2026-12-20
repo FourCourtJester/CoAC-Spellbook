@@ -130,6 +130,11 @@ export interface AuraEffect {
    * effects in the same group, only the largest value (absolute) applies.
    */
   sameEffectGroup?: number
+  /**
+   * Its aura type counts only the largest on a unit, whatever the spell groups say, and this
+   * effect's value is on the side that does (see `AuraDataFile.largestOnly`).
+   */
+  largestOnly?: true
   /** For proc auras: the spell the proc casts. */
   triggerSpell?: number
 }
@@ -311,6 +316,24 @@ export interface TalentChoice {
   talents: { id: number; name: string; icon?: string; spells: number[] }[]
 }
 
+/**
+ * An aura type the server never adds up: it takes the single largest of them on the unit
+ * (Unit::GetMaxPositiveAuraModifier and GetMaxNegativeAuraModifier, or their ByMiscValue and
+ * ByMiscMask forms), whatever the auras' spell groups.
+ * - per: what the largest is taken within: the whole type; each misc value (a dispel type or a
+ *   mechanic); or each school, among the auras whose misc mask holds that school.
+ * - sign: which side is largest-only. With both, the largest positive and the largest negative
+ *   each apply. On the other side the type adds up as usual, if the server reads it at all.
+ */
+export interface LargestOnlyAura {
+  aura: number
+  auraName: string
+  per: 'type' | 'misc' | 'school'
+  sign: 'positive' | 'negative' | 'both'
+  /** How it combines with other aura types, and the server's exceptions. */
+  note?: string
+}
+
 export interface AuraDataFile {
   schemaVersion: number
   /** The items.json dataVersion these auras go with. */
@@ -327,4 +350,6 @@ export interface AuraDataFile {
   tracks: SupportTrack[]
   /** The talent trees' either-or picks (the support tracks' are in `tracks`). */
   talentChoices: TalentChoice[]
+  /** The aura types the server counts only the largest of, by aura type. */
+  largestOnly: LargestOnlyAura[]
 }

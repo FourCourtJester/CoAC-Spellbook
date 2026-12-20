@@ -657,6 +657,13 @@ client data, so `npm run update -- --no-client` doesn't write it.
   scripted sets (negative IDs). For exclusiveSameEffect groups, `auraTypes` are the aura types the
   server counts: set for CoA's raid groups 2000180-2000184 (which count only party and raid auras,
   `areaOnly`), the commonest one among the group's spells for the others.
+- `largestOnly`: the aura types the server never adds up, whatever the groups say: it takes the
+  largest on the unit, within the whole type, each misc value (dispel type, mechanic) or each school
+  (`per`), for positive values, negative ones or each side apart (`sign`). Healing taken, run speed
+  and slows, debuff resistance, exclusive resistances and a few more; each has a `note` on how it
+  combines with its neighbours. An effect on a largest-only side has `largestOnly: true`. The list is
+  read by hand from the server's code (`scripts/extract/largestOnly.ts`, which names the call sites),
+  so check it when the server's Unit.cpp changes how it totals auras.
 - `clashes`: every pair of auras that can't both be on a unit, by a group rule or a specific slot.
   `sameCasterOnly` pairs clash only when one player casts both.
 - `tracks`: each support spec's track (its free CharacterAdvancement choices), by tier: the

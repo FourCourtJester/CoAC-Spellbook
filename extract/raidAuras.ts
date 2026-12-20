@@ -30,6 +30,7 @@ import type { TalentInfo } from '../../src/data/schema.ts'
 import { choicePairs } from '../../src/planner/talentTree.ts'
 import type { ClassTables, CppRow, ExportedSpell, ScriptSpell } from '../../src/data/spellSchema.ts'
 import { auraName } from './auraNames.ts'
+import { isLargestOnly, LARGEST_ONLY } from './largestOnly.ts'
 import { rankAt, SCRIPTED_GROUPS } from './classBuffs.ts'
 import type { ClientData } from './clientData.ts'
 import type { Row } from './dumpArchive.ts'
@@ -907,6 +908,7 @@ export function readRaidAuras(
         ...(AREA_EFFECTS.has(e.effect) && { area: true as const }),
         category: auraCategory(e.aura, e.misc, e.value, hostile),
         ...(same !== undefined && { sameEffectGroup: same }),
+        ...(isLargestOnly(e.aura, e.value) && { largestOnly: true as const }),
         ...(e.triggerSpell && (PROC_AURAS.has(e.aura) || PERIODIC_TRIGGER_AURAS.has(e.aura)) && { triggerSpell: e.triggerSpell }),
       }
     })
@@ -1098,6 +1100,7 @@ export function readRaidAuras(
     clashes,
     tracks,
     talentChoices,
+    largestOnly: LARGEST_ONLY,
   }
 }
 
