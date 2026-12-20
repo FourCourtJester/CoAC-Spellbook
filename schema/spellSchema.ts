@@ -238,6 +238,12 @@ export interface TaughtAbility {
 export interface ScriptSpell {
   spellId: number
   files: string[]
+  /**
+   * The files that name it only as a pet's spell (a `SPELL_PET_` constant), such as the pet
+   * abilities AscensionPrimalistTalents.cpp adds attack power to: the pet casts it, or the class
+   * casts it on its pet.
+   */
+  pet?: string[]
 }
 
 /**

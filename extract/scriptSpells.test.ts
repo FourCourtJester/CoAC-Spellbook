@@ -40,6 +40,20 @@ describe("the server scripts' spells", () => {
     expect(spellNumbers(code)).toEqual([56626, 567572])
   })
 
+  it('notes the files that name a spell only as a pet\'s', () => {
+    const rows = scriptSpells(
+      [
+        { file: 'AscensionPrimalistTalents.cpp', text: 'SPELL_PET_ACID_SPIT = 55749,\nSPELL_PET_STING = 56626,' },
+        { file: 'AscensionPrimalistWeapons.cpp', text: 'SPELL_PET_STING = 56626,\nplayer->CastSpell(pet, 56626, true);' },
+      ],
+      () => true,
+    )
+    expect(rows).toEqual([
+      { spellId: 55749, files: ['AscensionPrimalistTalents.cpp'], pet: ['AscensionPrimalistTalents.cpp'] },
+      { spellId: 56626, files: ['AscensionPrimalistTalents.cpp', 'AscensionPrimalistWeapons.cpp'], pet: ['AscensionPrimalistTalents.cpp'] },
+    ])
+  })
+
   it('keeps the numbers that are spells, with their files, and starts spells.json from them', () => {
     const spells = new Set([802885, 681355, 681356, 999001])
     const rows = scriptSpells(
