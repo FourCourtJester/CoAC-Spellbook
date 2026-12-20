@@ -621,7 +621,18 @@ export function readRaidAuras(
     if (!firstOf.has(spell)) firstOf.set(spell, first)
   }
   for (const r of tables.progression ?? []) addFirst(Number(r.spellId), Number(r.firstSpellId))
-  for (const r of tables.trainerOffers ?? []) if (Number(r.firstSpellId)) addFirst(Number(r.spellId), Number(r.firstSpellId))
+  // A trainer offer's firstSpellId is the rank it upgrades, not its chain's first: follow it back.
+  const upgrades = new Map<number, number>()
+  for (const r of tables.trainerOffers ?? []) if (Number(r.firstSpellId)) upgrades.set(Number(r.spellId), Number(r.firstSpellId))
+  const offerRoot = (spell: number) => {
+    const seen = new Set<number>()
+    while (upgrades.has(spell) && !seen.has(spell)) {
+      seen.add(spell)
+      spell = upgrades.get(spell)!
+    }
+    return spell
+  }
+  for (const spell of upgrades.keys()) addFirst(spell, offerRoot(spell))
   for (const r of tables.talentReplacements ?? []) for (const rank of r.ranks) addFirst(rank.spellId, r.ranks[0]!.spellId)
   for (const list of talents.values()) for (const t of list) for (const rank of t.ranks) addFirst(rank.spell, t.ranks[0]!.spell)
   const first = (spell: number) => firstOf.get(spell) ?? spell
@@ -668,7 +679,7 @@ export function readRaidAuras(
   const offers = new Map<string, CppRow>()
   for (const r of tables.trainerOffers ?? []) {
     if (Number(r.requiredLevel) > level) continue
-    const id = Number(r.firstSpellId) || Number(r.spellId)
+    const id = offerRoot(Number(r.spellId))
     const key = `${r.classId}:${id}`
     const had = offers.get(key)
     if (!had || Number(r.requiredLevel) > Number(had.requiredLevel)) offers.set(key, r)
@@ -726,6 +737,9 @@ export function readRaidAuras(
     if (!groups.ofSpell.has(first(r.spellId))) continue
     const byClass = new Map<number, string[]>()
     for (const file of r.files) {
+      // A pet's spell the file names (a Primalist pet's Acid Spit, which its script only scales):
+      // the class doesn't put it on the raid.
+      if (r.pet?.includes(file)) continue
       const cls = scriptClasses.filter((c) => c.prefixes.some((p) => file.startsWith(p)))
       if (cls.length === 1) byClass.set(cls[0]!.id, [...(byClass.get(cls[0]!.id) ?? []), file])
     }

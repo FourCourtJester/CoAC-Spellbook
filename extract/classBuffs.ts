@@ -39,6 +39,13 @@ export const SCRIPTED_GROUPS: number[][] = [
   // (AscensionCultistAuras.cpp).
   [803035, 803037, 803082, 803339],
   [561386, 561387, 561389, 561390, 561391, 561392, 572637, 572791, 572819, 572905, 573067],
+  // Sun Cleric Vows and Devotions, one of each from a caster on a target (AscensionSunClericAuras.cpp,
+  // SunClericVows and SunClericDevotions in AscensionSunClericData.h).
+  [803489, 803491, 803719, 807435, 807547, 807749],
+  [
+    300858, 300859, 300862, 300863, 300864, 300865, 300866, 572384, 572385, 572386, 572387, 572388, 572389, 572390, 572552,
+    572553, 575040, 575041, 575042, 575043, 575044, 575045, 681160, 800852,
+  ],
 ]
 
 /**

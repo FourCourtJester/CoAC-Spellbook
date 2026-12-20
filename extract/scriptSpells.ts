@@ -52,11 +52,20 @@ export function wholeNumbers(code: string): number[] {
 const NOT_SPELL_BEFORE =
   /(?:\b(?:NPC|CREATURE|DISPLAY|MODEL|SOUND|VISUAL|GO|GAMEOBJECT|ITEM|QUEST|AREA|ZONE|MAP|ENTRY|FACTION)_\w*\s*=\s*|\b(?:SendPlaySpellVisual|PlayDirectSound|PlayDistanceSound|SetDisplayId|SetNativeDisplayId|SummonCreature|SummonGameObject|FindNearestCreature|FindNearestGameObject|GetItemCount|HasItemCount|AddItem|DestroyItemCount)\s*\(\s*)$/
 
+/** What comes right before a number naming a pet's spell: `SPELL_PET_ACID_SPIT = 55749`. */
+const PET_SPELL_BEFORE = /\bSPELL_PET_\w*\s*=\s*$/
+
+/** wholeNumbers, without the ones NOT_SPELL_BEFORE says are something else, each with whether it names a pet's spell. */
+export function spellMentions(code: string): { id: number; pet: boolean }[] {
+  return [...code.matchAll(/(?<![\w.])([1-9]\d{4,6})(?:[uU]?[lL]{0,2}|[lL]{0,2}[uU])(?![\w.])/g)]
+    .map((m) => ({ id: Number(m[1]), before: code.slice(code.lastIndexOf('\n', m.index) + 1, m.index) }))
+    .filter(({ before }) => !NOT_SPELL_BEFORE.test(before))
+    .map(({ id, before }) => ({ id, pet: PET_SPELL_BEFORE.test(before) }))
+}
+
 /** wholeNumbers, without the ones NOT_SPELL_BEFORE says are something else. */
 export function spellNumbers(code: string): number[] {
-  return [...code.matchAll(/(?<![\w.])([1-9]\d{4,6})(?:[uU]?[lL]{0,2}|[lL]{0,2}[uU])(?![\w.])/g)]
-    .filter((m) => !NOT_SPELL_BEFORE.test(code.slice(code.lastIndexOf('\n', m.index) + 1, m.index)))
-    .map((m) => Number(m[1]))
+  return spellMentions(code).map((m) => m.id)
 }
 
 /** Each `.cpp` and `.h` under src/server/coa but the table headers and NOT_COMBAT, by path relative to it. */
@@ -79,20 +88,27 @@ export function readScriptSources(serverDir: string): { file: string; text: stri
 }
 
 /**
- * The spells the sources name, each with the files it's in, by spell ID. `isSpell` says which
- * numbers are spells (in Spell.dbc).
+ * The spells the sources name, each with the files it's in, by spell ID, and the files naming it
+ * only as a pet's spell. `isSpell` says which numbers are spells (in Spell.dbc).
  */
 export function scriptSpells(sources: { file: string; text: string }[], isSpell: (id: number) => boolean): ScriptSpell[] {
   const files = new Map<number, Set<string>>()
+  const pet = new Map<number, Set<string>>()
+  const other = new Set<string>()
   for (const { file, text } of sources) {
-    for (const id of spellNumbers(stripComments(text))) {
+    for (const { id, pet: isPet } of spellMentions(stripComments(text))) {
       let set = files.get(id)
       if (!set) files.set(id, (set = new Set()))
       set.add(file)
+      if (!isPet) other.add(`${id}:${file}`)
+      else pet.set(id, (pet.get(id) ?? new Set()).add(file))
     }
   }
   return [...files]
     .filter(([id]) => isSpell(id))
     .sort(([a], [b]) => a - b)
-    .map(([spellId, set]) => ({ spellId, files: [...set].sort() }))
+    .map(([spellId, set]) => {
+      const pets = [...(pet.get(spellId) ?? [])].filter((f) => !other.has(`${spellId}:${f}`)).sort()
+      return { spellId, files: [...set].sort(), ...(pets.length && { pet: pets }) }
+    })
 }

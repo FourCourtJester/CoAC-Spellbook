@@ -209,6 +209,12 @@ describe('raid auras', () => {
     601: { name: 'Aura B', family: 10, flags: [0, 0, 0x20], effects: [{ effect: 35, aura: 22, misc: 126, value: 100 }] },
     // A spell a server script casts.
     700: { name: 'Scripted', passive: true, effects: [{ effect: 65, aura: 192, value: 10 }] },
+    // A pet's spell a script only names (it scales the pet's damage).
+    701: { name: 'Pet Spit', effects: [{ aura: 22, misc: 1, value: -100, target: 6 }], duration: 10000 },
+    // A trainer's ranks, each upgrading the one before.
+    800: { name: 'Ballad', effects: [{ aura: 99, value: -70, target: 6 }], duration: 30000 },
+    801: { name: 'Ballad', effects: [{ aura: 99, value: -125, target: 6 }], duration: 30000 },
+    802: { name: 'Ballad', effects: [{ aura: 99, value: -160, target: 6 }], duration: 30000 },
   }
   const client = fakeClient(spells)
   const tables = {
@@ -220,6 +226,12 @@ describe('raid auras', () => {
       { classId: 3, requiredLevel: 1, spellId: 600 },
       { classId: 3, requiredLevel: 1, spellId: 601 },
     ],
+    trainerOffers: [
+      { classId: 1, requiredLevel: 16, firstSpellId: 0, spellId: 800 },
+      { classId: 1, requiredLevel: 22, firstSpellId: 800, spellId: 801 },
+      { classId: 1, requiredLevel: 28, firstSpellId: 801, spellId: 802 },
+      { classId: 1, requiredLevel: 70, firstSpellId: 802, spellId: 803 },
+    ],
   }
   const server = {
     groupMembers: [
@@ -227,11 +239,13 @@ describe('raid auras', () => {
       { id: 8, spell_id: 200 },
       { id: 8, spell_id: 300 },
       { id: 2000182, spell_id: 700 },
+      { id: 9, spell_id: 701 },
     ],
     groupRules: [
       { group_id: 2000180, stack_rule: 3 },
       { group_id: 8, stack_rule: 1 },
       { group_id: 2000182, stack_rule: 3 },
+      { group_id: 9, stack_rule: 1 },
     ],
     ranks: [
       { first_spell_id: 200, spell_id: 200, rank: 1 },
@@ -244,11 +258,14 @@ describe('raid auras', () => {
     { id: 2, name: 'Rogue' },
     { id: 3, name: 'Knight of Light' },
   ]
-  const file = readRaidAuras(client, tables, server, talents, classes, 60, { dataVersion: 'v' }, [{ spellId: 700, files: ['AscensionLight.cpp'] }])
+  const file = readRaidAuras(client, tables, server, talents, classes, 60, { dataVersion: 'v' }, [
+    { spellId: 700, files: ['AscensionLight.cpp'] },
+    { spellId: 701, files: ['AscensionLight.cpp'], pet: ['AscensionLight.cpp'] },
+  ])
   const aura = (id: number) => file.auras.find((a) => a.id === id)
 
   it('reads buffs and debuffs with their targets, providers and groups', () => {
-    expect(file.auras.map((a) => a.id)).toEqual([100, 200, 300, 401, 600, 601, 700])
+    expect(file.auras.map((a) => a.id)).toEqual([100, 200, 300, 401, 600, 601, 700, 800])
     expect(aura(100)).toMatchObject({
       kind: 'buff',
       target: 'raid',
@@ -270,6 +287,13 @@ describe('raid auras', () => {
     expect(aura(401)?.effects[0]?.category).toBe('hit')
     expect(aura(500)).toBeUndefined()
     expect(aura(700)?.providers).toEqual([{ classId: 3, className: 'Knight of Light', via: 'script', scripts: ['AscensionLight.cpp'] }])
+    // A pet's spell isn't the class's.
+    expect(aura(701)).toBeUndefined()
+  })
+
+  it('reads a trainer chain as one aura at its top rank by the level', () => {
+    expect(aura(800)).toMatchObject({ spell: 802, providers: [{ classId: 1, via: 'trainer', level: 28 }] })
+    expect(aura(800)?.effects[0]?.value).toBe(-160)
   })
 
   it('finds the pairs that clash', () => {
