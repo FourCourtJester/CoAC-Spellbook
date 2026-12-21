@@ -186,6 +186,24 @@ export function readBaselineProficiencies(serverDir: string): { classId: number;
 }
 
 /**
+ * The proficiency spells talents teach (`TalentProficiencies`): talent spell -> proficiency spells,
+ * such as Shieldlord's Strength teaching two-handed maces. The server keeps these when it takes away
+ * proficiencies a class isn't given. Undefined when the checkout lacks the header or the array.
+ */
+export function readTalentProficiencies(serverDir: string): Map<number, number[]> | undefined {
+  const path = join(serverDir, CLASS_DATA)
+  if (!existsSync(path)) return undefined
+  const rows = readCppArray(readFileSync(path, 'utf8'), 'TalentProficiencies')
+  if (!rows) return undefined
+  const out = new Map<number, number[]>()
+  for (const r of rows) {
+    const talent = Number(r.talentSpellId)
+    out.set(talent, [...(out.get(talent) ?? []), Number(r.proficiencySpellId)])
+  }
+  return out
+}
+
+/**
  * The tables from a server checkout. A header the checkout lacks leaves its tables out, and so
  * does a header that no longer declares the array.
  */

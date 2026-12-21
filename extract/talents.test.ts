@@ -148,6 +148,18 @@ describe('wieldOf', () => {
     expect(wieldOf(client, [803738])).toEqual({ shield: 1 << 5 })
     expect(wieldOf(client, [1])).toBeUndefined()
   })
+
+  it("adds the weapons and armor a talent teaches (the server's TalentProficiencies)", () => {
+    const client = { spellEffects: () => [] } as unknown as ClientData
+    const taught = new Map([
+      [803738, [199]], // Shieldlord's Strength: two-handed maces
+      [802299, [200]], // Polearm Training: polearms
+      [800132, [9116]], // Thane's Guard: shields
+    ])
+    expect(wieldOf(client, [803738], taught)).toEqual({ shield: 1 << 5, weapons: [5] })
+    expect(wieldOf(client, [802299, 803832], taught)).toEqual({ shield: 1 << 6, weapons: [6] })
+    expect(wieldOf(client, [800132], taught)).toEqual({ armor: [6] })
+  })
 })
 
 describe('readTalents', () => {

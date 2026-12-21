@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { ExportedSpell } from '../../src/data/spellSchema.ts'
-import { classTableSpells, readCppArray, readTalentReplacements } from './classTables.ts'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { CLASS_DATA, classTableSpells, readCppArray, readTalentProficiencies, readTalentReplacements } from './classTables.ts'
 import { buildSpellExport } from './spellExport.ts'
 
 // Cut down from src/server/coa/AscensionCustomResourceData.h and its neighbours.
@@ -234,5 +237,31 @@ inline constexpr std::array<TaughtAbility, 2> TaughtAbilities =
     )
     expect(spells).toEqual(expect.arrayContaining([520853, 500028, 500610, 802582, 572358, 803736, 804729, 804834, 92141, 801384]))
     expect(spells).not.toContain(0)
+  })
+})
+
+describe('talent proficiencies', () => {
+  it('reads the proficiency spells each talent spell teaches', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'server-'))
+    mkdirSync(join(dir, 'src/server/coa'), { recursive: true })
+    writeFileSync(
+      join(dir, CLASS_DATA),
+      `struct TalentProficiency
+{
+    std::uint8_t ClassId;
+    std::uint32_t TalentSpellId;
+    std::uint32_t ProficiencySpellId;
+};
+
+inline constexpr std::array<TalentProficiency, 3> TalentProficiencies =
+{{
+    {12, 803798, 199},
+    {12, 803798, 202},
+    {18, 803738, 199},
+}};
+`,
+    )
+    expect(readTalentProficiencies(dir)).toEqual(new Map([[803798, [199, 202]], [803738, [199]]]))
+    expect(readTalentProficiencies(mkdtempSync(join(tmpdir(), 'none-')))).toBeUndefined()
   })
 })

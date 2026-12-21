@@ -9,6 +9,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Resistance, StatKey, TalentEffect, TalentInfo, TalentRank, TalentTarget, Wield } from '../../src/data/schema.ts'
+import { ARMOR_SPELLS, WEAPON_SPELLS } from './characters.ts'
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'
 
@@ -575,16 +576,27 @@ const COMMANDER_SPELLS = new Set([92089, 707072])
  */
 const SHIELD_SPELLS: Record<number, number> = { 802299: 1 << 6, 803832: 1 << 6, 807892: 1 << 6, 803738: 1 << 5 }
 
-/** What a talent's spells let the character wield, if anything. */
-export function wieldOf(client: ClientData, spells: number[]): Wield | undefined {
+/**
+ * What a talent's spells let the character wield, if anything. `taught` is the proficiency spells
+ * each talent spell teaches (the server's `TalentProficiencies`).
+ */
+export function wieldOf(client: ClientData, spells: number[], taught: ReadonlyMap<number, number[]> = new Map()): Wield | undefined {
   const wield: Wield = {}
+  const weapons = new Set<number>()
+  const armor = new Set<number>()
   for (const spell of spells) {
+    for (const p of taught.get(spell) ?? []) {
+      if (WEAPON_SPELLS[p] !== undefined) weapons.add(WEAPON_SPELLS[p])
+      if (ARMOR_SPELLS[p] !== undefined) armor.add(ARMOR_SPELLS[p])
+    }
     const effects = client.spellEffects(spell).map((e) => e.effect)
     if (effects.includes(EFFECT_TITAN_GRIP)) wield.titanGrip = true
     if (effects.includes(EFFECT_TITAN_GRIP) && COMMANDER_SPELLS.has(spell)) wield.polearms = true
     if (effects.includes(EFFECT_DUAL_WIELD)) wield.dualWield = true
     if (SHIELD_SPELLS[spell]) wield.shield = (wield.shield ?? 0) | SHIELD_SPELLS[spell]!
   }
+  if (weapons.size) wield.weapons = [...weapons].sort((a, b) => a - b)
+  if (armor.size) wield.armor = [...armor].sort((a, b) => a - b)
   return Object.keys(wield).length ? wield : undefined
 }
 
@@ -592,7 +604,13 @@ export function wieldOf(client: ClientData, spells: number[]): Wield | undefined
  * Each class's talent trees at or below `level`: the class tree and every spec's, by class ID, in
  * the order they show. Empty when the catalog isn't in `dbcDir`.
  */
-export function readTalents(dbcDir: string, client: ClientData, level: number, links: AuraLinks = NO_LINKS): Map<number, TalentInfo[]> {
+export function readTalents(
+  dbcDir: string,
+  client: ClientData,
+  level: number,
+  links: AuraLinks = NO_LINKS,
+  taught: ReadonlyMap<number, number[]> = new Map(),
+): Map<number, TalentInfo[]> {
   const out = new Map<number, TalentInfo[]>()
   const file = (name: string) => join(dbcDir, `${name}.dbc`)
   const names = ['CharacterAdvancement', 'CharacterAdvancementClassTypes', 'CharacterAdvancementTabTypes', 'ChrClasses', 'ChrSpecs']
@@ -676,7 +694,7 @@ export function readTalents(dbcDir: string, client: ClientData, level: number, l
       if (other !== id && !connects.includes(other)) connects.push(other)
     }
     const icon = client.spellIcon(spells[0]!)
-    const wield = wieldOf(client, spells)
+    const wield = wieldOf(client, spells, taught)
     const ability = client.spellRequirements(spells[0]!)?.passive === false
     const talent: TalentInfo = {
       id,

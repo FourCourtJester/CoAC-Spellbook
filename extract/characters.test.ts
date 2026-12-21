@@ -134,5 +134,7 @@ describe('proficiencyFromSpells', () => {
       weapons: [0, 1, 15],
       dualWield: true,
     })
+    // Relics: Libram, Idol, Totem, Sigil.
+    expect(proficiencyFromSpells([27762, 27764, 27763, 52665]).armor).toEqual([7, 8, 9, 10])
   })
 })
