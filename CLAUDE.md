@@ -2,12 +2,13 @@
 
 The shared game data for the Conquest of AzerothCore fan sites Masterwork, Hourglass and Vanguard:
 the extraction (`extract/`), the schema the sites code against (`schema/`), and the generated data,
-icons and talent backgrounds. It has no site of its own: each site pins a tagged version as a git
-submodule at `coac-spellbook/` and builds `data/`, `icons/`, `talent-backgrounds/` and `sites/`
-into its own deploy. See `docs/updating-data.md` for
-the pipeline and `docs/site-chrome.md` for the shared top bar, help and support panel.
+icons and talent backgrounds. Each site pins a tagged version as a git submodule at
+`coac-spellbook/` and reads the data from it. The shared images and CSS (`icons/`,
+`talent-backgrounds/`, `sites/`, `css/tokens.css`) are published on Pages from `main`, and the
+sites link to them at `https://fourcourtjester.github.io/CoAC-Spellbook/`; there is no landing page.
+See `docs/updating-data.md` for the pipeline.
 
-This session (CoA-Spellbook) owns the extraction, the schema and the shared chrome. The three site
+This session (CoA-Spellbook) owns the extraction, the schema and the shared images and colours. The three site
 sessions own their apps, and each moves its data pin when it is ready.
 
 ## Data releases
@@ -29,6 +30,8 @@ sessions own their apps, and each moves its data pin when it is ready.
 - **Breaking changes** (a renamed or removed field, a changed meaning) bump `SCHEMA_VERSION` in
   `schema/schema.ts` (or `SPELL_SCHEMA_VERSION` / `AURA_SCHEMA_VERSION` for spells and auras).
   Before merging one, message all three site sessions: what changed and how to adapt.
+- Pages serves the latest `main`, not a site's pinned tag, so don't rename or remove an icon,
+  logo or colour token a site may still link to: add new ones beside it.
 - `schema/` also holds the helpers every site shares (game text, random enchants, consumable
   icons, talent choice pairs). Keep them free of any one site's code.
 

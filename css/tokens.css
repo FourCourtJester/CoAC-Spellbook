@@ -1,0 +1,33 @@
+/*
+ * The colours Masterwork, Hourglass and Vanguard share. Link it before a site's own stylesheet:
+ *   <link rel="stylesheet" href="https://fourcourtjester.github.io/CoAC-Spellbook/css/tokens.css">
+ * Adding a token is safe; renaming or removing one changes all three sites, so tell their sessions.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #1f232c;
+  --border: #2c313c;
+  --text: #e6e6e6;
+  --muted: #9aa1ad;
+  --accent: #f0c75e;
+  --focus: #6aa9ff;
+
+  /* Item quality colours, as in the game client. */
+  --q0: #9d9d9d;
+  --q1: #ffffff;
+  --q2: #1eff00;
+  --q3: #0070dd;
+  --q4: #a335ee;
+  --q5: #ff8000;
+  --q6: #e6cc80;
+  --q7: #00ccff;
+
+  /* Game tooltips. */
+  --tooltip-bg: #070b1a;
+  --tooltip-border: #5a6275;
+  --tooltip-green: #1eff00;
+  --tooltip-yellow: #ffd100;
+  --tooltip-red: #ff2020;
+}
