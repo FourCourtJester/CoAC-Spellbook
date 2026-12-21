@@ -1,4 +1,4 @@
-import { STAT_KEYS, type Item } from '../../src/data/schema.ts'
+import { STAT_KEYS, type Item } from '../schema/schema.ts'
 import type { DbcFile } from './dbc.ts'
 
 /**

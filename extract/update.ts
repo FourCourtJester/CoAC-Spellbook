@@ -9,12 +9,12 @@
  *   2. Fetch the newest live-* tag of the server repository.
  *   3. Rebuild the world database in MySQL (Docker), unless the server commit is unchanged since the
  *      last build. --rebuild forces it.
- *   4. Extract the items into public/data.
- *   5. Extract the icons those items use into public/icons, and the talent trees' backgrounds into
- *      public/talent-backgrounds (when a client path is known).
+ *   4. Extract the items into data/.
+ *   5. Extract the icons those items use into icons/, and the talent trees' backgrounds into
+ *      talent-backgrounds/ (when a client path is known).
  *
  * Options:
- *   --client <path>   Game client folder. Saved to data/local.json for next time.
+ *   --client <path>   Game client folder. Saved to work/local.json for next time.
  *   --no-client       Skip the DBC step even if a client path is saved.
  *   --rebuild         Rebuild the database even if the server hasn't changed.
  *   --local-mysql     Use a local MySQL (with --defaults-file) instead of Docker.
@@ -23,8 +23,8 @@
  *   --no-commit       Leave the regenerated data uncommitted.
  *   --no-push         Commit, but don't push.
  *
- * When the item data or icons changed, it commits public/data, public/icons,
- * public/talent-backgrounds, reports and config
+ * When the item data or icons changed, it commits data/, icons/,
+ * talent-backgrounds/, reports/ and config/
  * (only those paths, so other work in progress is untouched) as "Refresh item data" and pushes. When nothing changed it
  * says so and commits nothing.
  */
@@ -34,9 +34,9 @@ import { dirname } from 'node:path'
 import { parseArgs } from 'node:util'
 import { EXTRACT_TABLES } from './tables.ts'
 
-const LOCAL_SETTINGS = 'data/local.json'
-const BUILD_INFO = 'data/cache/world/build.json'
-const SERVER_DIR = 'data/server'
+const LOCAL_SETTINGS = 'work/local.json'
+const BUILD_INFO = 'work/cache/world/build.json'
+const SERVER_DIR = 'work/server'
 
 const { values: args, positionals } = parseArgs({
   options: {
@@ -114,7 +114,7 @@ function main() {
   // 1. Client DBC files.
   if (client) {
     step(`1/5  Extract DBC files from ${client}`)
-    runScript('scripts/extract-dbc.ts', ['--client', client])
+    runScript('extract/extract-dbc.ts', ['--client', client])
     if (givenClient && givenClient !== settings.client) {
       mkdirSync(dirname(LOCAL_SETTINGS), { recursive: true })
       writeFileSync(LOCAL_SETTINGS, JSON.stringify({ ...settings, client: givenClient }, null, 2) + '\n')
@@ -123,26 +123,26 @@ function main() {
   } else {
     step('1/5  Extract DBC files: skipped')
     console.log(
-      existsSync('data/dbc')
-        ? 'Using the DBC files already in data/dbc. Pass --client "<path>" to re-extract them.'
-        : 'No client path and no data/dbc: spell text, set bonuses and crafting details will be limited.\n' +
+      existsSync('work/dbc')
+        ? 'Using the DBC files already in work/dbc. Pass --client "<path>" to re-extract them.'
+        : 'No client path and no work/dbc: spell text, set bonuses and crafting details will be limited.\n' +
             'Pass --client "<path to your CoAC client>" to extract them.',
     )
   }
 
   // 2. Server data.
   step('2/5  Fetch the server data')
-  runScript('scripts/fetch-data.ts')
+  runScript('extract/fetch-data.ts')
 
   // 3. World database.
   const reason = rebuildReason()
   if (reason) {
     step(`3/5  Build the world database (${reason})`)
     if (args['local-mysql']) {
-      runScript('scripts/build-db.ts', args['defaults-file'] ? ['--defaults-file', args['defaults-file']] : [])
+      runScript('extract/build-db.ts', args['defaults-file'] ? ['--defaults-file', args['defaults-file']] : [])
     } else {
       run('docker', ['compose', 'up', '-d', '--wait', 'mysql'])
-      runScript('scripts/build-db.ts', [
+      runScript('extract/build-db.ts', [
         '--mysql',
         'docker exec -i coa-bis-mysql mysql -uroot',
         '--mysqldump',
@@ -155,12 +155,12 @@ function main() {
 
   // 4. Items.
   step('4/5  Extract the items')
-  runScript('scripts/extract/main.ts', args.phase ? ['--phase', args.phase] : [])
+  runScript('extract/main.ts', args.phase ? ['--phase', args.phase] : [])
 
   // 5. Icons.
   if (client) {
     step('5/5  Extract the icons')
-    runScript('scripts/extract-icons.ts', ['--client', client])
+    runScript('extract/extract-icons.ts', ['--client', client])
   } else {
     step('5/5  Extract the icons: skipped (no client path)')
   }
@@ -169,7 +169,7 @@ function main() {
 }
 
 /** Paths a data refresh commits. */
-const DATA_PATHS = ['public/data', 'public/icons', 'public/talent-backgrounds', 'reports', 'config']
+const DATA_PATHS = ['data', 'icons', 'talent-backgrounds', 'reports', 'config']
 
 function git(gitArgs: string[]): { ok: boolean; out: string } {
   const result = spawnSync('git', gitArgs, { encoding: 'utf8' })
@@ -185,14 +185,14 @@ function commitData() {
   // The item data, icons, the game's tooltip texts and the item scaling ladders decide whether there
   // is anything worth committing; the other reports change with them.
   const changed = git([
-    'status', '--porcelain', '--', 'public/data', 'public/icons', 'public/talent-backgrounds',
+    'status', '--porcelain', '--', 'data', 'icons', 'talent-backgrounds',
     'reports/client-tooltips.md', 'reports/item-scaling.md',
   ]).out
   if (!changed) {
     console.log('The item data, icons, tooltip texts and item scaling are unchanged: nothing to commit.')
     return
   }
-  const manifest = JSON.parse(readFileSync('public/data/manifest.json', 'utf8')) as {
+  const manifest = JSON.parse(readFileSync('data/manifest.json', 'utf8')) as {
     dataVersion: string
     release?: string
     phase: number

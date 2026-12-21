@@ -47,7 +47,7 @@ async function parseDump(
   return { columns, rows }
 }
 
-/** Table dumps in a directory, as written by scripts/build-db.ts. */
+/** Table dumps in a directory, as written by extract/build-db.ts. */
 export class DumpDirectory implements TableSource {
   constructor(private readonly dir: string) {
     if (!existsSync(dir)) throw new Error(`${dir} does not exist`)

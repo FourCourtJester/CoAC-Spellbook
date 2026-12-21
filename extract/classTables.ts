@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { ClassTables, CppRow, TalentReplacement, TaughtAbility } from '../../src/data/spellSchema.ts'
+import type { ClassTables, CppRow, TalentReplacement, TaughtAbility } from '../schema/spellSchema.ts'
 
 export const CLASS_DATA = 'src/server/coa/AscensionCustomClassData.h'
 export const PROGRESSION_DATA = 'src/server/coa/AscensionSpellProgressionData.h'

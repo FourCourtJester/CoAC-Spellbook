@@ -4,7 +4,7 @@
  * 2), at their last rank, for the race and class. CoAC's custom classes have the stock spells; the
  * copies numbered 11xxxxx are for the stock classes.
  */
-import type { RaceTrait } from '../../src/data/schema.ts'
+import type { RaceTrait } from '../schema/schema.ts'
 import type { ClientData } from './clientData.ts'
 import { type AuraLinks, rankEffects } from './talents.ts'
 

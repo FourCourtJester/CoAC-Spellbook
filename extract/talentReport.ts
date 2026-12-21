@@ -4,7 +4,7 @@
  * hand. It also lists talents whose text reads like a temporary effect but which were found to do
  * nothing conditional: those are the ones a hand-kept list per spec would have to add.
  */
-import type { ClassInfo, TalentEffect, TalentInfo } from '../../src/data/schema.ts'
+import type { ClassInfo, TalentEffect, TalentInfo } from '../schema/schema.ts'
 
 const KINDS: Partial<Record<NonNullable<TalentEffect['notCounted']>, string>> = {
   active: 'Cast',

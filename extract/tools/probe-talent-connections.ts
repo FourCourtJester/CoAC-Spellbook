@@ -8,20 +8,20 @@
  *   npm run data:probe-connections                       (uses the client path saved by npm run update)
  *   npm run data:probe-connections -- --client "C:\path\to\client"
  *
- * Saves its output to data/talent-connections-probe.txt (not committed). The game must be closed.
+ * Saves its output to work/talent-connections-probe.txt (not committed). The game must be closed.
  */
-import './dbc/production.ts'
+import '../dbc/production.ts'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import { openClient } from './dbc/clientArchives.ts'
-import { toLocalPath } from './dbc/paths.ts'
-import { DbcFile } from './extract/dbc.ts'
-import { treePosition } from './extract/talents.ts'
+import { openClient } from '../dbc/clientArchives.ts'
+import { toLocalPath } from '../dbc/paths.ts'
+import { DbcFile } from '../dbc.ts'
+import { treePosition } from '../talents.ts'
 
 const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
-    out: { type: 'string', default: 'data/talent-connections-probe.txt' },
+    out: { type: 'string', default: 'work/talent-connections-probe.txt' },
   },
   allowPositionals: true,
 })
@@ -36,7 +36,7 @@ const log = (s = '') => {
 const KNOWN: Record<number, string> = { 0: 'ID', 2: 'RequiredIDs[0]', 3: 'RequiredIDs[1]', 4: 'RequiredIDs[2]', 29: 'Group', 32: 'ClassType', 33: 'Tab' }
 
 async function main() {
-  const settings = existsSync('data/local.json') ? (JSON.parse(readFileSync('data/local.json', 'utf8')) as { client?: string }) : {}
+  const settings = existsSync('work/local.json') ? (JSON.parse(readFileSync('work/local.json', 'utf8')) as { client?: string }) : {}
   const given = args.client !== undefined ? [args.client, ...positionals].join(' ') : settings.client
   if (!given) throw new Error('No client path: pass --client "<path>".')
   const client = await openClient(toLocalPath(given))

@@ -1,8 +1,8 @@
 /**
- * Extracts item data into public/data.
+ * Extracts item data into data/.
  *
- *   npm run data:extract -- [--phase N] [--config config/content.json] [--out public/data]
- *                           [--world data/cache/world] [--package-only]
+ *   npm run data:extract -- [--phase N] [--config config/content.json] [--out data]
+ *                           [--world work/cache/world] [--package-only]
  *
  * By default it reads the table dumps written by `npm run data:build-db`, which include every SQL
  * update and module the server applies. With --package-only it reads the world package zip
@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto'
 import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { SCHEMA_VERSION, STAT_KEYS, type Consumable, type Enchant, type Item, type ItemDataFile } from '../../src/data/schema.ts'
+import { SCHEMA_VERSION, STAT_KEYS, type Consumable, type Enchant, type Item, type ItemDataFile } from '../schema/schema.ts'
 import {
   type ContentConfig,
   itemLevelPhaseLookup,
@@ -56,13 +56,13 @@ interface Baseline {
 
 const { values: args } = parseArgs({
   options: {
-    server: { type: 'string', default: 'data/server' },
-    world: { type: 'string', default: 'data/cache/world' },
+    server: { type: 'string', default: 'work/server' },
+    world: { type: 'string', default: 'work/cache/world' },
     'package-only': { type: 'boolean', default: false },
     config: { type: 'string', default: 'config/content.json' },
     phase: { type: 'string' },
-    out: { type: 'string', default: 'public/data' },
-    dbc: { type: 'string', default: 'data/dbc' },
+    out: { type: 'string', default: 'data' },
+    dbc: { type: 'string', default: 'work/dbc' },
   },
 })
 

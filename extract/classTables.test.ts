@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ExportedSpell } from '../../src/data/spellSchema.ts'
+import type { ExportedSpell } from '../schema/spellSchema.ts'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

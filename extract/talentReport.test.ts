@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ClassInfo, TalentInfo } from '../../src/data/schema.ts'
+import type { ClassInfo, TalentInfo } from '../schema/schema.ts'
 import { effectText, talentConditionalsReport } from './talentReport.ts'
 
 const talent = (t: Partial<TalentInfo> & Pick<TalentInfo, 'id' | 'name' | 'ranks'>): TalentInfo => t

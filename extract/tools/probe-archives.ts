@@ -1,7 +1,7 @@
 /**
  * A one-off probe: which of the client's archives hold the DBC files the pipeline reads, and which
  * DBC files the most recently changed archives hold, to see where a client patch put its changes.
- * Prints what it finds to data/archive-probe.txt.
+ * Prints what it finds to work/archive-probe.txt.
  *
  *   npm run data:probe-archives                      (uses the client path saved by npm run update)
  *   npm run data:probe-archives -- --client "C:\path\to\client"
@@ -12,23 +12,23 @@
  *
  * The game must be closed: the client locks its archives while running.
  */
-import './dbc/production.ts'
+import '../dbc/production.ts'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { FS, MPQ } from '@wowserhq/stormjs'
-import { openClient } from './dbc/clientArchives.ts'
-import { DBC_FILES } from './dbc/files.ts'
-import { toLocalPath } from './dbc/paths.ts'
-import { DbcFile } from './extract/dbc.ts'
-import { readSpellEntry } from './extract/spellEntry.ts'
+import { openClient } from '../dbc/clientArchives.ts'
+import { DBC_FILES } from '../dbc/files.ts'
+import { toLocalPath } from '../dbc/paths.ts'
+import { DbcFile } from '../dbc.ts'
+import { readSpellEntry } from '../spellEntry.ts'
 
 const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
     recent: { type: 'string', default: '3' },
-    out: { type: 'string', default: 'data/archive-probe.txt' },
+    out: { type: 'string', default: 'work/archive-probe.txt' },
   },
   allowPositionals: true,
 })
@@ -108,7 +108,7 @@ function sameString(a: DbcFile, rowA: number, b: DbcFile, rowB: number, field: n
 }
 
 async function main() {
-  const settings = existsSync('data/local.json') ? (JSON.parse(readFileSync('data/local.json', 'utf8')) as { client?: string }) : {}
+  const settings = existsSync('work/local.json') ? (JSON.parse(readFileSync('work/local.json', 'utf8')) as { client?: string }) : {}
   const given = args.client !== undefined ? [args.client, ...positionals].join(' ') : settings.client
   if (!given) throw new Error('No client path: pass --client "<path>" or run npm run update with one first.')
 

@@ -1,4 +1,4 @@
-import type { ItemCost, ItemSource, SourceType } from '../../src/data/schema.ts'
+import type { ItemCost, ItemSource, SourceType } from '../schema/schema.ts'
 import type { TableSource } from './dumpArchive.ts'
 import type { VendorList } from './config.ts'
 import { inferCreatureMaps, type SummonEdge } from './placement.ts'

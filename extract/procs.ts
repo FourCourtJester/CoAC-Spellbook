@@ -3,7 +3,7 @@
  * (Player::CastItemCombatSpell), an enchant's chance on hit (the same function, with
  * spell_enchant_proc_data), and an aura that procs (SpellMgr::LoadSpellProcs, Aura::CalcProcChance).
  */
-import type { AuraProc, ProcRate } from '../../src/data/schema.ts'
+import type { AuraProc, ProcRate } from '../schema/schema.ts'
 import type { SpellProcInfo } from './clientData.ts'
 import type { Row, TableSource } from './dumpArchive.ts'
 

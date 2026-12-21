@@ -1,6 +1,6 @@
 /**
  * A one-off probe: where the client keeps each talent's place in its tree (row and column), so the
- * planner can list talents in tree order. Prints what it finds to data/talent-layout-probe.txt.
+ * planner can list talents in tree order. Prints what it finds to work/talent-layout-probe.txt.
  *
  *   npm run data:probe-layout                      (uses the client path saved by npm run update)
  *   npm run data:probe-layout -- --client "C:\path\to\client"
@@ -10,27 +10,27 @@
  * It looks in two places:
  *   1. the client's talent node data (CoATalentNodeData.lua in the Ascension_Collections addon),
  *      in the archives or on disk: the start of the file and the nodes of one class;
- *   2. data/dbc/CharacterAdvancement.dbc: every field of that class's entries, to spot the ones
+ *   2. work/dbc/CharacterAdvancement.dbc: every field of that class's entries, to spot the ones
  *      that look like a row and a column.
  *
  * The game must be closed: the client locks its archives while running.
  */
-import './dbc/production.ts'
+import '../dbc/production.ts'
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { openClient } from './dbc/clientArchives.ts'
-import { toLocalPath } from './dbc/paths.ts'
-import { ClientData } from './extract/clientData.ts'
-import { DbcFile } from './extract/dbc.ts'
-import { treePosition } from './extract/talents.ts'
+import { openClient } from '../dbc/clientArchives.ts'
+import { toLocalPath } from '../dbc/paths.ts'
+import { ClientData } from '../clientData.ts'
+import { DbcFile } from '../dbc.ts'
+import { treePosition } from '../talents.ts'
 
 const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
     // Primalist by default: Grovekeeper's talents are the ones being checked.
     class: { type: 'string', default: '31' },
-    out: { type: 'string', default: 'data/talent-layout-probe.txt' },
+    out: { type: 'string', default: 'work/talent-layout-probe.txt' },
   },
   allowPositionals: true,
 })
@@ -42,7 +42,7 @@ const log = (s = '') => {
 }
 
 const classId = Number(args.class)
-const dbcDir = 'data/dbc'
+const dbcDir = 'work/dbc'
 
 /** The CharacterAdvancement entry IDs and spells of the class, from the DBC files. */
 function classEntries(): { row: number; id: number; spell: number; tab: number }[] {
@@ -60,7 +60,7 @@ function classEntries(): { row: number; id: number; spell: number; tab: number }
 function probeDbc(client: ClientData | undefined) {
   log('=== CharacterAdvancement.dbc ===')
   if (!existsSync(join(dbcDir, 'CharacterAdvancement.dbc'))) {
-    log('Not in data/dbc: run npm run update with the client path first.')
+    log('Not in work/dbc: run npm run update with the client path first.')
     return
   }
   const adv = DbcFile.read(join(dbcDir, 'CharacterAdvancement.dbc'))
@@ -153,7 +153,7 @@ async function probeLua(clientDir: string) {
 }
 
 async function main() {
-  const settings = existsSync('data/local.json') ? (JSON.parse(readFileSync('data/local.json', 'utf8')) as { client?: string }) : {}
+  const settings = existsSync('work/local.json') ? (JSON.parse(readFileSync('work/local.json', 'utf8')) as { client?: string }) : {}
   const given = args.client !== undefined ? [args.client, ...positionals].join(' ') : settings.client
   const loaded = ClientData.tryLoad(dbcDir)
   const clientData = typeof loaded === 'string' ? undefined : loaded

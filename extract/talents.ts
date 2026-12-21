@@ -8,7 +8,7 @@
  */
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Resistance, StatKey, TalentEffect, TalentInfo, TalentRank, TalentTarget, Wield } from '../../src/data/schema.ts'
+import type { Resistance, StatKey, TalentEffect, TalentInfo, TalentRank, TalentTarget, Wield } from '../schema/schema.ts'
 import { ARMOR_SPELLS, WEAPON_SPELLS } from './characters.ts'
 import type { ClientData } from './clientData.ts'
 import { DbcFile } from './dbc.ts'

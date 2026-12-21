@@ -7,9 +7,9 @@
  */
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../../src/data/schema.ts'
-import { SECTION_BREAK, stripSpellTags } from '../../src/data/gameText.ts'
-import type { ExportedSpell, SpellAffect } from '../../src/data/spellSchema.ts'
+import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../schema/schema.ts'
+import { SECTION_BREAK, stripSpellTags } from '../schema/gameText.ts'
+import type { ExportedSpell, SpellAffect } from '../schema/spellSchema.ts'
 import { DbcFile } from './dbc.ts'
 import { float32, readSpellEntry } from './spellEntry.ts'
 

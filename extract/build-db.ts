@@ -4,7 +4,7 @@
  *   npm run data:build-db [-- --database coa_bis_world] [--mysql "mysql"] [--defaults-file my.cnf]
  *
  * Steps:
- *  1. Recreate the database and import every table of the world package (data/server/data/coa-world).
+ *  1. Recreate the database and import every table of the world package (work/server/data/coa-world).
  *  2. Apply the SQL updates the package does not cover, in the server updater's order
  *     (src/server/database/Updater/UpdateFetcher.cpp):
  *       - directories come from the `updates_include` table, plus every module's
@@ -13,7 +13,7 @@
  *       - RELEASED and ARCHIVED files go first, then PENDING, CUSTOM and MODULE files;
  *       - a file already in the `updates` ledger is skipped when its SHA-1 matches (ARCHIVED
  *         files are skipped by name alone, like the server's default ArchivedRedundancy = 0).
- *  3. Dump the extractor's tables with mysqldump into data/cache/world/<table>.sql.
+ *  3. Dump the extractor's tables with mysqldump into work/cache/world/<table>.sql.
  *
  * A failing update is logged to <out>/failed-updates.json and the build carries on; upstream has a
  * few updates that no longer apply cleanly. Pass --strict to stop at the first failure instead.
@@ -32,12 +32,12 @@ import { EXTRACT_TABLES } from './tables.ts'
 
 const { values: args } = parseArgs({
   options: {
-    source: { type: 'string', default: 'data/server' },
+    source: { type: 'string', default: 'work/server' },
     database: { type: 'string', default: 'coa_bis_world' },
     mysql: { type: 'string', default: 'mysql' },
     mysqldump: { type: 'string', default: 'mysqldump' },
     'defaults-file': { type: 'string' },
-    out: { type: 'string', default: 'data/cache/world' },
+    out: { type: 'string', default: 'work/cache/world' },
     'skip-import': { type: 'boolean', default: false },
     strict: { type: 'boolean', default: false },
   },

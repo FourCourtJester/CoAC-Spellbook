@@ -2,26 +2,26 @@
  * A one-off probe: how the game's talent window draws the lines between talents. The window is the
  * client's own UI code (the Ascension_CharacterAdvancement addon and the talent node data beside
  * it), so this pulls those files out of the archives (and any unpacked addon folder on disk), then
- * prints the parts that look like line drawing to data/talent-lines-probe.txt.
+ * prints the parts that look like line drawing to work/talent-lines-probe.txt.
  *
  *   npm run data:probe-lines                       (uses the client path saved by npm run update)
  *   npm run data:probe-lines -- --client "C:\path\to\client"
  *
- * The files themselves are copied to data/client-ui/ to read in full. Neither is committed: they
+ * The files themselves are copied to work/client-ui/ to read in full. Neither is committed: they
  * are the game's own code. The game must be closed: the client locks its archives while running.
  */
-import './dbc/production.ts'
+import '../dbc/production.ts'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { parseArgs } from 'node:util'
-import { openClient } from './dbc/clientArchives.ts'
-import { toLocalPath } from './dbc/paths.ts'
+import { openClient } from '../dbc/clientArchives.ts'
+import { toLocalPath } from '../dbc/paths.ts'
 
 const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
-    out: { type: 'string', default: 'data/talent-lines-probe.txt' },
-    copy: { type: 'string', default: 'data/client-ui' },
+    out: { type: 'string', default: 'work/talent-lines-probe.txt' },
+    copy: { type: 'string', default: 'work/client-ui' },
   },
   allowPositionals: true,
 })
@@ -57,7 +57,7 @@ function findOnDisk(dir: string, depth = 7): string[] {
 }
 
 async function main() {
-  const settings = existsSync('data/local.json') ? (JSON.parse(readFileSync('data/local.json', 'utf8')) as { client?: string }) : {}
+  const settings = existsSync('work/local.json') ? (JSON.parse(readFileSync('work/local.json', 'utf8')) as { client?: string }) : {}
   const given = args.client !== undefined ? [args.client, ...positionals].join(' ') : settings.client
   if (!given) throw new Error('No client path: pass --client "<path>".')
   const clientDir = toLocalPath(given)

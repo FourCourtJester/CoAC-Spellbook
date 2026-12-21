@@ -1,5 +1,5 @@
-import type { EnchantmentData, Item, ItemDataFile, ItemSetData, RandomEnchantOption, StatKey } from '../../src/data/schema.ts'
-import { suffixSlotIndex } from '../../src/data/randomEnchant.ts'
+import type { EnchantmentData, Item, ItemDataFile, ItemSetData, RandomEnchantOption, StatKey } from '../schema/schema.ts'
+import { suffixSlotIndex } from '../schema/randomEnchant.ts'
 import type { ClientData } from './clientData.ts'
 
 type Tables = Pick<ItemDataFile, 'spells' | 'enchantments' | 'randomEnchants' | 'randomSuffixes' | 'itemSets'>

@@ -1,5 +1,5 @@
 /**
- * Finds the talent trees' backgrounds in the client and writes them into public/talent-backgrounds
+ * Finds the talent trees' backgrounds in the client and writes them into talent-backgrounds/
  * as JPEGs, with an index the planner reads: `class-<id>` for a class tree, `spec-<id>` for a spec's.
  *
  * Nothing in the data names the textures, so they are found by name: textures whose file name holds
@@ -12,7 +12,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { ItemDataFile } from '../../src/data/schema.ts'
+import type { ItemDataFile } from '../../schema/schema.ts'
 import { decodeBlp, type Image } from './blp.ts'
 import { encodeJpeg } from './jpeg.ts'
 
@@ -378,7 +378,7 @@ export function backgroundReport(result: BackgroundResult): string {
     '# Talent tree backgrounds',
     '',
     'Written by `npm run data:icons` (step 5 of `npm run update`). Nothing in the data names the',
-    "trees' backgrounds, so they are found by name: see scripts/icons/treeBackgrounds.ts. When a pick",
+    "trees' backgrounds, so they are found by name: see extract/icons/treeBackgrounds.ts. When a pick",
     'is wrong, name the right texture in config/talent-backgrounds.json, for example',
     '`{ "spec-5": "Interface\\\\TalentFrame\\\\BarbarianTactics" }` (a tiled texture without its',
     '-TopLeft suffix), and run the step again.',

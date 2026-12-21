@@ -1,5 +1,5 @@
 /**
- * Extracts the client DBC files the pipeline uses from a CoAC client's MPQ archives into data/dbc,
+ * Extracts the client DBC files the pipeline uses from a CoAC client's MPQ archives into work/dbc,
  * taking each from the highest-priority archive (the copy the game itself uses), then checks them.
  *
  *   npm run data:dbc -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
@@ -19,7 +19,7 @@ import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
 const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
-    out: { type: 'string', default: 'data/dbc' },
+    out: { type: 'string', default: 'work/dbc' },
   },
   // An unquoted path with spaces arrives in pieces; they are rejoined below.
   allowPositionals: true,

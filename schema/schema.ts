@@ -1,5 +1,5 @@
 /**
- * Shared data schema: the shape of the generated JSON in public/data, plus the game enums both the
+ * Shared data schema: the shape of the generated JSON in data/, plus the game enums both the
  * extraction scripts and the app need. Enum values come from the server source
  * (src/server/game/Entities/Item/ItemTemplate.h in the CoAC server).
  */

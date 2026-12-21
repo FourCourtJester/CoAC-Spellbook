@@ -1,0 +1,35 @@
+{
+  "name": "coac-spellbook",
+  "private": true,
+  "license": "MIT",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "update": "node --import tsx extract/update.ts",
+    "data:fetch": "node --import tsx extract/fetch-data.ts",
+    "data:build-db": "node --import tsx extract/build-db.ts",
+    "data:build-db:docker": "docker compose up -d --wait mysql && node --import tsx extract/build-db.ts --mysql \"docker exec -i coa-bis-mysql mysql -uroot\" --mysqldump \"docker exec -i coa-bis-mysql mysqldump -uroot\"",
+    "data:docker": "npm run data:fetch && npm run data:build-db:docker && npm run data:extract",
+    "data:extract": "node --import tsx extract/main.ts",
+    "data:dbc": "node --import tsx extract/extract-dbc.ts",
+    "data:icons": "node --import tsx extract/extract-icons.ts",
+    "data:check-dbc": "node --import tsx extract/check-dbc.ts",
+    "data:talent-report": "node --import tsx extract/tools/talent-report.ts",
+    "data:probe-layout": "node --import tsx extract/tools/probe-talent-layout.ts",
+    "data:probe-lines": "node --import tsx extract/tools/probe-talent-lines.ts",
+    "data:probe-connections": "node --import tsx extract/tools/probe-talent-connections.ts",
+    "data:probe-archives": "node --import tsx extract/tools/probe-archives.ts",
+    "data": "npm run data:fetch && npm run data:build-db && npm run data:extract"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/yauzl": "^3.4.0",
+    "@wowserhq/stormjs": "^0.4.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yauzl": "^3.4.0"
+  }
+}

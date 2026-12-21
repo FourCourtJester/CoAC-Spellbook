@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ExportedSpell } from '../../src/data/spellSchema.ts'
+import type { ExportedSpell } from '../schema/spellSchema.ts'
 import { DbcFile } from './dbc.ts'
 import { buildSpellExport } from './spellExport.ts'
 import { float32, readSpellEntry, SPELL_FIELD_COUNT, spellEntryLinks } from './spellEntry.ts'

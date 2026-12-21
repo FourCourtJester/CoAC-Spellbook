@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { inflateSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { decodeBlp, type Image } from './blp.ts'
-import { CONSUMABLE_SLOT_ICONS } from '../../src/data/consumableIcons.ts'
+import { CONSUMABLE_SLOT_ICONS } from '../../schema/consumableIcons.ts'
 import { FALLBACK_ICON, iconNames, iconPath, PAPERDOLL_ICONS, writeIcons } from './extractIcons.ts'
 import { encodePng } from './png.ts'
 

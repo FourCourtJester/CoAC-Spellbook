@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { TalentInfo } from '../../src/data/schema.ts'
+import type { TalentInfo } from '../schema/schema.ts'
 import type { ClientData } from './clientData.ts'
 import { exclusiveGroups, readClassBuffs } from './classBuffs.ts'
 

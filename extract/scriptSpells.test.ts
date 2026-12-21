@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ExportedSpell } from '../../src/data/spellSchema.ts'
+import type { ExportedSpell } from '../schema/spellSchema.ts'
 import { scriptSpells, spellNumbers, stripComments, wholeNumbers } from './scriptSpells.ts'
 import { buildSpellExport } from './spellExport.ts'
 

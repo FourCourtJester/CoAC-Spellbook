@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Item } from '../../src/data/schema.ts'
+import type { Item } from '../schema/schema.ts'
 import { enrichItems, type ClientLookup } from './enrich.ts'
 
 const client: ClientLookup = {

@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { DbcFile } from '../extract/dbc.ts'
+import { DbcFile } from '../dbc.ts'
 import { DBC_FILES } from './files.ts'
 
 /** Prints the state of every DBC file in `dir`. Returns true when all required files are valid. */

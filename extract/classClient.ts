@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { CritCurve, RatingKind, SpecInfo, SpecRole } from '../../src/data/schema.ts'
+import type { CritCurve, RatingKind, SpecInfo, SpecRole } from '../schema/schema.ts'
 import { DbcFile } from './dbc.ts'
 
 /** ChrClasses.dbc: ID, and the class token ("BARBARIAN") the specs and colours use. */

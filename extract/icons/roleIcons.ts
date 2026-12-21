@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { SpecRole } from '../../src/data/schema.ts'
+import type { SpecRole } from '../../schema/schema.ts'
 import { decodeBlp, type Image } from './blp.ts'
 import { encodePng } from './png.ts'
 import { crop } from './treeBackgrounds.ts'
@@ -33,7 +33,7 @@ const ROLE_KEYS: Record<SpecRole, string[]> = {
   support: ['SUPPORT'],
 }
 
-/** The PNG of a role's icon in public/icons. */
+/** The PNG of a role's icon in icons/. */
 export function roleIconFile(role: SpecRole): string {
   return `role_${role}.png`
 }
@@ -176,7 +176,7 @@ export function roleIconReport(result: RoleIconResult): string {
   const lines = [
     '# Role icons',
     '',
-    'Written by `npm run data:icons` (step 5 of `npm run update`): `public/icons/role_<role>.png`, cut from',
+    'Written by `npm run data:icons` (step 5 of `npm run update`): `icons/role_<role>.png`, cut from',
     'the group finder\'s role texture where the client\'s `GetTexCoordsForRole` (else CoAC\'s layout) puts each',
     'role. To use another texture for a role, name it in `config/role-icons.json`, e.g.',
     '`{ "support": "Interface\\\\Icons\\\\Spell_Holy_PowerInfusion" }`.',

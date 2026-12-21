@@ -12,7 +12,7 @@
  * heal target's largest negative one also cuts the heal-over-time ticks it takes (the server's
  * arena and battleground dampening), so a healing-done debuff still stacks with the others.
  */
-import type { LargestOnlyAura } from '../../src/data/auraSchema.ts'
+import type { LargestOnlyAura } from '../schema/auraSchema.ts'
 import { auraName } from './auraNames.ts'
 
 const SPEED = 'Run speed is the largest of MOD_SPEED_NOT_STACK and MOD_SPEED_ALWAYS (those multiply), raised by the largest MOD_INCREASE_SPEED, then cut by the largest MOD_DECREASE_SPEED.'

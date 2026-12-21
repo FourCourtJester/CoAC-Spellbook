@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ClientData, formatDuration, formatSpellText, parseDescriptionVariables } from './clientData.ts'
-import { SECTION_BREAK } from '../../src/data/gameText.ts'
+import { SECTION_BREAK } from '../schema/gameText.ts'
 import { floatBits, makeDbc } from './testDbc.ts'
 
 // Values for a fake spell 1 (s1 = 80, s2 = 5 to 10, h = 15) and another spell 2 (s1 = 300).

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import type { MapInfo } from '../../src/data/schema.ts'
+import type { MapInfo } from '../schema/schema.ts'
 import type { ExtraSource } from './sources.ts'
 
 export interface VendorList {

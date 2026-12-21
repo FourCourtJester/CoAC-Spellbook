@@ -6,7 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import type { ScriptSpell } from '../../src/data/spellSchema.ts'
+import type { ScriptSpell } from '../schema/spellSchema.ts'
 import { CLASS_DATA, PROGRESSION_DATA, RESOURCE_DATA, TALENT_REPLACEMENT_DATA, TAUGHT_ABILITY_DATA } from './classTables.ts'
 
 export const SCRIPT_DIR = 'src/server/coa'

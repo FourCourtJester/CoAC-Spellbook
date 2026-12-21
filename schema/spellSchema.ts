@@ -1,5 +1,5 @@
 /**
- * public/data/spells.json: the spells a simulator needs, from the client's Spell.dbc and the
+ * data/spells.json: the spells a simulator needs, from the client's Spell.dbc and the
  * server's spell tables. Written by the data update next to items.json, with the same dataVersion.
  * The planner doesn't read it; Hourglass does. See docs/updating-data.md.
  */
@@ -133,7 +133,7 @@ export interface ExportedSpell extends SpellEntry {
   text?: string
   /**
    * From spellIconID (SpellIcon.dbc): the icon's name, Interface\\Icons\\<name>.blp in the client
-   * and public/icons/<name in lower case>.png on the site.
+   * and icons/<name in lower case>.png on the site.
    */
   icon?: string
 }

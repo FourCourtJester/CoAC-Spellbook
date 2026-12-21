@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { CONSUMABLE_SLOT_ICONS } from '../../src/data/consumableIcons.ts'
-import type { ItemDataFile } from '../../src/data/schema.ts'
-import type { SpellDataFile } from '../../src/data/spellSchema.ts'
+import { CONSUMABLE_SLOT_ICONS } from '../../schema/consumableIcons.ts'
+import type { ItemDataFile } from '../../schema/schema.ts'
+import type { SpellDataFile } from '../../schema/spellSchema.ts'
 import { decodeBlp } from './blp.ts'
 import { encodePng } from './png.ts'
 

@@ -5,7 +5,7 @@
  * EffectSpellClassMask one such array per effect (fields 122-130, three in a row for each effect,
  * as the server reads them). Strings are English. Fields at zero, and empty strings, are left out.
  */
-import type { SpellEntry } from '../../src/data/spellSchema.ts'
+import type { SpellEntry } from '../schema/spellSchema.ts'
 import type { DbcFile } from './dbc.ts'
 
 type Kind = 'u' | 'i' | 'f' | 's'

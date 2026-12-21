@@ -5,7 +5,7 @@
  * enchants the weapon for a while (Spell.dbc effect 54), one per hand. A coating one class makes
  * for itself (the Ranger's Weapon Crafts, trade goods) is kept for its chance on hit alone.
  */
-import { STAT_KEYS, RESISTANCES, type ConsumableKind, type StatKey, type TalentEffect } from '../../src/data/schema.ts'
+import { STAT_KEYS, RESISTANCES, type ConsumableKind, type StatKey, type TalentEffect } from '../schema/schema.ts'
 import type { ClientData } from './clientData.ts'
 import type { Row, TableSource } from './dumpArchive.ts'
 import { effectToStats } from './talents.ts'

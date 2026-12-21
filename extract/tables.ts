@@ -45,7 +45,7 @@ export const EXTRACT_TABLES = [
   // Proc rates, for simulators: spell auras' chance, PPM and cooldown, and enchantments' overrides.
   'spell_proc',
   'spell_enchant_proc_data',
-  // The spell export for simulators (public/data/spells.json): coefficients, older proc rules,
+  // The spell export for simulators (data/spells.json): coefficients, older proc rules,
   // scripted spells, linked spells, stacking rules, server spell rows and rank chains.
   'spell_bonus_data',
   'spell_proc_event',

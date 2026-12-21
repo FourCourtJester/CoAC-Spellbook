@@ -1,4 +1,4 @@
-import type { CharacterData, ClassInfo, PrimaryStats, Proficiency, RaceInfo } from '../../src/data/schema.ts'
+import type { CharacterData, ClassInfo, PrimaryStats, Proficiency, RaceInfo } from '../schema/schema.ts'
 import type { ClassClientInfo } from './classClient.ts'
 import type { TableSource } from './dumpArchive.ts'
 

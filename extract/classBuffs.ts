@@ -4,8 +4,8 @@
  * a long while (until cancelled, or ten minutes or more), with the stats it gives, the exclusive
  * groups it's in and the talents that make it stronger.
  */
-import type { BuffBoost, ClassBuff, TalentEffect, TalentInfo } from '../../src/data/schema.ts'
-import type { ClassTables, CppRow } from '../../src/data/spellSchema.ts'
+import type { BuffBoost, ClassBuff, TalentEffect, TalentInfo } from '../schema/schema.ts'
+import type { ClassTables, CppRow } from '../schema/spellSchema.ts'
 import type { ClientData } from './clientData.ts'
 import type { Row } from './dumpArchive.ts'
 import { effectToStats } from './talents.ts'

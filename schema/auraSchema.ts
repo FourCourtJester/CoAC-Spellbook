@@ -1,5 +1,5 @@
 /**
- * public/data/auras.json: the buffs and debuffs the classes put on players and enemies, with the
+ * data/auras.json: the buffs and debuffs the classes put on players and enemies, with the
  * server's rules for which of them stack. Written by the data update next to items.json, with the
  * same dataVersion. The planner doesn't read it; Vanguard (the raid planner) does. See
  * docs/updating-data.md.

@@ -1,7 +1,7 @@
 /**
  * Extracts the icons the item data and the spell export use from a CoAC client's MPQ archives
- * into public/icons, as PNGs, with the group finder's role icons (role_<role>.png), and the talent
- * trees' backgrounds into public/talent-backgrounds.
+ * into icons/, as PNGs, with the group finder's role icons (role_<role>.png), and the talent
+ * trees' backgrounds into talent-backgrounds/.
  * Run it after the item extraction, which decides which icons are needed.
  *
  *   npm run data:icons -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
@@ -12,8 +12,8 @@
 import './dbc/production.ts'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import type { ItemDataFile } from '../src/data/schema.ts'
-import type { SpellDataFile } from '../src/data/spellSchema.ts'
+import type { ItemDataFile } from '../schema/schema.ts'
+import type { SpellDataFile } from '../schema/spellSchema.ts'
 import { openClient } from './dbc/clientArchives.ts'
 import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
 import { iconNames, writeIcons } from './icons/extractIcons.ts'
@@ -25,10 +25,10 @@ import { backgroundReport, writeTreeBackgrounds } from './icons/treeBackgrounds.
 const { values: args, positionals } = parseArgs({
   options: {
     client: { type: 'string' },
-    data: { type: 'string', default: 'public/data/items.json' },
-    spells: { type: 'string', default: 'public/data/spells.json' },
-    out: { type: 'string', default: 'public/icons' },
-    backgrounds: { type: 'string', default: 'public/talent-backgrounds' },
+    data: { type: 'string', default: 'data/items.json' },
+    spells: { type: 'string', default: 'data/spells.json' },
+    out: { type: 'string', default: 'icons' },
+    backgrounds: { type: 'string', default: 'talent-backgrounds' },
     // Saves every texture named for a role to reports/role-textures, to choose role icons from.
     'dump-role-textures': { type: 'boolean', default: false },
   },

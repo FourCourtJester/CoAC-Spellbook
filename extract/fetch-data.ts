@@ -1,5 +1,5 @@
 /**
- * Fetches the parts of the CoAC server repository the data pipeline needs into data/server:
+ * Fetches the parts of the CoAC server repository the data pipeline needs into work/server:
  * the world package (data/coa-world), the SQL updates (data/sql), the modules' SQL, and the C++
  * scripts (to place bosses that are summoned rather than spawned).
  *
@@ -36,7 +36,7 @@ const SPARSE_PATTERNS = [
 const { values: args } = parseArgs({
   options: {
     ref: { type: 'string' },
-    dir: { type: 'string', default: 'data/server' },
+    dir: { type: 'string', default: 'work/server' },
   },
 })
 

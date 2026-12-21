@@ -1,13 +1,15 @@
 # Updating the item data
 
-How to refresh the planner's data when the CoAC server or client changes. There are two inputs:
+How to refresh Spellbook's data, which Masterwork, Hourglass and Vanguard all read, when the CoAC
+server or client changes. There are two inputs:
 
 | Input | Where it comes from | When to refresh |
 |---|---|---|
 | Server data (items, loot, vendors, quests) | The CoAC server repository, fetched automatically | After a server update (a new `live-*` tag) |
 | Client data (spells, enchantments, item sets, crafting) | DBC files you extract from your CoAC client | After a client patch |
 
-Both end up in `public/data/items.json`, which is the only file the app reads.
+Both end up in `data/`: `items.json` (the planner's), `spells.json` (simulators') and `auras.json`
+(raid planners').
 
 ## One-time setup
 
@@ -35,7 +37,7 @@ Once the one-time setup is done, a full refresh is one command (start Docker Des
 npm run update -- --client "C:\Conquest of Azeroth\ConquestOfAzerothGame"
 ```
 
-The client path is saved (in `data/local.json`, which is not committed), so after the first run:
+The client path is saved (in `work/local.json`, which is not committed), so after the first run:
 
 ```bash
 npm run update
@@ -44,15 +46,15 @@ npm run update
 It runs every step below in order, skipping what isn't needed: it re-extracts the DBC files from
 your client, fetches the newest live server data, rebuilds the database **only if the server
 changed** since the last build (that saves 10+ minutes), extracts the items, and then extracts the
-icons those items use. Then, **only if the item data, icons or the game's tooltip texts changed**, it commits `public/data`,
-`public/icons`, `public/talent-backgrounds`, `reports` and `config` as "Refresh item data" (with the item count and server
+icons those items use. Then, **only if the item data, icons or the game's tooltip texts changed**, it commits `data/`,
+`icons/`, `talent-backgrounds/`, `reports/` and `config/` as "Refresh item data" (with the item count and server
 version in the message) and pushes. Nothing else you have in progress is included. Close the game
 first, since the DBC and icon steps read its archives. Options:
 
 | Option | Effect |
 |---|---|
 | `--client "<path>"` | Use (and remember) this client folder. |
-| `--no-client` | Skip the DBC and icon steps, keeping the files already in `data/dbc/` and `public/icons/`. |
+| `--no-client` | Skip the DBC and icon steps, keeping the files already in `work/dbc/` and `icons/`. |
 | `--rebuild` | Rebuild the database even if the server hasn't changed. |
 | `--phase N` | Extract for phase N instead of `currentPhase`. |
 | `--local-mysql --defaults-file my.cnf` | Use a local MySQL instead of Docker. |
@@ -68,7 +70,7 @@ its own.
 ## Part 1: Extract the client DBC files
 
 Do this once, and again whenever the CoAC client is patched. Skip it otherwise: the files stay in
-`data/dbc/` between runs.
+`work/dbc/` between runs.
 
 1. **Close the game and its launcher.** The client locks its archives while it runs.
 2. Run the extraction, pointing it at your CoAC client folder (the one that contains `Data`). A
@@ -82,7 +84,7 @@ Do this once, and again whenever the CoAC client is patched. Skip it otherwise: 
    Blizzard patches, then custom patches such as CoAC's `patch-Z.MPQ`, then custom patches with longer
    names such as `patch-ZG.MPQ`, which CoAC's client also loads), takes each DBC file from the
    highest-priority archive that has it (the same copy the game uses), and writes them to
-   `data/dbc/`. It then prints where each file came from and checks them:
+   `work/dbc/`. It then prints where each file came from and checks them:
 
    ```
    Extracted:
@@ -126,15 +128,15 @@ To re-check the folder later without extracting again:
 npm run data:check-dbc
 ```
 
-**Never commit these files.** They are the game client's data; `data/dbc/` is in `.gitignore`.
-Only the generated `public/data/items.json` is committed.
+**Never commit these files.** They are the game client's data; `work/dbc/` is in `.gitignore`.
+Only the generated `data/items.json` is committed.
 
 ### By hand, if the command can't read your client
 
 With Ladik's MPQ Editor (<http://www.zezula.net/en/mpq/download.html>, Windows, free): open the
 client's highest patch archive (for example `Data/patch-Z.MPQ`), extract the files above from
 `DBFilesClient\`, take any it doesn't have from the next archive down, and copy them into
-`data/dbc/`. Then run `npm run data:check-dbc`.
+`work/dbc/`. Then run `npm run data:check-dbc`.
 
 ## Part 2: Rebuild the data
 
@@ -149,9 +151,9 @@ client's highest patch archive (for example `Data/patch-Z.MPQ`), extract the fil
 
    | Step | Command | What it does |
    |---|---|---|
-   | Fetch | `npm run data:fetch` | Downloads the newest `live-*` tag of the CoAC server repository into `data/server` (only the parts needed) and verifies the world database package. |
-   | Build | `npm run data:build-db:docker` | Starts MySQL in Docker, imports the world package, applies every SQL update and module in the server's own order, and dumps the tables the extractor needs into `data/cache/world`. |
-   | Extract | `npm run data:extract` | Reads those tables plus `data/dbc/`, applies `config/content.json`, and writes `public/data/items.json`. |
+   | Fetch | `npm run data:fetch` | Downloads the newest `live-*` tag of the CoAC server repository into `work/server` (only the parts needed) and verifies the world database package. |
+   | Build | `npm run data:build-db:docker` | Starts MySQL in Docker, imports the world package, applies every SQL update and module in the server's own order, and dumps the tables the extractor needs into `work/cache/world`. |
+   | Extract | `npm run data:extract` | Reads those tables plus `work/dbc/`, applies `config/content.json`, and writes `data/items.json`. |
 
    **The first time, and after every server update, run the whole pipeline.** Extract works from
    the database the first two steps build, so on a fresh checkout it has nothing to read yet.
@@ -173,9 +175,9 @@ client's highest patch archive (for example `Data/patch-Z.MPQ`), extract the fil
    A big unexpected jump in the item count usually means new content or a phasing change worth a
    look. The build step may report a failed update: one upstream migration
    (`rev_1787754600000000000.sql`) fails on a starting-spells table and is harmless. Any new
-   failures are listed in `data/cache/world/failed-updates.json`.
+   failures are listed in `work/cache/world/failed-updates.json`.
 
-4. Spot-check in the app:
+4. Spot-check in Masterwork's planner, with its `coac-spellbook` submodule pointed at this checkout:
 
    ```bash
    npm run dev
@@ -186,7 +188,7 @@ client's highest patch archive (for example `Data/patch-Z.MPQ`), extract the fil
 5. Commit and push the regenerated data (and any config changes):
 
    ```bash
-   git add public/data reports config
+   git add data reports config
    ```
 
    ```bash
@@ -243,7 +245,7 @@ opening the ones before it:
 90 is "coming soon" (content the server doesn't stage yet) and 99 "not available". The planner's
 top bar numbers phases as players do (coac-logs): normal and Heroic dungeons are Phase 0 and each
 stage after is one less than its server number, so Mythic (stage 2) shows as Phase 1
-(`src/data/phase.ts`). The config and data keep the server's numbers. Which stage
+(Masterwork's `src/data/phase.ts`). The config and data keep the server's numbers. Which stage
 opens each raid and world boss map, and Heroic and Mythic difficulty, is **read from the server
 source on every update** (`src/server/coa/AscensionRaidReleasePolicy.h`), so those follow CoAC
 without editing the config; the extract step says if the config's values differed. The same header
@@ -316,7 +318,7 @@ To preview a phase without editing the file:
 npm run data:extract -- --phase 2
 ```
 
-That writes `public/data` too, so run plain `npm run data:extract` again before committing.
+That writes `data/` too, so run plain `npm run data:extract` again before committing.
 
 ### How crafts and vendor items are phased
 
@@ -389,7 +391,7 @@ items that are missing because of them, biggest first. Typical entries:
 The last step of `npm run update` reads `Interface\Icons\<name>.blp` from the client's archives for
 every icon the item data uses (items, materials, tokens, set pieces) and every spell's icon in
 `spells.json` (for simulators; the planner doesn't show them), decodes it and writes
-`public/icons/<name>.png`. Like the DBC files, each icon comes from the highest-priority archive, so
+`icons/<name>.png`. Like the DBC files, each icon comes from the highest-priority archive, so
 CoAC's own icons are the ones the game shows. Only icons whose image changed are rewritten, and icons
 no longer used are deleted, so a refresh only commits real changes. To run the step on its own,
 after `npm run data:extract`:
@@ -404,7 +406,7 @@ Icons it can't find are listed at the end; the site shows the game's question ma
 
 Each spec's `role` in `items.json` comes from ChrSpecs.dbc's flags: support if the spec is flagged
 for support (the six specs with a support track), else tank or healer if flagged, else damage. The
-icon step writes one icon per role, `public/icons/role_tank.png`, `role_healer.png`,
+icon step writes one icon per role, `icons/role_tank.png`, `role_healer.png`,
 `role_damage.png` and `role_support.png`, cut from the group finder's
 `Interface\LFGFrame\UI-LFG-ICON-ROLES`. CoAC's version is 256×256 with four 66px badges in a 2×2
 grid: the green flag (support, the group finder's fourth role), healer, tank and damage. The
@@ -418,7 +420,7 @@ role; `--dump-role-textures` saves those textures as PNGs in `reports/role-textu
 
 ### Talent tree backgrounds
 
-The same step writes each talent tree's background to `public/talent-backgrounds/<key>.jpg`
+The same step writes each talent tree's background to `talent-backgrounds/<key>.jpg`
 (`class-<id>` for a class tree, `spec-<id>` for a spec's) with an `index.json` the planner reads.
 Nothing in the data names these textures, so the step guesses for each class: it looks through the
 client's `Interface\` textures for one whose path sounds like a talent screen and whose file name
@@ -473,15 +475,15 @@ bonus in a form) or while their debuff is kept up, with their top rank's effects
 look" are talents whose text reads like a temporary effect ("for 10 sec", "stacking 5 times", "a
 25% chance to", "while in Beetle Form") but which the extraction found nothing conditional in:
 procs a server script casts, forms named only in the text, effects the planner doesn't model. To
-rebuild the report from `public/data/items.json` without a full update, run
+rebuild the report from `data/items.json` without a full update, run
 `npm run data:talent-report`.
 
 ## Class stances and buffs
 
 Each class's `buffs` (in `items.json`, under the class) are the stances and long buffs it casts
 on itself, shown first under Conditionals. They're read from the client's spell tables in
-`data/dbc/` (effects, durations, families), which `--no-client` reuses; without them a class has
-no `buffs`. `scripts/extract/classBuffs.ts` takes the class
+`work/dbc/` (effects, durations, families), which `--no-client` reuses; without them a class has
+no `buffs`. `extract/classBuffs.ts` takes the class
 spells learned by level 60 at their rank there, keeps those lasting until cancelled or ten
 minutes or more that put an aura on the caster (or its party or raid), and reads what each aura
 gives as a talent's would. One-at-a-time groups come from the server's `spell_group` and
@@ -499,7 +501,7 @@ The planner doesn't use proc rates, but `items.json` carries them for simulators
 data (Hourglass). They follow the server's code, not the tooltips. Talents and other modifiers that
 change a proc chance aren't applied.
 
-A rate (`ProcRate` in `src/data/schema.ts`) has one of three forms:
+A rate (`ProcRate` in `schema/schema.ts`) has one of three forms:
 
 - `ppm`: procs per minute. The chance per hit is weapon speed in seconds × PPM / 60.
 - `chance`: a flat percentage.
@@ -536,8 +538,8 @@ up with the last.
 
 ## Spell export (for simulators)
 
-Next to `items.json`, the extract writes `public/data/spells.json` for simulators (Hourglass). The
-planner doesn't read it. Its shape is `SpellDataFile` in `src/data/spellSchema.ts`, and its
+Next to `items.json`, the extract writes `data/spells.json` for simulators (Hourglass). The
+planner doesn't read it. Its shape is `SpellDataFile` in `schema/spellSchema.ts`, and its
 `dataVersion` is the same as `items.json`'s. It is written only with the client's DBC files.
 
 **Which spells.** It starts from every rank of every talent, every racial passive and ability,
@@ -547,7 +549,7 @@ types 1, 3 and 7), the consumables' spells, and every spell the server's class t
 class spells and trainer offers up to the level cap, every rank in the progression (above the cap too, since a
 simulator picks the rank by level), and the resource tables' spells, each ID of a
 `firstSpellId`–`lastSpellId` span included, the spells the server's scripts cast (below), and
-the spells pets get from their family (`scripts/extract/petSpells.ts`): for each skill line of
+the spells pets get from their family (`extract/petSpells.ts`): for each skill line of
 CreatureFamily.dbc, its SkillLineAbility rows learned with the skill (AcquireMethod 2) whose spell
 is passive at spell level 0 (`Pet::LearnPetPassives`) or has a spell level up to the level cap
 (`Pet::learnLevelupSpells`), only the highest rank of each, such as Claw, Bite and Smack at level 56
@@ -562,12 +564,12 @@ out. It then adds every spell those lead to:
   Wrath, 803347, gives the pet 803349).
 
 **Each spell.** Spell.dbc's row under the server's `SpellEntry` names (DBCStructure.h), first
-letter lowered, from `scripts/extract/spellEntry.ts`. Effect fields are arrays of 3,
+letter lowered, from `extract/spellEntry.ts`. Effect fields are arrays of 3,
 `spellFamilyFlags` three 32-bit numbers, and `effectSpellClassMask` one such array per effect.
 English strings only, and fields at zero are left out. Alongside the indices, `castTime`
 (SpellCastTimes.dbc), `duration` (SpellDuration.dbc), `range` (SpellRange.dbc) and `radius`
 (SpellRadius.dbc) are looked up when those files are there, `icon` is the icon's name from
-SpellIcon.dbc (its PNG is `public/icons/<name in lower case>.png`, written by the icon step), and
+SpellIcon.dbc (its PNG is `icons/<name in lower case>.png`, written by the icon step), and
 `text` is the planner's tooltip.
 
 **Modifier targets.** `spellAffects` holds CoAC's SpellAffect.dbc rows whose `modifier` is a
@@ -596,7 +598,7 @@ of its spell is in the file.
 | `customAttributes` | `spell_custom_attr`: `attributes` is a mask of the server's `SPELL_ATTR0_CU_*` flags (`SpellInfo.h`). SpellMgr sets more in code, which aren't here |
 
 **Class tables.** Seven keys come from C++ headers in the server source rather than the world
-database (`scripts/extract/classTables.ts`). Every class's rows are kept, each under its struct's
+database (`extract/classTables.ts`). Every class's rows are kept, each under its struct's
 field names in camelCase, with the struct's default where a row leaves a field out, enum values
 as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the checkout lacks leaves its key out.
 
@@ -606,13 +608,13 @@ as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the c
 | `trainerOffers` | `Offers` in `modules/mod-spellbook/src/SpellbookOfferData.h`: `{ classId, requiredLevel, firstSpellId, spellId }`, the spells a class trainer offers (the Ranger's Weapon Crafts among them); `firstSpellId` is the rank it upgrades, 0 for a first rank |
 | `progression` | `Ranks` in `AscensionSpellProgressionData.h`: `{ classId, firstSpellId, spellId, requiredLevel }`, each rank of a class's spell |
 | `resources` | `AscensionCustomResourceData.h`: `displays` (`ResourceDisplays`), `thresholds` (`ResourceThresholdRules`), `gains` (`ResourceGainRules`), `nativePowerGains` (`NativePowerGainRules`) and `costs` (`ResourceCostRules`) |
-| `rotationRules` | `CoARotationAssist::Rules` in `CoARotationData.h`, struct `Rule` in `CoARotationAssist.h`: `{ specialization, spell, when, argument, threshold, selfOnly }`, the one-button `.rotation` command's priority list, each spec's rows in order (see `src/data/spellSchema.ts` for when each condition holds) |
+| `rotationRules` | `CoARotationAssist::Rules` in `CoARotationData.h`, struct `Rule` in `CoARotationAssist.h`: `{ specialization, spell, when, argument, threshold, selfOnly }`, the one-button `.rotation` command's priority list, each spec's rows in order (see `schema/spellSchema.ts` for when each condition holds) |
 | `talentReplacements` | `TalentReplacements` in `AscensionTalentReplacementData.h`: `{ classId, specId, parentSpellId, originalSpellId, ranks: [{ spellId, requiredLevel }], requiresAura?, minAuraStacks? }`, a talent that swaps a spell the class has for another, by level (spec 0 is every spec). Ranks with spell 0 are left out, and `requiresAura` and `minAuraStacks` are there only on rows that set them |
 | `taughtAbilities` | `TaughtAbilities` in `AscensionTaughtAbilityData.h`: `{ classId, specId, requiredLevel, parentSpellId, spellId }`, a spell that teaches another to a spec from a level |
 
 **Spells the scripts cast.** The server's C++ scripts (`src/server/coa`) cast spells no table or
 Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives
-(`scripts/extract/scriptSpells.ts`). Every `.cpp` and `.h` there is read with its comments
+(`extract/scriptSpells.ts`). Every `.cpp` and `.h` there is read with its comments
 stripped, and every whole number of 5 to 7 digits that Spell.dbc has is kept, with the files it's
 in, but for those a constant names as an NPC, item, quest, sound or the like (`NPC_WAR_FALCON =
 50393`) or a call takes as one (`SummonCreature(50171, ...)`, `SendPlaySpellVisual(10290)`). Left
@@ -630,9 +632,9 @@ its own. SpellCastTimes.dbc is new too, so cast times need one update that reads
 
 ## Aura export (for raid planners)
 
-The extract also writes `public/data/auras.json` for raid planners (Vanguard): every buff and
+The extract also writes `data/auras.json` for raid planners (Vanguard): every buff and
 debuff the classes put on units, with the server's rules for which of them stack. The shape is in
-`src/data/auraSchema.ts`, built by `scripts/extract/raidAuras.ts`. Like `spells.json` it needs the
+`schema/auraSchema.ts`, built by `extract/raidAuras.ts`. Like `spells.json` it needs the
 client data, so `npm run update -- --no-client` doesn't write it.
 
 - `auras`: one per spell, by its first rank (`id`), at its rank at the level cap (`spell`). Each has
@@ -662,7 +664,7 @@ client data, so `npm run update -- --no-client` doesn't write it.
   (`per`), for positive values, negative ones or each side apart (`sign`). Healing taken, run speed
   and slows, debuff resistance, exclusive resistances and a few more; each has a `note` on how it
   combines with its neighbours. An effect on a largest-only side has `largestOnly: true`. The list is
-  read by hand from the server's code (`scripts/extract/largestOnly.ts`, which names the call sites),
+  read by hand from the server's code (`extract/largestOnly.ts`, which names the call sites),
   so check it when the server's Unit.cpp changes how it totals auras.
 - `clashes`: every pair of auras that can't both be on a unit, by a group rule or a specific slot.
   `sameCasterOnly` pairs clash only when one player casts both.
@@ -692,16 +694,16 @@ as creatures. The extract logs the raid groups' spells no class gives.
 |---|---|
 | `Cannot connect to the Docker daemon` | Start Docker Desktop and check WSL integration is on. |
 | `checksum ... does not match baseline` | The download was interrupted. Run `npm run data:fetch` again. |
-| `No server data in data/server` | Fresh checkout: run `npm run data:docker` once. |
+| `No server data in work/server` | Fresh checkout: run `npm run data:docker` once. |
 | `has no database build` | Run the build step, `npm run data:build-db:docker`, or the whole `npm run data:docker`. |
-| `No client data (missing ... in data/dbc)` | Extract the DBC files (Part 1). The extract still runs, without spell text and set bonuses. |
+| `No client data (missing ... in work/dbc)` | Extract the DBC files (Part 1). The extract still runs, without spell text and set bonuses. |
 | `BAD ... wrong client version?` from `data:check-dbc` | The file came from a different client. Re-extract from the CoAC client. |
 | `Permission denied` when running any `npm run` command | Check `which node npm` in WSL. If it shows `/mnt/c/...`, WSL is using the Windows installation of Node: install Node inside WSL (see setup) and run `npm install` again from WSL. Also keep the repository in your WSL home folder (`~`), not under `/mnt/c`. |
 | `The path arrived as "C:Games..."` from `data:dbc` | The path wasn't quoted, so the shell removed its backslashes. Put it in double quotes. |
 | `No MPQ archives found` from `data:dbc` | Point `--client` at the folder that contains `Data` (or at `Data` itself). |
 | `Archive could not be opened` from `data:dbc` | Close the game client and any launcher, then try again. |
 | A required file is `not found in any archive` | Check the `Not used` line: a CoAC archive with an unusual name may need adding to the load order. Tell a developer the archive names, or extract by hand (above). |
-| A new `FAILED` update in the build output | Usually an upstream SQL problem. Check `data/cache/world/failed-updates.json`; if it touches items, loot or vendors, the data may be off until upstream fixes it. |
+| A new `FAILED` update in the build output | Usually an upstream SQL problem. Check `work/cache/world/failed-updates.json`; if it touches items, loot or vendors, the data may be off until upstream fixes it. |
 
 ## Without Docker
 

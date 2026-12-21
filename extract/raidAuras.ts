@@ -1,6 +1,6 @@
 /**
  * The buffs and debuffs the classes put on units, with the server's rules for which of them
- * stack, for Vanguard (the raid planner): public/data/auras.json. Each aura has its targets,
+ * stack, for Vanguard (the raid planner): data/auras.json. Each aura has its targets,
  * range, duration, the classes, specs and talents that give it and what each of its effects does,
  * and the file has the server's spell groups and every pair of auras that can't both be on a unit.
  *
@@ -25,10 +25,10 @@ import {
   type TrackFamily,
   type TrackOption,
   type TrackSpell,
-} from '../../src/data/auraSchema.ts'
-import type { TalentInfo } from '../../src/data/schema.ts'
-import { choicePairs } from '../../src/planner/talentTree.ts'
-import type { ClassTables, CppRow, ExportedSpell, ScriptSpell } from '../../src/data/spellSchema.ts'
+} from '../schema/auraSchema.ts'
+import type { TalentInfo } from '../schema/schema.ts'
+import { choicePairs } from '../schema/talentPairs.ts'
+import type { ClassTables, CppRow, ExportedSpell, ScriptSpell } from '../schema/spellSchema.ts'
 import { auraName } from './auraNames.ts'
 import { isLargestOnly, LARGEST_ONLY } from './largestOnly.ts'
 import { rankAt, SCRIPTED_GROUPS } from './classBuffs.ts'
@@ -594,7 +594,7 @@ interface Classes {
 
 /**
  * Every buff and debuff the classes cast or their talents give at `level`, as auras.json: see
- * src/data/auraSchema.ts. Pets and totems cast theirs as creatures, which this doesn't read.
+ * schema/auraSchema.ts. Pets and totems cast theirs as creatures, which this doesn't read.
  */
 export function readRaidAuras(
   client: ClientData,

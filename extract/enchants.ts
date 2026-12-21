@@ -4,7 +4,7 @@
  * from its SpellItemEnchantment: plain stats and resistances, and, on CoAC, mostly equip spells
  * whose auras grow with the player's level ("+15 Hit Rating" at 70 is 13 at 60).
  */
-import { RESISTANCES, STAT_KEYS, type Enchant, type Resistance, type StatKey, type TalentEffect } from '../../src/data/schema.ts'
+import { RESISTANCES, STAT_KEYS, type Enchant, type Resistance, type StatKey, type TalentEffect } from '../schema/schema.ts'
 import type { ClientData, EnchantSpell } from './clientData.ts'
 import { enchantHitProc, type EnchantProcRow } from './procs.ts'
 import { effectToStats } from './talents.ts'

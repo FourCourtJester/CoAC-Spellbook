@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Item } from '../../src/data/schema.ts'
+import type { Item } from '../schema/schema.ts'
 import { DbcFile } from './dbc.ts'
 import { itemScalingReport, nativeScalable, readLadders, rowAt } from './itemScaling.ts'
 import { makeDbc } from './testDbc.ts'

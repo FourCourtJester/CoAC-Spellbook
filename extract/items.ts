@@ -1,5 +1,5 @@
-import { splitDescription } from '../../src/data/gameText.ts'
-import { RESISTANCES, STAT_KEYS, type Item, type StatKey } from '../../src/data/schema.ts'
+import { splitDescription } from '../schema/gameText.ts'
+import { RESISTANCES, STAT_KEYS, type Item, type StatKey } from '../schema/schema.ts'
 import type { SpellProcInfo } from './clientData.ts'
 import type { Row } from './dumpArchive.ts'
 import { ITEM_SPELLTRIGGER_CHANCE_ON_HIT, itemHitProc } from './procs.ts'

@@ -1,10 +1,10 @@
 /**
- * public/data/spells.json for simulators (Hourglass): every spell the gear, talents, racials,
+ * data/spells.json for simulators (Hourglass): every spell the gear, talents, racials,
  * enchants and consumables lead to, as Spell.dbc has them, with the server's rows for them.
  * See docs/updating-data.md.
  */
-import type { ClassTables, ExportedSpell, ScriptSpell, ServerRow, SpellAffect, SpellDataFile } from '../../src/data/spellSchema.ts'
-import { SPELL_SCHEMA_VERSION } from '../../src/data/spellSchema.ts'
+import type { ClassTables, ExportedSpell, ScriptSpell, ServerRow, SpellAffect, SpellDataFile } from '../schema/spellSchema.ts'
+import { SPELL_SCHEMA_VERSION } from '../schema/spellSchema.ts'
 import type { Row, TableSource } from './dumpArchive.ts'
 import { spellEntryLinks } from './spellEntry.ts'
 
