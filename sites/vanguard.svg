@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Vanguard</title>
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#171a21" stroke="#2c313c" stroke-width="2"/>
+  <rect x="11" y="11" width="42" height="42" rx="7" fill="none" stroke="#b8902e" stroke-width="3"/>
+  <g transform="translate(2.5 0)" stroke="#171a21" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+    <path d="M9 44.5 C24 55 44 46 54 21 L41 10 C38 30 24 41 10 39 Z" fill="#f0c75e"/>
+    <path d="M10 39 C24 41 38 30 41 10 L43.5 12.2 C40 31 26 43.5 10 41.5 Z" fill="#fff1c2" stroke="none" opacity=".7"/>
+    <ellipse cx="47.5" cy="15.5" rx="8.6" ry="3.6" transform="rotate(40 47.5 15.5)" fill="#b8902e" stroke-width="2.5"/>
+    <ellipse cx="47.5" cy="15.5" rx="5.6" ry="1.9" transform="rotate(40 47.5 15.5)" fill="#171a21" stroke="none"/>
+    <path d="M37.5 25.5 L45 32.5 M27.5 37 L32 44.5" fill="none" stroke="#b8902e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="5" y="39" width="7" height="7.5" rx="2" fill="#b8902e" transform="rotate(10 8.5 42.7)"/>
+  </g>
+</svg>

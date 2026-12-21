@@ -1,0 +1,9075 @@
+[
+  {
+    "source": "vendor:12781",
+    "name": "Master Sergeant Biggins",
+    "gearItems": 80,
+    "itemLevels": [
+      20,
+      63
+    ],
+    "examples": [
+      "9117 Knight-Lieutenant's Linked Greaves",
+      "9118 Knight-Lieutenant's Linked Vices",
+      "9119 Lieutenant Commander's Linked Headguard",
+      "9120 Knight-Captain's Linked Hauberk",
+      "9121 Knight-Captain's Linked Legguards"
+    ]
+  },
+  {
+    "source": "vendor:12785",
+    "name": "Sergeant Major Clate",
+    "gearItems": 55,
+    "itemLevels": [
+      25,
+      63
+    ],
+    "examples": [
+      "9117 Knight-Lieutenant's Linked Greaves",
+      "9118 Knight-Lieutenant's Linked Vices",
+      "9119 Lieutenant Commander's Linked Headguard",
+      "9120 Knight-Captain's Linked Hauberk",
+      "9121 Knight-Captain's Linked Legguards"
+    ]
+  },
+  {
+    "source": "vendor:12795",
+    "name": "First Sergeant Hola'mahi",
+    "gearItems": 48,
+    "itemLevels": [
+      23,
+      63
+    ],
+    "examples": [
+      "9111 Blood-Guard's Lamellar Sabatons",
+      "9112 Blood Guard's Lamellar Gauntlets",
+      "9113 Legionnaire's Lamellar Breastplate",
+      "9114 Champion's Lamellar Headguard",
+      "9115 Legionnaire's Lamellar Leggings"
+    ]
+  },
+  {
+    "source": "vendor:12793",
+    "name": "Brave Stonehide",
+    "gearItems": 25,
+    "itemLevels": [
+      20,
+      63
+    ],
+    "examples": [
+      "15200 Senior Sergeant's Insignia",
+      "16335 Senior Sergeant's Insignia",
+      "16341 Sergeant's Cloak",
+      "16486 First Sergeant's Silk Cuffs",
+      "16497 First Sergeant's Leather Armguards"
+    ]
+  },
+  {
+    "source": "vendor:9490535",
+    "name": "",
+    "gearItems": 25,
+    "itemLevels": [
+      20,
+      63
+    ],
+    "examples": [
+      "15200 Senior Sergeant's Insignia",
+      "16335 Senior Sergeant's Insignia",
+      "16341 Sergeant's Cloak",
+      "16486 First Sergeant's Silk Cuffs",
+      "16497 First Sergeant's Leather Armguards"
+    ]
+  },
+  {
+    "source": "vendor:9480535",
+    "name": "",
+    "gearItems": 25,
+    "itemLevels": [
+      20,
+      63
+    ],
+    "examples": [
+      "16342 Sergeant's Cape",
+      "18440 Sergeant's Cape",
+      "18441 Sergeant's Cape",
+      "18442 Master Sergeant's Insignia",
+      "18443 Master Sergeant's Insignia"
+    ]
+  },
+  {
+    "source": "vendor:12799",
+    "name": "Sergeant Ba'sha",
+    "gearItems": 24,
+    "itemLevels": [
+      20,
+      63
+    ],
+    "examples": [
+      "15200 Senior Sergeant's Insignia",
+      "16335 Senior Sergeant's Insignia",
+      "16341 Sergeant's Cloak",
+      "16486 First Sergeant's Silk Cuffs",
+      "16497 First Sergeant's Leather Armguards"
+    ]
+  },
+  {
+    "source": "vendor:179541",
+    "name": "Harrison Jones",
+    "gearItems": 16,
+    "itemLevels": [
+      1,
+      10
+    ],
+    "examples": [
+      "73567 Adventurer's Scaled Shoulders",
+      "135062 Adventurer's Scaled Claps",
+      "135063 Adventurer's Scaled Helm",
+      "135064 Adventurer's Scaled Gloves",
+      "135065 Adventurer's Scaled Legplates"
+    ]
+  },
+  {
+    "source": "vendor:179538",
+    "name": "Millhouse Manastorm",
+    "gearItems": 12,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "69078 Purple Desert Satin Cord",
+      "69079 Purple Desert Satin Treads",
+      "69080 Purple Desert Satin Tunic",
+      "69081 Purple Desert Satin Gloves",
+      "69082 Purple Desert Satin Hood"
+    ]
+  },
+  {
+    "source": "vendor:12805",
+    "name": "Officer Areyn",
+    "gearItems": 9,
+    "itemLevels": [
+      35,
+      63
+    ],
+    "examples": [
+      "16342 Sergeant's Cape",
+      "18440 Sergeant's Cape",
+      "18441 Sergeant's Cape",
+      "18442 Master Sergeant's Insignia",
+      "18443 Master Sergeant's Insignia"
+    ]
+  },
+  {
+    "source": "vendor:178081",
+    "name": "Chromie",
+    "gearItems": 9,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "97279 Prestigious Battleplate of Winged Triumph",
+      "97280 Prestigious Gauntlets of Winged Triumph",
+      "97281 Prestigious Faceguard of Winged Triumph",
+      "97282 Prestigious Greaves of Winged Triumph",
+      "97283 Prestigious Mantle of Winged Triumph"
+    ]
+  },
+  {
+    "source": "drop:13256",
+    "name": "Lokholar the Ice Lord",
+    "gearItems": 6,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "19105 Frost Runed Headdress",
+      "19109 Deep Rooted Ring",
+      "19110 Cold Forged Blade",
+      "19111 Winteraxe Epaulets",
+      "19112 Frozen Steel Vambraces"
+    ]
+  },
+  {
+    "source": "drop:13419",
+    "name": "Ivus the Forest Lord",
+    "gearItems": 6,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "19105 Frost Runed Headdress",
+      "19109 Deep Rooted Ring",
+      "19110 Cold Forged Blade",
+      "19111 Winteraxe Epaulets",
+      "19112 Frozen Steel Vambraces"
+    ]
+  },
+  {
+    "source": "quest:5944",
+    "name": "In Dreams",
+    "gearItems": 5,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "15411 Mark of Fordring",
+      "15413 Ornate Adamantium Breastplate",
+      "15418 Shimmering Platinum Warhammer",
+      "15421 Shroud of the Exile",
+      "16058 Fordring's Seal"
+    ]
+  },
+  {
+    "source": "object:179697",
+    "name": "Arena Treasure Chest",
+    "gearItems": 5,
+    "itemLevels": [
+      40,
+      50
+    ],
+    "examples": [
+      "18706 Arena Master",
+      "18709 Arena Wristguards",
+      "18710 Arena Bracers",
+      "18711 Arena Bands",
+      "18712 Arena Vambraces"
+    ]
+  },
+  {
+    "source": "container:52003",
+    "name": "Satchel of Helpful Goods",
+    "gearItems": 5,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "51959 Vigorous Belt",
+      "51971 Enumerated Belt",
+      "51977 Earthbound Girdle",
+      "51985 Stalwart Belt",
+      "51993 Turbulent Cloak"
+    ]
+  },
+  {
+    "source": "container:52004",
+    "name": "Satchel of Helpful Goods",
+    "gearItems": 5,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "51960 Vigorous Gloves",
+      "51970 Enumerated Gloves",
+      "51979 Earthbound Grips",
+      "51987 Stalwart Grips",
+      "51995 Turbulent Necklace"
+    ]
+  },
+  {
+    "source": "vendor:9990345",
+    "name": "",
+    "gearItems": 5,
+    "itemLevels": [
+      6,
+      16
+    ],
+    "examples": [
+      "354076 Fundamentals of Arcana - Third Edition",
+      "354077 Everyday Applications of Pyromancy",
+      "354078 Principles of Cryomancy - Ultimate Edition, Version 2",
+      "354158 Arkonite Orb",
+      "450630 Crystalized Mana Wyrm Core"
+    ]
+  },
+  {
+    "source": "quest:1792",
+    "name": "Whirlwind Weapon",
+    "gearItems": 4,
+    "itemLevels": [
+      40,
+      43
+    ],
+    "examples": [
+      "6975 Whirlwind Axe",
+      "6976 Whirlwind Warhammer",
+      "6977 Whirlwind Sword",
+      "875722 Steelcurtain Blade"
+    ]
+  },
+  {
+    "source": "quest:9094",
+    "name": "Argent Dawn Gloves",
+    "gearItems": 4,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "23078 Gauntlets of Undead Slaying",
+      "23081 Handwraps of Undead Slaying",
+      "23082 Handguards of Undead Slaying",
+      "23084 Gloves of Undead Cleansing"
+    ]
+  },
+  {
+    "source": "quest:9333",
+    "name": "Argent Dawn Gloves",
+    "gearItems": 4,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "23078 Gauntlets of Undead Slaying",
+      "23081 Handwraps of Undead Slaying",
+      "23082 Handguards of Undead Slaying",
+      "23084 Gloves of Undead Cleansing"
+    ]
+  },
+  {
+    "source": "vendor:9990328",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      8,
+      23
+    ],
+    "examples": [
+      "354059 Prodigy's Staff",
+      "354110 Bloodcrystal Branch",
+      "450625 Sin'dorei Battle Staff",
+      "450627 Scourge Blight Staff"
+    ]
+  },
+  {
+    "source": "vendor:9990344",
+    "name": "",
+    "gearItems": 4,
+    "itemLevels": [
+      8,
+      20
+    ],
+    "examples": [
+      "354063 Bottle of Endless Melon Juice",
+      "354096 Light of the Highborne",
+      "450623 Lyrath's Pan Flute",
+      "450637 An'owyn Fragment"
+    ]
+  },
+  {
+    "source": "quest:1046",
+    "name": "Raene's Cleansing",
+    "gearItems": 3,
+    "itemLevels": [
+      31,
+      31
+    ],
+    "examples": [
+      "1116 Ring of Pure Silver",
+      "5815 Glacial Stone",
+      "17046 Gutterblade"
+    ]
+  },
+  {
+    "source": "quest:913",
+    "name": "Cry of the Thunderhawk",
+    "gearItems": 3,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "5299 Gloves of the Moon",
+      "5302 Cobalt Buckler",
+      "5306 Wind Rider Staff"
+    ]
+  },
+  {
+    "source": "quest:873",
+    "name": "Isha Awak",
+    "gearItems": 3,
+    "itemLevels": [
+      27,
+      28
+    ],
+    "examples": [
+      "5355 Beastmaster's Girdle",
+      "5356 Branding Rod",
+      "5357 Ward of the Vale"
+    ]
+  },
+  {
+    "source": "quest:2938",
+    "name": "Venom to the Undercity",
+    "gearItems": 3,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "9649 Royal Highmark Vestments",
+      "9650 Honorguard Chestpiece",
+      "10686 Aegis of Battle"
+    ]
+  },
+  {
+    "source": "quest:4510",
+    "name": "Calm Before the Storm",
+    "gearItems": 3,
+    "itemLevels": [
+      54,
+      54
+    ],
+    "examples": [
+      "11870 Oblivion Orb",
+      "11871 Snarkshaw Spaulders",
+      "11872 Eschewal Greaves"
+    ]
+  },
+  {
+    "source": "quest:4511",
+    "name": "Calm Before the Storm",
+    "gearItems": 3,
+    "itemLevels": [
+      54,
+      54
+    ],
+    "examples": [
+      "11870 Oblivion Orb",
+      "11871 Snarkshaw Spaulders",
+      "11872 Eschewal Greaves"
+    ]
+  },
+  {
+    "source": "quest:4242",
+    "name": "Abandoned Hope",
+    "gearItems": 3,
+    "itemLevels": [
+      54,
+      54
+    ],
+    "examples": [
+      "12018 Conservator Helm",
+      "12021 Shieldplate Sabatons",
+      "12041 Windshear Leggings"
+    ]
+  },
+  {
+    "source": "quest:4322",
+    "name": "Jail Break!",
+    "gearItems": 3,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "12061 Blade of Reckoning",
+      "12062 Skilled Fighting Blade",
+      "12065 Ward of the Elements"
+    ]
+  },
+  {
+    "source": "quest:4763",
+    "name": "The Blackwood Corrupted",
+    "gearItems": 3,
+    "itemLevels": [
+      18,
+      18
+    ],
+    "examples": [
+      "15202 Wildkeeper Leggings",
+      "15203 Guststorm Legguards",
+      "15204 Moonstone Wand"
+    ]
+  },
+  {
+    "source": "quest:5088",
+    "name": "Arikara",
+    "gearItems": 3,
+    "itemLevels": [
+      28,
+      28
+    ],
+    "examples": [
+      "15464 Brute Hammer",
+      "15465 Stingshot Wand",
+      "15466 Clink Shield"
+    ]
+  },
+  {
+    "source": "quest:5943",
+    "name": "Gizelton Caravan",
+    "gearItems": 3,
+    "itemLevels": [
+      38,
+      38
+    ],
+    "examples": [
+      "15691 Sidegunner Shottie",
+      "15692 Kodo Brander",
+      "15695 Studded Ring Shield"
+    ]
+  },
+  {
+    "source": "quest:5237",
+    "name": "Mission Accomplished!",
+    "gearItems": 3,
+    "itemLevels": [
+      58,
+      58
+    ],
+    "examples": [
+      "15799 Heroic Commendation Medal",
+      "15800 Intrepid Shortsword",
+      "15801 Valiant Shortsword"
+    ]
+  },
+  {
+    "source": "quest:5238",
+    "name": "Mission Accomplished!",
+    "gearItems": 3,
+    "itemLevels": [
+      58,
+      58
+    ],
+    "examples": [
+      "15799 Heroic Commendation Medal",
+      "15800 Intrepid Shortsword",
+      "15801 Valiant Shortsword"
+    ]
+  },
+  {
+    "source": "quest:8232",
+    "name": "The Green Drake",
+    "gearItems": 3,
+    "itemLevels": [
+      52,
+      52
+    ],
+    "examples": [
+      "19991 Devilsaur Eye",
+      "19992 Devilsaur Tooth",
+      "20083 Hunting Spear"
+    ]
+  },
+  {
+    "source": "drop:15211",
+    "name": "Azure Templar",
+    "gearItems": 3,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "20652 Abyssal Cloth Slippers",
+      "20653 Abyssal Plate Gauntlets",
+      "20654 Amethyst War Staff"
+    ]
+  },
+  {
+    "source": "drop:15209",
+    "name": "Crimson Templar",
+    "gearItems": 3,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "20655 Abyssal Cloth Handwraps",
+      "20656 Abyssal Mail Sabatons",
+      "20657 Crystal Tipped Stiletto"
+    ]
+  },
+  {
+    "source": "drop:15212",
+    "name": "Hoary Templar",
+    "gearItems": 3,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "20658 Abyssal Leather Boots",
+      "20659 Abyssal Mail Handguards",
+      "20660 Stonecutting Glaive"
+    ]
+  },
+  {
+    "source": "drop:15307",
+    "name": "Earthen Templar",
+    "gearItems": 3,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "20661 Abyssal Leather Gloves",
+      "20662 Abyssal Plate Greaves",
+      "20663 Deep Strike Bow"
+    ]
+  },
+  {
+    "source": "drop:15206",
+    "name": "The Duke of Cynders",
+    "gearItems": 3,
+    "itemLevels": [
+      62,
+      65
+    ],
+    "examples": [
+      "20664 Abyssal Cloth Sash",
+      "20665 Abyssal Leather Leggings",
+      "20666 Hardened Steel Warhammer"
+    ]
+  },
+  {
+    "source": "drop:15207",
+    "name": "The Duke of Fathoms",
+    "gearItems": 3,
+    "itemLevels": [
+      62,
+      65
+    ],
+    "examples": [
+      "20667 Abyssal Leather Belt",
+      "20668 Abyssal Mail Legguards",
+      "20669 Darkstone Claymore"
+    ]
+  },
+  {
+    "source": "drop:15208",
+    "name": "The Duke of Shards",
+    "gearItems": 3,
+    "itemLevels": [
+      62,
+      65
+    ],
+    "examples": [
+      "20670 Abyssal Mail Clutch",
+      "20671 Abyssal Plate Legguards",
+      "20672 Sparkling Crystal Wand"
+    ]
+  },
+  {
+    "source": "drop:15220",
+    "name": "The Duke of Zephyrs",
+    "gearItems": 3,
+    "itemLevels": [
+      62,
+      65
+    ],
+    "examples": [
+      "20673 Abyssal Plate Girdle",
+      "20674 Abyssal Cloth Pants",
+      "20675 Soulrender"
+    ]
+  },
+  {
+    "source": "container:20603",
+    "name": "Bag of Spoils",
+    "gearItems": 3,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "20692 Multicolored Band",
+      "20693 Weighted Cloak",
+      "20694 Glowing Black Orb"
+    ]
+  },
+  {
+    "source": "quest:12517",
+    "name": "Rogues Deck",
+    "gearItems": 3,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "38318 Darkmoon Robe",
+      "39507 Darkmoon Chain Shirt",
+      "39509 Darkmoon Vest"
+    ]
+  },
+  {
+    "source": "quest:12798",
+    "name": "Swords Deck",
+    "gearItems": 3,
+    "itemLevels": [
+      25,
+      25
+    ],
+    "examples": [
+      "39894 Darkcloth Shoulders",
+      "39895 Cloaked Shoulderpads",
+      "39897 Azure Shoulderguards"
+    ]
+  },
+  {
+    "source": "quest:13311",
+    "name": "Demons Deck",
+    "gearItems": 3,
+    "itemLevels": [
+      45,
+      45
+    ],
+    "examples": [
+      "44217 Darkmoon Dirk",
+      "44218 Darkmoon Executioner",
+      "44219 Darkmoon Magestaff"
+    ]
+  },
+  {
+    "source": "vendor:9990325",
+    "name": "",
+    "gearItems": 3,
+    "itemLevels": [
+      10,
+      17
+    ],
+    "examples": [
+      "354067 Exodar Fragment",
+      "521049 Rusty Falchion",
+      "650024 Farmstead Carver"
+    ]
+  },
+  {
+    "source": "drop:23682",
+    "name": "Headless Horseman",
+    "gearItems": 3,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "2033808 The Horseman's Helm",
+      "2033957 Hallow Band",
+      "2038175 The Horseman's Blade"
+    ]
+  },
+  {
+    "source": "quest:1660074",
+    "name": "Termites in Teldrassil",
+    "gearItems": 3,
+    "itemLevels": [
+      9,
+      9
+    ],
+    "examples": [
+      "2302047 Novice's Moonrobe",
+      "2302052 Shadowglen Jerkin",
+      "2302057 Watcher's Hauberk"
+    ]
+  },
+  {
+    "source": "quest:1380",
+    "name": "Khan Hratha",
+    "gearItems": 2,
+    "itemLevels": [
+      42,
+      42
+    ],
+    "examples": [
+      "6773 Gelkis Marauder Chain",
+      "6774 Uthek's Finger"
+    ]
+  },
+  {
+    "source": "quest:1381",
+    "name": "Khan Hratha",
+    "gearItems": 2,
+    "itemLevels": [
+      42,
+      42
+    ],
+    "examples": [
+      "6788 Magram Hunter's Belt",
+      "6789 Ceremonial Centaur Blanket"
+    ]
+  },
+  {
+    "source": "quest:1394",
+    "name": "Final Passage",
+    "gearItems": 2,
+    "itemLevels": [
+      34,
+      40
+    ],
+    "examples": [
+      "6804 Windstorm Hammer",
+      "6806 Dancing Flame"
+    ]
+  },
+  {
+    "source": "quest:2987",
+    "name": "Gordunni Cobalt",
+    "gearItems": 2,
+    "itemLevels": [
+      43,
+      43
+    ],
+    "examples": [
+      "9658 Boots of the Maharishi",
+      "9660 Stargazer Cloak"
+    ]
+  },
+  {
+    "source": "quest:3062",
+    "name": "Dark Heart",
+    "gearItems": 2,
+    "itemLevels": [
+      50,
+      50
+    ],
+    "examples": [
+      "9665 Wingcrest Gloves",
+      "9666 Stronghorn Girdle"
+    ]
+  },
+  {
+    "source": "quest:3628",
+    "name": "You Are Rakh'likh, Demon",
+    "gearItems": 2,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "10778 Necklace of Sanctuary",
+      "10779 Demon's Blood"
+    ]
+  },
+  {
+    "source": "crafted:10883",
+    "name": "Formula: Elementium Dragonfire",
+    "gearItems": 2,
+    "itemLevels": [
+      75,
+      77
+    ],
+    "examples": [
+      "10880 Elementium Dragonfire",
+      "10881 Elementium Dragonfire"
+    ]
+  },
+  {
+    "source": "quest:4292",
+    "name": "The Bait for Lar'korwi",
+    "gearItems": 2,
+    "itemLevels": [
+      56,
+      56
+    ],
+    "examples": [
+      "11876 Plainstalker Tunic",
+      "11882 Outrider Leggings"
+    ]
+  },
+  {
+    "source": "quest:4771",
+    "name": "Dawn's Gambit",
+    "gearItems": 2,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "15853 Windreaper",
+      "15854 Dancing Sliver"
+    ]
+  },
+  {
+    "source": "quest:4810",
+    "name": "Return to Tinkee",
+    "gearItems": 2,
+    "itemLevels": [
+      54,
+      54
+    ],
+    "examples": [
+      "15862 Blitzcleaver",
+      "15863 Grave Scepter"
+    ]
+  },
+  {
+    "source": "quest:6134",
+    "name": "Ghost-o-plasm Round Up",
+    "gearItems": 2,
+    "itemLevels": [
+      39,
+      39
+    ],
+    "examples": [
+      "15864 Condor Bracers",
+      "15865 Anchorhold Buckler"
+    ]
+  },
+  {
+    "source": "quest:6621",
+    "name": "King of the Foulweald",
+    "gearItems": 2,
+    "itemLevels": [
+      27,
+      27
+    ],
+    "examples": [
+      "17005 Boorguard Tunic",
+      "17006 Cobalt Legguards"
+    ]
+  },
+  {
+    "source": "quest:6845",
+    "name": "Uncovering Past Secrets",
+    "gearItems": 2,
+    "itemLevels": [
+      57,
+      57
+    ],
+    "examples": [
+      "18400 Ring of Living Stone",
+      "18402 Glowing Crystal Ring"
+    ]
+  },
+  {
+    "source": "quest:5526",
+    "name": "Shards of the Felvine",
+    "gearItems": 2,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "18535 Milli's Shield",
+      "18536 Milli's Lexicon"
+    ]
+  },
+  {
+    "source": "container:20601",
+    "name": "Sack of Spoils",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20695 Abyssal War Beads",
+      "20698 Elemental Attuned Blade"
+    ]
+  },
+  {
+    "source": "quest:8316",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20699 Cenarion Reservist's Legplates",
+      "20710 Crystal Encrusted Greaves"
+    ]
+  },
+  {
+    "source": "quest:8376",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20700 Cenarion Reservist's Legplates",
+      "20711 Crystal Lined Greaves"
+    ]
+  },
+  {
+    "source": "quest:8380",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20701 Cenarion Reservist's Legguards",
+      "20712 Wastewalker's Gauntlets"
+    ]
+  },
+  {
+    "source": "quest:8377",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20702 Cenarion Reservist's Legguards",
+      "20713 Desertstalkers's Gauntlets"
+    ]
+  },
+  {
+    "source": "quest:8378",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20703 Cenarion Reservist's Leggings",
+      "20715 Dunestalker's Boots"
+    ]
+  },
+  {
+    "source": "quest:8382",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20704 Cenarion Reservist's Leggings",
+      "20714 Sandstorm Boots"
+    ]
+  },
+  {
+    "source": "quest:8381",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20705 Cenarion Reservist's Pants",
+      "20716 Sandworm Skin Gloves"
+    ]
+  },
+  {
+    "source": "quest:8379",
+    "name": "Armaments of War",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20707 Cenarion Reservist's Pants",
+      "20717 Desert Bloom Gloves"
+    ]
+  },
+  {
+    "source": "quest:9006",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "21997 Breastplate of Heroism",
+      "21999 Helm of Heroism"
+    ]
+  },
+  {
+    "source": "quest:9013",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "21997 Breastplate of Heroism",
+      "21999 Helm of Heroism"
+    ]
+  },
+  {
+    "source": "quest:9004",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22005 Darkmantle Cap",
+      "22009 Darkmantle Tunic"
+    ]
+  },
+  {
+    "source": "quest:9010",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22005 Darkmantle Cap",
+      "22009 Darkmantle Tunic"
+    ]
+  },
+  {
+    "source": "quest:9000",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22013 Beastmaster's Cap",
+      "22060 Beastmaster's Tunic"
+    ]
+  },
+  {
+    "source": "quest:9008",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22013 Beastmaster's Cap",
+      "22060 Beastmaster's Tunic"
+    ]
+  },
+  {
+    "source": "quest:9001",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22065 Sorcerer's Crown",
+      "22069 Sorcerer's Robes"
+    ]
+  },
+  {
+    "source": "quest:9014",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22065 Sorcerer's Crown",
+      "22069 Sorcerer's Robes"
+    ]
+  },
+  {
+    "source": "quest:9005",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22074 Deathmist Mask",
+      "22075 Deathmist Robe"
+    ]
+  },
+  {
+    "source": "quest:9012",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22074 Deathmist Mask",
+      "22075 Deathmist Robe"
+    ]
+  },
+  {
+    "source": "quest:9003",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22080 Virtuous Crown",
+      "22083 Virtuous Robe"
+    ]
+  },
+  {
+    "source": "quest:9009",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22080 Virtuous Crown",
+      "22083 Virtuous Robe"
+    ]
+  },
+  {
+    "source": "quest:9002",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22089 Soulforge Breastplate",
+      "22091 Soulforge Helm"
+    ]
+  },
+  {
+    "source": "quest:10499",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22089 Soulforge Breastplate",
+      "22091 Soulforge Helm"
+    ]
+  },
+  {
+    "source": "quest:9011",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22097 Coif of The Five Thunders",
+      "22102 Vest of The Five Thunders"
+    ]
+  },
+  {
+    "source": "quest:10498",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22097 Coif of The Five Thunders",
+      "22102 Vest of The Five Thunders"
+    ]
+  },
+  {
+    "source": "quest:8999",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22109 Feralheart Cowl",
+      "22113 Feralheart Vest"
+    ]
+  },
+  {
+    "source": "quest:9007",
+    "name": "Saving the Best for Last",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "22109 Feralheart Cowl",
+      "22113 Feralheart Vest"
+    ]
+  },
+  {
+    "source": "container:31408",
+    "name": "Offering of the Sha'tar",
+    "gearItems": 2,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "31404 Green Trophy Tabard of the Illidari",
+      "31405 Purple Trophy Tabard of the Illidari"
+    ]
+  },
+  {
+    "source": "quest:11972",
+    "name": "Shards of Ahune",
+    "gearItems": 2,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "35279 Tabard of Summer Skies",
+      "35280 Tabard of Summer Flames"
+    ]
+  },
+  {
+    "source": "quest:12518",
+    "name": "Mages Deck",
+    "gearItems": 2,
+    "itemLevels": [
+      35,
+      35
+    ],
+    "examples": [
+      "44213 Darkmoon Pendant",
+      "44215 Darkmoon Necklace"
+    ]
+  },
+  {
+    "source": "container:54537",
+    "name": "Heart-Shaped Box",
+    "gearItems": 2,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "49715 Forever-Lovely Rose",
+      "50741 Vile Fumigator's Mask"
+    ]
+  },
+  {
+    "source": "crafted:196694",
+    "name": "Recipe: Defender's Philosopher Stone",
+    "gearItems": 2,
+    "itemLevels": [
+      75,
+      77
+    ],
+    "examples": [
+      "196698 Defender's Philosopher Stone",
+      "196699 Defender's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "crafted:196695",
+    "name": "Recipe: Wizard's Philosopher Stone",
+    "gearItems": 2,
+    "itemLevels": [
+      75,
+      77
+    ],
+    "examples": [
+      "196703 Wizard's Philosopher Stone",
+      "196704 Wizard's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "crafted:196696",
+    "name": "Recipe: Cleric's Philosopher Stone",
+    "gearItems": 2,
+    "itemLevels": [
+      75,
+      77
+    ],
+    "examples": [
+      "196705 Cleric's Philosopher Stone",
+      "196706 Cleric's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "crafted:196697",
+    "name": "Recipe: Slayer's Philosopher Stone",
+    "gearItems": 2,
+    "itemLevels": [
+      75,
+      77
+    ],
+    "examples": [
+      "196707 Slayer's Philosopher Stone",
+      "196708 Slayer's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "vendor:9990343",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      14,
+      60
+    ],
+    "examples": [
+      "354085 Serpentbane Ring",
+      "500823 Verdant Ember Loop"
+    ]
+  },
+  {
+    "source": "vendor:9990341",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      18,
+      21
+    ],
+    "examples": [
+      "354109 Cryostasis Heart",
+      "450638 Lost Bone Necklace"
+    ]
+  },
+  {
+    "source": "vendor:9990331",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      15,
+      23
+    ],
+    "examples": [
+      "354121 Bloodwater",
+      "521047 Spellribbon Wand"
+    ]
+  },
+  {
+    "source": "vendor:9990302",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      15,
+      16
+    ],
+    "examples": [
+      "354122 Vindicator's Shoulderguards",
+      "354123 Ravager Trainer's Spaulders"
+    ]
+  },
+  {
+    "source": "vendor:9990329",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      10,
+      18
+    ],
+    "examples": [
+      "450628 Broken Windrunner Scotch Bottle",
+      "521104 Fish Gutter"
+    ]
+  },
+  {
+    "source": "vendor:9990321",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      15,
+      22
+    ],
+    "examples": [
+      "450635 Second War Axe",
+      "521050 Duskwither Hatchet"
+    ]
+  },
+  {
+    "source": "vendor:9990330",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      15,
+      20
+    ],
+    "examples": [
+      "450876 Fallen Bow",
+      "521101 Darnassus Longbow"
+    ]
+  },
+  {
+    "source": "vendor:9990307",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      11,
+      23
+    ],
+    "examples": [
+      "521094 Rusty Greaves",
+      "521182 Kel'gash's War Breeches"
+    ]
+  },
+  {
+    "source": "vendor:9990346",
+    "name": "",
+    "gearItems": 2,
+    "itemLevels": [
+      8,
+      25
+    ],
+    "examples": [
+      "521172 Bloodmyst Totem",
+      "824398 Vulture Cult Idol"
+    ]
+  },
+  {
+    "source": "quest:1661",
+    "name": "The Tome of Nobility",
+    "gearItems": 2,
+    "itemLevels": [
+      46,
+      46
+    ],
+    "examples": [
+      "875708 Frontline Heroic Cape",
+      "875723 Rearline Benediction Cape"
+    ]
+  },
+  {
+    "source": "quest:9712",
+    "name": "The Thalassian Warhorse",
+    "gearItems": 2,
+    "itemLevels": [
+      46,
+      46
+    ],
+    "examples": [
+      "875708 Frontline Heroic Cape",
+      "875723 Rearline Benediction Cape"
+    ]
+  },
+  {
+    "source": "drop:723",
+    "name": "Mosh'Ogg Butcher",
+    "gearItems": 1,
+    "itemLevels": [
+      44,
+      44
+    ],
+    "examples": [
+      "1680 Headchopper"
+    ]
+  },
+  {
+    "source": "quest:611",
+    "name": "The Curse of the Tides",
+    "gearItems": 1,
+    "itemLevels": [
+      40,
+      40
+    ],
+    "examples": [
+      "4120 Robe of Crystal Waters"
+    ]
+  },
+  {
+    "source": "quest:656",
+    "name": "Summoning the Princess",
+    "gearItems": 1,
+    "itemLevels": [
+      50,
+      50
+    ],
+    "examples": [
+      "4743 Pulsating Crystalline Shard"
+    ]
+  },
+  {
+    "source": "quest:737",
+    "name": "Forbidden Knowledge",
+    "gearItems": 1,
+    "itemLevels": [
+      41,
+      41
+    ],
+    "examples": [
+      "4984 Skull of Impending Doom"
+    ]
+  },
+  {
+    "source": "quest:852",
+    "name": "Hezrul Bloodmark",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "5351 Bounty Hunter's Ring"
+    ]
+  },
+  {
+    "source": "quest:1136",
+    "name": "Frostmaw",
+    "gearItems": 1,
+    "itemLevels": [
+      37,
+      37
+    ],
+    "examples": [
+      "6720 Spirit Hunter Headdress"
+    ]
+  },
+  {
+    "source": "quest:4786",
+    "name": "The Completed Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      38,
+      38
+    ],
+    "examples": [
+      "6900 Enchanted Gold Bloodrobe"
+    ]
+  },
+  {
+    "source": "quest:1962",
+    "name": "Spellfire Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "7510 Lesser Spellfire Robes"
+    ]
+  },
+  {
+    "source": "upgrade:10879",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10880 Elementium Dragonfire"
+    ]
+  },
+  {
+    "source": "upgrade:10880",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10881 Elementium Dragonfire"
+    ]
+  },
+  {
+    "source": "quest:4743",
+    "name": "Seal of Ascension",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "12344 Seal of Ascension"
+    ]
+  },
+  {
+    "source": "quest:5063",
+    "name": "Cap of the Scarlet Savant",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "12752 Cap of the Scarlet Savant"
+    ]
+  },
+  {
+    "source": "quest:5067",
+    "name": "Leggings of Arcana",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "12756 Leggings of Arcana"
+    ]
+  },
+  {
+    "source": "quest:5068",
+    "name": "Breastplate of Bloodthirst",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "12757 Breastplate of Bloodthirst"
+    ]
+  },
+  {
+    "source": "crafted:7493",
+    "name": "Quest: The Journey Has Just Begun",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "15138 Onyxia Scale Cloak"
+    ]
+  },
+  {
+    "source": "crafted:7497",
+    "name": "Quest: The Journey Has Just Begun",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "15138 Onyxia Scale Cloak"
+    ]
+  },
+  {
+    "source": "quest:7161",
+    "name": "Proving Grounds",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17690 Frostwolf Insignia Rank 1"
+    ]
+  },
+  {
+    "source": "quest:7162",
+    "name": "Proving Grounds",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17691 Stormpike Insignia Rank 1"
+    ]
+  },
+  {
+    "source": "quest:105",
+    "name": "Alas, Andorhal",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17759 Mark of Resolution"
+    ]
+  },
+  {
+    "source": "quest:211",
+    "name": "Alas, Andorhal",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17759 Mark of Resolution"
+    ]
+  },
+  {
+    "source": "quest:7067",
+    "name": "The Pariah's Instructions",
+    "gearItems": 1,
+    "itemLevels": [
+      48,
+      48
+    ],
+    "examples": [
+      "17774 Mark of the Chosen"
+    ]
+  },
+  {
+    "source": "quest:7168",
+    "name": "Rise and Be Recognized",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17900 Stormpike Insignia Rank 2"
+    ]
+  },
+  {
+    "source": "quest:7169",
+    "name": "Honored Amongst the Guard",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17901 Stormpike Insignia Rank 3"
+    ]
+  },
+  {
+    "source": "quest:7170",
+    "name": "Earned Reverence",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17902 Stormpike Insignia Rank 4"
+    ]
+  },
+  {
+    "source": "quest:7171",
+    "name": "Legendary Heroes",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17903 Stormpike Insignia Rank 5"
+    ]
+  },
+  {
+    "source": "quest:7172",
+    "name": "The Eye of Command",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17904 Stormpike Insignia Rank 6"
+    ]
+  },
+  {
+    "source": "quest:7163",
+    "name": "Rise and Be Recognized",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17905 Frostwolf Insignia Rank 2"
+    ]
+  },
+  {
+    "source": "quest:7164",
+    "name": "Honored Amongst the Clan",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17906 Frostwolf Insignia Rank 3"
+    ]
+  },
+  {
+    "source": "quest:7165",
+    "name": "Earned Reverence",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17907 Frostwolf Insignia Rank 4"
+    ]
+  },
+  {
+    "source": "quest:7166",
+    "name": "Legendary Heroes",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17908 Frostwolf Insignia Rank 5"
+    ]
+  },
+  {
+    "source": "quest:7167",
+    "name": "The Eye of Command",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "17909 Frostwolf Insignia Rank 6"
+    ]
+  },
+  {
+    "source": "crafted:19465",
+    "name": "Use: Coalesced Magma Element",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "18129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "source": "crafted:18655",
+    "name": "Schematic: Major Recombobulator",
+    "gearItems": 1,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "18637 Major Recombobulator"
+    ]
+  },
+  {
+    "source": "quest:7908",
+    "name": "Arena Master",
+    "gearItems": 1,
+    "itemLevels": [
+      40,
+      40
+    ],
+    "examples": [
+      "18706 Arena Master"
+    ]
+  },
+  {
+    "source": "crafted:18724",
+    "name": "Use: Enchanted Black Dragon Sinew",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "18713 Rhok'delar, Longbow of the Ancient Keepers"
+    ]
+  },
+  {
+    "source": "quest:7704",
+    "name": "Look at the Size of It!",
+    "gearItems": 1,
+    "itemLevels": [
+      50,
+      50
+    ],
+    "examples": [
+      "18951 Evonice's Landin' Pilla"
+    ]
+  },
+  {
+    "source": "quest:7838",
+    "name": "Arena Grandmaster",
+    "gearItems": 1,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "19024 Arena Grand Master"
+    ]
+  },
+  {
+    "source": "quest:7003",
+    "name": "Zapped Giants",
+    "gearItems": 1,
+    "itemLevels": [
+      48,
+      48
+    ],
+    "examples": [
+      "19040 Zorbin's Mega-Slicer"
+    ]
+  },
+  {
+    "source": "quest:7741",
+    "name": "Praise from the Emerald Circle <NYI> <TXT>",
+    "gearItems": 1,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "19065 Emerald Circle"
+    ]
+  },
+  {
+    "source": "quest:8271",
+    "name": "Hero of the Stormpike",
+    "gearItems": 1,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20648 Cold Forged Hammer"
+    ]
+  },
+  {
+    "source": "quest:8272",
+    "name": "Hero of the Frostwolf",
+    "gearItems": 1,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "20648 Cold Forged Hammer"
+    ]
+  },
+  {
+    "source": "crafted:22221",
+    "name": "Plans: Obsidian Mail Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "22191 Obsidian Mail Tunic"
+    ]
+  },
+  {
+    "source": "crafted:22220",
+    "name": "Plans: Black Grasp of the Destroyer",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "22194 Black Grasp of the Destroyer"
+    ]
+  },
+  {
+    "source": "crafted:22214",
+    "name": "Plans: Light Obsidian Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "22195 Light Obsidian Belt"
+    ]
+  },
+  {
+    "source": "crafted:22222",
+    "name": "Plans: Thick Obsidian Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "22196 Thick Obsidian Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:22209",
+    "name": "Plans: Heavy Obsidian Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "22197 Heavy Obsidian Belt"
+    ]
+  },
+  {
+    "source": "crafted:22219",
+    "name": "Plans: Jagged Obsidian Shield",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "22198 Jagged Obsidian Shield"
+    ]
+  },
+  {
+    "source": "object:181083",
+    "name": "Sothos and Jarien's Heirlooms",
+    "gearItems": 1,
+    "itemLevels": [
+      57,
+      57
+    ],
+    "examples": [
+      "22301 Ironweave Robe"
+    ]
+  },
+  {
+    "source": "object:181074",
+    "name": "Arena Spoils",
+    "gearItems": 1,
+    "itemLevels": [
+      57,
+      57
+    ],
+    "examples": [
+      "22305 Ironweave Mantle"
+    ]
+  },
+  {
+    "source": "quest:9673",
+    "name": "Beast Training",
+    "gearItems": 1,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "24136 Farstrider's Bow"
+    ]
+  },
+  {
+    "source": "quest:9675",
+    "name": "Beast Training",
+    "gearItems": 1,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "24138 Silver Crossbow"
+    ]
+  },
+  {
+    "source": "quest:10037",
+    "name": "Rather Be Fishin'",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "25978 Seth's Graphite Fishing Pole"
+    ]
+  },
+  {
+    "source": "quest:10259",
+    "name": "Into the Breach",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "28788 Tabard of the Protector"
+    ]
+  },
+  {
+    "source": "quest:11486",
+    "name": "The Best of Brews",
+    "gearItems": 1,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "34140 Dark Iron Tankard"
+    ]
+  },
+  {
+    "source": "quest:11487",
+    "name": "The Best of Brews",
+    "gearItems": 1,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "34140 Dark Iron Tankard"
+    ]
+  },
+  {
+    "source": "quest:1",
+    "name": "Kanrethad's Quest",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "34661 Massacre Sword"
+    ]
+  },
+  {
+    "source": "quest:11976",
+    "name": "Ice Shards",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "35279 Tabard of Summer Skies"
+    ]
+  },
+  {
+    "source": "quest:13408",
+    "name": "Hellfire Fortifications",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "40476 Insignia of the Alliance"
+    ]
+  },
+  {
+    "source": "quest:13409",
+    "name": "Hellfire Fortifications",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "40477 Insignia of the Horde"
+    ]
+  },
+  {
+    "source": "quest:6607",
+    "name": "Nat Pagle, Angler Extreme",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "45858 Nat's Lucky Fishing Pole"
+    ]
+  },
+  {
+    "source": "quest:13826",
+    "name": "Nat Pagle, Angler Extreme",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "45858 Nat's Lucky Fishing Pole"
+    ]
+  },
+  {
+    "source": "vendor:33915",
+    "name": "Argex Irongut",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "45983 Furious Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "vendor:33918",
+    "name": "Kezzik the Striker",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "45983 Furious Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "vendor:33921",
+    "name": "Nargle Lashcord",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "45983 Furious Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "object:195669",
+    "name": "Argent Crusade Tribute Chest",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "47513 Orgrim's Deflector"
+    ]
+  },
+  {
+    "source": "object:195670",
+    "name": "Argent Crusade Tribute Chest",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "47513 Orgrim's Deflector"
+    ]
+  },
+  {
+    "source": "object:195671",
+    "name": "Argent Crusade Tribute Chest",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "47513 Orgrim's Deflector"
+    ]
+  },
+  {
+    "source": "vendor:34093",
+    "name": "Blazzek the Biter",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "51534 Wrathful Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "vendor:34094",
+    "name": "Grex Brainboiler",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "51534 Wrathful Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "vendor:34095",
+    "name": "Trapjaw Rix",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "51534 Wrathful Gladiator's Tabard"
+    ]
+  },
+  {
+    "source": "quest:24919",
+    "name": "The Lightbringer's Redemption",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "52252 Tabard of the Lightbringer"
+    ]
+  },
+  {
+    "source": "crafted:121424",
+    "name": "Use: Mystic Shatterer",
+    "gearItems": 1,
+    "itemLevels": [
+      1,
+      1
+    ],
+    "examples": [
+      "121423 Capering Harlequin's Cleaver"
+    ]
+  },
+  {
+    "source": "upgrade:196690",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "196698 Defender's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "upgrade:196698",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "196699 Defender's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "upgrade:196691",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "196703 Wizard's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "upgrade:196703",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "196704 Wizard's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "upgrade:196692",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "196705 Cleric's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "upgrade:196705",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "196706 Cleric's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "upgrade:196693",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "196707 Slayer's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "upgrade:196707",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "196708 Slayer's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "crafted:219465",
+    "name": "Use: Coalesced Magma Element",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "218129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "source": "crafted:218646",
+    "name": "Use: The Eye of Divinity",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "218608 Benediction"
+    ]
+  },
+  {
+    "source": "crafted:218724",
+    "name": "Use: Enchanted Black Dragon Sinew",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "218713 Rhok'delar, Longbow of the Ancient Keepers"
+    ]
+  },
+  {
+    "source": "crafted:317204",
+    "name": "Use: Eye of Sulfuras",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "317182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "source": "crafted:319465",
+    "name": "Use: Coalesced Magma Element",
+    "gearItems": 1,
+    "itemLevels": [
+      80,
+      80
+    ],
+    "examples": [
+      "318129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "source": "crafted:318724",
+    "name": "Use: Enchanted Black Dragon Sinew",
+    "gearItems": 1,
+    "itemLevels": [
+      71,
+      71
+    ],
+    "examples": [
+      "318713 Rhok'delar, Longbow of the Ancient Keepers"
+    ]
+  },
+  {
+    "source": "object:1345108",
+    "name": "Prodigy's Staff",
+    "gearItems": 1,
+    "itemLevels": [
+      8,
+      8
+    ],
+    "examples": [
+      "354059 Prodigy's Staff"
+    ]
+  },
+  {
+    "source": "object:254153",
+    "name": "Bottle of Endless Melon Juice",
+    "gearItems": 1,
+    "itemLevels": [
+      8,
+      8
+    ],
+    "examples": [
+      "354063 Bottle of Endless Melon Juice"
+    ]
+  },
+  {
+    "source": "object:254158",
+    "name": "Exodar Fragment",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "354067 Exodar Fragment"
+    ]
+  },
+  {
+    "source": "object:254178",
+    "name": "Faded Ward of the East Sanctum",
+    "gearItems": 1,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "354071 Faded Ward of the East Sanctum"
+    ]
+  },
+  {
+    "source": "vendor:9990309",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "354071 Faded Ward of the East Sanctum"
+    ]
+  },
+  {
+    "source": "object:254170",
+    "name": "Fundamentals of Arcana - Third Edition",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "354076 Fundamentals of Arcana - Third Edition"
+    ]
+  },
+  {
+    "source": "object:1345049",
+    "name": "Everyday Applications of Pyromancy",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "354077 Everyday Applications of Pyromancy"
+    ]
+  },
+  {
+    "source": "object:254172",
+    "name": "Principles of Cryomancy - Ultimate Edition, Version 2",
+    "gearItems": 1,
+    "itemLevels": [
+      11,
+      11
+    ],
+    "examples": [
+      "354078 Principles of Cryomancy - Ultimate Edition, Version 2"
+    ]
+  },
+  {
+    "source": "object:254182",
+    "name": "Serpentbane Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      14,
+      14
+    ],
+    "examples": [
+      "354085 Serpentbane Ring"
+    ]
+  },
+  {
+    "source": "object:1345140",
+    "name": "Stillpine Cloak",
+    "gearItems": 1,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "354090 Stillpine Cloak"
+    ]
+  },
+  {
+    "source": "vendor:9990342",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "354090 Stillpine Cloak"
+    ]
+  },
+  {
+    "source": "object:254193",
+    "name": "Broken Highborne Lamp",
+    "gearItems": 1,
+    "itemLevels": [
+      12,
+      12
+    ],
+    "examples": [
+      "354096 Light of the Highborne"
+    ]
+  },
+  {
+    "source": "object:254201",
+    "name": "Cryostasis Heart",
+    "gearItems": 1,
+    "itemLevels": [
+      21,
+      21
+    ],
+    "examples": [
+      "354109 Cryostasis Heart"
+    ]
+  },
+  {
+    "source": "object:254202",
+    "name": "Bloodcrystal Branch",
+    "gearItems": 1,
+    "itemLevels": [
+      18,
+      18
+    ],
+    "examples": [
+      "354110 Bloodcrystal Branch"
+    ]
+  },
+  {
+    "source": "object:254210",
+    "name": "Ritualistic Nazzivien Headdress",
+    "gearItems": 1,
+    "itemLevels": [
+      17,
+      17
+    ],
+    "examples": [
+      "354118 Ritualistic Nazzivien Headdress"
+    ]
+  },
+  {
+    "source": "vendor:9990301",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      17,
+      17
+    ],
+    "examples": [
+      "354118 Ritualistic Nazzivien Headdress"
+    ]
+  },
+  {
+    "source": "object:254213",
+    "name": "Bloodwater",
+    "gearItems": 1,
+    "itemLevels": [
+      23,
+      23
+    ],
+    "examples": [
+      "354121 Bloodwater"
+    ]
+  },
+  {
+    "source": "object:254214",
+    "name": "Vindicator's Shoulderguards",
+    "gearItems": 1,
+    "itemLevels": [
+      16,
+      16
+    ],
+    "examples": [
+      "354122 Vindicator's Shoulderguards"
+    ]
+  },
+  {
+    "source": "object:254215",
+    "name": "Ravager Trainer's Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "354123 Ravager Trainer's Spaulders"
+    ]
+  },
+  {
+    "source": "object:254255",
+    "name": "Arkonite Orb",
+    "gearItems": 1,
+    "itemLevels": [
+      6,
+      6
+    ],
+    "examples": [
+      "354158 Arkonite Orb"
+    ]
+  },
+  {
+    "source": "object:1345088",
+    "name": "Lyrath's Pan Flute",
+    "gearItems": 1,
+    "itemLevels": [
+      18,
+      18
+    ],
+    "examples": [
+      "450623 Lyrath's Pan Flute"
+    ]
+  },
+  {
+    "source": "object:90352",
+    "name": "Sin'dorei Battle Staff",
+    "gearItems": 1,
+    "itemLevels": [
+      14,
+      14
+    ],
+    "examples": [
+      "450625 Sin'dorei Battle Staff"
+    ]
+  },
+  {
+    "source": "object:90356",
+    "name": "Scourge Blight Staff",
+    "gearItems": 1,
+    "itemLevels": [
+      23,
+      23
+    ],
+    "examples": [
+      "450627 Scourge Blight Staff"
+    ]
+  },
+  {
+    "source": "object:90358",
+    "name": "Broken Windrunner Scotch Bottle",
+    "gearItems": 1,
+    "itemLevels": [
+      18,
+      18
+    ],
+    "examples": [
+      "450628 Broken Windrunner Scotch Bottle"
+    ]
+  },
+  {
+    "source": "object:90360",
+    "name": "Crystalized Mana Wyrm Core",
+    "gearItems": 1,
+    "itemLevels": [
+      16,
+      16
+    ],
+    "examples": [
+      "450630 Crystalized Mana Wyrm Core"
+    ]
+  },
+  {
+    "source": "object:1345122",
+    "name": "Second War Axe",
+    "gearItems": 1,
+    "itemLevels": [
+      22,
+      22
+    ],
+    "examples": [
+      "450635 Second War Axe"
+    ]
+  },
+  {
+    "source": "object:90367",
+    "name": "An'owyn Fragment",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "450637 An'owyn Fragment"
+    ]
+  },
+  {
+    "source": "object:90368",
+    "name": "Lost Bone Necklace ",
+    "gearItems": 1,
+    "itemLevels": [
+      18,
+      18
+    ],
+    "examples": [
+      "450638 Lost Bone Necklace"
+    ]
+  },
+  {
+    "source": "object:95828",
+    "name": "Fallen Bow",
+    "gearItems": 1,
+    "itemLevels": [
+      20,
+      20
+    ],
+    "examples": [
+      "450876 Fallen Bow"
+    ]
+  },
+  {
+    "source": "object:1345159",
+    "name": "Verdant Ember Loop",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "500823 Verdant Ember Loop"
+    ]
+  },
+  {
+    "source": "object:1345135",
+    "name": "Spellribbon Wand",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "521047 Spellribbon Wand"
+    ]
+  },
+  {
+    "source": "object:1345119",
+    "name": "Rusty Falchion",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "521049 Rusty Falchion"
+    ]
+  },
+  {
+    "source": "object:1345042",
+    "name": "Duskwither Hatchet",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "521050 Duskwither Hatchet"
+    ]
+  },
+  {
+    "source": "object:1345120",
+    "name": "Rusty Greaves",
+    "gearItems": 1,
+    "itemLevels": [
+      11,
+      11
+    ],
+    "examples": [
+      "521094 Rusty Greaves"
+    ]
+  },
+  {
+    "source": "object:1345030",
+    "name": "Darnassus Longbow",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "521101 Darnassus Longbow"
+    ]
+  },
+  {
+    "source": "object:1345054",
+    "name": "Fish Gutter",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "521104 Fish Gutter"
+    ]
+  },
+  {
+    "source": "object:1345130",
+    "name": "Silt Shore Hammer",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "521112 Silt Shore Hammer"
+    ]
+  },
+  {
+    "source": "vendor:9990323",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      15,
+      15
+    ],
+    "examples": [
+      "521112 Silt Shore Hammer"
+    ]
+  },
+  {
+    "source": "object:1345012",
+    "name": "Bloodmyst Totem",
+    "gearItems": 1,
+    "itemLevels": [
+      25,
+      25
+    ],
+    "examples": [
+      "521172 Bloodmyst Totem"
+    ]
+  },
+  {
+    "source": "object:1345059",
+    "name": "Ghostclaw Vest",
+    "gearItems": 1,
+    "itemLevels": [
+      14,
+      14
+    ],
+    "examples": [
+      "521178 Ghostclaw Vest"
+    ]
+  },
+  {
+    "source": "vendor:9990303",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      14,
+      14
+    ],
+    "examples": [
+      "521178 Ghostclaw Vest"
+    ]
+  },
+  {
+    "source": "object:1345039",
+    "name": "Dreadscar Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      21,
+      21
+    ],
+    "examples": [
+      "521180 Dreadscar Girdle"
+    ]
+  },
+  {
+    "source": "vendor:9990306",
+    "name": "",
+    "gearItems": 1,
+    "itemLevels": [
+      21,
+      21
+    ],
+    "examples": [
+      "521180 Dreadscar Girdle"
+    ]
+  },
+  {
+    "source": "object:1345082",
+    "name": "Kel'gash's War Breeches",
+    "gearItems": 1,
+    "itemLevels": [
+      23,
+      23
+    ],
+    "examples": [
+      "521182 Kel'gash's War Breeches"
+    ]
+  },
+  {
+    "source": "object:680000",
+    "name": "Farmstead Carver",
+    "gearItems": 1,
+    "itemLevels": [
+      17,
+      17
+    ],
+    "examples": [
+      "650024 Farmstead Carver"
+    ]
+  },
+  {
+    "source": "quest:10445",
+    "name": "The Vials of Eternity",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666002 Battle for Mount Hyjal Medallion"
+    ]
+  },
+  {
+    "source": "quest:13432",
+    "name": "The Vials of Eternity",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666002 Battle for Mount Hyjal Medallion"
+    ]
+  },
+  {
+    "source": "quest:10901",
+    "name": "The Cudgel of Kar'desh",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666003 Serpentshrine Cavern Medallion"
+    ]
+  },
+  {
+    "source": "quest:13431",
+    "name": "The Cudgel of Kar'desh",
+    "gearItems": 1,
+    "itemLevels": [
+      10,
+      10
+    ],
+    "examples": [
+      "666003 Serpentshrine Cavern Medallion"
+    ]
+  },
+  {
+    "source": "quest:200023",
+    "name": "Coming into Demonhood",
+    "gearItems": 1,
+    "itemLevels": [
+      5,
+      5
+    ],
+    "examples": [
+      "727004 Skull of Pax"
+    ]
+  },
+  {
+    "source": "object:520071",
+    "name": "Vulture Effigy",
+    "gearItems": 1,
+    "itemLevels": [
+      8,
+      8
+    ],
+    "examples": [
+      "824398 Vulture Cult Idol"
+    ]
+  },
+  {
+    "source": "quest:4490",
+    "name": "Summon Felsteed",
+    "gearItems": 1,
+    "itemLevels": [
+      46,
+      46
+    ],
+    "examples": [
+      "875717 Drapes of Hellfire"
+    ]
+  },
+  {
+    "source": "quest:7583",
+    "name": "Suppression",
+    "gearItems": 1,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "875719 Demon Tamer's Ring"
+    ]
+  },
+  {
+    "source": "quest:5641",
+    "name": "A Lack of Fear",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875725 Tome of Fearless Faith"
+    ]
+  },
+  {
+    "source": "quest:5645",
+    "name": "A Lack of Fear",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875725 Tome of Fearless Faith"
+    ]
+  },
+  {
+    "source": "quest:5647",
+    "name": "A Lack of Fear",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875725 Tome of Fearless Faith"
+    ]
+  },
+  {
+    "source": "quest:5672",
+    "name": "Elune's Grace",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875726 Tome of the Elune's Doctrine"
+    ]
+  },
+  {
+    "source": "quest:5673",
+    "name": "Elune's Grace",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875726 Tome of the Elune's Doctrine"
+    ]
+  },
+  {
+    "source": "quest:5674",
+    "name": "Elune's Grace",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875726 Tome of the Elune's Doctrine"
+    ]
+  },
+  {
+    "source": "quest:5675",
+    "name": "Elune's Grace",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875726 Tome of the Elune's Doctrine"
+    ]
+  },
+  {
+    "source": "quest:5676",
+    "name": "Arcane Feedback",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875727 Tome of Arcane Feedback"
+    ]
+  },
+  {
+    "source": "quest:5677",
+    "name": "Arcane Feedback",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875727 Tome of Arcane Feedback"
+    ]
+  },
+  {
+    "source": "quest:5678",
+    "name": "Arcane Feedback",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875727 Tome of Arcane Feedback"
+    ]
+  },
+  {
+    "source": "quest:5658",
+    "name": "Touch of Weakness",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875728 Tome of Touch of Weakness"
+    ]
+  },
+  {
+    "source": "quest:5660",
+    "name": "Touch of Weakness",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875728 Tome of Touch of Weakness"
+    ]
+  },
+  {
+    "source": "quest:5661",
+    "name": "Touch of Weakness",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875728 Tome of Touch of Weakness"
+    ]
+  },
+  {
+    "source": "quest:5662",
+    "name": "Touch of Weakness",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875728 Tome of Touch of Weakness"
+    ]
+  },
+  {
+    "source": "quest:5663",
+    "name": "Touch of Weakness",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875728 Tome of Touch of Weakness"
+    ]
+  },
+  {
+    "source": "quest:5642",
+    "name": "Shadowguard",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875729 Tome of Hex of Weakness"
+    ]
+  },
+  {
+    "source": "quest:5643",
+    "name": "Shadowguard",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875729 Tome of Hex of Weakness"
+    ]
+  },
+  {
+    "source": "quest:5680",
+    "name": "Shadowguard",
+    "gearItems": 1,
+    "itemLevels": [
+      34,
+      34
+    ],
+    "examples": [
+      "875729 Tome of Hex of Weakness"
+    ]
+  },
+  {
+    "source": "crafted:1319465",
+    "name": "Use: Coalesced Magma Element",
+    "gearItems": 1,
+    "itemLevels": [
+      84,
+      84
+    ],
+    "examples": [
+      "1318129 Infernos, the Ignited"
+    ]
+  },
+  {
+    "source": "crafted:1318646",
+    "name": "Use: The Eye of Divinity",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "1318608 Benediction"
+    ]
+  },
+  {
+    "source": "crafted:1318724",
+    "name": "Use: Enchanted Black Dragon Sinew",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "1318713 Rhok'delar, Longbow of the Ancient Keepers"
+    ]
+  },
+  {
+    "source": "upgrade:1388062",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378074 Prodigy's Staff"
+    ]
+  },
+  {
+    "source": "upgrade:1388066",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378078 Bottle of Endless Melon Juice"
+    ]
+  },
+  {
+    "source": "upgrade:1388070",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378082 Exodar Fragment"
+    ]
+  },
+  {
+    "source": "upgrade:1388073",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378085 Faded Ward of the East Sanctum"
+    ]
+  },
+  {
+    "source": "upgrade:1388078",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378090 Fundamentals of Arcana - Third Edition"
+    ]
+  },
+  {
+    "source": "upgrade:1388079",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378091 Everyday Applications of Pyromancy"
+    ]
+  },
+  {
+    "source": "upgrade:1388080",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378092 Principles of Cryomancy - Ultimate Edition, Version 2"
+    ]
+  },
+  {
+    "source": "upgrade:1388084",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378096 Serpentbane Ring"
+    ]
+  },
+  {
+    "source": "upgrade:1388089",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378101 Stillpine Cloak"
+    ]
+  },
+  {
+    "source": "upgrade:1388094",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378106 Light of the Highborne"
+    ]
+  },
+  {
+    "source": "upgrade:1388106",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378118 Cryostasis Heart"
+    ]
+  },
+  {
+    "source": "upgrade:1388107",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378119 Bloodcrystal Branch"
+    ]
+  },
+  {
+    "source": "upgrade:1388115",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378127 Ritualistic Nazzivien Headdress"
+    ]
+  },
+  {
+    "source": "upgrade:1388118",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378130 Bloodwater"
+    ]
+  },
+  {
+    "source": "upgrade:1388119",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378131 Vindicator's Shoulderguards"
+    ]
+  },
+  {
+    "source": "upgrade:1388120",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378132 Ravager Trainer's Spaulders"
+    ]
+  },
+  {
+    "source": "upgrade:1388150",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378163 Arkonite Orb"
+    ]
+  },
+  {
+    "source": "upgrade:1388640",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378912 Lyrath's Pan Flute"
+    ]
+  },
+  {
+    "source": "upgrade:1388642",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378914 Sin'dorei Battle Staff"
+    ]
+  },
+  {
+    "source": "upgrade:1388644",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378916 Scourge Blight Staff"
+    ]
+  },
+  {
+    "source": "upgrade:1388645",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378917 Broken Windrunner Scotch Bottle"
+    ]
+  },
+  {
+    "source": "upgrade:1388647",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378919 Crystalized Mana Wyrm Core"
+    ]
+  },
+  {
+    "source": "upgrade:1388652",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378924 Second War Axe"
+    ]
+  },
+  {
+    "source": "upgrade:1388654",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378926 An'owyn Fragment"
+    ]
+  },
+  {
+    "source": "upgrade:1388655",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1378927 Lost Bone Necklace"
+    ]
+  },
+  {
+    "source": "upgrade:1388766",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379038 Fallen Bow"
+    ]
+  },
+  {
+    "source": "upgrade:1389164",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379650 Spellribbon Wand"
+    ]
+  },
+  {
+    "source": "upgrade:1389166",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379652 Rusty Falchion"
+    ]
+  },
+  {
+    "source": "upgrade:1389167",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379653 Duskwither Hatchet"
+    ]
+  },
+  {
+    "source": "upgrade:1389208",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379694 Rusty Greaves"
+    ]
+  },
+  {
+    "source": "upgrade:1389215",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379701 Darnassus Longbow"
+    ]
+  },
+  {
+    "source": "upgrade:1389218",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379704 Fish Gutter"
+    ]
+  },
+  {
+    "source": "upgrade:1389226",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379712 Silt Shore Hammer"
+    ]
+  },
+  {
+    "source": "upgrade:1389282",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379768 Bloodmyst Totem"
+    ]
+  },
+  {
+    "source": "upgrade:1389286",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379772 Ghostclaw Vest"
+    ]
+  },
+  {
+    "source": "upgrade:1389288",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379774 Dreadscar Girdle"
+    ]
+  },
+  {
+    "source": "upgrade:1389290",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379776 Kel'gash's War Breeches"
+    ]
+  },
+  {
+    "source": "upgrade:1389927",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1379927 Farmstead Carver"
+    ]
+  },
+  {
+    "source": "upgrade:354059",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388062 Prodigy's Staff"
+    ]
+  },
+  {
+    "source": "upgrade:354063",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388066 Bottle of Endless Melon Juice"
+    ]
+  },
+  {
+    "source": "upgrade:354067",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388070 Exodar Fragment"
+    ]
+  },
+  {
+    "source": "upgrade:354071",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388073 Faded Ward of the East Sanctum"
+    ]
+  },
+  {
+    "source": "upgrade:354076",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388078 Fundamentals of Arcana - Third Edition"
+    ]
+  },
+  {
+    "source": "upgrade:354077",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388079 Everyday Applications of Pyromancy"
+    ]
+  },
+  {
+    "source": "upgrade:354078",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388080 Principles of Cryomancy - Ultimate Edition, Version 2"
+    ]
+  },
+  {
+    "source": "upgrade:354085",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388084 Serpentbane Ring"
+    ]
+  },
+  {
+    "source": "upgrade:354090",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388089 Stillpine Cloak"
+    ]
+  },
+  {
+    "source": "upgrade:354096",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388094 Light of the Highborne"
+    ]
+  },
+  {
+    "source": "upgrade:354109",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388106 Cryostasis Heart"
+    ]
+  },
+  {
+    "source": "upgrade:354110",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388107 Bloodcrystal Branch"
+    ]
+  },
+  {
+    "source": "upgrade:354118",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388115 Ritualistic Nazzivien Headdress"
+    ]
+  },
+  {
+    "source": "upgrade:354121",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388118 Bloodwater"
+    ]
+  },
+  {
+    "source": "upgrade:354122",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388119 Vindicator's Shoulderguards"
+    ]
+  },
+  {
+    "source": "upgrade:354123",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388120 Ravager Trainer's Spaulders"
+    ]
+  },
+  {
+    "source": "upgrade:354158",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388150 Arkonite Orb"
+    ]
+  },
+  {
+    "source": "upgrade:450623",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388640 Lyrath's Pan Flute"
+    ]
+  },
+  {
+    "source": "upgrade:450625",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388642 Sin'dorei Battle Staff"
+    ]
+  },
+  {
+    "source": "upgrade:450627",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388644 Scourge Blight Staff"
+    ]
+  },
+  {
+    "source": "upgrade:450628",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388645 Broken Windrunner Scotch Bottle"
+    ]
+  },
+  {
+    "source": "upgrade:450630",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388647 Crystalized Mana Wyrm Core"
+    ]
+  },
+  {
+    "source": "upgrade:450635",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388652 Second War Axe"
+    ]
+  },
+  {
+    "source": "upgrade:450637",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388654 An'owyn Fragment"
+    ]
+  },
+  {
+    "source": "upgrade:450638",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388655 Lost Bone Necklace"
+    ]
+  },
+  {
+    "source": "upgrade:450876",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1388766 Fallen Bow"
+    ]
+  },
+  {
+    "source": "upgrade:521047",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389164 Spellribbon Wand"
+    ]
+  },
+  {
+    "source": "upgrade:521049",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389166 Rusty Falchion"
+    ]
+  },
+  {
+    "source": "upgrade:521050",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389167 Duskwither Hatchet"
+    ]
+  },
+  {
+    "source": "upgrade:521094",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389208 Rusty Greaves"
+    ]
+  },
+  {
+    "source": "upgrade:521101",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389215 Darnassus Longbow"
+    ]
+  },
+  {
+    "source": "upgrade:521104",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389218 Fish Gutter"
+    ]
+  },
+  {
+    "source": "upgrade:521112",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389226 Silt Shore Hammer"
+    ]
+  },
+  {
+    "source": "upgrade:521172",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389282 Bloodmyst Totem"
+    ]
+  },
+  {
+    "source": "upgrade:521178",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389286 Ghostclaw Vest"
+    ]
+  },
+  {
+    "source": "upgrade:521180",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389288 Dreadscar Girdle"
+    ]
+  },
+  {
+    "source": "upgrade:521182",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389290 Kel'gash's War Breeches"
+    ]
+  },
+  {
+    "source": "upgrade:824398",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389914 Vulture Cult Idol"
+    ]
+  },
+  {
+    "source": "upgrade:650024",
+    "name": "Guardian of Time",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "1389927 Farmstead Carver"
+    ]
+  },
+  {
+    "source": "quest:1660073",
+    "name": "No Place for Scavengers",
+    "gearItems": 1,
+    "itemLevels": [
+      8,
+      8
+    ],
+    "examples": [
+      "2302042 Loop of Whispering Boughs"
+    ]
+  },
+  {
+    "source": "crafted:6009380",
+    "name": "Use: Bloodforged Jang'thraze the Protector",
+    "gearItems": 1,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "6009372 Bloodforged Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "source": "crafted:6011086",
+    "name": "Use: Bloodforged Jang'thraze the Protector",
+    "gearItems": 1,
+    "itemLevels": [
+      55,
+      55
+    ],
+    "examples": [
+      "6009372 Bloodforged Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "source": "crafted:6017782",
+    "name": "Use: Bloodforged Talisman of Binding Shard",
+    "gearItems": 1,
+    "itemLevels": [
+      80,
+      80
+    ],
+    "examples": [
+      "6011879 Bloodforged Medallion of Binding Shard"
+    ]
+  },
+  {
+    "source": "crafted:6011879",
+    "name": "Use: Bloodforged Medallion of Binding Shard",
+    "gearItems": 1,
+    "itemLevels": [
+      80,
+      80
+    ],
+    "examples": [
+      "6017782 Bloodforged Talisman of Binding Shard"
+    ]
+  },
+  {
+    "source": "crafted:6317782",
+    "name": "Use: Bloodforged Talisman of Binding Shard",
+    "gearItems": 1,
+    "itemLevels": [
+      84,
+      84
+    ],
+    "examples": [
+      "6311879 Bloodforged Medallion of Binding Shard"
+    ]
+  },
+  {
+    "source": "crafted:6311879",
+    "name": "Use: Bloodforged Medallion of Binding Shard",
+    "gearItems": 1,
+    "itemLevels": [
+      84,
+      84
+    ],
+    "examples": [
+      "6317782 Bloodforged Talisman of Binding Shard"
+    ]
+  },
+  {
+    "source": "crafted:1202050",
+    "name": "Plans: Sanguine Faceguard of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010480 Sanguine Faceguard of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202051",
+    "name": "Plans: Sanguine Shoulderpads of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010481 Sanguine Shoulderpads of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202052",
+    "name": "Plans: Sanguine Chestplate of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010482 Sanguine Chestplate of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202053",
+    "name": "Plans: Sanguine Wristguards of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010483 Sanguine Wristguards of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202054",
+    "name": "Plans: Sanguine Handguards of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010484 Sanguine Handguards of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202055",
+    "name": "Plans: Sanguine Girdle of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010485 Sanguine Girdle of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202056",
+    "name": "Plans: Sanguine Legguards of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010486 Sanguine Legguards of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202057",
+    "name": "Plans: Sanguine Stompers of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7010487 Sanguine Stompers of Might"
+    ]
+  },
+  {
+    "source": "crafted:1201063",
+    "name": "Plans: Sanguine Wristguards of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7010900 Sanguine Wristguards of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201064",
+    "name": "Plans: Sanguine Belt of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7010901 Sanguine Belt of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201065",
+    "name": "Plans: Sanguine Shoulderpads of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7010902 Sanguine Shoulderpads of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201066",
+    "name": "Plans: Sanguine Grips of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201067",
+    "name": "Plans: Sanguine Stompers of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7010906 Sanguine Stompers of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201068",
+    "name": "Plans: Sanguine Chestplate of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7010907 Sanguine Chestplate of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1202229",
+    "name": "Pattern: Sanguine Arcanist Crown",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016795 Sanguine Arcanist Crown"
+    ]
+  },
+  {
+    "source": "crafted:1202230",
+    "name": "Pattern: Sanguine Arcanist Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016796 Sanguine Arcanist Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202231",
+    "name": "Pattern: Sanguine Arcanist Mantle",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016797 Sanguine Arcanist Mantle"
+    ]
+  },
+  {
+    "source": "crafted:1202232",
+    "name": "Pattern: Sanguine Arcanist Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016798 Sanguine Arcanist Robes"
+    ]
+  },
+  {
+    "source": "crafted:1202233",
+    "name": "Pattern: Sanguine Arcanist Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016799 Sanguine Arcanist Bindings"
+    ]
+  },
+  {
+    "source": "crafted:1202234",
+    "name": "Pattern: Sanguine Arcanist Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016800 Sanguine Arcanist Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202235",
+    "name": "Pattern: Sanguine Arcanist Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016801 Sanguine Arcanist Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1202236",
+    "name": "Pattern: Sanguine Arcanist Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016802 Sanguine Arcanist Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202237",
+    "name": "Pattern: Sanguine Boots of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016811 Sanguine Boots of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1202238",
+    "name": "Pattern: Sanguine Gloves of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016812 Sanguine Gloves of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1202239",
+    "name": "Pattern: Sanguine Circlet of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016813 Sanguine Circlet of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1202240",
+    "name": "Pattern: Sanguine Pants of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016814 Sanguine Pants of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1202241",
+    "name": "Pattern: Sanguine Robes of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016815 Sanguine Robes of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1202242",
+    "name": "Pattern: Sanguine Mantle of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016816 Sanguine Pauldrons of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1202243",
+    "name": "Pattern: Sanguine Girdle of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016817 Sanguine Girdle of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1201122",
+    "name": "Pattern: Sanguine Netherwind Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016818 Sanguine Netherwind Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202244",
+    "name": "Pattern: Sanguine Vambraces of Prophecy",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016819 Sanguine Vambraces of Prophecy"
+    ]
+  },
+  {
+    "source": "crafted:1202163",
+    "name": "Pattern: Sanguine Nightslayer Chestpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016820 Sanguine Nightslayer Chestpiece"
+    ]
+  },
+  {
+    "source": "crafted:1202164",
+    "name": "Pattern: Sanguine Nightslayer Cover",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016821 Sanguine Nightslayer Cover"
+    ]
+  },
+  {
+    "source": "crafted:1202165",
+    "name": "Pattern: Sanguine Nightslayer Pants",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016822 Sanguine Nightslayer Pants"
+    ]
+  },
+  {
+    "source": "crafted:1202166",
+    "name": "Pattern: Sanguine Nightslayer Shoulder Pads",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016823 Sanguine Nightslayer Shoulder Pads"
+    ]
+  },
+  {
+    "source": "crafted:1202167",
+    "name": "Pattern: Sanguine Nightslayer Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016824 Sanguine Nightslayer Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202168",
+    "name": "Pattern: Sanguine Nightslayer Bracelets",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016825 Sanguine Nightslayer Bracelets"
+    ]
+  },
+  {
+    "source": "crafted:1202169",
+    "name": "Pattern: Sanguine Nightslayer Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016826 Sanguine Nightslayer Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1202170",
+    "name": "Pattern: Sanguine Nightslayer Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016827 Sanguine Nightslayer Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202155",
+    "name": "Pattern: Sanguine Cenarion Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016828 Sanguine Cenarion Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202156",
+    "name": "Pattern: Sanguine Cenarion Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016829 Sanguine Cenarion Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202157",
+    "name": "Pattern: Sanguine Cenarion Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016830 Sanguine Cenarion Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1202158",
+    "name": "Pattern: Sanguine Cenarion Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016831 Sanguine Cenarion Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1201092",
+    "name": "Pattern: Sanguine Bloodfang Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016832 Sanguine Bloodfang Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202159",
+    "name": "Pattern: Sanguine Cenarion Vestments",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016833 Sanguine Cenarion Vestments"
+    ]
+  },
+  {
+    "source": "crafted:1202160",
+    "name": "Pattern: Sanguine Cenarion Helm",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016834 Sanguine Cenarion Helm"
+    ]
+  },
+  {
+    "source": "crafted:1202161",
+    "name": "Pattern: Sanguine Cenarion Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016835 Sanguine Cenarion Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202162",
+    "name": "Pattern: Sanguine Cenarion Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016836 Sanguine Cenarion Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202171",
+    "name": "Pattern: Sanguine Earthfury Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016837 Sanguine Earthfury Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202172",
+    "name": "Pattern: Sanguine Earthfury Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016838 Sanguine Earthfury Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202173",
+    "name": "Pattern: Sanguine Earthfury Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016839 Sanguine Earthfury Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1202174",
+    "name": "Pattern: Sanguine Earthfury Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016840 Sanguine Earthfury Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1202175",
+    "name": "Pattern: Sanguine Earthfury Vestments",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016841 Sanguine Earthfury Vestments"
+    ]
+  },
+  {
+    "source": "crafted:1202176",
+    "name": "Pattern: Sanguine Earthfury Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016842 Sanguine Earthfury Helmet"
+    ]
+  },
+  {
+    "source": "crafted:1202177",
+    "name": "Pattern: Sanguine Earthfury Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016843 Sanguine Earthfury Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1202178",
+    "name": "Pattern: Sanguine Earthfury Epaulets",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016844 Sanguine Earthfury Epaulets"
+    ]
+  },
+  {
+    "source": "crafted:1202179",
+    "name": "Pattern: Sanguine Giantstalker's Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016845 Sanguine Giantstalker's Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1202180",
+    "name": "Pattern: Sanguine Giantstalker's Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016846 Sanguine Giantstalker's Helmet"
+    ]
+  },
+  {
+    "source": "crafted:1202181",
+    "name": "Pattern: Sanguine Giantstalker's Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016847 Sanguine Giantstalker's Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202182",
+    "name": "Pattern: Sanguine Giantstalker's Epaulets",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016848 Sanguine Giantstalker's Epaulets"
+    ]
+  },
+  {
+    "source": "crafted:1202183",
+    "name": "Pattern: Sanguine Giantstalker's Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016849 Sanguine Giantstalker's Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202184",
+    "name": "Pattern: Sanguine Giantstalker's Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016850 Sanguine Giantstalker's Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1202185",
+    "name": "Pattern: Sanguine Giantstalker's Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016851 Sanguine Giantstalker's Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202186",
+    "name": "Pattern: Sanguine Giantstalker's Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016852 Sanguine Giantstalker's Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1202042",
+    "name": "Plans: Sanguine Lawbringer Chestguard",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016853 Sanguine Lawbringer Chestguard"
+    ]
+  },
+  {
+    "source": "crafted:1202043",
+    "name": "Plans: Sanguine Lawbringer Helm",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016854 Sanguine Lawbringer Helm"
+    ]
+  },
+  {
+    "source": "crafted:1202044",
+    "name": "Plans: Sanguine Lawbringer Legplates",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016855 Sanguine Lawbringer Legplates"
+    ]
+  },
+  {
+    "source": "crafted:1202045",
+    "name": "Plans: Sanguine Lawbringer Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016856 Sanguine Lawbringer Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202046",
+    "name": "Plans: Sanguine Lawbringer Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016857 Sanguine Lawbringer Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1202047",
+    "name": "Plans: Sanguine Lawbringer Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016858 Sanguine Lawbringer Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202048",
+    "name": "Plans: Sanguine Lawbringer Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016859 Sanguine Lawbringer Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202049",
+    "name": "Plans: Sanguine Lawbringer Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016860 Sanguine Lawbringer Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1202058",
+    "name": "Plans: Sanguine Bracers of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016861 Sanguine Bracers of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202059",
+    "name": "Plans: Sanguine Sabatons of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016862 Sanguine Sabatons of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202060",
+    "name": "Plans: Sanguine Gauntlets of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016863 Sanguine Gauntlets of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202061",
+    "name": "Plans: Sanguine Belt of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016864 Sanguine Belt of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202062",
+    "name": "Plans: Sanguine Breastplate of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016865 Sanguine Breastplate of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202063",
+    "name": "Plans: Sanguine Helm of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016866 Sanguine Helm of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202064",
+    "name": "Plans: Sanguine Legplates of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016867 Sanguine Legplates of Might"
+    ]
+  },
+  {
+    "source": "crafted:1202065",
+    "name": "Plans: Sanguine Pauldrons of Might",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "7016868 Sanguine Pauldrons of Might"
+    ]
+  },
+  {
+    "source": "crafted:1201081",
+    "name": "Pattern: Sanguine Stormrage Chestguard",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016897 Sanguine Stormrage Chestguard"
+    ]
+  },
+  {
+    "source": "crafted:1201082",
+    "name": "Pattern: Sanguine Stormrage Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016898 Sanguine Stormrage Boots"
+    ]
+  },
+  {
+    "source": "crafted:1201083",
+    "name": "Pattern: Sanguine Stormrage Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016899 Sanguine Stormrage Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1201084",
+    "name": "Pattern: Sanguine Stormrage Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016902 Sanguine Stormrage Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1201085",
+    "name": "Pattern: Sanguine Stormrage Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016903 Sanguine Stormrage Belt"
+    ]
+  },
+  {
+    "source": "crafted:1201086",
+    "name": "Pattern: Sanguine Stormrage Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016904 Sanguine Stormrage Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1201087",
+    "name": "Pattern: Sanguine Bloodfang Chestpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016905 Sanguine Bloodfang Chestpiece"
+    ]
+  },
+  {
+    "source": "crafted:1201088",
+    "name": "Pattern: Sanguine Bloodfang Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016906 Sanguine Bloodfang Boots"
+    ]
+  },
+  {
+    "source": "crafted:1201089",
+    "name": "Pattern: Sanguine Bloodfang Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016907 Sanguine Bloodfang Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1201090",
+    "name": "Pattern: Sanguine Bloodfang Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016910 Sanguine Bloodfang Belt"
+    ]
+  },
+  {
+    "source": "crafted:1201091",
+    "name": "Pattern: Sanguine Bloodfang Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016911 Sanguine Bloodfang Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1201105",
+    "name": "Pattern: Sanguine Netherwind Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016912 Sanguine Netherwind Boots"
+    ]
+  },
+  {
+    "source": "crafted:1201106",
+    "name": "Pattern: Sanguine Netherwind Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016913 Sanguine Netherwind Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1201107",
+    "name": "Pattern: Sanguine Netherwind Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016916 Sanguine Netherwind Robes"
+    ]
+  },
+  {
+    "source": "crafted:1201108",
+    "name": "Pattern: Sanguine Netherwind Mantle",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016917 Sanguine Netherwind Mantle"
+    ]
+  },
+  {
+    "source": "crafted:1201109",
+    "name": "Pattern: Sanguine Netherwind Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016918 Sanguine Netherwind Bindings"
+    ]
+  },
+  {
+    "source": "crafted:1201110",
+    "name": "Pattern: Sanguine Boots of Transcendence",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016919 Sanguine Boots of Transcendence"
+    ]
+  },
+  {
+    "source": "crafted:1201111",
+    "name": "Pattern: Sanguine Handguards of Transcendence",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016920 Sanguine Handguards of Transcendence"
+    ]
+  },
+  {
+    "source": "crafted:1201112",
+    "name": "Pattern: Sanguine Robes of Transcendence",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016923 Sanguine Robes of Transcendence"
+    ]
+  },
+  {
+    "source": "crafted:1201113",
+    "name": "Pattern: Sanguine Pauldrons of Transcendence",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016924 Sanguine Pauldrons of Transcendence"
+    ]
+  },
+  {
+    "source": "crafted:1201114",
+    "name": "Pattern: Sanguine Belt of Transcendence",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016925 Sanguine Belt of Transcendence"
+    ]
+  },
+  {
+    "source": "crafted:1201115",
+    "name": "Pattern: Sanguine Bindings of Transcendence",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016926 Sanguine Bindings of Transcendence"
+    ]
+  },
+  {
+    "source": "crafted:1201116",
+    "name": "Pattern: Sanguine Nemesis Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016927 Sanguine Nemesis Boots"
+    ]
+  },
+  {
+    "source": "crafted:1201117",
+    "name": "Pattern: Sanguine Nemesis Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016928 Sanguine Nemesis Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1201118",
+    "name": "Pattern: Sanguine Nemesis Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016931 Sanguine Nemesis Robes"
+    ]
+  },
+  {
+    "source": "crafted:1201119",
+    "name": "Pattern: Sanguine Nemesis Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016932 Sanguine Nemesis Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1201120",
+    "name": "Pattern: Sanguine Nemesis Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016933 Sanguine Nemesis Belt"
+    ]
+  },
+  {
+    "source": "crafted:1201121",
+    "name": "Pattern: Sanguine Nemesis Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016934 Sanguine Nemesis Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1201093",
+    "name": "Pattern: Sanguine Dragonstalker's Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016935 Sanguine Dragonstalker's Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1201094",
+    "name": "Pattern: Sanguine Dragonstalker's Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016936 Sanguine Dragonstalker's Belt"
+    ]
+  },
+  {
+    "source": "crafted:1201095",
+    "name": "Pattern: Sanguine Dragonstalker's Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016937 Sanguine Dragonstalker's Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1201096",
+    "name": "Pattern: Sanguine Dragonstalker's Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016940 Sanguine Dragonstalker's Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1201097",
+    "name": "Pattern: Sanguine Dragonstalker's Greaves",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016941 Sanguine Dragonstalker's Greaves"
+    ]
+  },
+  {
+    "source": "crafted:1201098",
+    "name": "Pattern: Sanguine Dragonstalker's Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016942 Sanguine Dragonstalker's Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1201099",
+    "name": "Pattern: Sanguine Bracers of Ten Storms",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016943 Sanguine Bracers of Ten Storms"
+    ]
+  },
+  {
+    "source": "crafted:1201100",
+    "name": "Pattern: Sanguine Belt of Ten Storms",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016944 Sanguine Belt of Ten Storms"
+    ]
+  },
+  {
+    "source": "crafted:1201101",
+    "name": "Pattern: Sanguine Epaulets of Ten Storms",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016945 Sanguine Epaulets of Ten Storms"
+    ]
+  },
+  {
+    "source": "crafted:1201102",
+    "name": "Pattern: Sanguine Gauntlets of Ten Storms",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016948 Sanguine Gauntlets of Ten Storms"
+    ]
+  },
+  {
+    "source": "crafted:1201103",
+    "name": "Pattern: Sanguine Greaves of Ten Storms",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016949 Sanguine Greaves of Ten Storms"
+    ]
+  },
+  {
+    "source": "crafted:1201104",
+    "name": "Pattern: Sanguine Breastplate of Ten Storms",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016950 Sanguine Breastplate of Ten Storms"
+    ]
+  },
+  {
+    "source": "crafted:1201069",
+    "name": "Plans: Sanguine Judgement Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016951 Sanguine Judgement Bindings"
+    ]
+  },
+  {
+    "source": "crafted:1201070",
+    "name": "Plans: Sanguine Judgement Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016952 Sanguine Judgement Belt"
+    ]
+  },
+  {
+    "source": "crafted:1201071",
+    "name": "Plans: Sanguine Judgement Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016953 Sanguine Judgement Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1201072",
+    "name": "Plans: Sanguine Judgement Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016956 Sanguine Judgement Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1201073",
+    "name": "Plans: Sanguine Judgement Sabatons",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016957 Sanguine Judgement Sabatons"
+    ]
+  },
+  {
+    "source": "crafted:1201074",
+    "name": "Plans: Sanguine Judgement Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016958 Sanguine Judgement Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1201075",
+    "name": "Plans: Sanguine Bracelets of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016959 Sanguine Bracelets of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201076",
+    "name": "Plans: Sanguine Waistband of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016960 Sanguine Waistband of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201077",
+    "name": "Plans: Sanguine Pauldrons of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016961 Sanguine Pauldrons of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201078",
+    "name": "Plans: Sanguine Gauntlets of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016964 Sanguine Gauntlets of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201079",
+    "name": "Plans: Sanguine Sabatons of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016965 Sanguine Sabatons of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1201080",
+    "name": "Plans: Sanguine Breastplate of Wrath",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "7016966 Sanguine Breastplate of Wrath"
+    ]
+  },
+  {
+    "source": "crafted:1203888",
+    "name": "Plans: Sanguine Conqueror's Crown",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021329 Sanguine Conqueror's Crown"
+    ]
+  },
+  {
+    "source": "crafted:1202071",
+    "name": "Plans: Sanguine Conqueror's Crown",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021329 Sanguine Conqueror's Crown"
+    ]
+  },
+  {
+    "source": "crafted:1203889",
+    "name": "Plans: Sanguine Conqueror's Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021330 Sanguine Conqueror's Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202072",
+    "name": "Plans: Sanguine Conqueror's Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021330 Sanguine Conqueror's Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1203890",
+    "name": "Plans: Sanguine Conqueror's Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021331 Sanguine Conqueror's Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1202073",
+    "name": "Plans: Sanguine Conqueror's Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021331 Sanguine Conqueror's Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1203891",
+    "name": "Plans: Sanguine Conqueror's Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021332 Sanguine Conqueror's Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1202074",
+    "name": "Plans: Sanguine Conqueror's Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021332 Sanguine Conqueror's Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1203892",
+    "name": "Plans: Sanguine Conqueror's Greaves",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021333 Sanguine Conqueror's Greaves"
+    ]
+  },
+  {
+    "source": "crafted:1202075",
+    "name": "Plans: Sanguine Conqueror's Greaves",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021333 Sanguine Conqueror's Greaves"
+    ]
+  },
+  {
+    "source": "crafted:1203982",
+    "name": "Pattern: Sanguine Doomcaller's Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021334 Sanguine Doomcaller's Robes"
+    ]
+  },
+  {
+    "source": "crafted:1202197",
+    "name": "Pattern: Sanguine Doomcaller's Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021334 Sanguine Doomcaller's Robes"
+    ]
+  },
+  {
+    "source": "crafted:1203983",
+    "name": "Pattern: Sanguine Doomcaller's Mantle",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021335 Sanguine Doomcaller's Mantle"
+    ]
+  },
+  {
+    "source": "crafted:1202198",
+    "name": "Pattern: Sanguine Doomcaller's Mantle",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021335 Sanguine Doomcaller's Mantle"
+    ]
+  },
+  {
+    "source": "crafted:1203984",
+    "name": "Pattern: Sanguine Doomcaller's Trousers",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021336 Sanguine Doomcaller's Trousers"
+    ]
+  },
+  {
+    "source": "crafted:1202199",
+    "name": "Pattern: Sanguine Doomcaller's Trousers",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021336 Sanguine Doomcaller's Trousers"
+    ]
+  },
+  {
+    "source": "crafted:1203985",
+    "name": "Pattern: Sanguine Doomcaller's Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021337 Sanguine Doomcaller's Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1202200",
+    "name": "Pattern: Sanguine Doomcaller's Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021337 Sanguine Doomcaller's Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1203986",
+    "name": "Pattern: Sanguine Doomcaller's Footwraps",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021338 Sanguine Doomcaller's Footwraps"
+    ]
+  },
+  {
+    "source": "crafted:1202201",
+    "name": "Pattern: Sanguine Doomcaller's Footwraps",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021338 Sanguine Doomcaller's Footwraps"
+    ]
+  },
+  {
+    "source": "crafted:1203972",
+    "name": "Pattern: Sanguine Enigma Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021343 Sanguine Enigma Robes"
+    ]
+  },
+  {
+    "source": "crafted:1202187",
+    "name": "Pattern: Sanguine Enigma Robes",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021343 Sanguine Enigma Robes"
+    ]
+  },
+  {
+    "source": "crafted:1203973",
+    "name": "Pattern: Sanguine Enigma Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021344 Sanguine Enigma Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202188",
+    "name": "Pattern: Sanguine Enigma Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021344 Sanguine Enigma Boots"
+    ]
+  },
+  {
+    "source": "crafted:1203974",
+    "name": "Pattern: Sanguine Enigma Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021345 Sanguine Enigma Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1202189",
+    "name": "Pattern: Sanguine Enigma Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021345 Sanguine Enigma Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1203975",
+    "name": "Pattern: Sanguine Enigma Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021346 Sanguine Enigma Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202190",
+    "name": "Pattern: Sanguine Enigma Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021346 Sanguine Enigma Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1203976",
+    "name": "Pattern: Sanguine Enigma Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021347 Sanguine Enigma Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1202191",
+    "name": "Pattern: Sanguine Enigma Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021347 Sanguine Enigma Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1203977",
+    "name": "Pattern: Sanguine Tiara of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021348 Sanguine Tiara of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1202192",
+    "name": "Pattern: Sanguine Tiara of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021348 Sanguine Tiara of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1203978",
+    "name": "Pattern: Sanguine Footwraps of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021349 Sanguine Footwraps of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1202193",
+    "name": "Pattern: Sanguine Footwraps of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021349 Sanguine Footwraps of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1203979",
+    "name": "Pattern: Sanguine Mantle of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021350 Sanguine Mantle of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1202194",
+    "name": "Pattern: Sanguine Mantle of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021350 Sanguine Mantle of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1203980",
+    "name": "Pattern: Sanguine Vestments of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021351 Sanguine Vestments of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1202195",
+    "name": "Pattern: Sanguine Vestments of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021351 Sanguine Vestments of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1203981",
+    "name": "Pattern: Sanguine Trousers of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021352 Sanguine Trousers of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1202196",
+    "name": "Pattern: Sanguine Trousers of the Oracle",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021352 Sanguine Trousers of the Oracle"
+    ]
+  },
+  {
+    "source": "crafted:1203916",
+    "name": "Pattern: Sanguine Genesis Helm",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021353 Sanguine Genesis Helm"
+    ]
+  },
+  {
+    "source": "crafted:1202099",
+    "name": "Pattern: Sanguine Genesis Helm",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021353 Sanguine Genesis Helm"
+    ]
+  },
+  {
+    "source": "crafted:1203917",
+    "name": "Pattern: Sanguine Genesis Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021354 Sanguine Genesis Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1202100",
+    "name": "Pattern: Sanguine Genesis Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021354 Sanguine Genesis Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1203918",
+    "name": "Pattern: Sanguine Genesis Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021355 Sanguine Genesis Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202101",
+    "name": "Pattern: Sanguine Genesis Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021355 Sanguine Genesis Boots"
+    ]
+  },
+  {
+    "source": "crafted:1203919",
+    "name": "Pattern: Sanguine Genesis Trousers",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021356 Sanguine Genesis Trousers"
+    ]
+  },
+  {
+    "source": "crafted:1202102",
+    "name": "Pattern: Sanguine Genesis Trousers",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021356 Sanguine Genesis Trousers"
+    ]
+  },
+  {
+    "source": "crafted:1203920",
+    "name": "Pattern: Sanguine Genesis Vest",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021357 Sanguine Genesis Vest"
+    ]
+  },
+  {
+    "source": "crafted:1202103",
+    "name": "Pattern: Sanguine Genesis Vest",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021357 Sanguine Genesis Vest"
+    ]
+  },
+  {
+    "source": "crafted:1203921",
+    "name": "Pattern: Sanguine Deathdealer's Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021359 Sanguine Deathdealer's Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202104",
+    "name": "Pattern: Sanguine Deathdealer's Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021359 Sanguine Deathdealer's Boots"
+    ]
+  },
+  {
+    "source": "crafted:1203922",
+    "name": "Pattern: Sanguine Deathdealer's Helm",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021360 Sanguine Deathdealer's Helm"
+    ]
+  },
+  {
+    "source": "crafted:1202105",
+    "name": "Pattern: Sanguine Deathdealer's Helm",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021360 Sanguine Deathdealer's Helm"
+    ]
+  },
+  {
+    "source": "crafted:1203923",
+    "name": "Pattern: Sanguine Deathdealer's Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021361 Sanguine Deathdealer's Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202106",
+    "name": "Pattern: Sanguine Deathdealer's Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021361 Sanguine Deathdealer's Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1203924",
+    "name": "Pattern: Sanguine Deathdealer's Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021362 Sanguine Deathdealer's Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202107",
+    "name": "Pattern: Sanguine Deathdealer's Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021362 Sanguine Deathdealer's Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1203925",
+    "name": "Pattern: Sanguine Deathdealer's Vest",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021364 Sanguine Deathdealer's Vest"
+    ]
+  },
+  {
+    "source": "crafted:1202108",
+    "name": "Pattern: Sanguine Deathdealer's Vest",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021364 Sanguine Deathdealer's Vest"
+    ]
+  },
+  {
+    "source": "crafted:1203926",
+    "name": "Pattern: Sanguine Striker's Footguards",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021365 Sanguine Striker's Footguards"
+    ]
+  },
+  {
+    "source": "crafted:1202109",
+    "name": "Pattern: Sanguine Striker's Footguards",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021365 Sanguine Striker's Footguards"
+    ]
+  },
+  {
+    "source": "crafted:1203927",
+    "name": "Pattern: Sanguine Striker's Diadem",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021366 Sanguine Striker's Diadem"
+    ]
+  },
+  {
+    "source": "crafted:1202110",
+    "name": "Pattern: Sanguine Striker's Diadem",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021366 Sanguine Striker's Diadem"
+    ]
+  },
+  {
+    "source": "crafted:1203928",
+    "name": "Pattern: Sanguine Striker's Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021367 Sanguine Striker's Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1202111",
+    "name": "Pattern: Sanguine Striker's Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021367 Sanguine Striker's Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1203929",
+    "name": "Pattern: Sanguine Striker's Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021368 Sanguine Striker's Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202112",
+    "name": "Pattern: Sanguine Striker's Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021368 Sanguine Striker's Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1203930",
+    "name": "Pattern: Sanguine Striker's Hauberk",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021370 Sanguine Striker's Hauberk"
+    ]
+  },
+  {
+    "source": "crafted:1202113",
+    "name": "Pattern: Sanguine Striker's Hauberk",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021370 Sanguine Striker's Hauberk"
+    ]
+  },
+  {
+    "source": "crafted:1203931",
+    "name": "Pattern: Sanguine Stormcaller's Diadem",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021372 Sanguine Stormcaller's Diadem"
+    ]
+  },
+  {
+    "source": "crafted:1202114",
+    "name": "Pattern: Sanguine Stormcaller's Diadem",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021372 Sanguine Stormcaller's Diadem"
+    ]
+  },
+  {
+    "source": "crafted:1203932",
+    "name": "Pattern: Sanguine Stormcaller's Footguards",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021373 Sanguine Stormcaller's Footguards"
+    ]
+  },
+  {
+    "source": "crafted:1202115",
+    "name": "Pattern: Sanguine Stormcaller's Footguards",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021373 Sanguine Stormcaller's Footguards"
+    ]
+  },
+  {
+    "source": "crafted:1203933",
+    "name": "Pattern: Sanguine Stormcaller's Hauberk",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021374 Sanguine Stormcaller's Hauberk"
+    ]
+  },
+  {
+    "source": "crafted:1202116",
+    "name": "Pattern: Sanguine Stormcaller's Hauberk",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021374 Sanguine Stormcaller's Hauberk"
+    ]
+  },
+  {
+    "source": "crafted:1203934",
+    "name": "Pattern: Sanguine Stormcaller's Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021375 Sanguine Stormcaller's Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202117",
+    "name": "Pattern: Sanguine Stormcaller's Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021375 Sanguine Stormcaller's Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1203935",
+    "name": "Pattern: Sanguine Stormcaller's Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021376 Sanguine Stormcaller's Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1202118",
+    "name": "Pattern: Sanguine Stormcaller's Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021376 Sanguine Stormcaller's Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1203893",
+    "name": "Plans: Sanguine Avenger's Crown",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021387 Sanguine Avenger's Crown"
+    ]
+  },
+  {
+    "source": "crafted:1202076",
+    "name": "Plans: Sanguine Avenger's Crown",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021387 Sanguine Avenger's Crown"
+    ]
+  },
+  {
+    "source": "crafted:1203894",
+    "name": "Plans: Sanguine Avenger's Greaves",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021388 Sanguine Avenger's Greaves"
+    ]
+  },
+  {
+    "source": "crafted:1202077",
+    "name": "Plans: Sanguine Avenger's Greaves",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021388 Sanguine Avenger's Greaves"
+    ]
+  },
+  {
+    "source": "crafted:1203895",
+    "name": "Plans: Sanguine Avenger's Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021389 Sanguine Avenger's Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1202078",
+    "name": "Plans: Sanguine Avenger's Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7021389 Sanguine Avenger's Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1203896",
+    "name": "Plans: Sanguine Avenger's Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021390 Sanguine Avenger's Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1202079",
+    "name": "Plans: Sanguine Avenger's Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      81,
+      81
+    ],
+    "examples": [
+      "7021390 Sanguine Avenger's Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1203897",
+    "name": "Plans: Sanguine Avenger's Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021391 Sanguine Avenger's Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1202080",
+    "name": "Plans: Sanguine Avenger's Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      78,
+      78
+    ],
+    "examples": [
+      "7021391 Sanguine Avenger's Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1203898",
+    "name": "Plans: Sanguine Dreadnaught Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022416 Sanguine Dreadnaught Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1202081",
+    "name": "Plans: Sanguine Dreadnaught Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022416 Sanguine Dreadnaught Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1203899",
+    "name": "Plans: Sanguine Dreadnaught Legplates",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022417 Sanguine Dreadnaught Legplates"
+    ]
+  },
+  {
+    "source": "crafted:1202082",
+    "name": "Plans: Sanguine Dreadnaught Legplates",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022417 Sanguine Dreadnaught Legplates"
+    ]
+  },
+  {
+    "source": "crafted:1203900",
+    "name": "Plans: Sanguine Dreadnaught Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022418 Sanguine Dreadnaught Helmet"
+    ]
+  },
+  {
+    "source": "crafted:1202083",
+    "name": "Plans: Sanguine Dreadnaught Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022418 Sanguine Dreadnaught Helmet"
+    ]
+  },
+  {
+    "source": "crafted:1203901",
+    "name": "Plans: Sanguine Dreadnaught Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022419 Sanguine Dreadnaught Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1202084",
+    "name": "Plans: Sanguine Dreadnaught Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022419 Sanguine Dreadnaught Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1203902",
+    "name": "Plans: Sanguine Dreadnaught Sabatons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022420 Sanguine Dreadnaught Sabatons"
+    ]
+  },
+  {
+    "source": "crafted:1202085",
+    "name": "Plans: Sanguine Dreadnaught Sabatons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022420 Sanguine Dreadnaught Sabatons"
+    ]
+  },
+  {
+    "source": "crafted:1203903",
+    "name": "Plans: Sanguine Dreadnaught Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022421 Sanguine Dreadnaught Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1202086",
+    "name": "Plans: Sanguine Dreadnaught Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022421 Sanguine Dreadnaught Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1203904",
+    "name": "Plans: Sanguine Dreadnaught Waistguard",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022422 Sanguine Dreadnaught Waistguard"
+    ]
+  },
+  {
+    "source": "crafted:1202087",
+    "name": "Plans: Sanguine Dreadnaught Waistguard",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022422 Sanguine Dreadnaught Waistguard"
+    ]
+  },
+  {
+    "source": "crafted:1203905",
+    "name": "Plans: Sanguine Dreadnaught Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022423 Sanguine Dreadnaught Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1202088",
+    "name": "Plans: Sanguine Dreadnaught Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022423 Sanguine Dreadnaught Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1203906",
+    "name": "Plans: Sanguine Redemption Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022424 Sanguine Redemption Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1202089",
+    "name": "Plans: Sanguine Redemption Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022424 Sanguine Redemption Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1203907",
+    "name": "Plans: Sanguine Redemption Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022425 Sanguine Redemption Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1202090",
+    "name": "Plans: Sanguine Redemption Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022425 Sanguine Redemption Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1203908",
+    "name": "Plans: Sanguine Redemption Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022426 Sanguine Redemption Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1202091",
+    "name": "Plans: Sanguine Redemption Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022426 Sanguine Redemption Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1203909",
+    "name": "Plans: Sanguine Redemption Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022427 Sanguine Redemption Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1202092",
+    "name": "Plans: Sanguine Redemption Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022427 Sanguine Redemption Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1203910",
+    "name": "Plans: Sanguine Redemption Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022428 Sanguine Redemption Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1202093",
+    "name": "Plans: Sanguine Redemption Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022428 Sanguine Redemption Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1203911",
+    "name": "Plans: Sanguine Redemption Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022429 Sanguine Redemption Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202094",
+    "name": "Plans: Sanguine Redemption Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022429 Sanguine Redemption Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1203912",
+    "name": "Plans: Sanguine Redemption Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022430 Sanguine Redemption Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202095",
+    "name": "Plans: Sanguine Redemption Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022430 Sanguine Redemption Boots"
+    ]
+  },
+  {
+    "source": "crafted:1203913",
+    "name": "Plans: Sanguine Redemption Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022431 Sanguine Redemption Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1202096",
+    "name": "Plans: Sanguine Redemption Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022431 Sanguine Redemption Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1203952",
+    "name": "Pattern: Sanguine Cryptstalker Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022436 Sanguine Cryptstalker Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1202135",
+    "name": "Pattern: Sanguine Cryptstalker Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022436 Sanguine Cryptstalker Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1203953",
+    "name": "Pattern: Sanguine Cryptstalker Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022437 Sanguine Cryptstalker Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1202136",
+    "name": "Pattern: Sanguine Cryptstalker Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022437 Sanguine Cryptstalker Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1203954",
+    "name": "Pattern: Sanguine Cryptstalker Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022438 Sanguine Cryptstalker Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1202137",
+    "name": "Pattern: Sanguine Cryptstalker Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022438 Sanguine Cryptstalker Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1203955",
+    "name": "Pattern: Sanguine Cryptstalker Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022439 Sanguine Cryptstalker Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202138",
+    "name": "Pattern: Sanguine Cryptstalker Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022439 Sanguine Cryptstalker Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1203956",
+    "name": "Pattern: Sanguine Cryptstalker Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022440 Sanguine Cryptstalker Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202139",
+    "name": "Pattern: Sanguine Cryptstalker Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022440 Sanguine Cryptstalker Boots"
+    ]
+  },
+  {
+    "source": "crafted:1203957",
+    "name": "Pattern: Sanguine Cryptstalker Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022441 Sanguine Cryptstalker Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1202140",
+    "name": "Pattern: Sanguine Cryptstalker Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022441 Sanguine Cryptstalker Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1203958",
+    "name": "Pattern: Sanguine Cryptstalker Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022442 Sanguine Cryptstalker Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1202141",
+    "name": "Pattern: Sanguine Cryptstalker Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022442 Sanguine Cryptstalker Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1203959",
+    "name": "Pattern: Sanguine Cryptstalker Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022443 Sanguine Cryptstalker Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1202142",
+    "name": "Pattern: Sanguine Cryptstalker Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022443 Sanguine Cryptstalker Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1203960",
+    "name": "Pattern: Sanguine Earthshatter Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022464 Sanguine Earthshatter Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1202143",
+    "name": "Pattern: Sanguine Earthshatter Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022464 Sanguine Earthshatter Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1203961",
+    "name": "Pattern: Sanguine Earthshatter Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022465 Sanguine Earthshatter Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1202144",
+    "name": "Pattern: Sanguine Earthshatter Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022465 Sanguine Earthshatter Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1203962",
+    "name": "Pattern: Sanguine Earthshatter Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022466 Sanguine Earthshatter Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1202145",
+    "name": "Pattern: Sanguine Earthshatter Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022466 Sanguine Earthshatter Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1203963",
+    "name": "Pattern: Sanguine Earthshatter Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022467 Sanguine Earthshatter Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202146",
+    "name": "Pattern: Sanguine Earthshatter Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022467 Sanguine Earthshatter Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1203964",
+    "name": "Pattern: Sanguine Earthshatter Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022468 Sanguine Earthshatter Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202147",
+    "name": "Pattern: Sanguine Earthshatter Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022468 Sanguine Earthshatter Boots"
+    ]
+  },
+  {
+    "source": "crafted:1203965",
+    "name": "Pattern: Sanguine Earthshatter Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022469 Sanguine Earthshatter Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1202148",
+    "name": "Pattern: Sanguine Earthshatter Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022469 Sanguine Earthshatter Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1203966",
+    "name": "Pattern: Sanguine Earthshatter Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022470 Sanguine Earthshatter Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1202149",
+    "name": "Pattern: Sanguine Earthshatter Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022470 Sanguine Earthshatter Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1203967",
+    "name": "Pattern: Sanguine Earthshatter Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022471 Sanguine Earthshatter Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1202150",
+    "name": "Pattern: Sanguine Earthshatter Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022471 Sanguine Earthshatter Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1203944",
+    "name": "Pattern: Sanguine Bonescythe Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022476 Sanguine Bonescythe Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1202127",
+    "name": "Pattern: Sanguine Bonescythe Breastplate",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022476 Sanguine Bonescythe Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:1203945",
+    "name": "Pattern: Sanguine Bonescythe Legplates",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022477 Sanguine Bonescythe Legplates"
+    ]
+  },
+  {
+    "source": "crafted:1202128",
+    "name": "Pattern: Sanguine Bonescythe Legplates",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022477 Sanguine Bonescythe Legplates"
+    ]
+  },
+  {
+    "source": "crafted:1203946",
+    "name": "Pattern: Sanguine Bonescythe Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022478 Sanguine Bonescythe Helmet"
+    ]
+  },
+  {
+    "source": "crafted:1202129",
+    "name": "Pattern: Sanguine Bonescythe Helmet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022478 Sanguine Bonescythe Helmet"
+    ]
+  },
+  {
+    "source": "crafted:1203947",
+    "name": "Pattern: Sanguine Bonescythe Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022479 Sanguine Bonescythe Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1202130",
+    "name": "Pattern: Sanguine Bonescythe Pauldrons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022479 Sanguine Bonescythe Pauldrons"
+    ]
+  },
+  {
+    "source": "crafted:1203948",
+    "name": "Pattern: Sanguine Bonescythe Sabatons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022480 Sanguine Bonescythe Sabatons"
+    ]
+  },
+  {
+    "source": "crafted:1202131",
+    "name": "Pattern: Sanguine Bonescythe Sabatons",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022480 Sanguine Bonescythe Sabatons"
+    ]
+  },
+  {
+    "source": "crafted:1203949",
+    "name": "Pattern: Sanguine Bonescythe Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022481 Sanguine Bonescythe Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1202132",
+    "name": "Pattern: Sanguine Bonescythe Gauntlets",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022481 Sanguine Bonescythe Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:1203950",
+    "name": "Pattern: Sanguine Bonescythe Waistguard",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022482 Sanguine Bonescythe Waistguard"
+    ]
+  },
+  {
+    "source": "crafted:1202133",
+    "name": "Pattern: Sanguine Bonescythe Waistguard",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022482 Sanguine Bonescythe Waistguard"
+    ]
+  },
+  {
+    "source": "crafted:1203951",
+    "name": "Pattern: Sanguine Bonescythe Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022483 Sanguine Bonescythe Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1202134",
+    "name": "Pattern: Sanguine Bonescythe Bracers",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022483 Sanguine Bonescythe Bracers"
+    ]
+  },
+  {
+    "source": "crafted:1203936",
+    "name": "Pattern: Sanguine Dreamwalker Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022488 Sanguine Dreamwalker Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1202119",
+    "name": "Pattern: Sanguine Dreamwalker Tunic",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022488 Sanguine Dreamwalker Tunic"
+    ]
+  },
+  {
+    "source": "crafted:1203937",
+    "name": "Pattern: Sanguine Dreamwalker Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022489 Sanguine Dreamwalker Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1202120",
+    "name": "Pattern: Sanguine Dreamwalker Legguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022489 Sanguine Dreamwalker Legguards"
+    ]
+  },
+  {
+    "source": "crafted:1203938",
+    "name": "Pattern: Sanguine Dreamwalker Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022490 Sanguine Dreamwalker Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1202121",
+    "name": "Pattern: Sanguine Dreamwalker Headpiece",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022490 Sanguine Dreamwalker Headpiece"
+    ]
+  },
+  {
+    "source": "crafted:1203939",
+    "name": "Pattern: Sanguine Dreamwalker Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022491 Sanguine Dreamwalker Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1202122",
+    "name": "Pattern: Sanguine Dreamwalker Spaulders",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022491 Sanguine Dreamwalker Spaulders"
+    ]
+  },
+  {
+    "source": "crafted:1203940",
+    "name": "Pattern: Sanguine Dreamwalker Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022492 Sanguine Dreamwalker Boots"
+    ]
+  },
+  {
+    "source": "crafted:1202123",
+    "name": "Pattern: Sanguine Dreamwalker Boots",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022492 Sanguine Dreamwalker Boots"
+    ]
+  },
+  {
+    "source": "crafted:1203941",
+    "name": "Pattern: Sanguine Dreamwalker Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022493 Sanguine Dreamwalker Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1202124",
+    "name": "Pattern: Sanguine Dreamwalker Handguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022493 Sanguine Dreamwalker Handguards"
+    ]
+  },
+  {
+    "source": "crafted:1203942",
+    "name": "Pattern: Sanguine Dreamwalker Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022494 Sanguine Dreamwalker Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1202125",
+    "name": "Pattern: Sanguine Dreamwalker Girdle",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022494 Sanguine Dreamwalker Girdle"
+    ]
+  },
+  {
+    "source": "crafted:1203943",
+    "name": "Pattern: Sanguine Dreamwalker Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022495 Sanguine Dreamwalker Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1202126",
+    "name": "Pattern: Sanguine Dreamwalker Wristguards",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022495 Sanguine Dreamwalker Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:1203987",
+    "name": "Pattern: Sanguine Frostfire Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022496 Sanguine Frostfire Robe"
+    ]
+  },
+  {
+    "source": "crafted:1202202",
+    "name": "Pattern: Sanguine Frostfire Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022496 Sanguine Frostfire Robe"
+    ]
+  },
+  {
+    "source": "crafted:1203988",
+    "name": "Pattern: Sanguine Frostfire Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022497 Sanguine Frostfire Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202203",
+    "name": "Pattern: Sanguine Frostfire Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022497 Sanguine Frostfire Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1203989",
+    "name": "Pattern: Sanguine Frostfire Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022498 Sanguine Frostfire Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1202204",
+    "name": "Pattern: Sanguine Frostfire Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022498 Sanguine Frostfire Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1203990",
+    "name": "Pattern: Sanguine Frostfire Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022499 Sanguine Frostfire Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1202205",
+    "name": "Pattern: Sanguine Frostfire Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022499 Sanguine Frostfire Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1203991",
+    "name": "Pattern: Sanguine Frostfire Sandals",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022500 Sanguine Frostfire Sandals"
+    ]
+  },
+  {
+    "source": "crafted:1202206",
+    "name": "Pattern: Sanguine Frostfire Sandals",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022500 Sanguine Frostfire Sandals"
+    ]
+  },
+  {
+    "source": "crafted:1203992",
+    "name": "Pattern: Sanguine Frostfire Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022501 Sanguine Frostfire Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1202207",
+    "name": "Pattern: Sanguine Frostfire Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022501 Sanguine Frostfire Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1203993",
+    "name": "Pattern: Sanguine Frostfire Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022502 Sanguine Frostfire Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202208",
+    "name": "Pattern: Sanguine Frostfire Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022502 Sanguine Frostfire Belt"
+    ]
+  },
+  {
+    "source": "crafted:1203994",
+    "name": "Pattern: Sanguine Frostfire Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022503 Sanguine Frostfire Bindings"
+    ]
+  },
+  {
+    "source": "crafted:1202209",
+    "name": "Pattern: Sanguine Frostfire Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022503 Sanguine Frostfire Bindings"
+    ]
+  },
+  {
+    "source": "crafted:1204003",
+    "name": "Pattern: Sanguine Plagueheart Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022504 Sanguine Plagueheart Robe"
+    ]
+  },
+  {
+    "source": "crafted:1202218",
+    "name": "Pattern: Sanguine Plagueheart Robe",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022504 Sanguine Plagueheart Robe"
+    ]
+  },
+  {
+    "source": "crafted:1204004",
+    "name": "Pattern: Sanguine Plagueheart Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022505 Sanguine Plagueheart Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1202219",
+    "name": "Pattern: Sanguine Plagueheart Leggings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022505 Sanguine Plagueheart Leggings"
+    ]
+  },
+  {
+    "source": "crafted:1204005",
+    "name": "Pattern: Sanguine Plagueheart Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022506 Sanguine Plagueheart Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1202220",
+    "name": "Pattern: Sanguine Plagueheart Circlet",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022506 Sanguine Plagueheart Circlet"
+    ]
+  },
+  {
+    "source": "crafted:1204006",
+    "name": "Pattern: Sanguine Plagueheart Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022507 Sanguine Plagueheart Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1202221",
+    "name": "Pattern: Sanguine Plagueheart Shoulderpads",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022507 Sanguine Plagueheart Shoulderpads"
+    ]
+  },
+  {
+    "source": "crafted:1204007",
+    "name": "Pattern: Sanguine Plagueheart Sandals",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022508 Sanguine Plagueheart Sandals"
+    ]
+  },
+  {
+    "source": "crafted:1202222",
+    "name": "Pattern: Sanguine Plagueheart Sandals",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022508 Sanguine Plagueheart Sandals"
+    ]
+  },
+  {
+    "source": "crafted:1204008",
+    "name": "Pattern: Sanguine Plagueheart Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022509 Sanguine Plagueheart Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1202223",
+    "name": "Pattern: Sanguine Plagueheart Gloves",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022509 Sanguine Plagueheart Gloves"
+    ]
+  },
+  {
+    "source": "crafted:1204009",
+    "name": "Pattern: Sanguine Plagueheart Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022510 Sanguine Plagueheart Belt"
+    ]
+  },
+  {
+    "source": "crafted:1202224",
+    "name": "Pattern: Sanguine Plagueheart Belt",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022510 Sanguine Plagueheart Belt"
+    ]
+  },
+  {
+    "source": "crafted:1204010",
+    "name": "Pattern: Sanguine Plagueheart Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022511 Sanguine Plagueheart Bindings"
+    ]
+  },
+  {
+    "source": "crafted:1202225",
+    "name": "Pattern: Sanguine Plagueheart Bindings",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022511 Sanguine Plagueheart Bindings"
+    ]
+  },
+  {
+    "source": "crafted:1203995",
+    "name": "Pattern: Sanguine Robe of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022512 Sanguine Robe of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202210",
+    "name": "Pattern: Sanguine Robe of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7022512 Sanguine Robe of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1203996",
+    "name": "Pattern: Sanguine Leggings of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022513 Sanguine Leggings of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202211",
+    "name": "Pattern: Sanguine Leggings of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022513 Sanguine Leggings of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1203997",
+    "name": "Pattern: Sanguine Circlet of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022514 Sanguine Circlet of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202212",
+    "name": "Pattern: Sanguine Circlet of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022514 Sanguine Circlet of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1203998",
+    "name": "Pattern: Sanguine Shoulderpads of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022515 Sanguine Shoulderpads of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202213",
+    "name": "Pattern: Sanguine Shoulderpads of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022515 Sanguine Shoulderpads of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1203999",
+    "name": "Pattern: Sanguine Sandals of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022516 Sanguine Sandals of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202214",
+    "name": "Pattern: Sanguine Sandals of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      86,
+      86
+    ],
+    "examples": [
+      "7022516 Sanguine Sandals of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1204000",
+    "name": "Pattern: Sanguine Gloves of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022517 Sanguine Gloves of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202215",
+    "name": "Pattern: Sanguine Gloves of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022517 Sanguine Gloves of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1204001",
+    "name": "Pattern: Sanguine Belt of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022518 Sanguine Belt of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202216",
+    "name": "Pattern: Sanguine Belt of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022518 Sanguine Belt of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1204002",
+    "name": "Pattern: Sanguine Bindings of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022519 Sanguine Bindings of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202217",
+    "name": "Pattern: Sanguine Bindings of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      88,
+      88
+    ],
+    "examples": [
+      "7022519 Sanguine Bindings of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1203914",
+    "name": "Plans: Sanguine Ring of the Dreadnaught",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023059 Sanguine Ring of the Dreadnaught"
+    ]
+  },
+  {
+    "source": "crafted:1202097",
+    "name": "Plans: Sanguine Ring of the Dreadnaught",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023059 Sanguine Ring of the Dreadnaught"
+    ]
+  },
+  {
+    "source": "crafted:1203969",
+    "name": "Pattern: Sanguine Bonescythe Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023060 Sanguine Bonescythe Ring"
+    ]
+  },
+  {
+    "source": "crafted:1202152",
+    "name": "Pattern: Sanguine Bonescythe Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023060 Sanguine Bonescythe Ring"
+    ]
+  },
+  {
+    "source": "crafted:1204013",
+    "name": "Pattern: Sanguine Ring of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023061 Sanguine Ring of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1202228",
+    "name": "Pattern: Sanguine Ring of Faith",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023061 Sanguine Ring of Faith"
+    ]
+  },
+  {
+    "source": "crafted:1204012",
+    "name": "Pattern: Sanguine Frostfire Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023062 Sanguine Frostfire Ring"
+    ]
+  },
+  {
+    "source": "crafted:1202227",
+    "name": "Pattern: Sanguine Frostfire Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023062 Sanguine Frostfire Ring"
+    ]
+  },
+  {
+    "source": "crafted:1204011",
+    "name": "Pattern: Sanguine Plagueheart Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023063 Sanguine Plagueheart Ring"
+    ]
+  },
+  {
+    "source": "crafted:1202226",
+    "name": "Pattern: Sanguine Plagueheart Ring",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023063 Sanguine Plagueheart Ring"
+    ]
+  },
+  {
+    "source": "crafted:1203968",
+    "name": "Pattern: Sanguine Ring of the Dreamwalker",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023064 Sanguine Ring of the Dreamwalker"
+    ]
+  },
+  {
+    "source": "crafted:1202151",
+    "name": "Pattern: Sanguine Ring of the Dreamwalker",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023064 Sanguine Ring of the Dreamwalker"
+    ]
+  },
+  {
+    "source": "crafted:1203971",
+    "name": "Pattern: Sanguine Ring of the Earthshatterer",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023065 Sanguine Ring of the Earthshatterer"
+    ]
+  },
+  {
+    "source": "crafted:1202154",
+    "name": "Pattern: Sanguine Ring of the Earthshatterer",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023065 Sanguine Ring of the Earthshatterer"
+    ]
+  },
+  {
+    "source": "crafted:1203915",
+    "name": "Plans: Sanguine Ring of Redemption",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023066 Sanguine Ring of Redemption"
+    ]
+  },
+  {
+    "source": "crafted:1203970",
+    "name": "Pattern: Sanguine Ring of the Cryptstalker",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023067 Sanguine Ring of the Cryptstalker"
+    ]
+  },
+  {
+    "source": "crafted:1202153",
+    "name": "Pattern: Sanguine Ring of the Cryptstalker",
+    "gearItems": 1,
+    "itemLevels": [
+      92,
+      92
+    ],
+    "examples": [
+      "7023067 Sanguine Ring of the Cryptstalker"
+    ]
+  }
+]

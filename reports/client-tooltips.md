@@ -1,0 +1,923 @@
+# The game's stat tooltip texts
+
+From the client's interface files, by the data update. The planner words its tooltips like these.
+
+## Global strings
+
+- `ACHIEVEMENT_TOOLTIP_COMPLETE`: Achievement earned by %1$s on %2$d/%3$02d/20%4$02d
+- `ACHIEVEMENT_TOOLTIP_IN_PROGRESS`: Achievement in progress by %s
+- `ADDON_BANNED_TOOLTIP`: This addon has been disabled. You should install an updated version.
+- `ADVANCED_OPTIONS_TOOLTIP`: Configure advanced interface options
+- `AGILITY_TOOLTIP`: Increases all characters’ chance to Critical Hit. The|namount of the bonus is higher per point on Rogues than|nother classes. Agility affects dodge. Rogues get more|nDodge per point of Agility than other classes. Agility|nadds directly to Armor.
+- `ARENA_TEAM_RATING`: Team Rating
+- `ARMOR_TOOLTIP`: Decreases the amount of damage taken from physical attacks.  The amount of reduction is influenced by the level of the attacker. ⏎ Damage reduction against a level %d attacker: %.1f%%
+- `ATTACK_POWER_TOOLTIP`: Attack Power
+- `ATTACK_SPEED_TOOLTIP1`: Seconds per attack
+- `ATTACK_TOOLTIP`: Attack Rating
+- `ATTACK_TOOLTIP_SUBTEXT`: Your attack rating affects your chance to hit a target, and is based on the weapon skill of the weapon you are currently wielding.
+- `AUCTION_TOOLTIP_BID_PREFIX`: Price per unit:
+- `AUCTION_TOOLTIP_BUYOUT_PREFIX`: Buyout price per unit:
+- `AURAS_COMBATLOG_TOOLTIP`: Shows message about beneficial and harmful state effects.
+- `AUTO_ADD_DISABLED_GROUPED_TOOLTIP`: You cannot automatically add more members to your group if your group is already full, or you are not the leader.
+- `AUTO_ADD_DISABLED_QUEUED_TOOLTIP`: You cannot automatically add more members to your group if you are already looking for a group to join.
+- `AUTO_ADD_TOOLTIP`: Automatically add members to your group. Only works for dungeons.
+- `AUTO_JOIN_DISABLED_TOOLTIP`: You cannot automatically join a group if you are currently automatically looking for more people to add to your group.
+- `AUTO_JOIN_TOOLTIP`: Automatically places you in a group that matches your criteria. Only works for dungeons.
+- `BACKPACK_TOOLTIP`: Backpack
+- `BASIC_OPTIONS_TOOLTIP`: Configure basic interface options
+- `BATTLEGROUND_INSTANCE_TOOLTIP`: Join the queue to enter this battleground when space becomes available. This will result in a longer wait than selecting first available.
+- `BATTLEGROUND_REQUIRED_LEVEL_TOOLTIP`: Requires level %s to enter.
+- `BENEFICIAL_AURA_COMBATLOG_TOOLTIP`: Show when you gain or lose a beneficial aura.
+- `BLOCK_INVITES_TOOLTIP`: Remove this invite and block further invitations from this player.
+- `BN_BROADCAST_TOOLTIP`: Send a Broadcast message to your Real ID friends.
+- `BNET_REPORT_PLAYER_TOOLTIP`: Report this player for spamming, abuse, or an inappropriate name.
+- `BONUS_HEALING_TOOLTIP`: Increases your healing by up to %d
+- `BUILDING_DAMAGE_COMBATLOG_TOOLTIP`: Show messages when a spell or ability deals damage to a destructible building.
+- `BUILDING_HEAL_COMBATLOG_TOOLTIP`: Show messages when a spell or ability repairs a building.
+- `BUTTON_LAG_AUCTIONHOUSE_TOOLTIP`: Auction House Lag
+- `BUTTON_LAG_CHAT_TOOLTIP`: Chat Message Lag
+- `BUTTON_LAG_LOOT_TOOLTIP`: Loot Lag
+- `BUTTON_LAG_MAIL_TOOLTIP`: In Game Mail Lag
+- `BUTTON_LAG_MOVEMENT_TOOLTIP`: Movement Lag
+- `BUTTON_LAG_SPELL_TOOLTIP`: Spell and Ability Lag
+- `BY_SOURCE_COMBATLOG_TOOLTIP`: Line color based on caster.
+- `BY_TARGET_COMBATLOG_TOOLTIP`: Line color based on target.
+- `CA_GATE_TOOLTIP_FORMAT_GLOBAL`: Spend |cffFFFFFF%d|r more Talent Essence points in |cffFFFFFFany|r tree to unlock rows below
+- `CA_GATE_TOOLTIP_FORMAT_LOCAL`: Spend |cffFFFFFF%d|r more Talent Essence in |cffFFFFFFcurrent|r tree to unlock this row
+- `CALENDAR_TOOLTIP_AUTOAPPROVE`: If checked, invitees whom respond to this event will have their status approved automatically; otherwise, you will have to approve them manually.
+- `CALENDAR_TOOLTIP_AVAILABLEBUTTON`: Sets your status to Accepted for this event.
+- `CALENDAR_TOOLTIP_DECLINEBUTTON`: Sets your status to Declined for this event.
+- `CALENDAR_TOOLTIP_INVITE_RESPONDED`: Responded on:
+- `CALENDAR_TOOLTIP_INVITE_TOTALS`: Confirmed/Accepted/Signed Up Invites
+- `CALENDAR_TOOLTIP_INVITEMEMBERS_BUTTON_PARTY`: Invite Accepted and Confirmed players to your Party.
+- `CALENDAR_TOOLTIP_INVITEMEMBERS_BUTTON_RAID`: Invite Accepted and Confirmed players to your Raid.
+- `CALENDAR_TOOLTIP_LOCKEVENT`: If checked, invitees will be unable to respond to this event.
+- `CALENDAR_TOOLTIP_MASSINVITE`: A Mass Invite will populate your invite list based on a filter.|n|nNOTE: A Mass Invite clears your current invite list.
+- `CALENDAR_TOOLTIP_REMOVEBUTTON`: Remove this event from your Calendar.
+- `CALENDAR_TOOLTIP_REMOVESIGNUPBUTTON`: Remove yourself from this event.
+- `CALENDAR_TOOLTIP_SIGNUPBUTTON`: Add yourself to this event.
+- `CALENDAR_TOOLTIP_TENTATIVEBUTTON`: Sets your status to Tentative for this event.
+- `CHARACTER_SPECIFIC_KEYBINDING_TOOLTIP`: Click this to toggle between general key bindings and key bindings specific to this character.
+- `COMBAT_RATING_NAME1`: Weapon Skill
+- `COMBAT_RATING_NAME10`: Crit Rating
+- `COMBAT_RATING_NAME11`: Crit Rating
+- `COMBAT_RATING_NAME15`: Resilience
+- `COMBAT_RATING_NAME2`: Defense Rating
+- `COMBAT_RATING_NAME24`: Expertise
+- `COMBAT_RATING_NAME3`: Dodge Rating
+- `COMBAT_RATING_NAME4`: Parry Rating
+- `COMBAT_RATING_NAME5`: Block Rating
+- `COMBAT_RATING_NAME6`: Hit Rating
+- `COMBAT_RATING_NAME7`: Hit Rating
+- `COMBAT_RATING_NAME8`: Hit Rating
+- `COMBAT_RATING_NAME9`: Crit Rating
+- `CORPSE_TOOLTIP`: Corpse of %s
+- `CR_BLOCK_TOOLTIP`: Block Rating of %d adds %.2f%% Block ⏎ Your block stops %d damage.
+- `CR_CRIT_MELEE_TOOLTIP`: Crit rating %d (+%.2f%% crit chance)
+- `CR_CRIT_RANGED_TOOLTIP`: Crit rating %d (+%.2f%% crit chance)
+- `CR_DODGE_TOOLTIP`: Dodge Rating of %d adds %.2f%% Dodge|n|cff888888(Before diminishing returns)|r
+- `CR_EXPERTISE_TOOLTIP`: Reduces chance to be dodged or parried by %s ⏎ Expertise rating %d (+%d expertise)
+- `CR_HASTE_RATING_TOOLTIP`: Haste rating %d (%.2f%% haste)
+- `CR_HIT_MELEE_TOOLTIP`: Increases your melee chance to hit a target of level %d by %.2f%% ⏎  ⏎ Armor penetration rating %d (Enemy armor reduced by up to %.2f%%).
+- `CR_HIT_RANGED_TOOLTIP`: Increases your ranged chance to hit a target of level %d by %.2f%% ⏎  ⏎ Armor penetration rating %d (Enemy Armor Reduced by up to %.2f%%).
+- `CR_HIT_SPELL_TOOLTIP`: Increases your spell chance to hit a target of level %d by %.2f%%. ⏎  ⏎ Spell Penetration %d (Reduces enemy resistances by %d)
+- `CR_PARRY_TOOLTIP`: Parry Rating of %d adds %.2f%% Parry|n|cff888888(Before diminishing returns)|r
+- `CRAFT_IS_MAKEABLE_TOOLTIP`: Only show recipes that you have the materials to make.
+- `DAMAGE_BONUS_TOOLTIP`: Increases weapon damage
+- `DAMAGE_DONE_TOOLTIP`: The total amount of damage done.
+- `DAMAGE_SHIELD_COMBATLOG_TOOLTIP`: Show messages when a spell or ability deals damage in reaction to a melee swing, such as Thorns.
+- `DAMAGE_TOOLTIP`: Weapon Damage
+- `DEATHS_COMBATLOG_TOOLTIP`: Show messages when something dies.
+- `DEATHS_TOOLTIP`: Number of times you were killed.
+- `DEFAULT_AGILITY_TOOLTIP`: Increases attack power with ranged weapons.|nImproves chance to score a critical hit with all weapons.|nIncreases armor and chance to dodge attacks.
+- `DEFAULT_INTELLECT_TOOLTIP`: Increases the rate at which weapon skills improve.
+- `DEFAULT_SPIRIT_TOOLTIP`: Increases health and mana regeneration rates.
+- `DEFAULT_STAMINA_TOOLTIP`: Increases health points.
+- `DEFAULT_STAT1_TOOLTIP`: Increases Attack Power by %d
+- `DEFAULT_STAT2_TOOLTIP`: Increases Critical Hit chance by %.2f%%|nIncreases Armor by %d
+- `DEFAULT_STAT3_TOOLTIP`: Increases Health by %d
+- `DEFAULT_STAT4_TOOLTIP`: Increases Mana by %d|nIncreases Spell Critical Hit by %.2f%%
+- `DEFAULT_STAT5_TOOLTIP`: Increases Health Regeneration by %d Per Second while not in combat
+- `DEFAULT_STATARMOR_TOOLTIP`: Reduces Physical Damage taken by %0.2f%%
+- `DEFAULT_STATDEFENSE_TOOLTIP`: Defense Rating %d (+%d Defense)|nIncreases chance to Dodge, Block and Parry by %.2f%%|nDecreases chance to be hit and critically hit by %.2f%%|n|cff888888(Before diminishing returns)|r
+- `DEFAULT_STATSPELLBONUS_TOOLTIP`: Bonus damage to spell attacks.
+- `DEFENSE`: Defense
+- `DEFENSE_ABBR`: Def
+- `DEFENSE_TOOLTIP`: Defense Rating
+- `DISPEL_AURA_COMBATLOG_TOOLTIP`: Show when an aura is removed, broken, or stolen.
+- `DISPLAY_ON_CHAR_TOOLTIP`: Checking this will show any selected auction items on your character. ⏎  ⏎ CTRL-Left Clicking any equippable item in the game will also allow you to try it on your character.
+- `DRUID_INTELLECT_TOOLTIP`: Increases mana points and chance to score a critical hit with spells. ⏎ Increases the rate at which weapon skills improve.
+- `DUNGEON_GROUP_FOUND_TOOLTIP`: A Dungeon group has been found.
+- `ENCHANT_AURA_COMBATLOG_TOOLTIP`: Show when a weapon enchantment is gained or removed.
+- `ENTIRE_LINE_COMBATLOG_TOOLTIP`: Color the entire line based on the selection below.
+- `ENVIRONMENTAL_DAMAGE_COMBATLOG_TOOLTIP`: Show messages when someone takes damage from falling, drowning or swimming in lava.
+- `EQUIPMENT_MANAGER_ITEMS_MISSING_TOOLTIP`: %d %s |cffff0000(%d missing)
+- `ERR_CANT_EQUIP_RATING`: You don't have the personal or team rating required to buy that item
+- `EXHAUST_TOOLTIP1`: |cffffd200%s|r ⏎ |cffffffff%d%% of normal experience ⏎ gained from monsters.|r
+- `EXHAUST_TOOLTIP2`:  ⏎ |cffff0000You should rest at an Inn.|r
+- `EXHAUST_TOOLTIP3`:  ⏎  ⏎ In this condition, you can get ⏎ %d more monster experience ⏎ before the next rest state.
+- `EXHAUST_TOOLTIP4`:  ⏎  ⏎ |cffffd200Resting|r ⏎ |cffffffffYou must rest for %d additional ⏎ minutes to become|r |cffffd200Fully Rested|r|cffffffff.|r
+- `EXPERTISE_ABBR`: Expr
+- `FILTER_BY_ENEMIES_COMBATLOG_TOOLTIP`: Actions performed by hostile creatures and pets.
+- `FILTER_BY_FRIENDS_COMBATLOG_TOOLTIP`: Actions performed by friendly players, pets, and creatures.
+- `FILTER_BY_HOSTILE_PLAYERS_COMBATLOG_TOOLTIP`: Actions performed by hostile players.
+- `FILTER_BY_ME_COMBATLOG_TOOLTIP`: Actions performed by you, your traps, and your spells.
+- `FILTER_BY_NEUTRAL_COMBATLOG_TOOLTIP`: Actions performed by neutral creatures.
+- `FILTER_BY_PET_COMBATLOG_TOOLTIP`: Actions performed by your pets, summoned guardians, and charmed players.
+- `FILTER_BY_UNKNOWN_COMBATLOG_TOOLTIP`: Actions performed by undefined sources such as falling, acid, or lava.
+- `FILTER_TO_FRIENDS_COMBATLOG_TOOLTIP`: Actions performed on friendly players, pets, and creatures.
+- `FILTER_TO_HOSTILE_COMBATLOG_TOOLTIP`: Actions performed on hostile pets and creatures.
+- `FILTER_TO_HOSTILE_PLAYERS_COMBATLOG_TOOLTIP`: Actions performed on hostile players.
+- `FILTER_TO_ME_COMBATLOG_TOOLTIP`: Actions performed on you.
+- `FILTER_TO_NEUTRAL_COMBATLOG_TOOLTIP`: Actions performed on neutral creatures.
+- `FILTER_TO_PET_COMBATLOG_TOOLTIP`: Actions performed on your pets, summoned guardians, and charmed players.
+- `FILTER_TO_UNKNOWN_COMBATLOG_TOOLTIP`: Actions performed on invisible targets.
+- `FIRST_AVAILABLE_TOOLTIP`: Join the queue to enter the first available battleground. If you select "first available" and another party member enters a "first available" battleground, then your preference will be changed to that battleground.
+- `FRIENDS_LIST_STATUS_TOOLTIP`: Status: |cffffffff%s
+- `FRIENDS_TOOLTIP_TOO_MANY_CHARACTERS`: (%d more |4character:characters;)
+- `FRIENDS_TOOLTIP_WOW_TOON_TEMPLATE`: %1$s, %2$s %3$s %4$s
+- `FULL_TEXT_COMBATLOG_TOOLTIP`: Show combat log entries as full sentences.
+- `GAMETIME_TOOLTIP_CALENDAR_INVITES`: You have pending calendar invites.
+- `GAMETIME_TOOLTIP_TOGGLE_CALENDAR`: Click to show the calendar.
+- `GAMETIME_TOOLTIP_TOGGLE_CLOCK`: Click to show clock settings.
+- `GLYPH_SLOT_REMOVE_TOOLTIP`: <Shift Right Click to Remove>
+- `GLYPH_SLOT_TOOLTIP1`: Unlocked at level 15.
+- `GLYPH_SLOT_TOOLTIP2`: Unlocked at level 15.
+- `GLYPH_SLOT_TOOLTIP3`: Unlocked at level 50.
+- `GLYPH_SLOT_TOOLTIP4`: Unlocked at level 30.
+- `GLYPH_SLOT_TOOLTIP5`: Unlocked at level 70.
+- `GLYPH_SLOT_TOOLTIP6`: Unlocked at level 80.
+- `GMSURVEYRATING1`: Bad
+- `GMSURVEYRATING2`: Poor
+- `GMSURVEYRATING3`: Average
+- `GMSURVEYRATING4`: Good
+- `GMSURVEYRATING5`: Excellent
+- `GUIDE_TOOLTIP`: Indicates that you have some dungeon experience and are comfortable instructing the group in how to overcome the encounters.
+- `GUILDADDRANK_BUTTON_TOOLTIP`: Click to add rank
+- `GUILDCONTROL_OPTION15_TOOLTIP`: Use guild funds for repairs
+- `GUILDCONTROL_OPTION16_TOOLTIP`: Withdraw gold from the guild bank
+- `GUILDMOTD_BUTTON_TOOLTIP`: Click to View the Guild Message Of The Day
+- `GUILDNOTE_BUTTON_TOOLTIP`: Click to View your Guild's Message of the Day
+- `GUILDOFFICERNOTE_BUTTON_TOOLTIP`: Click to View the selected player's Officer's Note
+- `GUILDREMOVERANK_BUTTON_TOOLTIP`: Click to remove this rank
+- `HARMFUL_AURA_COMBATLOG_TOOLTIP`: Show when you gain or lose a harmful aura.
+- `HEALING_DONE_TOOLTIP`: The total amount of healing done.
+- `HIGHLIGHT_ABILITY_COMBATLOG_TOOLTIP`: Highlight ability names in combat messages.
+- `HIGHLIGHT_DAMAGE_COMBATLOG_TOOLTIP`: Highlight damage numbers in combat messages.
+- `HIGHLIGHT_KILL_COMBATLOG_TOOLTIP`: Highlights the entire line when you or a party member makes a kill.
+- `HIGHLIGHT_SCHOOL_COMBATLOG_TOOLTIP`: Highlight the school of a spell in combat messages.
+- `HONOR_ESTIMATED_TOOLTIP`: Honor Gained Today
+- `HONOR_GAINED_TOOLTIP`: Total honor gained.
+- `HONORABLE_KILLS_TOOLTIP`: Enemy players that you or the group you are in did damage to before they died
+- `HUNTER_AGILITY_TOOLTIP`: Increases attack power with both melee and ranged weapons, and improves chance to score a critical hit with all weapons.|nIncreases armor and chance to dodge attacks.
+- `HUNTER_INTELLECT_TOOLTIP`: Increases mana points and chance to score a critical hit with spells. ⏎ Increases the rate at which weapon skills improve.
+- `INBOX_TOO_MUCH_MAIL_TOOLTIP`: Not all of your mail can be displayed.|nPlease delete some mail to make room.
+- `INTELLECT_TOOLTIP`: Increases Mana points as well as chance to Critical Hit ⏎ with magic spells. Intellect also grants a higher chance ⏎ to increase melee skills. (It does not affect professions ⏎ though.)  
+- `INVENTORY_TOOLTIP`: Inventory
+- `ITEM_MOD_ARMOR_PENETRATION_RATING`: Increases your armor penetration rating by %d.
+- `ITEM_MOD_ARMOR_PENETRATION_RATING_SHORT`: Armor Penetration Rating
+- `ITEM_MOD_BLOCK_RATING`: Increases your shield block rating by %d.
+- `ITEM_MOD_BLOCK_RATING_SHORT`: Block Rating
+- `ITEM_MOD_CRIT_MELEE_RATING`: Improves melee critical strike rating by %d.
+- `ITEM_MOD_CRIT_MELEE_RATING_SHORT`: Critical Strike Rating (Melee)
+- `ITEM_MOD_CRIT_RANGED_RATING`: Improves ranged critical strike rating by %d.
+- `ITEM_MOD_CRIT_RANGED_RATING_SHORT`: Critical Strike Rating (Ranged)
+- `ITEM_MOD_CRIT_RATING`: Improves critical strike rating by %d.
+- `ITEM_MOD_CRIT_RATING_SHORT`: Critical Strike Rating
+- `ITEM_MOD_CRIT_SPELL_RATING`: Improves spell critical strike rating by %d.
+- `ITEM_MOD_CRIT_SPELL_RATING_SHORT`: Critical Strike Rating (Spell)
+- `ITEM_MOD_CRIT_TAKEN_MELEE_RATING`: Improves melee critical avoidance rating by %d.
+- `ITEM_MOD_CRIT_TAKEN_MELEE_RATING_SHORT`: Critical Strike Avoidance Rating (Melee)
+- `ITEM_MOD_CRIT_TAKEN_RANGED_RATING`: Improves ranged critical avoidance rating by %d.
+- `ITEM_MOD_CRIT_TAKEN_RANGED_RATING_SHORT`: Critical Strike Avoidance Rating (Ranged)
+- `ITEM_MOD_CRIT_TAKEN_RATING`: Improves critical avoidance rating by %d.
+- `ITEM_MOD_CRIT_TAKEN_RATING_SHORT`: Critical Strike Avoidance Rating
+- `ITEM_MOD_CRIT_TAKEN_SPELL_RATING`: Improves spell critical avoidance rating by %d.
+- `ITEM_MOD_CRIT_TAKEN_SPELL_RATING_SHORT`: Critical Strike Avoidance Rating (Spell)
+- `ITEM_MOD_DEFENSE_SKILL_RATING`: Increases defense rating by %d.
+- `ITEM_MOD_DEFENSE_SKILL_RATING_SHORT`: Defense Rating
+- `ITEM_MOD_DODGE_RATING`: Increases your dodge rating by %d.
+- `ITEM_MOD_DODGE_RATING_SHORT`: Dodge Rating
+- `ITEM_MOD_EXPERTISE_RATING`: Increases your expertise rating by %d.
+- `ITEM_MOD_EXPERTISE_RATING_SHORT`: Expertise Rating
+- `ITEM_MOD_HASTE_MELEE_RATING`: Improves melee haste rating by %d.
+- `ITEM_MOD_HASTE_MELEE_RATING_SHORT`: Haste Rating (Melee)
+- `ITEM_MOD_HASTE_RANGED_RATING`: Improves ranged haste rating by %d.
+- `ITEM_MOD_HASTE_RANGED_RATING_SHORT`: Haste Rating (Ranged)
+- `ITEM_MOD_HASTE_RATING`: Improves haste rating by %d.
+- `ITEM_MOD_HASTE_RATING_SHORT`: Haste Rating
+- `ITEM_MOD_HASTE_SPELL_RATING`: Improves spell haste rating by %d.
+- `ITEM_MOD_HASTE_SPELL_RATING_SHORT`: Haste Rating (Spell)
+- `ITEM_MOD_HIT_MELEE_RATING`: Improves melee hit rating by %d.
+- `ITEM_MOD_HIT_MELEE_RATING_SHORT`: Hit Rating (Melee)
+- `ITEM_MOD_HIT_RANGED_RATING`: Improves ranged hit rating by %d.
+- `ITEM_MOD_HIT_RANGED_RATING_SHORT`: Hit Rating (Ranged)
+- `ITEM_MOD_HIT_RATING`: Improves hit rating by %d.
+- `ITEM_MOD_HIT_RATING_SHORT`: Hit Rating
+- `ITEM_MOD_HIT_SPELL_RATING`: Improves spell hit rating by %d.
+- `ITEM_MOD_HIT_SPELL_RATING_SHORT`: Hit Rating (Spell)
+- `ITEM_MOD_HIT_TAKEN_MELEE_RATING`: Improves melee hit avoidance rating by %d.
+- `ITEM_MOD_HIT_TAKEN_MELEE_RATING_SHORT`: Hit Avoidance Rating (Melee)
+- `ITEM_MOD_HIT_TAKEN_RANGED_RATING`: Improves ranged hit avoidance rating by %d.
+- `ITEM_MOD_HIT_TAKEN_RANGED_RATING_SHORT`: Hit Avoidance Rating (Ranged)
+- `ITEM_MOD_HIT_TAKEN_RATING`: Improves hit avoidance rating by %d.
+- `ITEM_MOD_HIT_TAKEN_RATING_SHORT`: Hit Avoidance Rating
+- `ITEM_MOD_HIT_TAKEN_SPELL_RATING`: Improves spell hit avoidance rating by %d.
+- `ITEM_MOD_HIT_TAKEN_SPELL_RATING_SHORT`: Hit Avoidance Rating (Spell)
+- `ITEM_MOD_PARRY_RATING`: Increases your parry rating by %d.
+- `ITEM_MOD_PARRY_RATING_SHORT`: Parry Rating
+- `ITEM_MOD_RESILIENCE_RATING`: Improves your resilience rating by %d.
+- `ITEM_MOD_RESILIENCE_RATING_SHORT`: Resilience Rating
+- `ITEM_NAMES_SHOW_BRACES_COMBATLOG_TOOLTIP`: Show braces around item names.
+- `ITEM_REQ_ARENA_RATING`: Requires personal and team arena rating of %d
+- `ITEM_REQ_ARENA_RATING_3V3`: Requires personal and team arena rating of %d|nin 3v3 or 5v5 brackets
+- `ITEM_REQ_ARENA_RATING_5V5`: Requires personal and team arena rating of %d|nin 5v5 brackets
+- `ITUNES_SHOW_ALL_TRACK_CHANGES_TOOLTIP`: Show track names in a pop up window automatically when tracks change in iTunes.
+- `ITUNES_SHOW_FEEDBACK_TOOLTIP`: Show track names in a pop up window when you change tracks using the iTunes remote.
+- `JOIN_AS_GROUP_TOOLTIP`: A group leader may select this option to add the entire group to the battleground queue. Your group will enter the battleground at the same time.
+- `KILLING_BLOW_TOOLTIP`: Enemy players to whom you have personally delivered the killing blow.
+- `KILLS_COMBATLOG_TOOLTIP`: Show messages when a member of your party kills something.
+- `LEADER_TOOLTIP`: Indicates that you are willing to lead a group.
+- `LFG_DISABLED_LFM_TOOLTIP`: You cannot Look For Group while Looking For More.
+- `LFG_DISABLED_PARTY_TOOLTIP`: You cannot Look For Group while in a party.
+- `LFG_TOOLTIP_ROLES`: Roles:
+- `LFM_DISABLED_LFG_TOOLTIP`: You must either be in a party or currently be looking for a group to join Looking For More.
+- `LINK_TRADESKILL_TOOLTIP`: Click here to create a link to your profession.
+- `MAGE_INTELLECT_TOOLTIP`: Increases mana points and chance to score a critical hit with spells. ⏎ Increases the rate at which weapon skills improve.
+- `MAIL_LETTER_TOOLTIP`: Click to make a permanent ⏎ copy of this letter.
+- `MANA_REGEN`: Mana Regen
+- `MANA_REGEN_ABBR`: Regen
+- `MANA_REGEN_FROM_SPIRIT`: Increases Mana Regeneration by %d Per 5 Seconds while not casting
+- `MANA_REGEN_TOOLTIP`: %d mana regenerated every 5 seconds while not casting ⏎ %d mana regenerated every 5 seconds while casting
+- `MEETINGSTONE_TOOLTIP`: Looking for more for %s
+- `MELEE_ATTACK_POWER_TOOLTIP`: Increases damage with melee weapons by %.1f damage per second.
+- `MELEE_COMBATLOG_TOOLTIP`: Shows natural melee swings.
+- `MINIMAP_TRACKING_TOOLTIP_NONE`: Click to choose tracking type
+- `MOVIE_RECORDING_AIC_TOOLTIP`: Exclusive to MacOS X. This codec is the fastest to compress.
+- `MOVIE_RECORDING_CODEC_TOOLTIP`: Changes the compression method.
+- `MOVIE_RECORDING_COMPRESS_TOOLTIP`: This will search for uncompressed movies and ask you if you want to compress, delete or ignore them.
+- `MOVIE_RECORDING_COMPRESSING_CANCEL_NEWBIE_TOOLTIP`: This will finish the compression early. You will lose the part that is still not compressed. The part that is currently compressed will be saved on your hard drive.
+- `MOVIE_RECORDING_COMPRESSING_CANCEL_TOOLTIP`: Cancel Compression
+- `MOVIE_RECORDING_DATA_RATE_TOOLTIP`: This is how much data needs to be written to your hard drive every second. If the game becomes very choppy while recording then it might be that the data rate is too high for your hard drive. The game will stop recording if it cannot write the data fast enough.
+- `MOVIE_RECORDING_DV_TOOLTIP`: DV is the primary codec for most camcorders and iMovie.
+- `MOVIE_RECORDING_ENABLE_COMPRESSION_TOOLTIP`: If this is checked, the movie will be compressed when you stop recording. Otherwise, you will need to use the compress button to finish processing the movies.
+- `MOVIE_RECORDING_ENABLE_CURSOR_TOOLTIP`: If this is checked, you will see the cursor in the movie. Regardless of this setting, you will see the cursor while playing.
+- `MOVIE_RECORDING_ENABLE_GUI_TOOLTIP`: If this is checked, you will see the user interface in the movie. Regardless of this setting, you will see the user interface while playing.
+- `MOVIE_RECORDING_ENABLE_ICON_TOOLTIP`: If this is checked, you will see a movie camera icon appear on the minimap frame while recording. If the user interface is recorded, this will also appear in the movie.
+- `MOVIE_RECORDING_ENABLE_RECOVER_TOOLTIP`: If this is checked, the game will offer the choice of compressing, ignoring, or deleting any pending movies when you log in.
+- `MOVIE_RECORDING_ENABLE_SOUND_TOOLTIP`: If this is checked, sound will be recorded in the movie.
+- `MOVIE_RECORDING_FRAMERATE_TOOLTIP`: Changes the framerate of the movie. If you choose a fixed framerate, the game framerate will be capped to this while recording. Reduce to increase performance. 
+- `MOVIE_RECORDING_H264_TOOLTIP`: This codec is supported natively by Apple devices like the iPod, iPhone and AppleTV. This codec has the best ratio quality/size but it is also the slowest to compress.
+- `MOVIE_RECORDING_MJPEG_TOOLTIP`: This codec is faster to compress than H.264 but it will generate a bigger file. 
+- `MOVIE_RECORDING_MPEG4_TOOLTIP`: MPEG-4 is supported by many digital cameras and iMovie.
+- `MOVIE_RECORDING_QUALITY_TOOLTIP`: Controls the movie quality. This will affect the final compression. Increasing the quality will also increase the amount of disk space used by the movie and the compression speed.
+- `MOVIE_RECORDING_RESOLUTION_TOOLTIP`: Changes the resolution of the movie. You can record a longer movie if the resolution is smaller.
+- `MOVIE_RECORDING_TIME_TOOLTIP`: This is how long you can record a movie before you run out of disk space. The game will stop recording after that time.
+- `MULTI_CAST_TOOLTIP_NO_TOTEM`: No Totem
+- `NEWBIE_TOOLTIP_ABANDONQUEST`: Abandons the selected quest, removing it from the Quest Log. Any quest that you abandon can be accepted again at some later date. There is no penalty for abandoning a quest.
+- `NEWBIE_TOOLTIP_ACHIEVEMENT`: View information about your achievements and statistics.
+- `NEWBIE_TOOLTIP_ADDFRIEND`: Adds a player to your friends list. You will be notified whenever a friend logs on or off. Other players do not know whether they are on your friends list.
+- `NEWBIE_TOOLTIP_ADDMEMBER`: Adds a new player to the guild.
+- `NEWBIE_TOOLTIP_ADDTEAMMEMBER`: Adds a new player to the team.
+- `NEWBIE_TOOLTIP_ALLIANCE`: A proud member of the Alliance, opposed to members of the Horde (Orcs, Trolls, Tauren, Undead, Blood Elves).
+- `NEWBIE_TOOLTIP_AUTO_JOIN_VOICE`: Allows the automatic joining of ⏎ voice chat when not already ⏎ in another voice chat session.
+- `NEWBIE_TOOLTIP_BATTLEFIELD_GROUP_JOIN`: If you are the leader of a group, this button will add your current group to the battleground queue. Your group will be guaranteed to get into the same battleground instance at the same time.  Any group member added after you click this button or a group member in a queue for another battleground will not be guaranteed entrance to the same battleground.
+- `NEWBIE_TOOLTIP_BATTLEFIELDMINIMAP_OPTIONS`: Right-click to get a list of customizable options for this window. Left-click and drag to move the window.
+- `NEWBIE_TOOLTIP_CHANNELPULLOUT_OPTIONS`: Right-click to get a list of customizable options for this window. Left-click and drag to move the window.
+- `NEWBIE_TOOLTIP_CHANNELTAB`: Allows you to view or modify your text and voice chat channels.
+- `NEWBIE_TOOLTIP_CHARACTER`: Information about your character, including equipment, combat statistics, skills, and reputation.
+- `NEWBIE_TOOLTIP_CHAT_OVERFLOW`: Not all chat tabs can be displayed. Left-click to see all chat tabs.
+- `NEWBIE_TOOLTIP_CHATMENU`: Commands used for communicating with others. With the Chat menu, you can talk to people standing nearby, send a private message to one person, chat with party members, wave at a friend, or create a macro.
+- `NEWBIE_TOOLTIP_CHATOPTIONS`: Right-click to get a list of customizable options for this window. Left-click and drag to move the window.
+- `NEWBIE_TOOLTIP_DEMOTE`: Demotes the selected player one rank lower.
+- `NEWBIE_TOOLTIP_DISHONORABLE_KILLS`: Each time you assist in killing a civilian in PvP that is too low of a level to give you experience (a gray level number), you will get a dishonorable kill.   Each dishonorable kill you get immediately reduces your overall ranking slightly, and each additional dishonorable kill you get during a single day has a larger effect than the last one.   Dishonorable kills are directly applied to your ranking.
+- `NEWBIE_TOOLTIP_DISPLAY_CHANNEL_PULLOUT`: Click and drag to display a roster window that lists players with voice chat enabled in this channel.
+- `NEWBIE_TOOLTIP_ENCHANTSLOT`: Drop an item into this slot to permit other players to unlock a container, or enchant or poison an item. An item placed in this slot will not be traded; rather, it will simply return to its owner's inventory.
+- `NEWBIE_TOOLTIP_ENTER_BATTLEGROUND`: Join the queue to enter this battleground when space becomes available.  This will result in a longer wait than selecting "First Available".
+- `NEWBIE_TOOLTIP_EQUIPMENT_MANAGER`: Use the Equipment Manager to save Equipment Sets and switch back and forth between them quickly later.
+- `NEWBIE_TOOLTIP_EQUIPMENT_MANAGER_IGNORE_SLOT`: Prevents what you're wearing here from being saved with Equipment Sets.
+- `NEWBIE_TOOLTIP_EQUIPMENT_MANAGER_PLACE_IN_BAGS`: Take off this piece of equipment and put it in your bags.
+- `NEWBIE_TOOLTIP_EQUIPMENT_MANAGER_UNIGNORE_SLOT`: Stops preventing what you're wearing here from being saved with Equipment Sets.
+- `NEWBIE_TOOLTIP_FIRST_AVAILABLE`: Join the queue to enter the first available battleground. If you select "First Available" and another party member enters a "First Available" battleground, then your preference will be changed to that battleground. 
+- `NEWBIE_TOOLTIP_FRAMERATE`: Indicates how smoothly the game animates. Low framerate can be improved by changing your video options.
+- `NEWBIE_TOOLTIP_FRIENDSTAB`: Allows you to manage a list of players you enjoy playing with. You receive notifications of friends logging on or off.
+- `NEWBIE_TOOLTIP_GROUPINVITE`: Invites the selected player to join a group.
+- `NEWBIE_TOOLTIP_GUILD_INFORMATION`: Click to see additional information about your guild. If you are an officer or the guild leader, you can put information here for your guild members to read.
+- `NEWBIE_TOOLTIP_GUILD_MEMBER_OPTIONS`: Right-click a guild member for more options.
+- `NEWBIE_TOOLTIP_GUILDCONTROL`: Allows you to customize the names of each rank in your guild, along with its privileges.
+- `NEWBIE_TOOLTIP_GUILDGROUPINVITE`: Invites the selected guild member to join a group.
+- `NEWBIE_TOOLTIP_GUILDPUBLICNOTE`: Click to view your public note. This is information that other players will see about you in the guild UI. If you click on the note itself, you will be able to edit it.
+- `NEWBIE_TOOLTIP_GUILDREMOVE`: Removes the selected player from the guild.
+- `NEWBIE_TOOLTIP_GUILDTAB`: Allows you to view information about your guild, and players in it. If you are an officer, you can also manage your guild from this tab.
+- `NEWBIE_TOOLTIP_HEALTHBAR`: The amount of health you currently have. If your health reaches zero, you will die. Health automatically regenerates when you are out of combat.
+- `NEWBIE_TOOLTIP_HELP`: Access the Online Knowledge Base or speak to a Game Master (GM) about a problem you are having. 
+- `NEWBIE_TOOLTIP_HONOR_CONTRIBUTION_POINTS`: Honor is what you gain by making honorable kills in PvP combat.   How much honor you gain per kill is determined by how much damage you (or your group) did to the player that was killed, with more damage done equaling more honor.   This honor gain is split amongst the members of your group or raid group.   Also you will gain less honor for killing the same player over and over again in a short period of time, so after a few kills of the same player you will get little or no honor from killing them.
+- `NEWBIE_TOOLTIP_HONOR_STANDING`: Standing is how you are doing compared to all other players on your side (Horde or Alliance).   If your standing is 150, then there were 149 players who gained more honor than you did during that time period. You must get at least 25 Honorable Kills in a week in order to be eligible to gain Standing and Rank.
+- `NEWBIE_TOOLTIP_HONORABLE_KILLS`: Each time you or a group you are part of does damage to an enemy player in PvP that is subsequently killed you gain an honorable kill.   You only get an honorable kill if the target’s difficulty is green or better (the target would give you experience if it were a monster).    Only enemy players give honorable kills.
+- `NEWBIE_TOOLTIP_HORDE`: A proud member of the Horde, opposed to members of the Alliance (Night Elves, Dwarves, Humans, Gnomes, Draenei).
+- `NEWBIE_TOOLTIP_IGNOREPLAYER`: Adds a player to your ignore list. You will no longer see messages or other text from players on your ignore list, nor will these players be able to communicate with you in any other way.
+- `NEWBIE_TOOLTIP_IGNORETAB`: Allows you to modify the list of players whom you are currently ignoring.
+- `NEWBIE_TOOLTIP_LATENCY`: The time it takes to talk with the game server. Consistently high (red) latencies may indicate a problem with your Internet connection.
+- `NEWBIE_TOOLTIP_LFGPARENT`: A tool to help you find a group to join or find additional players to complete your newly created or existing group.
+- `NEWBIE_TOOLTIP_LFMTAB`: Click here to look for members to add to your existing group.
+- `NEWBIE_TOOLTIP_MAINMENU`: Modify your settings, change your hotkeys or exit the game.
+- `NEWBIE_TOOLTIP_MANABAR0`: The amount of mana you currently have. Players require mana in order to cast spells. Mana automatically regenerates if you have not cast a spell in the past five seconds.
+- `NEWBIE_TOOLTIP_MANABAR1`: Warriors (and Druids in Bear Form or Dire Bear Form) require Rage in order to use their abilities.
+- `NEWBIE_TOOLTIP_MANABAR2`: Hunters require focus to use their abilities.  Focus generates while standing still.
+- `NEWBIE_TOOLTIP_MANABAR3`: Rogues (and Druids in Cat Form) require Energy in order to use their abilities.
+- `NEWBIE_TOOLTIP_MANABAR4`: The amount of happiness your pet currently has. Content pets inflict normal damage on their enemies, whereas Happy pets inflict enhanced damage, and unhappy pets inflict reduced damage. Happiness goes down when your pet dies or as it grows hungry, while feeding your pet will increase its happiness.
+- `NEWBIE_TOOLTIP_MEMORY`: How much memory your AddOns are using. You can get to the addon management page from the character select screen.
+- `NEWBIE_TOOLTIP_MINIMAPTOGGLE`: Toggle display of the minimap.
+- `NEWBIE_TOOLTIP_MUTEPLAYER`: Adds a player to your mute list. You will no longer hear voice chat from players on your mute list.
+- `NEWBIE_TOOLTIP_PARTYOPTIONS`: If you belong to a party, you can right-click your portrait to bring up the Party Options menu. This menu will allow you to quit the party or see what looting rules the party is using. A party leader can add or remove party members, as well as change the party's looting rules.
+- `NEWBIE_TOOLTIP_PLAYEROPTIONS`: Right-click to bring up special commands for interacting with another player. You can inspect their equipment, issue a party invite, initiate a trade, or challenge a player to a duel. A group leader can promote or remove that player from the group.
+- `NEWBIE_TOOLTIP_PROMOTE`: Promotes the selected player one rank higher.
+- `NEWBIE_TOOLTIP_PVP`: View information about your honor and your arena team.
+- `NEWBIE_TOOLTIP_PVPFFA`: You can now attack and be attacked by any player in the game.
+- `NEWBIE_TOOLTIP_QUESTLOG`: A list of all the active quests you currently have. You can have up to 25 active quests at one time.
+- `NEWBIE_TOOLTIP_RAF_SUMMON_LINKED`: Click here to summon a linked party member.
+- `NEWBIE_TOOLTIP_RAIDTAB`: Allows you to view or modify your raid group. Raid groups are groups of more than 5 people used to defeat very difficult challenges at high levels.
+- `NEWBIE_TOOLTIP_RANK`: Rank is the final result of all the honor system calculations.  Based upon a comparison between your standing for the week versus your current rank, your rank may either rise, fall, or stay the same.  Higher level players rise more quickly in rank (and fall more slowly) than lower level players.  In addition, rank increases more quickly at low ranks than at high ranks.
+- `NEWBIE_TOOLTIP_RANK_POSITION`: Your position within the rank. This bar will tell you how close you are to attaining the next rank or falling to the previous rank. This will only be updated each week when ranking is updated.
+- `NEWBIE_TOOLTIP_REMOVEFRIEND`: Removes the selected player from your friends list.
+- `NEWBIE_TOOLTIP_REMOVEPLAYER`: Removes the selected player from your ignore list.
+- `NEWBIE_TOOLTIP_SENDMESSAGE`: Sends a private message to the selected player.
+- `NEWBIE_TOOLTIP_SHAREQUEST`: Shares the selected quest with any party members who are eligible for the quest. Certain quests, such as those granted by items, cannot be shared.
+- `NEWBIE_TOOLTIP_SOCIAL`: Information about other people in the game. You can use the Social window to manage your friends list and ignore list, as well as see who is online.
+- `NEWBIE_TOOLTIP_SPELLBOOK`: To prepare a spell or ability for use, open the Spellbook & Abilities window, left-click the spell or ability and drag it down to your action bar.
+- `NEWBIE_TOOLTIP_STOPIGNORE`: Removes the selected player from your ignore list.
+- `NEWBIE_TOOLTIP_STOPWATCH_PLAYPAUSEBUTTON`: Play/Pause
+- `NEWBIE_TOOLTIP_STOPWATCH_RESETBUTTON`: Reset
+- `NEWBIE_TOOLTIP_TALENTS`: The array of talents available to enhance and specialize your character.
+- `NEWBIE_TOOLTIP_TRACKQUEST`: Add or remove the selected quest from your quest watch list. You can click on a quest in your quest watch list to see the details of that quest.
+- `NEWBIE_TOOLTIP_UNIT_DUEL`: Challenges the selected player to a duel. The first player to reach zero hit points loses the duel.
+- `NEWBIE_TOOLTIP_UNIT_FOLLOW`: Causes you to begin following the selected player. You will automatically continue to follow the player until this auto follow mode is disrupted.
+- `NEWBIE_TOOLTIP_UNIT_FREE_FOR_ALL`: Under free-for-all rules, all group members may loot a monster that they help the group to kill. Money is automatically divided between group members.
+- `NEWBIE_TOOLTIP_UNIT_GROUP_LOOT`: Under group loot rules, players take turns looting just like in round-robin with the exception that all group members will be eligible to roll for items over the loot threshold.
+- `NEWBIE_TOOLTIP_UNIT_INSPECT`: Inspects any armor and weapons that the selected player has equipped.
+- `NEWBIE_TOOLTIP_UNIT_INVITE`: Invites the selected player to join a group.
+- `NEWBIE_TOOLTIP_UNIT_LEAVE_PARTY`: Removes the player from their current party.
+- `NEWBIE_TOOLTIP_UNIT_LOOT_THRESHOLD`: Items of this quality or higher will be able to be rolled on by the group when looted from a monster.
+- `NEWBIE_TOOLTIP_UNIT_MASTER_LOOTER`: Under master-looter rules, the group leader is the only group member allowed to loot items at or above the threshold. Items below threshold and money are distributed via the round robin rules.
+- `NEWBIE_TOOLTIP_UNIT_NEED_BEFORE_GREED`: Under need-before-greed rules, loot is distributed round-robin style.  Any items over the loot threshold can only be rolled on by group members that can use the item.
+- `NEWBIE_TOOLTIP_UNIT_OPT_OUT_LOOT`: If enabled, you will only be able to receive loot by looting quest items, looting items that everyone passes on, or being given loot by the master looter.
+- `NEWBIE_TOOLTIP_UNIT_PET_ABANDON`: Abandons your pet, letting it return to the wild. Once you abandon a pet, you can never regain its companionship.
+- `NEWBIE_TOOLTIP_UNIT_PET_DISMISS`: Dismisses your controlled minion.
+- `NEWBIE_TOOLTIP_UNIT_PET_PAPERDOLL`: Information about your pet, including its combat statistics, spell resistances, and diet.
+- `NEWBIE_TOOLTIP_UNIT_PET_RENAME`: Gives your pet a new name that you specify. A pet can only be renamed once.
+- `NEWBIE_TOOLTIP_UNIT_PROMOTE`: Surrenders your leadership of the group, naming the selected player to succeed you.
+- `NEWBIE_TOOLTIP_UNIT_ROUND_ROBIN`: Under round-robin rules, group members take turns looting the monsters that they help the group to kill. Money is automatically divided between group members.
+- `NEWBIE_TOOLTIP_UNIT_TRADE`: Initiates a trade with the selected player.
+- `NEWBIE_TOOLTIP_UNIT_UNINVITE`: Removes the selected player from the group.
+- `NEWBIE_TOOLTIP_UNIT_VOTE_TO_KICK`: Starts a vote to remove the selected player from the group.
+- `NEWBIE_TOOLTIP_UNMUTE`: Removes the selected player from your mute list.
+- `NEWBIE_TOOLTIP_VOICE_CHAT_SELECTOR`: This menu allows you to select the Voice Chat channel you would like to listen and speak in.  Right click to see a list of available voice chat channels.
+- `NEWBIE_TOOLTIP_WHOTAB`: Allows you to locate other players in the world.
+- `NEWBIE_TOOLTIP_WORLDMAP`: As you explore a zone, more areas of interest will become visible on the world map. You can use left-click to zoom in, or right-click to zoom out.
+- `NEWBIE_TOOLTIP_XPBAR`: The amount of experience (XP) you have earned. The color of the XP bar indicates your rest state: light blue for Rested, and purple for Normal. Rested players earn twice the experience they would normally gain from slaying a monster. Characters become less rested when they kill monsters, and more rested by spending time at or logging out at an inn or city.
+- `OPTION_TOOLTIP_ADVANCED_OBJECTIVES`: Allows you to resize, reposition, collapse and expand the Objectives frame.
+- `OPTION_TOOLTIP_ADVANCED_WORLD_MAP`: Enabling this will allow you to move the smaller world map by right-clicking its title bar.
+- `OPTION_TOOLTIP_AGGRO_WARNING_DISPLAY1`: Never show the aggro warning system.
+- `OPTION_TOOLTIP_AGGRO_WARNING_DISPLAY2`: Only show the aggro warning system in instances.
+- `OPTION_TOOLTIP_AGGRO_WARNING_DISPLAY3`: Only show the aggro warning system while in a party (including raids).
+- `OPTION_TOOLTIP_AGGRO_WARNING_DISPLAY4`: Always show the aggro warning system.
+- `OPTION_TOOLTIP_ALWAYS_SHOW_MULTIBARS`: Check this option to always display extra actionbars.
+- `OPTION_TOOLTIP_AMBIENCE_VOLUME`: Adjusts the ambient sound volume.
+- `OPTION_TOOLTIP_AMBIENT_VOLUME`: Adjusts the ambient sound volume.
+- `OPTION_TOOLTIP_ANIMATION`: PLACE_HOLDER
+- `OPTION_TOOLTIP_ANISOTROPIC`: Increases texture sharpness, particularly for textures viewed at an angle.  Decrease to improve performance.
+- `OPTION_TOOLTIP_ASSIST_ATTACK`: Automatically attack a target when you acquire it by using "/assist".
+- `OPTION_TOOLTIP_AUTO_DISMOUNT_FLYING`: If enabled, your character will automatically dismount before casting while flying.
+- `OPTION_TOOLTIP_AUTO_FOLLOW_SPEED`: Adjust the camera movement speed in Always and Smart following styles.
+- `OPTION_TOOLTIP_AUTO_JOIN_GUILD_CHANNEL`: Check this option to automatically join the Guild Recruitment chat channel based upon whether or not you are in a guild.
+- `OPTION_TOOLTIP_AUTO_LOOT_ALT_KEY`: Use the "ALT" key to Loot when "Auto Loot" is checked, and to Auto Loot when it is not.
+- `OPTION_TOOLTIP_AUTO_LOOT_CTRL_KEY`: Use the "CTRL" key to Loot when "Auto Loot" is checked, and to Auto Loot when it is not.
+- `OPTION_TOOLTIP_AUTO_LOOT_DEFAULT`: Sets Auto Looting as the default action when clicking on lootable things. (Looting when this is checked, or Auto Looting when it is not, is performed by holding the Loot Key / Auto Loot Key)
+- `OPTION_TOOLTIP_AUTO_LOOT_KEY_TEXT`: Key to use to auto loot
+- `OPTION_TOOLTIP_AUTO_LOOT_NONE_KEY`: Do not apply a key.
+- `OPTION_TOOLTIP_AUTO_LOOT_SHIFT_KEY`: Use the "SHIFT" key to Loot when "Auto Loot" is checked, and to Auto Loot when it is not.
+- `OPTION_TOOLTIP_AUTO_QUEST_PROGRESS`: Quests are automatically watched for 5 minutes when you achieve a quest objective.
+- `OPTION_TOOLTIP_AUTO_QUEST_WATCH`: Automatically track quests with objectives as soon as you obtain them.
+- `OPTION_TOOLTIP_AUTO_RANGED_COMBAT`: If enabled, your character will automatically switch between auto attack and auto shot.
+- `OPTION_TOOLTIP_AUTO_SELF_CAST`: When this is enabled, friendly target spells that you cast while you have a non friendly target or no target will automatically be self cast.
+- `OPTION_TOOLTIP_AUTO_SELF_CAST_ALT_KEY`: Use the "ALT" key to cast friendly target spells on yourself even if an enemy is targeted, or there is no target.
+- `OPTION_TOOLTIP_AUTO_SELF_CAST_CTRL_KEY`: Use the "CTRL" key to cast friendly target spells on yourself even if an enemy is targeted, or there is no target.
+- `OPTION_TOOLTIP_AUTO_SELF_CAST_KEY_TEXT`: When held this key will allow self casting, even if an enemy is targeted.
+- `OPTION_TOOLTIP_AUTO_SELF_CAST_NONE_KEY`: No key set.
+- `OPTION_TOOLTIP_AUTO_SELF_CAST_SHIFT_KEY`: Use the "SHIFT" key to cast friendly target spells on yourself even if an enemy is targeted, or there is no target.
+- `OPTION_TOOLTIP_BLOCK_TRADES`: Block all incoming trade requests.
+- `OPTION_TOOLTIP_CAMERA_ALWAYS`: Set the camera to always prefer being behind your character.
+- `OPTION_TOOLTIP_CAMERA_NEVER`: Set the camera to stay where set, and never auto adjust.
+- `OPTION_TOOLTIP_CAMERA_SMART`: Set the camera to stay where placed, except when your character is moving. (only adjusts horizontal position)
+- `OPTION_TOOLTIP_CAMERA_SMARTER`: Set the camera to stay where placed, except when your character is moving.
+- `OPTION_TOOLTIP_CAMERA1`: Set the camera to stay where placed, except when your character is moving. (only adjusts horizontal position)
+- `OPTION_TOOLTIP_CAMERA2`: Set the camera to always prefer being behind your character.
+- `OPTION_TOOLTIP_CAMERA3`: Set the camera to stay where set, and never auto adjust.
+- `OPTION_TOOLTIP_CAMERA4`: Set the camera to stay where placed, except when your character is moving.
+- `OPTION_TOOLTIP_CHARACTER_SHADOWS`: Enables character shadows for all characters within the game.  Disabling this can sometimes improve performance.
+- `OPTION_TOOLTIP_CHAT_BUBBLES`: Shows /say and /yell text in speech bubbles above characters' heads.
+- `OPTION_TOOLTIP_CHAT_LOCKED`: Locks all chat windows so they cannot accidentally be altered.
+- `OPTION_TOOLTIP_CHAT_MOUSE_WHEEL_SCROLL`: Check to make the mouse wheel scroll through chat when the cursor is over a chat window.
+- `OPTION_TOOLTIP_CHAT_WHOLE_WINDOW_CLICKABLE`: Clicking anywhere in a Chat Frame will cause it to receive focus.
+- `OPTION_TOOLTIP_CINEMATIC_SUBTITLES`: Enables subtitles during the intro cinematic.
+- `OPTION_TOOLTIP_CLEAR_AFK`: Automatically exit Away mode ⏎ upon moving or talking.
+- `OPTION_TOOLTIP_CLICK_CAMERA_STYLE`: Determines the way the camera follows the player while in Click-to-Move mode.
+- `OPTION_TOOLTIP_CLICK_CAMERA1`: Sets the camera to follow your character after a brief delay when changing direction with click-to-move. (Recommended Mode)
+- `OPTION_TOOLTIP_CLICK_CAMERA2`: Sets the camera to always be aligned with your character when changing direction with click-to-move.
+- `OPTION_TOOLTIP_CLICK_CAMERA3`: Sets the camera to not move when changing direction with click-to-move.
+- `OPTION_TOOLTIP_CLICK_TO_MOVE`: Use mouse clicks to move your character to destinations.
+- `OPTION_TOOLTIP_CLICKCAMERA_LOCKED`: Sets the camera to always be aligned with your character when changing direction with click-to-move.
+- `OPTION_TOOLTIP_CLICKCAMERA_NEVER`: Sets the camera to not move when changing direction with click-to-move.
+- `OPTION_TOOLTIP_CLICKCAMERA_SMART`: Sets the camera to follow your character after a brief delay when changing direction with click-to-move. (Recommended Mode) 
+- `OPTION_TOOLTIP_COMBAT_TEXT_MODE`: Sets the direction that combat text scrolls.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SCROLL_DOWN`: Scroll combat text down instead of up.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_AURA_FADE`: Shows a message when an aura fades from the player.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_AURAS`: Shows a message when the player gains or loses an aura.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_COMBAT_STATE`: Shows a message when you enter or leave combat. 
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_COMBO_POINTS`: Shows the number of combo points you have each time you acquire a new one.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_DODGE_PARRY_MISS`: Shows attacks against you that dodge, parry, or miss.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_ENERGIZE`: Shows all instant gains of mana, rage, and energy.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_FRIENDLY_NAMES`: Shows the name of a friendly caster when they cast a heal spell on you.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_HONOR_GAINED`: Shows the honor you gain from killing other players.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_LOW_HEALTH_MANA`: Shows a message when you fall below 20% mana or health.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_PERIODIC_ENERGIZE`: Shows all periodic gains of mana, rage, and energy.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_REACTIVES`: Shows when reactive class specific abilities and spells become available (e.g. Overpower for warriors).
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_REPUTATION`: Shows a message when the player gains or loses reputation with a faction.
+- `OPTION_TOOLTIP_COMBAT_TEXT_SHOW_RESISTANCES`: Shows when you resist taking damage from attacks or spells.
+- `OPTION_TOOLTIP_CONSOLIDATE_BUFFS`: Filters certain buffs into a buff consolidation box. Short term buffs are displayed in the box. Very long term buffs are displayed in the box until they are about to expire.
+- `OPTION_TOOLTIP_DEATH_EFFECT`: Uncheck to disable glowing effect while in ghost form. Disabling this can sometimes improve performance.
+- `OPTION_TOOLTIP_DESKTOP_GAMMA`: Use the same gamma settings as your desktop.
+- `OPTION_TOOLTIP_DISABLE_SPAM_FILTER`: Disables spam filtering on chat text.
+- `OPTION_TOOLTIP_DISPLAY_FREE_BAG_SLOTS`: Displays remaining inventory space on the backpack icon.
+- `OPTION_TOOLTIP_ENABLE_ALL_SHADERS`: Enables all pixel shaders.
+- `OPTION_TOOLTIP_ENABLE_AMBIENCE`: Enable ambient sounds.
+- `OPTION_TOOLTIP_ENABLE_BGSOUND`: Enable to allow sounds to play even when World of Warcraft is in the background.
+- `OPTION_TOOLTIP_ENABLE_DSP_EFFECTS`: Special voice modulation effects for Death Knights. Disable to improve performance.
+- `OPTION_TOOLTIP_ENABLE_EMOTE_SOUNDS`: Toggles emote sounds on and off.
+- `OPTION_TOOLTIP_ENABLE_ERROR_SPEECH`: Enables speech from errors (e.g. "Target out of range").
+- `OPTION_TOOLTIP_ENABLE_GROUP_SPEECH`: Enables speech from groupmates.
+- `OPTION_TOOLTIP_ENABLE_HARDWARE`: Enables the use of hardware for 3D sound management. This may alter your sound performance.
+- `OPTION_TOOLTIP_ENABLE_MICROPHONE`: Enables your microphone.
+- `OPTION_TOOLTIP_ENABLE_MUSIC`: Enable background music.
+- `OPTION_TOOLTIP_ENABLE_MUSIC_LOOPING`: Enable to continuously play background music.
+- `OPTION_TOOLTIP_ENABLE_PET_SOUNDS`: Toggles pet idle and aggro sounds on and off.
+- `OPTION_TOOLTIP_ENABLE_REVERB`: Enables reverb sound effects.  This will affect performance.
+- `OPTION_TOOLTIP_ENABLE_SOFTWARE_HRTF`: Enables software emulation for headphone surround sound.
+- `OPTION_TOOLTIP_ENABLE_SOUND`: Enables or disables all sound.
+- `OPTION_TOOLTIP_ENABLE_SOUND_AT_CHARACTER`: Listen to sound from the character's point of view rather than the camera.
+- `OPTION_TOOLTIP_ENABLE_SOUNDFX`: Enables or disables game sound effects.
+- `OPTION_TOOLTIP_ENABLE_STEREO_VIDEO`: Enables stereoscopic (3D) video.
+- `OPTION_TOOLTIP_ENABLE_VOICECHAT`: Voice Chat is not monitored by Blizzard Entertainment, and your gameplay experience may change based on interaction with other players.
+- `OPTION_TOOLTIP_ENVIRONMENT_DETAIL`: Controls how far you can see objects. Decrease to improve performance.
+- `OPTION_TOOLTIP_FARCLIP`: Changes how far you can see. Decreasing this may greatly improve performance.
+- `OPTION_TOOLTIP_FIX_LAG`: Enabling this reduces user interface lag, but may drastically reduce frame rates.
+- `OPTION_TOOLTIP_FOCUS_CAST_ALT_KEY`: Use the "ALT" key to cast targeted spells on your Focus Target.
+- `OPTION_TOOLTIP_FOCUS_CAST_CTRL_KEY`: Use the "CTRL" key to cast targeted spells on your Focus Target.
+- `OPTION_TOOLTIP_FOCUS_CAST_NONE_KEY`: No key set.
+- `OPTION_TOOLTIP_FOCUS_CAST_SHIFT_KEY`: Use the "SHIFT" key to cast targeted spells on your Focus Target.
+- `OPTION_TOOLTIP_FOLLOW_TERRAIN`: Automatically change the camera angle based on the terrain. If your character climbs a slope, the camera will rotate upwards; if you descend, it will rotate downwards.
+- `OPTION_TOOLTIP_FULL_SCREEN_GLOW`: Enables a full screen effect that softens edges and lighting. Disabling this can sometimes improve performance.
+- `OPTION_TOOLTIP_FULL_SIZE_FOCUS_FRAME`: Increases the size of the Focus Frame to that of the Target Frame.
+- `OPTION_TOOLTIP_GAMEFIELD_DESELECT`: Checking this will prevent the deselection of targets by clicking on the gamefield.  Targets can only be cleared by pressing escape or clicking another target.
+- `OPTION_TOOLTIP_GAMMA`: Controls the brightness of the game. Increase brightness until you can clearly see all 21 levels of gray bars below.
+- `OPTION_TOOLTIP_GROUND_DENSITY`: Controls the number of ground clutter items, like grass and foliage.  Decrease to improve performance.
+- `OPTION_TOOLTIP_GROUND_RADIUS`: Controls the draw distance of ground clutter items like grass and foliage.  Decrease to improve performance.
+- `OPTION_TOOLTIP_GUILDMEMBER_ALERT`: Show a message when your guild members login and logout.
+- `OPTION_TOOLTIP_HARDWARE_CURSOR`: Enable this option for a more responsive cursor unless you have cursor problems.
+- `OPTION_TOOLTIP_HEAD_BOB`: Simulate head bobbing when in first-person perspective.
+- `OPTION_TOOLTIP_HIDE_OUTDOOR_WORLD_STATE`: Checking this will hide the interface for tracking zone wide objectives.
+- `OPTION_TOOLTIP_HIDE_PARTY_INTERFACE`: Click this to hide your party's portraits and health bars.
+- `OPTION_TOOLTIP_INVERT_MOUSE`: Invert the way that the mouse affects camera pitch.
+- `OPTION_TOOLTIP_LOCALE`: Select which language you would like to play in.
+- `OPTION_TOOLTIP_LOCK_ACTIONBAR`: Prevents the user from picking up/dragging spells on the action bar. This function can be bound to a function key in the keybindings interface.
+- `OPTION_TOOLTIP_LOG_PERIODIC_EFFECTS`: Display damage caused by periodic effects such as Rend and Shadow Word: Pain.
+- `OPTION_TOOLTIP_LONG_RANGE_NAMEPLATE`: Turning this option on will increase the range at which name plates appear.
+- `OPTION_TOOLTIP_LOOT_KEY_TEXT`: Key to use to single loot a corpse
+- `OPTION_TOOLTIP_LOOT_UNDER_MOUSE`: When checked the loot window will open up under the current mouse location.
+- `OPTION_TOOLTIP_MAP_QUEST_DIFFICULTY`: Color quest titles by difficulty when displayed with the World Map.
+- `OPTION_TOOLTIP_MAP_TRACK_QUEST`: Add or remove the selected quest from your quest watch list.|nYou can also shift-click on a quest or its icon.
+- `OPTION_TOOLTIP_MASTER_VOLUME`: Adjusts the master sound volume.
+- `OPTION_TOOLTIP_MAX_FOLLOW_DIST`: Adjust the maximum distance the camera will follow behind you.
+- `OPTION_TOOLTIP_MOUSE_LOOK_SPEED`: Adjust the speed at which you turn the camera when using mouse look.
+- `OPTION_TOOLTIP_MOUSE_SENSITIVITY`: Adjust the speed at which the mouse cursor moves.
+- `OPTION_TOOLTIP_MULTISAMPLING`: Increase multisampling to smooth out model edges. Increasing multisampling can severely reduce performance.
+- `OPTION_TOOLTIP_MUSIC_VOLUME`: Adjusts the background music volume.
+- `OPTION_TOOLTIP_OBJECT_ALPHA`: PLACE_HOLDER
+- `OPTION_TOOLTIP_OBJECTIVES_IGNORE_CURSOR`: Locks the Objectives frame and keeps it from being displayed on mouseover.
+- `OPTION_TOOLTIP_PARTICLE_DENSITY`: Controls the number of particles used in effects caused by spells, fires, etc. Decrease to improve performance.
+- `OPTION_TOOLTIP_PARTY_CHAT_BUBBLES`: Shows party chat text in speech bubbles above party members' heads.
+- `OPTION_TOOLTIP_PET_NAMEPLATES`: Toggles displaying of name plates on your pets, totems, and guardians.
+- `OPTION_TOOLTIP_PET_SPELL_DAMAGE`: Show spell damage caused by your pet.
+- `OPTION_TOOLTIP_PHONG_SHADING`: Enable this option for smooth lighting across characters.
+- `OPTION_TOOLTIP_PLAY_AGGRO_SOUNDS`: Enable the playing of alert sounds when aggro advances to a higher level.
+- `OPTION_TOOLTIP_PLAYER_DETAIL`: Controls the resolution of player textures. Decreasing this may slightly improve performance.
+- `OPTION_TOOLTIP_PROFANITY_FILTER`: Enable mature language filtering.
+- `OPTION_TOOLTIP_PROFANITY_FILTER_WITH_WARNING`: Enable mature language filtering. ⏎  ⏎ |cffff0000Warning:|r Battle.net is unavailable, so this setting may not be saved.
+- `OPTION_TOOLTIP_PROJECTED_TEXTURES`: Enables the projecting of textures to the environment. Disabling this may greatly improve performance.
+- `OPTION_TOOLTIP_PUSHTOTALK_SOUND`: Plays a small sound whenever you press your Push-to-Talk key.
+- `OPTION_TOOLTIP_REMOVE_CHAT_DELAY`: Check to show chat windows immediately upon mouseover.
+- `OPTION_TOOLTIP_ROTATE_MINIMAP`: Check this to rotate the entire minimap instead of the player arrow.
+- `OPTION_TOOLTIP_SCROLL_ARC`: Scrolls the text in arcs away from the player.
+- `OPTION_TOOLTIP_SCROLL_DOWN`: Scrolls combat text towards the bottom of the screen.
+- `OPTION_TOOLTIP_SCROLL_UP`: Scrolls combat text towards the top of the screen.
+- `OPTION_TOOLTIP_SECURE_ABILITY_TOGGLE`: When selected you will be protected from toggling your abilities off if accidently hitting the button more than once in a short period of time.
+- `OPTION_TOOLTIP_SHADOW_QUALITY`: Controls the quality of rendered character and environment shadows. Decrease to improve performance.
+- `OPTION_TOOLTIP_SHOW_ARENA_ENEMY_CASTBAR`: Show the spells that players on the enemy arena team are casting.
+- `OPTION_TOOLTIP_SHOW_ARENA_ENEMY_FRAMES`: Show enemy unit frames in arenas.
+- `OPTION_TOOLTIP_SHOW_ARENA_ENEMY_PETS`: Show the portraits of the pets belonging to the enemy arena team.
+- `OPTION_TOOLTIP_SHOW_BATTLENET_TOASTS`: Enable this to have Battle.net system messages appear in a popup window.
+- `OPTION_TOOLTIP_SHOW_BUFF_DURATION`: Toggle text counters for buff durations on and off.
+- `OPTION_TOOLTIP_SHOW_CASTABLE_BUFFS`: Show only buffs you can cast on friendly targets.  Only applies to raids.
+- `OPTION_TOOLTIP_SHOW_CASTABLE_DEBUFFS`: Show only the debuffs you applied on enemy targets.
+- `OPTION_TOOLTIP_SHOW_CHAT_ICONS`: Controls whether or not icon links in auto-joined chat channels (such as Trade) are displayed as icons.
+- `OPTION_TOOLTIP_SHOW_CLASS_COLOR_IN_V_KEY`: Toggles class colors in the background of Nameplate health bar for enemy players.
+- `OPTION_TOOLTIP_SHOW_CLOAK`: Uncheck this box to hide your character's cloak.
+- `OPTION_TOOLTIP_SHOW_CLOCK`: Displays the clock button on the minimap.
+- `OPTION_TOOLTIP_SHOW_COMBAT_HEALING`: Display amount of healing you did to the target.
+- `OPTION_TOOLTIP_SHOW_COMBAT_TEXT`: Checking this will enable additional combat messages to appear in the playfield.
+- `OPTION_TOOLTIP_SHOW_DAMAGE`: Display damage numbers over hostile creatures when damaged.
+- `OPTION_TOOLTIP_SHOW_DISPELLABLE_DEBUFFS`: Show only debuffs you can dispel on friendly targets.  Only applies to raids.
+- `OPTION_TOOLTIP_SHOW_FULLSCREEN_STATUS`: Shows a screen edge flash when you have a fullscreen UI up and you are in combat.
+- `OPTION_TOOLTIP_SHOW_GUILD_NAMES`: Always display player guild names in the game world.
+- `OPTION_TOOLTIP_SHOW_HELM`: Uncheck this box to hide your character's helm.
+- `OPTION_TOOLTIP_SHOW_ITEM_LEVEL`: Display item level in the tooltip for certain items.
+- `OPTION_TOOLTIP_SHOW_LOOT_SPAM`: Uncheck this to hide individual loot roll messages and only show the winner.
+- `OPTION_TOOLTIP_SHOW_LUA_ERRORS`: Shows error messages related to UI functionality.
+- `OPTION_TOOLTIP_SHOW_MULTIBAR1`: Toggles an optional actionbar in the bottom left area of the screen.
+- `OPTION_TOOLTIP_SHOW_MULTIBAR2`: Toggles an optional actionbar in the bottom right area of the screen.
+- `OPTION_TOOLTIP_SHOW_MULTIBAR3`: Toggles an optional actionbar on the right side of the screen.
+- `OPTION_TOOLTIP_SHOW_MULTIBAR4`: Toggles an additional optional actionbar on the right side of the screen.
+- `OPTION_TOOLTIP_SHOW_NEWBIE_TIPS`: Show detailed information about various user interface elements.  Advanced players may want to turn this off.
+- `OPTION_TOOLTIP_SHOW_NPC_NAMES`: Always display NPC names in the game world.
+- `OPTION_TOOLTIP_SHOW_NUMERIC_THREAT`: Check this to show threat on targets as a percentage.
+- `OPTION_TOOLTIP_SHOW_OTHER_TARGET_EFFECTS`: Display effects such as Silence and Snare on other players' targets.
+- `OPTION_TOOLTIP_SHOW_OWN_NAME`: Shows your character's name.
+- `OPTION_TOOLTIP_SHOW_PARTY_BACKGROUND`: Show a background behind party members and enemy arena team members.
+- `OPTION_TOOLTIP_SHOW_PARTY_PETS`: Show the portraits of your party members' pets.
+- `OPTION_TOOLTIP_SHOW_PARTY_TEXT`: Always display the text on health, mana, rage, or energy status bars on party members.
+- `OPTION_TOOLTIP_SHOW_PET_MELEE_DAMAGE`: Show damage caused by your pet.
+- `OPTION_TOOLTIP_SHOW_PLAYER_NAMES`: Always display player names in the game world.
+- `OPTION_TOOLTIP_SHOW_PLAYER_TITLES`: Always display player titles in the game world.
+- `OPTION_TOOLTIP_SHOW_QUEST_FADING`: Check this to make quest text appear instantly.
+- `OPTION_TOOLTIP_SHOW_QUEST_OBJECTIVES_ON_MAP`: If enabled, you will be able to look at your map to see the locations of certain quest objectives.
+- `OPTION_TOOLTIP_SHOW_RAID_RANGE`: Show the range of raid members when they are far away by fading out their health bars.
+- `OPTION_TOOLTIP_SHOW_TARGET_CASTBAR`: Show the spell that your current target is casting.
+- `OPTION_TOOLTIP_SHOW_TARGET_CASTBAR_IN_V_KEY`: If the Name Plate is displayed for your current target, show the enemy cast bar with the target's health bar in the game field.
+- `OPTION_TOOLTIP_SHOW_TARGET_EFFECTS`: Display effects such as Silence and Snare on your target.
+- `OPTION_TOOLTIP_SHOW_TARGET_OF_TARGET`: Toggles the display of the target of your target.
+- `OPTION_TOOLTIP_SHOW_TIPOFTHEDAY`: Uncheck this to hide the tip of the day in the load screens.
+- `OPTION_TOOLTIP_SHOW_TOAST_BROADCAST`: Displays a Battle.net message when a Real ID friend updates their broadcast.
+- `OPTION_TOOLTIP_SHOW_TOAST_CONVERSATION`: Displays a Battle.net message when you join a conversation with Real ID friends.
+- `OPTION_TOOLTIP_SHOW_TOAST_FRIEND_REQUEST`: Displays a Battle.net message when you receive Real ID friend requests.
+- `OPTION_TOOLTIP_SHOW_TOAST_OFFLINE`: Displays a Battle.net message when a Real ID friend goes offline.
+- `OPTION_TOOLTIP_SHOW_TOAST_ONLINE`: Displays a Battle.net message when a Real ID friend comes online.
+- `OPTION_TOOLTIP_SHOW_TOAST_WINDOW`: Enabling this option will also display Battle.net messages in a toast window.
+- `OPTION_TOOLTIP_SHOW_TUTORIALS`: Display tutorials which help introduce you to WoW.
+- `OPTION_TOOLTIP_SHOW_UNIT_NAMES`: Display unit names in the game world.
+- `OPTION_TOOLTIP_SIMPLE_CHAT`: Sets up a main chat window and a combat log that cannot be reconfigured.
+- `OPTION_TOOLTIP_SIMPLE_QUEST_WATCH_TEXT`: Automatically manages the size and position of the Objectives tracking frame.
+- `OPTION_TOOLTIP_SMART_PIVOT`: Lets you free look when the camera is on the ground.
+- `OPTION_TOOLTIP_SOUND_CHANNELS`: Changes the number of active software sound channels.
+- `OPTION_TOOLTIP_SOUND_OUTPUT`: Selects where you would like to hear your game sounds.
+- `OPTION_TOOLTIP_SOUND_QUALITY`: Adjusts the quality of game sounds. ⏎ Decrease to improve performance.
+- `OPTION_TOOLTIP_SOUND_VOLUME`: Adjusts the sound effect volume.
+- `OPTION_TOOLTIP_SPELL_DETAIL`: Controls the detail level of spell effects.  Decrease to improve performance.
+- `OPTION_TOOLTIP_STATUS_BAR`: Always display the text on your XP, health, mana, rage, energy, or happiness status bars.
+- `OPTION_TOOLTIP_STATUS_TEXT_PARTY`: Always display the text on your party's health, mana, rage, or energy bars.
+- `OPTION_TOOLTIP_STATUS_TEXT_PERCENT`: Always display status text using percentage values.
+- `OPTION_TOOLTIP_STATUS_TEXT_PET`: Always display the text on your pet's health, mana, or focus bars.
+- `OPTION_TOOLTIP_STATUS_TEXT_PLAYER`: Always display the text on your character's health, mana, rage, or energy bars.
+- `OPTION_TOOLTIP_STATUS_TEXT_TARGET`: Always display the text on your target's health, mana, rage, energy, or focus bars.
+- `OPTION_TOOLTIP_STEREO_HARDWARE_CURSOR`: While enabling this option may improve performance, the 3D cursor functionality will not work with it enabled.
+- `OPTION_TOOLTIP_STOP_AUTO_ATTACK`: Stop auto attacking when you switch targets.
+- `OPTION_TOOLTIP_TARGETOFTARGET_ALWAYS`: Sets Target of Target to always display.
+- `OPTION_TOOLTIP_TARGETOFTARGET_PARTY`: Sets Target of Target to display when you are in a party.
+- `OPTION_TOOLTIP_TARGETOFTARGET_RAID`: Sets Target of Target to display when you are in a raid.
+- `OPTION_TOOLTIP_TARGETOFTARGET_RAID_AND_PARTY`: Sets Target of Target to display when you are in a raid or a party.
+- `OPTION_TOOLTIP_TARGETOFTARGET_SOLO`: Sets Target of Target to display when solo.
+- `OPTION_TOOLTIP_TARGETOFTARGET1`: Sets Target of Target to display when you are in a raid.
+- `OPTION_TOOLTIP_TARGETOFTARGET2`: Sets Target of Target to display when you are in a party.
+- `OPTION_TOOLTIP_TARGETOFTARGET3`: Sets Target of Target to display when solo.
+- `OPTION_TOOLTIP_TARGETOFTARGET4`: Sets Target of Target to display when you are in a raid or a party.
+- `OPTION_TOOLTIP_TARGETOFTARGET5`: Sets Target of Target to always display.
+- `OPTION_TOOLTIP_TERRAIN_HIGHLIGHTS`: Enables specular highlights on terrain. Disabling this can sometimes improve performance.
+- `OPTION_TOOLTIP_TERRAIN_TEXTURE`: Sets the rate at which one type of terrain blends to another.
+- `OPTION_TOOLTIP_TEXTURE_DETAIL`: Controls the level of all texture detail. Decreasing this may slightly improve performance.
+- `OPTION_TOOLTIP_TIMESTAMPS`: Select the format of timestamps for chat messages.
+- `OPTION_TOOLTIP_TOAST_DURATION`: Adjust the duration of the toast window.
+- `OPTION_TOOLTIP_TRILINEAR`: Enables high quality filtering of texture maps. Turn this feature off to increase performance.
+- `OPTION_TOOLTIP_TRIPLE_BUFFER`: Enables triple buffering of frames when vertical sync is enabled. Selecting triple buffering may even out frame rate spikes, but may also cause slight input lag.
+- `OPTION_TOOLTIP_UI_SCALE`: Changes the size of the game’s user interface.
+- `OPTION_TOOLTIP_UNIT_NAME_ENEMY`: Show enemy players' names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_ENEMY_GUARDIANS`: Show enemy guardian names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_ENEMY_PETS`: Show enemy pet names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_ENEMY_TOTEMS`: Show enemy totem names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_FRIENDLY`: Show friendly players' names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_FRIENDLY_GUARDIANS`: Show friendly guardian names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_FRIENDLY_PETS`: Show friendly pet names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_FRIENDLY_TOTEMS`: Show friendly totem names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_GUILD`: Show players' guild names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_NONCOMBAT_CREATURE`: Show critter and vanity pet names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_NPC`: Show NPC names in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_OWN`: Display your character's name in the game world.
+- `OPTION_TOOLTIP_UNIT_NAME_PLAYER_TITLE`: Show player titles in the game world.
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_ALLOW_OVERLAP`: Unit Nameplates can overlap if units are visually in a line. Turn this off to keep each Unit Nameplate seperate from each other.
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_ENEMIES`: Turn this on to display Unit Nameplates for enemies.
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_ENEMY_GUARDIANS`: Turn this on to display Unit Nameplates for enemy guardians
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_ENEMY_PETS`: Turn this on to display Unit Nameplates for enemy pets
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_ENEMY_TOTEMS`: Turn this on to display Unit Nameplates for enemy totems
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_FRIENDLY_GUARDIANS`: Turn this on to display Unit Nameplates for friendly guardians
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_FRIENDLY_PETS`: Turn this on to display Unit Nameplates for friendly pets.
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_FRIENDLY_TOTEMS`: Turn this on to display Unit Nameplates for friendly totems
+- `OPTION_TOOLTIP_UNIT_NAMEPLATES_SHOW_FRIENDS`: Turn this on to display Unit Nameplates for friendly units
+- `OPTION_TOOLTIP_USE_COLORBLIND_MODE`: Displays unit reactions and item qualities in tooltips and adds additional information to several other interfaces.
+- `OPTION_TOOLTIP_USE_ENGLISH_AUDIO`: Check this box to override your language setting and use english audio.
+- `OPTION_TOOLTIP_USE_REFRESH`: Changes the monitor refresh rates. Higher rates flicker less.
+- `OPTION_TOOLTIP_USE_RESOLUTION`: Changes the screen resolution of the game. Decrease to improve performance.
+- `OPTION_TOOLTIP_USE_UBERTOOLTIPS`: Enable detailed tooltips in the lower right hand corner of the screen.
+- `OPTION_TOOLTIP_USE_UISCALE`: Check to use the UI Scale Slider, uncheck to use the system default scale.
+- `OPTION_TOOLTIP_USE_WEATHER_SHADER`: Uncheck this if weather effects are causing your computer to crash.
+- `OPTION_TOOLTIP_VERTEX_ANIMATION_SHADERS`: Enables the use of vertex shaders to speed animation. Enable this to maximize performance.
+- `OPTION_TOOLTIP_VERTICAL_SYNC`: Synchronizes your framerate to some fraction of your monitor's refresh rate. Enable this if you see excessive screen tearing in game.
+- `OPTION_TOOLTIP_VOICE_ACTIVATION_SENSITIVITY`: Adjusts the sensitivity of the microphone.
+- `OPTION_TOOLTIP_VOICE_AMBIENCE`: Adjusts the ambient sound volume during voice chat.
+- `OPTION_TOOLTIP_VOICE_INPUT`: Selects your microphone or the controller it is connected to.
+- `OPTION_TOOLTIP_VOICE_INPUT_VOLUME`: Adjusts the volume of your voice.
+- `OPTION_TOOLTIP_VOICE_MUSIC`: Adjusts the game music volume during voice chat.
+- `OPTION_TOOLTIP_VOICE_OUTPUT`: Selects where you would like to hear incoming voice chat.
+- `OPTION_TOOLTIP_VOICE_OUTPUT_VOLUME`: Adjusts the volume of others' voices.
+- `OPTION_TOOLTIP_VOICE_SOUND`: Adjusts the game sound volume during voice chat.
+- `OPTION_TOOLTIP_VOICE_TYPE1`: Requires the pressing of a key before speaking in voice chat.
+- `OPTION_TOOLTIP_VOICE_TYPE2`: Allows for the transmission of voice chat by just speaking.
+- `OPTION_TOOLTIP_WATCH_FRAME_WIDTH`: Increases the width of the Objectives tracker.
+- `OPTION_TOOLTIP_WATER_COLLISION`: Set the camera to be above water when your character is above water, and below water when your character is below water.
+- `OPTION_TOOLTIP_WEATHER_DETAIL`: Controls the intensity of weather effects.  Decrease to improve performance.
+- `OPTION_TOOLTIP_WINDOW_LOCK`: Enable this to prevent resizing the game window.
+- `OPTION_TOOLTIP_WINDOWED_MAXIMIZED`: Check to maximize window and remove borders.
+- `OPTION_TOOLTIP_WINDOWED_MODE`: Check to play in a non-fullscreen window. ⏎  ⏎ If this is checked the game will use your desktop gamma and you will not be able to adjust it via the slider below.
+- `OPTION_TOOLTIP_WORLD_LOD`: Check this to enable dynamic reduction of terrain polygon detail.  Check to increase performance.
+- `OPTION_TOOLTIP_WORLD_PVP_DISPLAY_ALWAYS`: This will show the World PVP objectives when you are in PVP zones.
+- `OPTION_TOOLTIP_WORLD_PVP_DISPLAY_DYNAMIC`: This will show the World PVP objectives when you are near PVP points of interest.
+- `OPTION_TOOLTIP_WORLD_PVP_DISPLAY_NEVER`: This will turn off the World PVP objectives.
+- `OPTION_TOOLTIP_WORLD_PVP_DISPLAY1`: This will show the World PVP objectives when you are in PVP zones.
+- `OPTION_TOOLTIP_WORLD_PVP_DISPLAY2`: This will show the World PVP objectives when you are near PVP points of interest.
+- `OPTION_TOOLTIP_WORLD_PVP_DISPLAY3`: This will turn off the World PVP objectives.
+- `OPTION_TOOLTIP_WOW_MOUSE`: Enable this option if you have a World of Warcraft Gaming Mouse and you wish to bind keys to the extra buttons.
+- `OPTION_TOOLTIP_XP_BAR`: Always display the text on your XP bar.
+- `PAID_CHARACTER_CUSTOMIZE_TOOLTIP`: Click to customize your character
+- `PAID_FACTION_CHANGE_TOOLTIP`: Click to change your character's faction
+- `PAID_RACE_CHANGE_TOOLTIP`: Click to change your character's race
+- `PALADIN_INTELLECT_TOOLTIP`: Increases mana points and chance to score a critical hit with spells. ⏎ Increases the rate at which weapon skills improve.
+- `PALADIN_STRENGTH_TOOLTIP`: Increases attack power with melee weapons. ⏎ Increases the amount of damage that can be blocked with a shield.
+- `PAPERDOLL_SELECT_TITLE`: Select a Title
+- `PAPERDOLLFRAME_TOOLTIP_FORMAT`: %s
+- `PET_BONUS_TOOLTIP_ARMOR`: Increases your pet's Armor by %d
+- `PET_BONUS_TOOLTIP_INTELLECT`: Increases your pet's Intellect by %d
+- `PET_BONUS_TOOLTIP_RANGED_ATTACK_POWER`: Increases your pet's Attack Power by %d
+- `PET_BONUS_TOOLTIP_RESISTANCE`: Increases your pet's Resistance by %d
+- `PET_BONUS_TOOLTIP_SPELLDAMAGE`: Increases your pet's Spell Damage by %d
+- `PET_BONUS_TOOLTIP_STAMINA`: Increases your pet's Stamina by %d
+- `PET_BONUS_TOOLTIP_WARLOCK_SPELLDMG_FIRE`: Your Fire Damage increases your pet's Attack Power by %d and Spell Damage by %d
+- `PET_BONUS_TOOLTIP_WARLOCK_SPELLDMG_SHADOW`: Your Shadow Damage increases your pet's Attack Power by %d and Spell Damage by %d
+- `PET_PAPERDOLL`: Pet Details
+- `PLAYERSTAT_BASE_STATS`: Base Stats
+- `PLAYERSTAT_DEFENSES`: Defenses
+- `PLAYERSTAT_MELEE_COMBAT`: Melee
+- `PLAYERSTAT_RANGED_COMBAT`: Ranged
+- `PLAYERSTAT_SPELL_COMBAT`: Spell
+- `POWER_GAINS_COMBATLOG_TOOLTIP`: Show messages when a spell or ability restores mana, energy, rage, focus, or happiness.
+- `PRIEST_INTELLECT_TOOLTIP`: Increases mana points and chance to score a critical hit with spells. ⏎ Increases the rate at which weapon skills improve.
+- `PUBLICNOTE_BUTTON_TOOLTIP`: Click to View Your Public Note
+- `PVP_RATING`: Rating:
+- `PVP_YOUR_RATING`: Your Rating
+- `PVPBATTLEGROUND_WINTERGRASPTIMER_TOOLTIP`: Next Wintergrasp Battle: |cffffffff%s|r
+- `QUEST_LOG_DAILY_TOOLTIP`: You can only complete %d Daily quests each day. ⏎ The new day starts in %s.
+- `QUEST_TOOLTIP_ACTIVE`: You are on this quest
+- `QUEST_TOOLTIP_REQUIREMENTS`: Requirements:
+- `QUEST_WATCH_TOOLTIP`: Shift-click a quest to add or remove a quest from your quest watch list.
+- `QUICK_BUTTON_COMBATLOG_TOOLTIP`: Places a shortcut to this filter on the chat window.
+- `QUICKBUTTON_NAME_EVERYTHING_TOOLTIP`: Show all combat messages.
+- `QUICKBUTTON_NAME_KILLS_TOOLTIP`: Show all deaths and kills.
+- `QUICKBUTTON_NAME_ME_TOOLTIP`: Show everything done to me.
+- `QUICKBUTTON_NAME_SELF_TOOLTIP`: Show messages of actions done by you and done to you.
+- `RANGE_DAMAGE_COMBATLOG_TOOLTIP`: Show ranged shots that deal full or partial damage.
+- `RANGE_MISSED_COMBATLOG_TOOLTIP`: Show ranged shots that fail to deal damage.
+- `RANGED_ATTACK_POWER_TOOLTIP`: Increases damage with ranged weapons by %.1f damage per second.
+- `RANGED_ATTACK_TOOLTIP`: Ranged Attack Rating
+- `RANGED_COMBATLOG_TOOLTIP`: Shows attacks from bows, guns, thrown weapons, and wands.
+- `RANGED_DAMAGE_TOOLTIP`: Ranged Damage
+- `RATING`: Rating
+- `RATING_CHANGE_TOOLTIP`: Total rating change
+- `RATINGS_MENU`: Rating
+- `RATINGS_TEXT`: The text for Korean Ratings.
+- `REALMLIST_NUMCHARACTERS_TOOLTIP`: The number of characters ⏎ you have created on this realm.
+- `REALMLIST_POPULATION_TOOLTIP`: "New Players" realms will give you the best play experience. ⏎ "Full" realms are the most crowded, and you will often ⏎ experience a wait time to play.
+- `REALMLIST_REALMNAME_TOOLTIP`: Make sure you check which realm your friends are playing on!
+- `REALMLIST_TYPE_TOOLTIP`: Normal = No special rules on this realm. ⏎ PvP = Player versus Player. ⏎ RP = Roleplaying realm. ⏎ RPPvP = Roleplaying, Player versus Player realm.
+- `RESILIENCE`: Resilience
+- `RESILIENCE_ABBR`: Resil
+- `RESILIENCE_TOOLTIP`: Reduces chance to be critically hit by %.2f%%. ⏎ Reduces the effect of mana-drains and the damage of critical strikes by %.2f%%. ⏎ Provides %.2f%% additional damage reduction against all damage done by players and their pets or minions.
+- `RESISTANCE_TOOLTIP_SUBTEXT`: Increases the ability to resist %s-based attacks, spells and abilities. ⏎ Resistance against level %d: |cffffffff%s|r
+- `ROGUE_AGILITY_TOOLTIP`: Increases attack power with both melee and ranged weapons, and improves the chance to score a critical hit with all weapons.|nIncreases armor and chance to dodge attacks.
+- `ROLE_CHECK_IN_PROGRESS_TOOLTIP`: Waiting for all players to confirm their roles...
+- `SCORE_RATING_CHANGE`: Rating ⏎ Change
+- `SHAMAN_INTELLECT_TOOLTIP`: Increases mana points and chance to score a critical hit with spells. ⏎ Increases the rate at which weapon skills improve.
+- `SHAMAN_STRENGTH_TOOLTIP`: Increases attack power with melee weapons. ⏎ Increases the amount of damage that can be blocked with a shield.
+- `SHOW_BRACES_COMBATLOG_TOOLTIP`: Display braces around hyperlinks in combat log messages.
+- `SKILL_POINTS_TOOLTIP`: Skill points are used to learn specialized skills ⏎ at various trainers throughout the world.
+- `SPELL_CAST_FAILED_COMBATLOG_TOOLTIP`: Show messages when a spell cannot be cast or fails to cast.
+- `SPELL_CAST_START_COMBATLOG_TOOLTIP`: Show messages when a spell begins casting.
+- `SPELL_CAST_SUCCESS_COMBATLOG_TOOLTIP`: Show messages when a spell successfully completes.
+- `SPELL_CASTING_COMBATLOG_TOOLTIP`: Show messages about spell casting.
+- `SPELL_COLOR_BY_SCHOOL_COMBATLOG_TOOLTIP`: Color spell names by school.
+- `SPELL_CREATE_COMBATLOG_TOOLTIP`: Show messages when a spell or ability creates an object.
+- `SPELL_DAMAGE_COMBATLOG_TOOLTIP`: Show messages when a spell or ability deals damage.
+- `SPELL_DAMAGE_NUMBER_COMBATLOG_TOOLTIP`: Colorizes the damage number on non-melee swings.
+- `SPELL_DAMAGE_SCHOOL_COMBATLOG_TOOLTIP`: Color the damage school name. (e.g. shadow)
+- `SPELL_DRAIN_COMBATLOG_TOOLTIP`: Show messages when a spell or ability reduces mana, energy, rage, focus or happiness.
+- `SPELL_EXTRA_ATTACKS_COMBATLOG_TOOLTIP`: Show messages when a spell or ability grants additional attacks, such as Windfury Weapon or Sword Specialization.
+- `SPELL_HASTE_TOOLTIP`: Increases the speed that your spells cast by %.2f%%.
+- `SPELL_HEAL_COMBATLOG_TOOLTIP`: Show messages when a spell or ability heals damage.
+- `SPELL_INSTAKILL_COMBATLOG_TOOLTIP`: Show messages about special spell types, such as those that inflict durability loss or share damage with a pet.
+- `SPELL_INTERRUPT_COMBATLOG_TOOLTIP`: Show messages when a spell or ability interrupts another spell.
+- `SPELL_MISSED_COMBATLOG_TOOLTIP`: Show messages when a spell or ability fails to deal damage. This includes dodges, parries, blocks, deflections, immunes, absorbs and evades.
+- `SPELL_NAMES_COMBATLOG_TOOLTIP`: Color spell names.
+- `SPELL_NAMES_SHOW_BRACES_COMBATLOG_TOOLTIP`: Show braces around spell names.
+- `SPELL_PENETRATION`: Penetration
+- `SPELL_PENETRATION_TOOLTIP`: Spell Penetration %d (Reduces enemy resistances by %d)
+- `SPELL_PERIODIC_COMBATLOG_TOOLTIP`: Show spells that perform an effect incrementally.
+- `SPELL_PERIODIC_DAMAGE_COMBATLOG_TOOLTIP`: Show messages when a spell or ability periodically deals damage, such as Shadow Word: Pain or Corruption.
+- `SPELL_PERIODIC_HEAL_COMBATLOG_TOOLTIP`: Show messages when a spell or ability periodically heals damage, such as Renew or Rejuvenation.
+- `SPELL_PERIODIC_MISSED_COMBATLOG_TOOLTIP`: Show messages when a spell or ability fails to periodically deal damage. This includes immunes, absorbs and evades.
+- `SPELL_PERIODIC_OTHER_COMBATLOG_TOOLTIP`: Show messages when a spell or ability periodically performs any other effect, such as restoring or draining mana.
+- `SPELL_RESURRECT_COMBATLOG_TOOLTIP`: Show messages when a spell or ability resurrects another player or creature.
+- `SPELL_SUMMON_COMBATLOG_TOOLTIP`: Show messages when a spell or ability summons a creature or creates an object.
+- `SPELLS_COMBATLOG_TOOLTIP`: Shows messages about spells and special abilities.
+- `SPIRIT_TOOLTIP`: Increases Health and Mana regeneration rates. Spirit affects all ⏎ characters' Mana and Hit Point regeneration rates in and ⏎ out of combat.
+- `STABLE_PET_INFO_TOOLTIP_TEXT`: Level %1$d %2$s|n%3$s
+- `STAMINA_TOOLTIP`: Increases health points
+- `STAT_ATTACK_POWER`: Increases Attack Power by %d ⏎ 
+- `STAT_BLOCK`: Block
+- `STAT_BLOCK_TOOLTIP`: Increases Block Value by %d
+- `STAT_DODGE`: Dodge
+- `STAT_EXPERTISE`: Expertise
+- `STAT_FORMAT`: %s:
+- `STAT_PARRY`: Parry
+- `STAT_RESILIENCE`: Resilience
+- `STAT_TEMPLATE`: %s Stats
+- `STRENGTH_TOOLTIP`: Adds to your Attack Power, Damage-Per-Second. Strength ⏎ does not affect Critical Hit chances at all. Strength does ⏎ not improve your chance to block, but rather the amount ⏎ blocked when you succeed. This amount is determined in ⏎ part by Strength (and the other part by your shield). 
+- `SUGGEST_TOOLTIP_TEXT`: Please enter your bug or suggestion here. ⏎ Your name, race, class, level, and location ⏎ will be automatically submitted.
+- `SWING_DAMAGE_COMBATLOG_TOOLTIP`: Shows melee swings that deal full or partial damage.
+- `SWING_MISSED_COMBATLOG_TOOLTIP`: Show melee swings that do not deal damage.
+- `TALENT_POINTS_TOOLTIP`: Talent Points are spent through the talent interface and are used ⏎ to acquire special talents that improve your ability to fight.
+- `TALENT_SPECTAB_TOOLTIP_ACTIVE`: These are your active talents
+- `TALENT_SPECTAB_TOOLTIP_POINTS_SPENT`: %1$s%2$s: %3$s%4$d points|r
+- `TALENT_TOOLTIP_ADDPREVIEWPOINT`: Left click to add a point
+- `TALENT_TOOLTIP_LEARNTALENTGROUP`: Click to finalize your preview talent points.
+- `TALENT_TOOLTIP_REMOVEPREVIEWPOINT`: Right click to remove a point
+- `TALENT_TOOLTIP_RESETTALENTGROUP`: Click to reset your preview talent points.
+- `TEAM_SKILL_TOOLTIP`: Matchmaking Value is the number that was used to find an oppenent for this match.
+- `THREAT_TOOLTIP`: %d%% Threat
+- `TIMEMANAGER_ALARM_TOOLTIP_TURN_OFF`: Click to turn off alarm.
+- `TIMEMANAGER_TOOLTIP_LOCALTIME`: Local time:
+- `TIMEMANAGER_TOOLTIP_REALMTIME`: Realm time:
+- `TIMEMANAGER_TOOLTIP_TITLE`: Time Info
+- `TIMESTAMP_COMBATLOG_TOOLTIP`: Display the timestamp for combat log messages.
+- `TOGGLE_BATTLEFIELDMINIMAP_TOOLTIP`: Toggle on/off the in game Zone Map. Shortcut: Shift-M
+- `TOOLTIP_ARENA_POINTS`: Arena Points are gained by being victorious in arena combat. You can trade in these arena points for fabulous prizes!
+- `TOOLTIP_HONOR_POINTS`: Honor is gained by killing members of the opposite faction in PvP combat. You can use honor points to purchase special items.
+- `TOOLTIP_RAID_CLASS_BUTTON`: Click and drag this button to create a raid window for this class.
+- `TOOLTIP_RAID_CONTROL_TIP`: CTRL Drag - for Class
+- `TOOLTIP_RAID_DRAG_TIP`: Click and drag to create a single raid window for this player.
+- `TOOLTIP_RAID_SHIFT_TIP`: Hold down the SHIFT key and drag to create a single raid window for this player.
+- `TOOLTIP_TALENT_LEARN`: Click to learn
+- `TOOLTIP_TALENT_NEXT_RANK`: Next rank:
+- `TOOLTIP_TALENT_PREREQ`: Requires %1$d |4point:points; in %2$s
+- `TOOLTIP_TALENT_RANK`: Rank %d/%d
+- `TOOLTIP_TALENT_TIER_POINTS`: Requires %1$d points in %2$s Talents
+- `TOOLTIP_TRACKER_FILTER_ACHIEVEMENTS`: Uncheck this to hide tracked achievements.
+- `TOOLTIP_TRACKER_FILTER_COMPLETED_QUESTS`: Uncheck this to hide completed quests.
+- `TOOLTIP_TRACKER_FILTER_REMOTE_ZONES`: Uncheck this to hide quests that are not in your current zone.
+- `TOOLTIP_TRACKER_SORT_DIFFICULTY_HIGH`: Check this to sort quests in decreasing order of difficulty.
+- `TOOLTIP_TRACKER_SORT_DIFFICULTY_LOW`: Check this to sort quests in increasing order of difficulty.
+- `TOOLTIP_TRACKER_SORT_MANUAL`: Check this to be able to list the quests in any order you want.
+- `TOOLTIP_TRACKER_SORT_PROXIMITY`: Check this to sort quests by the distance from their map locations to you.
+- `TOOLTIP_UNIT_LEVEL`: Level %s
+- `TOOLTIP_UNIT_LEVEL_CLASS`: Level %s %s
+- `TOOLTIP_UNIT_LEVEL_CLASS_TYPE`: Level %s %s (%s)
+- `TOOLTIP_UNIT_LEVEL_RACE_CLASS`: Level %s %s %s
+- `TOOLTIP_UNIT_LEVEL_RACE_CLASS_TYPE`: Level %s %s %s (%s)
+- `TOOLTIP_UNIT_LEVEL_TYPE`: Level %s (%s)
+- `TRACK_ACHIEVEMENT_TOOLTIP`: Check to track this achievement.
+- `UNIT_NAMES_COMBATLOG_TOOLTIP`: Color unit names.
+- `UNIT_NAMES_SHOW_BRACES_COMBATLOG_TOOLTIP`: Show braces around unit names.
+- `UNLEARN_SKILL_TOOLTIP`: Unlearn this profession
+- `UNTRACK_ACHIEVEMENT_TOOLTIP`: Uncheck to stop tracking this achievement.
+- `USE_UBERTOOLTIPS`: Enhanced Tooltips
+- `WARLOCK_INTELLECT_TOOLTIP`: Increases mana points and chance to score a critical hit with spells. ⏎ Increases the rate at which weapon skills improve.
+- `WARRIOR_STRENGTH_TOOLTIP`: Increases attack power with melee weapons. ⏎ Increases the amount of damage that can be blocked with a shield.
+- `WEAPON_SKILL`: W.Skill %d
+- `WEAPON_SKILL_RATING`: Weapon Skill Rating %d
+- `WEAPON_SKILL_RATING_BONUS`:  (+%d skill)
+
+## Other lines about hit and caps
+
+- Interface\FrameXML\Constants.lua:80: -- Hit Caps
+- Interface\FrameXML\Constants.lua:81: --
+- Interface\FrameXML\Constants.lua:82: if C_Config.GetBoolConfig("CONFIG_USE_CUSTOM_BASE_MISS_CHANCE") then
+- Interface\FrameXML\Constants.lua:83: HIT_CAP_MELEE = 14
+- Interface\FrameXML\Constants.lua:84: HIT_CAP_RANGED = 14
+- Interface\FrameXML\Constants.lua:85: HIT_CAP_SPELLS = 14
+- Interface\FrameXML\Constants.lua:86: HIT_CAP_AUTO_ATTACK = 33
+- Interface\FrameXML\Constants.lua:87: HIT_CAP_AUTO_ATTACK_PVP = 29
+- Interface\FrameXML\Constants.lua:88: else
+- Interface\FrameXML\Constants.lua:89: HIT_CAP_MELEE = 8
+- Interface\FrameXML\Constants.lua:90: HIT_CAP_RANGED = 8
+- Interface\FrameXML\Constants.lua:91: HIT_CAP_SPELLS = 17
+- Interface\FrameXML\Constants.lua:92: HIT_CAP_AUTO_ATTACK = 27
+- Interface\FrameXML\Constants.lua:93: HIT_CAP_AUTO_ATTACK_PVP = 23
+- Interface\FrameXML\Constants.lua:94: end
+- Interface\FrameXML\Constants.lua:95: HIT_CAP_TITANS_GRIP_REDUCTION = 6
+- Interface\FrameXML\Constants.lua:97: HIT_CAP_MELEE_PVP = 5
+- Interface\FrameXML\Constants.lua:98: HIT_CAP_RANGED_PVP = 5
+- Interface\FrameXML\Constants.lua:99: HIT_CAP_SPELLS_PVP = 4
+- Interface\FrameXML\Constants.lua:100: --
+- Interface\FrameXML\GlobalStrings.lua:721: BATTLENET_UNAVAILABLE_ALERT = "The Battle.net service is currently unavailable.|n|nYour Real ID friends will not show up. You will also not be able to send or receive new Real ID friend requests. A game restart may be required to re-enable functionality.";
+- Interface\FrameXML\GlobalStrings.lua:1508: CHAT_MSG_RAID_BOSS_EMOTE = "Raid Boss Emote";
+- Interface\FrameXML\GlobalStrings.lua:5945: RAID_BOSS_MESSAGE = "Raid Boss";
+- Interface\FrameXML\PaperDollFrame.lua:469: local hitCap = HIT_CAP_MELEE
+- Interface\FrameXML\PaperDollFrame.lua:470: local playerHitCap = HIT_CAP_MELEE_PVP
+- Interface\FrameXML\PaperDollFrame.lua:471: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus,  hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:472: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:473: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:474: statFrame.tooltip2 = format(CR_HIT_MELEE_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:475: elseif ( ratingIndex == CR_HIT_RANGED ) then
+- Interface\FrameXML\PaperDollFrame.lua:476: local bonus = CR_DYNAMIC_STATS[Enum.StatQueryGroup.RangedHit]
+- Interface\FrameXML\PaperDollFrame.lua:477: local hitCap = HIT_CAP_RANGED
+- Interface\FrameXML\PaperDollFrame.lua:478: local playerHitCap = HIT_CAP_RANGED_PVP
+- Interface\FrameXML\PaperDollFrame.lua:479: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus, hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:480: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:481: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:482: statFrame.tooltip2 = format(CR_HIT_RANGED_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:483: elseif ( ratingIndex == CR_DODGE ) then
+- Interface\FrameXML\PaperDollFrame.lua:484: statFrame.tooltip2 = format(CR_DODGE_TOOLTIP, ratingBonus);
+- Interface\FrameXML\PaperDollFrame.lua:485: elseif ( ratingIndex == CR_PARRY ) then
+- Interface\FrameXML\PaperDollFrame.lua:486: statFrame.tooltip2 = format(CR_PARRY_TOOLTIP, ratingBonus);
+- Interface\FrameXML\PaperDollFrame.lua:487: elseif ( ratingIndex == CR_BLOCK ) then
+- Interface\FrameXML\PaperDollFrame.lua:488: statFrame.tooltip2 = format(CR_PARRY_TOOLTIP, ratingBonus);
+- Interface\FrameXML\PaperDollFrame.lua:489: elseif ( ratingIndex == CR_HIT_SPELL ) then
+- Interface\FrameXML\PaperDollFrame.lua:491: local hitCap = HIT_CAP_SPELLS
+- Interface\FrameXML\PaperDollFrame.lua:492: local playerHitCap = HIT_CAP_SPELLS_PVP
+- Interface\FrameXML\PaperDollFrame.lua:493: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus, hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:494: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:495: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:496: statFrame.tooltip2 = format(CR_HIT_SPELL_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:497: elseif ( ratingIndex == CR_CRIT_SPELL ) then
+- Interface\FrameXML\PaperDollFrame.lua:498: local holySchool = 2;
+- Interface\FrameXML\PaperDollFrame.lua:499: local minCrit = GetSpellCritChance(holySchool);
+- Interface\FrameXML\PaperDollFrame.lua:500: statFrame.spellCrit = {};
+- Interface\FrameXML\PaperDollFrame.lua:501: statFrame.spellCrit[holySchool] = minCrit;
+- Interface\FrameXML\PaperDollFrame.lua:502: local spellCrit;
+- Interface\FrameXML\PaperDollFrame.lua:503: for i=(holySchool+1), MAX_SPELL_SCHOOLS do
+- Interface\FrameXML\PaperDollFrame.lua:504: spellCrit = GetSpellCritChance(i);
+- Interface\FrameXML\PaperDollFrame.lua:505: minCrit = min(minCrit, spellCrit);
+- Interface\FrameXML\PaperDollFrame.lua:506: statFrame.spellCrit[i] = spellCrit;
+- Interface\FrameXML\PaperDollFrame.lua:507: end
+- Interface\FrameXML\PaperDollFrame.lua:508: minCrit = format("%.2f%%", minCrit);
+- Interface\FrameXML\PaperDollFrame.lua:509: statFrame.minCrit = minCrit;
+- Interface\FrameXML\PaperDollFrame.lua:510: statFrame.tooltip2 = HIGHLIGHT_FONT_COLOR_CODE.._G["COMBAT_RATING_NAME"..ratingIndex].." "..rating;
+- Interface\FrameXML\PaperDollFrame.lua:511: elseif ( ratingIndex == CR_EXPERTISE ) then
+- Interface\FrameXML\PaperDollFrame.lua:1355: local hitCap = HIT_CAP_AUTO_ATTACK
+- Interface\FrameXML\PaperDollFrame.lua:1356: local playerHitCap = HIT_CAP_AUTO_ATTACK_PVP
+- Interface\FrameXML\PaperDollFrame.lua:1357: local _, coloredRating = PaperDollFormatCappedRatingStat(rating, ratingBonus,  hitCap - bonus)
+- Interface\FrameXML\PaperDollFrame.lua:1358: text:SetText(coloredRating);
+- Interface\FrameXML\PaperDollFrame.lua:1359: local percentText = format("%.2f%% |cff22FF22(+%.2f%%)|r", ratingBonus + bonus, bonus)
+- Interface\FrameXML\PaperDollFrame.lua:1360: statFrame.tooltip2 = format(CR_HIT_MELEE_OFF_HAND_TOOLTIP, UnitLevel("player"), percentText, hitCap, playerHitCap);
+- Interface\FrameXML\PaperDollFrame.lua:1361: end
+- Interface\FrameXML\PaperDollFrame.lua:1363: function PaperDollFrame_SetRangedCritChance(statFrame)
+- Interface\FrameXML\PaperDollFrame.lua:1364: _G[statFrame:GetName().."Label"]:SetText(format(STAT_FORMAT, RANGED_CRIT_CHANCE));
+- Interface\FrameXML\PaperDollFrame.lua:1365: local text = _G[statFrame:GetName().."StatText"];
+- Interface\FrameXML\PaperDollFrame.lua:1366: local critChance = GetRangedCritChance();-- + GetCritChanceFromAgility();
+- Interface\FrameXML\PaperDollFrame.lua:1367: critChance = format("%.2f%%", critChance);
+- Interface\FrameXML\PaperDollFrame.lua:1368: text:SetText(critChance);
+- Interface\FrameXML\PaperDollFrame.lua:1369: statFrame.tooltip = HIGHLIGHT_FONT_COLOR_CODE..format(PAPERDOLLFRAME_TOOLTIP_FORMAT, RANGED_CRIT_CHANCE).." "..critChance..FONT_COLOR_CODE_CLOSE;
+- Interface\FrameXML\PaperDollFrame.lua:1370: local tooltip = CR_CRIT_RANGED_TOOLTIP;
+- Interface\FrameXML\PaperDollFrame.lua:1371: if select(2, UnitClass(statFrame.unit or "player")) ~= "HERO" then
+- Interface\FrameXML\PaperDollFrame.lua:1372: tooltip = CR_CRIT_RANGED_TOOLTIP_ALT;
+- Interface\FrameXML\PaperDollFrame.lua:1373: end
+- Interface\FrameXML\PaperDollFrame.lua:1374: statFrame.tooltip2 = format(tooltip, GetCombatRating(CR_CRIT_RANGED), GetCombatRatingBonus(CR_CRIT_RANGED));
+- Interface\FrameXML\PaperDollFrame.lua:1375: end
+- Interface\GlueXML\GlueExtensionError.lua:4: body = "Your game installation is missing critical files required to play!|n|nThis likely has occurred due to a |cffffd100false-positive|r from your antivirus software|n|cff00d1ffWindows Defender also counts!|r|n|nPlease follow the steps provided to resolve this issue!",
+- Interface\GlueXML\GlueStrings.lua:9: ABILITY_INFO_DRAENEI3 = "- Party members' chance to hit with melee and spells increased.";
+- Interface\GlueXML\GlueStrings.lua:647: PATCH_FAILED_DISK_FULL = "There is not enough disk space available to download the patch.  Please make %d megabytes available and then try again.  Please note that additional space will be required to apply the patch.";
+- Interface\LibraryXML\LibSerialize\LibSerialize.lua:352: -- Returns the number of bytes required to store the value,
+- Interface\LibraryXML\LibSerialize\LibSerialize.lua:361: -- Returns the number of bytes required to store the value,
+- Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6468: Apply Aura: Reduces Attacker Chance to Hit with Melee
+- Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6469: Apply Aura: Reduces Attacker Chance to Hit with Ranged
+- Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6470: Apply Aura: Reduces Attacker Chance to Hit with Spells (Spells)
+- Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:6969: --        Increases your chance to hit with all spells by 2%/4% and reduces the damage taken by all spells by 3%/6%.
+- Interface\LibraryXML\LibStatLogic-1.1\LibStatLogic-1.1.lua:7170: --        Increases your chance to hit with all spells by 2%/4% and reduces the damage taken by all spells by 3%/6%.
+- Interface\SharedXML\Util\C_Serialize.lua:284: -- Returns the number of bytes required to store the value,
+- Interface\SharedXML\Util\C_Serialize.lua:293: -- Returns the number of bytes required to store the value,
+- Interface\SharedXML\Util\EventUtil.lua:61: -- ... are optional event arguments that are required to match before the callback is invoked.
+- Interface\SharedXML\Util\GridLayoutUtil.lua:24: -- GridLayoutManagerMixin is used to house all the different specifications required to described different layouts.

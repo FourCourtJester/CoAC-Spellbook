@@ -1,0 +1,23 @@
+# MySQL for the data pipeline (npm run data:build-db:docker). Only Docker is needed; no local
+# MySQL install. The database is rebuilt from scratch on every run, so nothing here is precious.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: coa-bis-mysql
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max-allowed-packet=1G
+      - --innodb-buffer-pool-size=1G
+      - --skip-log-bin
+    volumes:
+      - coa-bis-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      retries: 30
+
+volumes:
+  coa-bis-mysql:
