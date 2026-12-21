@@ -32,10 +32,22 @@ const RACE_ICONS: Record<number, string> = {
 
 /**
  * The stock proficiency spells, and the armor (item class 4) or weapon (item class 2) subclass each
- * one allows. Cloaks are cloth, which every class has.
+ * one allows. Cloaks are cloth, which every class has. Relics (librams, idols, totems, sigils) need
+ * theirs too, which no custom class is given: the server lets only paladins, druids, shamans and
+ * death knights equip one.
  */
-const ARMOR_SPELLS: Record<number, number> = { 9078: 1, 9077: 2, 8737: 3, 750: 4, 9116: 6 }
-const WEAPON_SPELLS: Record<number, number> = {
+export const ARMOR_SPELLS: Record<number, number> = {
+  9078: 1, // cloth
+  9077: 2, // leather
+  8737: 3, // mail
+  750: 4, // plate
+  9116: 6, // shields
+  27762: 7, // librams
+  27764: 8, // idols
+  27763: 9, // totems
+  52665: 10, // sigils
+}
+export const WEAPON_SPELLS: Record<number, number> = {
   196: 0, // axes
   197: 1, // two-handed axes
   264: 2, // bows

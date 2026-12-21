@@ -36,7 +36,7 @@ import { petFamilySpells } from './petSpells.ts'
 import { buildSpellExport, readSpellServerTables } from './spellExport.ts'
 import { readClassBuffs } from './classBuffs.ts'
 import { readRaidAuras } from './raidAuras.ts'
-import { classTableSpells, readBaselineProficiencies, readClassTables } from './classTables.ts'
+import { classTableSpells, readBaselineProficiencies, readClassTables, readTalentProficiencies } from './classTables.ts'
 import { readScriptSources, scriptSpells } from './scriptSpells.ts'
 import { liveTagAt, previousManifest, releaseFor } from './release.ts'
 import { auraLinks, readTalentPoints, readTalents } from './talents.ts'
@@ -352,7 +352,10 @@ async function main() {
   // Talent trees, from the client's talent catalog, and the points to spend in them, with the
   // auras the server links to theirs.
   const links = auraLinks(spellServer.linked)
-  const talents = client ? readTalents(args.dbc!, client, level, links) : new Map()
+  // Weapons and armor talents teach (Shieldlord's Strength: two-handed maces).
+  const taught = readTalentProficiencies(args.server!)
+  if (!taught) log('AscensionCustomClassData.h has no TalentProficiencies in the server checkout: talents teach no weapons or armor.')
+  const talents = client ? readTalents(args.dbc!, client, level, links, taught) : new Map()
   const talentPoints = args.dbc ? readTalentPoints(args.dbc, level) : new Map()
   for (const cls of characters.classes) {
     const list = talents.get(cls.id)

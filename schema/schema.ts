@@ -805,7 +805,7 @@ export interface TalentInfo {
 
 /**
  * Weapons a talent lets a character wield, by the server's rules (`Player::CanTitanGrip`,
- * `Player::CanUseTwoHandWithShield`).
+ * `Player::CanUseTwoHandWithShield`, `TalentProficiencies`).
  */
 export interface Wield {
   /**
@@ -818,6 +818,13 @@ export interface Wield {
   dualWield?: boolean
   /** Two-handed weapons (bits 1 << weapon subclass) that may go with a shield. */
   shield?: number
+  /**
+   * Weapon subclasses the talent teaches the character to use, beyond its class's (Shieldlord's
+   * Strength: two-handed maces; Polearm Training: polearms).
+   */
+  weapons?: number[]
+  /** Armor subclasses the talent teaches (Thane's Guard, Pavise Crossbowman: shields). */
+  armor?: number[]
 }
 
 /** A crit chance from a stat: `base` plus `perPoint` for each point of the stat, in percent. */
