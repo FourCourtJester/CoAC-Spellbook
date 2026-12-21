@@ -2,8 +2,9 @@
 
 The shared game data for the Conquest of AzerothCore fan sites Masterwork, Hourglass and Vanguard:
 the extraction (`extract/`), the schema the sites code against (`schema/`), and the generated data,
-icons and talent backgrounds. Pages publishes `data/`, `icons/`, `talent-backgrounds/` and `sites/`
-from `main` at `https://fourcourtjester.github.io/CoAC-Spellbook/`. See `docs/updating-data.md` for
+icons and talent backgrounds. It has no site of its own: each site pins a tagged version as a git
+submodule at `coac-spellbook/` and builds `data/`, `icons/`, `talent-backgrounds/` and `sites/`
+into its own deploy. See `docs/updating-data.md` for
 the pipeline and `docs/site-chrome.md` for the shared top bar, help and support panel.
 
 This session (CoA-Spellbook) owns the extraction, the schema and the shared chrome. The three site
