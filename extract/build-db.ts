@@ -19,7 +19,7 @@
  * few updates that no longer apply cleanly. Pass --strict to stop at the first failure instead.
  *
  * `--mysql` is the client command. It can include a wrapper, for example
- * `--mysql "docker exec -i coa-bis-mysql mysql"` with `--mysqldump "docker exec -i coa-bis-mysql mysqldump"`.
+ * `--mysql "docker exec -i coac-spellbook-mysql mysql"` with `--mysqldump "docker exec -i coac-spellbook-mysql mysqldump"`.
  */
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'

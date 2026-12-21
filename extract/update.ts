@@ -144,9 +144,9 @@ function main() {
       run('docker', ['compose', 'up', '-d', '--wait', 'mysql'])
       runScript('extract/build-db.ts', [
         '--mysql',
-        'docker exec -i coa-bis-mysql mysql -uroot',
+        'docker exec -i coac-spellbook-mysql mysql -uroot',
         '--mysqldump',
-        'docker exec -i coa-bis-mysql mysqldump -uroot',
+        'docker exec -i coac-spellbook-mysql mysqldump -uroot',
       ])
     }
   } else {

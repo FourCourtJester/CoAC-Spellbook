@@ -10,7 +10,7 @@
     "update": "node --import tsx extract/update.ts",
     "data:fetch": "node --import tsx extract/fetch-data.ts",
     "data:build-db": "node --import tsx extract/build-db.ts",
-    "data:build-db:docker": "docker compose up -d --wait mysql && node --import tsx extract/build-db.ts --mysql \"docker exec -i coa-bis-mysql mysql -uroot\" --mysqldump \"docker exec -i coa-bis-mysql mysqldump -uroot\"",
+    "data:build-db:docker": "docker compose up -d --wait mysql && node --import tsx extract/build-db.ts --mysql \"docker exec -i coac-spellbook-mysql mysql -uroot\" --mysqldump \"docker exec -i coac-spellbook-mysql mysqldump -uroot\"",
     "data:docker": "npm run data:fetch && npm run data:build-db:docker && npm run data:extract",
     "data:extract": "node --import tsx extract/main.ts",
     "data:dbc": "node --import tsx extract/extract-dbc.ts",

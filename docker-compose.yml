@@ -3,7 +3,7 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: coa-bis-mysql
+    container_name: coac-spellbook-mysql
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
     command:
@@ -13,11 +13,11 @@ services:
       - --innodb-buffer-pool-size=1G
       - --skip-log-bin
     volumes:
-      - coa-bis-mysql:/var/lib/mysql
+      - coac-spellbook-mysql:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
       interval: 5s
       retries: 30
 
 volumes:
-  coa-bis-mysql:
+  coac-spellbook-mysql:
