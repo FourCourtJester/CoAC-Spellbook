@@ -1,0 +1,14 @@
+Spellbook
+Copyright (c) 2026 FourCourtJester
+
+The scripts and schema in this repository (extract/, schema/, config/ and the build files) are
+licensed under the MIT licence in LICENSE.
+
+The game data, names, text and images in data/, icons/, talent-backgrounds/ and reports/ come
+from Conquest of AzerothCore's server and from the World of Warcraft client. They belong to
+Conquest of AzerothCore and to Blizzard Entertainment, are used here for non-profit fan sites,
+and are not covered by the MIT licence.
+
+This is a fan project, not made or endorsed by Blizzard Entertainment or Conquest of AzerothCore.
+World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard
+Entertainment, Inc.

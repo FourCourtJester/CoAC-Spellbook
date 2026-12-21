@@ -16,6 +16,7 @@
     "data:dbc": "node --import tsx extract/extract-dbc.ts",
     "data:icons": "node --import tsx extract/extract-icons.ts",
     "data:check-dbc": "node --import tsx extract/check-dbc.ts",
+    "data:check": "node --import tsx extract/check-data.ts",
     "data:talent-report": "node --import tsx extract/tools/talent-report.ts",
     "data:probe-layout": "node --import tsx extract/tools/probe-talent-layout.ts",
     "data:probe-lines": "node --import tsx extract/tools/probe-talent-lines.ts",

@@ -1,8 +1,8 @@
 # Shared site chrome: Masterwork, Hourglass and Vanguard
 
 The three sites share one top bar, one help "About" section and one support panel, so a player moving
-between them sees the same frame. This file is the spec. The Masterwork session keeps it: changes go
-through it, and it passes them on to the other two.
+between them sees the same frame. This file is the spec. The Spellbook (data) session keeps it: changes go
+through it, and it passes them on to all three.
 
 Colours are the shared tokens all three sites already use (`--surface #171a21`, `--surface-2 #1f232c`,
 `--border #2c313c`, `--text`, `--muted`, `--accent #f0c75e`).
@@ -49,7 +49,8 @@ Use `<span className="app-divider" aria-hidden="true" />`.
 - **Image:** each repo keeps copies of all three logos at `public/sites/masterwork.svg`,
   `hourglass.svg` and `vanguard.svg`, copied from each site's own `public/favicon.svg`. Don't load
   them from the other sites, so one site being down or moved can't break the others' bars. When a site
-  changes its logo, its session tells the Masterwork session, which passes the new file on.
+  changes its logo, its session tells the Spellbook session, which updates the master copies in
+  Spellbook's `sites/` and passes the new file on.
 - **Markup:**
 
   ```tsx
