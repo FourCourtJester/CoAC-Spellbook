@@ -386,6 +386,18 @@ items that are missing because of them, biggest first. Typical entries:
   `vendorLists` with its phase.
 - A creature the data can't place: add `"drop:ENTRY": PHASE` to `sourcePhases`.
 
+These are missing on purpose (as noted in Masterwork before the extraction moved here):
+
+- **Winter Veil vendors** (13420, 13429, 13433, 13435): Musket of the Gate Warden (item level 68)
+  and Crystalized Water Spike (72) are above the item level cap and weren't found in game on
+  2026-12-11. If they turn out to be sold, add a `vendorLists` entry with `itemLevelCap: false`.
+- **The Silithus Abyssal Council** (Templars, Dukes, Lords) and **Alterac Valley's bosses**: disabled
+  on the server.
+- **Heroic Gahz'rilla Fang and Scale Armor**: Gahz'rilla has no Heroic copy, and their only source
+  was a roll on the random dungeon pool.
+- **The Held In Off-hand enchants and Enchant Bracer - Minor Health**: no source on the server as of
+  2026-12-04.
+
 ## Icons
 
 The last step of `npm run update` reads `Interface\Icons\<name>.blp` from the client's archives for
@@ -484,11 +496,13 @@ Each class's `buffs` (in `items.json`, under the class) are the stances and long
 on itself, shown first under Conditionals. They're read from the client's spell tables in
 `work/dbc/` (effects, durations, families), which `--no-client` reuses; without them a class has
 no `buffs`. `extract/classBuffs.ts` takes the class
-spells learned by level 60 at their rank there, keeps those lasting until cancelled or ten
-minutes or more that put an aura on the caster (or its party or raid), and reads what each aura
-gives as a talent's would. One-at-a-time groups come from the server's `spell_group` and
+spells learned by level 60 at their rank there, and the abilities talents teach (marked with their
+`talent`), keeps those lasting until cancelled or ten minutes or more that put an aura on the
+caster (or its party or raid), and reads what each aura gives as a talent's would. A buff that keeps
+casting another on the caster gives what that one does (the Guardian's Banners). One-at-a-time groups come from the server's `spell_group` and
 `spell_group_stack_rules`, plus the lists in `SCRIPTED_GROUPS` for buffs a script swaps (a new
-one there needs its script named beside it). A buff giving nothing the planner counts is left
+one goes at the end, since the place in the list is the group's number, with its script named beside
+it). A buff giving nothing the planner counts is left
 out, unless it's one at a time with buffs that do: then it's kept as a choice with no effects, for
 talents and simulators that ask which is up (Runic Tattoos: Air, for Wind Walker). A Greater copy
 giving nothing counted goes with its buff. A buff a script changes is given by hand in
@@ -644,7 +658,9 @@ client data, so `npm run update -- --no-client` doesn't write it.
   whether several casters each keep one on a unit (`stacksFromSeveralCasters`), and its `effects`:
   each aura type by number and name, its value, who it lands on and a `category` (armorReduction,
   damageTaken, critTaken, hitTaken, hit, crit, haste...). An effect in an exclusiveSameEffect group
-  names it in `sameEffectGroup`: of the effects in one such group on a unit, only the largest counts.
+  names it in `sameEffectGroup`: of the effects in one such group on a unit, only the largest counts
+  for each stat. Melee/ranged haste and spell haste are two stats, so neither cancels the other;
+  `sameEffectGroup` in `schema/auraSchema.ts` lists which aura types share one.
 - `providers`: the class, the specs and the talent behind each aura, and how: a class spell
   (`class`, `trainer`), a talent's spell or a spell it teaches (`talent`), a spec's taught spell or
   replacement (`taught`, `replacement`), cast by another spell (`proc`, `triggered`, `linked`, with

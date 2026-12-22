@@ -323,7 +323,8 @@ export class ClientData {
    * One difference, for now: a product within a hair of a whole number counts as that number. The
    * points per level are 32-bit floats (0.1333 for 2 in 15 levels), so 30 levels of them come to
    * 3.999, which the server truncates to 3 and so gives "+9 Spirit" 8. Enchants show the value
-   * their name says until we know what the realm really gives (PLAN.md).
+   * their name says until that's checked in game: whether Enchant Bracer - Superior Spirit gives 8
+   * or 9 at level 60.
    */
   spellEffects(
     id: number,

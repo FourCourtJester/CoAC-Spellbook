@@ -25,7 +25,7 @@ export type AuraTarget = 'self' | 'pet' | 'owner' | 'ally' | 'allyArea' | 'party
  * - exclusive: one of the group's auras on a unit at a time, whoever cast them; the newer replaces.
  * - exclusiveFromSameCaster: one per caster; different casters' stack.
  * - exclusiveSameEffect: they all stay on, but of the effects the group counts (`auraTypes`), only
- *   the largest (by absolute value) of the group's applies. See `AuraEffect.sameEffectGroup`.
+ *   the largest (by absolute value) for each stat applies. See `AuraEffect.sameEffectGroup`.
  * - exclusiveHighest: one at a time; a weaker one can't replace a stronger.
  * - exclusiveStrongest: one at a time; the strongest is kept.
  * - scripted: no spell group; a server script removes the others when one is cast (below zero).
@@ -127,7 +127,12 @@ export interface AuraEffect {
   category: AuraCategory
   /**
    * The exclusiveSameEffect group that counts this effect: of all the auras on a unit with
-   * effects in the same group, only the largest value (absolute) applies.
+   * effects in the same group, only the largest value (absolute) applies to each stat. Aura types
+   * for different stats don't compete: melee/ranged haste (192) and spell haste (216) in 2000182,
+   * melee (166) and ranged attack power (167) in 2000180. Types for the same stat do, on a player:
+   * MOD_CRIT_PCT (290) with weapon crit (52) and with spell crit (57) in 2000181, and
+   * ASCENSION_MOD_HIT_CHANCE_ALL_PCT (333) with weapon hit (54) and with spell hit (55) in 2000183
+   * (Unit::GetTotalAuraModifier with two types).
    */
   sameEffectGroup?: number
   /**
