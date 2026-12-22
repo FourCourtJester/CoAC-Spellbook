@@ -671,9 +671,14 @@ client data, so `npm run update -- --no-client` doesn't write it.
   `SCRIPT_GATES` (Devotion of Khaz'goroth, Weaver Form, Vizier Form, Holy Water Tonic), so its
   provider has that talent and spec, or that class spell's level, with the gate in `from`. An aura a
   script keeps on those around the player, or around what a spell summons (a Pestilence on enemies, a
-  Guardian's standard, a Witch Doctor's idol), is listed by hand in `SCRIPT_CASTS` under the spell it
+  Guardian's standard, a Witch Doctor's idol), or puts on a spell's target (Swiftshot's Precision
+  Shot debuff), is listed by hand in `SCRIPT_CASTS` under the spell it
   comes from, and is `triggered` with that spell in `from` and the script in `scripts`; what the server
-  changes in an aura when it loads goes in `SERVER_VALUE_PATCHES` and `SERVER_EFFECT_PATCHES`. The script
+  changes in an aura when it loads goes in `SERVER_VALUE_PATCHES` and `SERVER_EFFECT_PATCHES`. Left out on purpose: script
+  debuffs raising only their caster's damage (Volt, Barbed Stinger, Wickedness), those with no
+  duration (Command: Ghouls, Felsworn's Sunder), and those of spells no class or talent gives. A spell
+  cast "with value" gives the aura its own number, used where the aura's is a placeholder (0 or 1).
+  The script
   providers left are class-wide: the Primalist pet abilities' scaling and the Templar's zone Tithes.
 - `groups`: every row of `spell_group` with its `spell_group_stack_rules` rule, and the planner's
   scripted sets (negative IDs). For exclusiveSameEffect groups, `auraTypes` are the aura types the

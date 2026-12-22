@@ -50,6 +50,8 @@ export const SERVER_VALUE_PATCHES: Record<number, Record<number, number>> = {
   803721: { 87: 2 },
   803514: { 87: 2 },
   807464: { 87: 2 },
+  // Rage Brew's ranged attack power, the same as its melee (AscensionWitchDoctorCompletion.cpp).
+  503751: { 167: 15 },
 }
 
 /**
@@ -68,19 +70,33 @@ export const SCRIPT_GATES: Record<number, number> = {
 
 /**
  * Other changes the server makes to an aura's effects when it loads the spell, by spell and effect
- * index: the aura type it becomes, or null for an effect it removes. Sacred Grove's blessing raises
- * healing taken (AscensionPrimalistSacredGrove.cpp); Hero's March on the raid keeps only its proc,
- * not the Guardian's haste (AscensionGuardianCompletion.cpp).
+ * index: the aura type or value it becomes, or null for an effect it removes. Sacred Grove's
+ * blessing raises healing taken (AscensionPrimalistSacredGrove.cpp); Hero's March on the raid keeps
+ * only its proc, not the Guardian's haste (AscensionGuardianCompletion.cpp); Lethargy lowers hit
+ * chance (AscensionVenomancerContracts.cpp); Fetid Mark casts nothing, its script reads its stacks
+ * (AscensionNecromancerContracts.cpp); and no rank of Assault leaves its debuff
+ * (AscensionRangerDamage.cpp, ApplyAssaultLegacyTriggerContract).
  */
-export const SERVER_EFFECT_PATCHES: Record<number, Record<number, { aura: number } | null>> = {
+export const SERVER_EFFECT_PATCHES: Record<number, Record<number, { aura?: number; value?: number } | null>> = {
   800186: { 2: { aura: 118 } },
   803524: { 1: null },
+  804979: { 0: { aura: 333, value: -3 }, 1: null },
+  706949: { 0: { aura: 4 } },
+  803108: { 1: null },
+  503099: { 1: null },
+  503100: { 1: null },
+  503101: { 1: null },
+  503102: { 1: null },
+  503103: { 1: null },
+  503104: { 1: null },
+  503105: { 1: null },
 }
 
 /**
- * What the class scripts cast that the spell data doesn't say, by the spell it comes from: an aura
- * kept on those around the player, or on those around what the spell summons. Only what reaches
- * others is listed, with the script that casts it.
+ * What the class scripts cast that the spell data doesn't say, by the spell it comes from (its first
+ * rank, or the rank itself): an aura kept on those around the player, or around what the spell
+ * summons, or put on a target the spell hits. Only what does something for others is listed, with the
+ * script that casts it: a debuff raising just its caster's damage isn't.
  */
 export const SCRIPT_CASTS: Record<number, { casts: number[]; script: string }> = {
   // Knight of Xoroth Pestilences of Conquest, Famine and Apocalypse, on every enemy within 10 yards
@@ -128,6 +144,47 @@ export const SCRIPT_CASTS: Record<number, { casts: number[]; script: string }> =
   // Pyromancer Roaring Pyre, and Cultist Tentacle of Yogg-Saron.
   704278: { casts: [704279], script: 'AscensionPyromancerSummons.cpp' },
   802042: { casts: [802045], script: 'AscensionCultistSummons.cpp' },
+  // On the target, from here on. Knight of Xoroth Warbringer, and Impish Pestilence's imp.
+  802581: { casts: [803240], script: 'AscensionXorothAbilities.cpp' },
+  300398: { casts: [520418, 803255], script: 'AscensionXorothEvents.cpp' },
+  // Sun Cleric Horusath Blast and Justicar's Wrath, and Templar Divine Fury.
+  500154: { casts: [572050], script: 'AscensionSunClericAbilities.cpp' },
+  806980: { casts: [572067], script: 'AscensionSunClericAbilities.cpp' },
+  504107: { casts: [572051], script: 'AscensionTemplarAbilities.cpp' },
+  // Ranger Swiftshot (on Precision Shot's target) and Highlander.
+  705028: { casts: [800578], script: 'AscensionRangerTalents.cpp' },
+  707534: { casts: [712428], script: 'AscensionRangerFlowers.cpp' },
+  // Necromancer Heartchill, Command: Blight, and the Skeletal Rogue's and Greater Skeletal Warrior's hits.
+  801739: { casts: [803677], script: 'AscensionNecromancerAbilities.cpp' },
+  504050: { casts: [801534], script: 'AscensionNecromancerSummons.cpp' },
+  500969: { casts: [805024], script: 'AscensionNecromancerEvents.cpp' },
+  504901: { casts: [570216], script: 'AscensionNecromancerSummons.cpp' },
+  // Pyromancer Blaze, Primalist Gaze of Theradras, and Chronomancer Desynchronization and Destabilize Time.
+  805500: { casts: [806958], script: 'AscensionPyromancer.cpp' },
+  805919: { casts: [572908], script: 'AscensionPrimalistSecondary.cpp' },
+  561310: { casts: [561388], script: 'AscensionChronomancerSecondary.cpp' },
+  680971: { casts: [570761], script: 'AscensionChronomancerTalents.cpp' },
+  // Barbarian Ramhorn Rage, and Starcaller Aspect of the Warden.
+  805804: { casts: [805843], script: 'AscensionBarbarianCompletion.cpp' },
+  801128: { casts: [805511], script: 'AscensionStarcallerAbilities.cpp' },
+  // Cultist Vision of Doom and Psychic Suppression.
+  520450: { casts: [520498], script: 'AscensionCultistAuras.cpp' },
+  800432: { casts: [803746], script: 'AscensionCultistAuras.cpp' },
+  // Venomancer Vulnerability, Necessary Preparations, Blightcap Ingestion, Widowmaker and Parasite.
+  574354: { casts: [572056], script: 'AscensionVenomancerEvents.cpp' },
+  503919: { casts: [572059], script: 'AscensionVenomancerEvents.cpp' },
+  560282: { casts: [800868], script: 'AscensionVenomancerAbilities.cpp' },
+  804961: { casts: [800884], script: 'AscensionVenomancerAbilities.cpp' },
+  800921: { casts: [807758], script: 'AscensionVenomancerSummons.cpp' },
+  // Witch Doctor Loa's Blessing (one of the four at random), Rage Brew, Potion Toss's ingredients
+  // (Fish Oil, Frog Bones, Jungle Shrooms) and two mojos (Frog Shrooms, Jungle Thistle).
+  705848: { casts: [802207, 802208, 802215, 802216], script: 'AscensionWitchDoctorAbilities.cpp' },
+  503750: { casts: [503751], script: 'AscensionWitchDoctorAbilities.cpp' },
+  801661: { casts: [802969, 802971, 802973], script: 'AscensionWitchDoctorBrewing.cpp' },
+  705851: { casts: [500509], script: 'AscensionWitchDoctorBrewing.cpp' },
+  500472: { casts: [572872], script: 'AscensionWitchDoctorBrewing.cpp' },
+  // Tinker Replenishment Beacon, on those around it.
+  560750: { casts: [560765], script: 'AscensionTinkerSummons.cpp' },
 }
 
 /** The support tracks' families: the server's spell group for each (spell_group_stack_rules). */
@@ -171,10 +228,22 @@ const AREA_TARGET: Record<number, AuraTarget> = {
   143: 'owner',
   190: 'pet',
 }
-const EFFECT_TRIGGER_SPELL = 64
+/**
+ * Effects that cast another spell: TRIGGER_MISSILE, TRIGGER_SPELL, FORCE_CAST,
+ * TRIGGER_SPELL_WITH_VALUE, TRIGGER_MISSILE_SPELL_WITH_VALUE, TRIGGER_SPELL_2, and CoA's
+ * TRIGGER_SPELL_DURATION and TRIGGER_SPELL_DELAYED (Spell::SpellEffects).
+ */
+const CAST_EFFECTS = new Set([32, 64, 140, 142, 148, 151, 178, 183])
+/** Of those, the ones giving every effect of the spell they cast their own value. */
+const VALUE_EFFECTS = new Set([142, 148])
+/** Auras doing the same to the first effect: PERIODIC_TRIGGER_SPELL_WITH_VALUE, PROC_TRIGGER_SPELL_WITH_VALUE. */
+const VALUE_AURAS = new Set([227, 231])
 const EFFECT_LEARN_SPELL = 36
-/** Auras that cast another spell: on a proc, or every few seconds. */
-const PROC_AURAS = new Set([42, 231])
+/**
+ * Auras that cast another spell: on a proc, or every few seconds. 354 is CoA's own proc, for a share
+ * of the damage or healing: the class scripts cast its spell, one by one.
+ */
+const PROC_AURAS = new Set([42, 231, 354])
 const PERIODIC_TRIGGER_AURAS = new Set([23, 227])
 
 /** The implicit targets a unit is picked from, by who: SpellImplicitTargetInfo::_data. */
@@ -643,10 +712,26 @@ export function patchValues<T extends { aura: number; value: number }>(spell: nu
 }
 
 /** The effects with the server's other load-time changes (SERVER_EFFECT_PATCHES). */
-export function patchEffects<T extends { index: number; aura: number }>(spell: number, list: T[]): T[] {
+export function patchEffects<T extends { index: number; aura: number; value?: number }>(spell: number, list: T[]): T[] {
   const patch = SERVER_EFFECT_PATCHES[spell]
   if (!patch) return list
   return list.filter((e) => patch[e.index] !== null).map((e) => ({ ...e, ...patch[e.index] }))
+}
+
+/** A value a cast gives the spell it casts: to every effect, or only the first. */
+export interface PassedValue {
+  value: number
+  first?: boolean
+}
+
+/**
+ * An effect's value, counting what the spell casting it passes. The server always uses the passed
+ * one; here only where the spell's own is a placeholder (0 or 1), since a script casting the spell
+ * instead leaves its own (Presence of Yogg-Saron's slower casting).
+ */
+export function passedValue(e: { index: number; value: number }, passed?: PassedValue): number {
+  if (!passed || (passed.first && e.index !== 0)) return e.value
+  return Math.abs(e.value) <= 1 && Math.abs(passed.value) > 1 ? passed.value : e.value
 }
 
 const providerKey = ({ level: _level, ...rest }: AuraProvider) => JSON.stringify(rest)
@@ -655,6 +740,7 @@ interface Source {
   spell: number
   first: number
   provider: AuraProvider
+  passed?: PassedValue
 }
 
 interface Classes {
@@ -748,10 +834,12 @@ export function readRaidAuras(
     const spell = rankAt(tables.progression ?? [], classId, id, level)
     sources.push({ spell, first: first(id), provider: provider(classId, 'class', { level: Number(r.requiredLevel) }) })
   }
-  // Trainer offers: the highest rank of each by `level`.
+  // Trainer offers: the highest rank of each by `level`. A trainer sells the later ranks of a talent's
+  // replacement spell only to who knows its first, so those stay with the talent (below).
+  const replacing = new Set((tables.talentReplacements ?? []).flatMap((r) => r.ranks.map((k) => `${r.classId}:${k.spellId}`)))
   const offers = new Map<string, CppRow>()
   for (const r of tables.trainerOffers ?? []) {
-    if (Number(r.requiredLevel) > level) continue
+    if (Number(r.requiredLevel) > level || replacing.has(`${r.classId}:${r.spellId}`)) continue
     const id = offerRoot(Number(r.spellId))
     const key = `${r.classId}:${id}`
     const had = offers.get(key)
@@ -833,19 +921,26 @@ export function readRaidAuras(
     linked.set(trigger, [...(linked.get(trigger) ?? []), effect])
   }
   const direct = sources.length
-  type Cast = { spell: number; via: 'triggered' | 'proc' | 'linked'; script?: string }
+  type Cast = { spell: number; via: 'triggered' | 'proc' | 'linked'; script?: string; effect?: Effect }
   const triggered = (spell: number): Cast[] => {
     const out: Cast[] = []
     for (const e of effects(spell)) {
       if (!e.triggerSpell) continue
-      if (e.effect === EFFECT_TRIGGER_SPELL) out.push({ spell: e.triggerSpell, via: 'triggered' })
-      else if (AURA_EFFECTS.has(e.effect) && PROC_AURAS.has(e.aura)) out.push({ spell: e.triggerSpell, via: 'proc' })
-      else if (AURA_EFFECTS.has(e.effect) && PERIODIC_TRIGGER_AURAS.has(e.aura)) out.push({ spell: e.triggerSpell, via: 'triggered' })
+      if (CAST_EFFECTS.has(e.effect)) out.push({ spell: e.triggerSpell, via: 'triggered', effect: e })
+      else if (AURA_EFFECTS.has(e.effect) && PROC_AURAS.has(e.aura)) out.push({ spell: e.triggerSpell, via: 'proc', effect: e })
+      else if (AURA_EFFECTS.has(e.effect) && PERIODIC_TRIGGER_AURAS.has(e.aura)) out.push({ spell: e.triggerSpell, via: 'triggered', effect: e })
     }
     for (const s of linked.get(spell) ?? []) out.push({ spell: s, via: 'linked' })
-    const scripted = SCRIPT_CASTS[spell]
+    const scripted = SCRIPT_CASTS[spell] ?? SCRIPT_CASTS[first(spell)]
     for (const s of scripted?.casts ?? []) out.push({ spell: s, via: 'triggered', script: scripted!.script })
     return out.filter((t) => t.spell !== spell && client.hasSpell(t.spell))
+  }
+  // The value a cast passes, at the rank the class has by `level` (a talent's spell is its first rank).
+  const passes = (classId: number, spell: number, e?: Effect): PassedValue | undefined => {
+    if (!e || !(VALUE_EFFECTS.has(e.effect) || VALUE_AURAS.has(e.aura))) return undefined
+    const rank = effects(rankAt(tables.progression ?? [], classId, spell, level)).find((x) => x.index === e.index)
+    const value = rank?.triggerSpell === e.triggerSpell ? rank.value : e.value
+    return { value, ...(!VALUE_EFFECTS.has(e.effect) && { first: true }) }
   }
   let wave = sources.slice()
   const hop = new Map<Source, number>()
@@ -854,7 +949,8 @@ export function readRaidAuras(
     for (const s of wave) {
       for (const t of triggered(s.spell)) {
         const { level: _level, ...rest } = s.provider
-        const src = { spell: t.spell, first: first(t.spell), provider: { ...rest, via: t.via, from: s.spell, ...(t.script && { scripts: [t.script] }) } }
+        const passed = passes(s.provider.classId, s.spell, t.effect)
+        const src: Source = { spell: t.spell, first: first(t.spell), provider: { ...rest, via: t.via, from: s.spell, ...(t.script && { scripts: [t.script] }) }, ...(passed && { passed }) }
         hop.set(src, depth)
         next.push(src)
       }
@@ -915,10 +1011,11 @@ export function readRaidAuras(
   }
   const customAttr = new Map<number, number>()
   for (const r of server.customAttributes ?? []) customAttr.set(Number(r.spell_id), Number(r.attributes))
-  const targetsOf = (spell: number) => {
+  const targetsOf = (spell: number, passed?: PassedValue) => {
     const row = rowOf(spell)
     const attr = customAttr.get(spell) ?? customAttr.get(first(spell)) ?? 0
-    return auraEffects(spell).map((e) => {
+    return auraEffects(spell).map((own) => {
+      const e = { ...own, value: passedValue(own, passed) }
       const negative = attr & negativeBit(e.index) ? true : attr & positiveBit(e.index) ? false : undefined
       return { e, target: effectTarget(e, row?.targetB[e.index] ?? 0, negative) }
     })
@@ -934,13 +1031,14 @@ export function readRaidAuras(
   })
 
   // One aura per first rank, with every provider.
-  const byFirst = new Map<number, { spell: number; providers: AuraProvider[] }>()
+  const byFirst = new Map<number, { spell: number; providers: AuraProvider[]; passed?: PassedValue }>()
   for (const s of counted) {
     const had = byFirst.get(s.first)
     if (!had) {
-      byFirst.set(s.first, { spell: s.spell, providers: [s.provider] })
+      byFirst.set(s.first, { spell: s.spell, providers: [s.provider], ...(s.passed && { passed: s.passed }) })
       continue
     }
+    if (!had.passed && s.passed && s.spell === had.spell) had.passed = s.passed
     // The same provider at another level (a later rank's row): keep the earliest level.
     const key = providerKey(s.provider)
     const same = had.providers.find((p) => providerKey(p) === key)
@@ -966,9 +1064,9 @@ export function readRaidAuras(
 
   const auras: RaidAura[] = []
   const info = new Map<number, { row: SpellRow; specific?: AuraSpecific; dynamic: boolean; triggers: Set<number> }>()
-  for (const [id, { spell, providers }] of byFirst) {
+  for (const [id, { spell, providers, passed }] of byFirst) {
     const row = rowOf(spell)!
-    const fx = targetsOf(spell).map(({ e, target }): AuraEffect => {
+    const fx = targetsOf(spell, passed).map(({ e, target }): AuraEffect => {
       const hostile = HOSTILE_TARGETS.has(target)
       const same = sameEffectGroup(groups, auraTypes, id, e)
       return {
