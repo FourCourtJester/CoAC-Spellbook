@@ -1,7 +1,7 @@
 # Talent tree backgrounds
 
 Written by `npm run data:icons` (step 5 of `npm run update`). Nothing in the data names the
-trees' backgrounds, so they are found by name: see scripts/icons/treeBackgrounds.ts. When a pick
+trees' backgrounds, so they are found by name: see extract/icons/treeBackgrounds.ts. When a pick
 is wrong, name the right texture in config/talent-backgrounds.json, for example
 `{ "spec-5": "Interface\\TalentFrame\\BarbarianTactics" }` (a tiled texture without its
 -TopLeft suffix), and run the step again.

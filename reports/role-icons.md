@@ -1,6 +1,6 @@
 # Role icons
 
-Written by `npm run data:icons` (step 5 of `npm run update`): `public/icons/role_<role>.png`, cut from
+Written by `npm run data:icons` (step 5 of `npm run update`): `icons/role_<role>.png`, cut from
 the group finder's role texture where the client's `GetTexCoordsForRole` (else CoAC's layout) puts each
 role. To use another texture for a role, name it in `config/role-icons.json`, e.g.
 `{ "support": "Interface\\Icons\\Spell_Holy_PowerInfusion" }`.
