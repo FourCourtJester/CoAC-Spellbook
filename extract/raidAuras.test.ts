@@ -161,6 +161,8 @@ describe('effects', () => {
     expect(auraCategory(101, 1, 25, false)).toBe('armor')
     expect(auraCategory(22, 126, 50, false)).toBe('resistance')
     expect(auraCategory(87, 127, 4, true)).toBe('damageTaken')
+    // No damage school: it changes nothing.
+    expect(auraCategory(87, 0, -5, false)).toBe('other')
     expect(auraCategory(87, 127, -10, false)).toBe('damageReduction')
     expect(auraCategory(186, 0, 3, true)).toBe('hitTaken')
     expect(auraCategory(57, 0, 5, false)).toBe('crit')
