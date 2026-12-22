@@ -623,7 +623,7 @@ export interface ClassBuff {
    */
   auras?: number[]
   /**
-   * The talent that teaches it (Aspect of the Cosmos, Lich Form): the class has it only while that
+   * The talent that teaches it (Aspect of the Cosmos, Burning Blade): the class has it only while that
    * talent is learned. Missing for the spells every class member learns, and from data extracted
    * before 2026-12-22, which left talent-taught buffs out.
    */
