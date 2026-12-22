@@ -1,5 +1,6 @@
 /**
- * Spells the server's C++ scripts cast (src/server/coa): IDs written in the code that no table or
+ * Spells the server's C++ scripts cast (src/server/coa, and CoAC's own files in the core's combat
+ * code, GAME_DIRS): IDs written in the code that no table or
  * Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives. Every whole number
  * of 5 to 7 digits in the sources is a candidate, but for those named or passed as NPCs, items and
  * the like; the ones Spell.dbc has are kept, which drops the masks, timers and the rest.
@@ -10,6 +11,12 @@ import type { ScriptSpell } from '../schema/spellSchema.ts'
 import { CLASS_DATA, PROGRESSION_DATA, RESOURCE_DATA, TALENT_REPLACEMENT_DATA, TAUGHT_ABILITY_DATA } from './classTables.ts'
 
 export const SCRIPT_DIR = 'src/server/coa'
+
+/**
+ * The core's folders where CoAC keeps combat code of its own, in files named `Ascension*`: the
+ * Bloodmage's Pooled Vitality, with Visceral Power, is in one. fetch-data.ts checks them out.
+ */
+export const GAME_DIRS = ['Combat', 'Entities/Pet', 'Entities/Unit', 'Spells'].map((d) => `src/server/game/${d}`)
 
 /** The data headers classTables.ts reads: their IDs come in through the class tables. */
 const TABLE_HEADERS = new Set([CLASS_DATA, PROGRESSION_DATA, RESOURCE_DATA, TALENT_REPLACEMENT_DATA, TAUGHT_ABILITY_DATA].map((p) => relative(SCRIPT_DIR, p)))
@@ -68,22 +75,27 @@ export function spellNumbers(code: string): number[] {
   return spellMentions(code).map((m) => m.id)
 }
 
-/** Each `.cpp` and `.h` under src/server/coa but the table headers and NOT_COMBAT, by path relative to it. */
+/**
+ * Each `.cpp` and `.h` under src/server/coa but the table headers and NOT_COMBAT, and each
+ * `Ascension*` one in GAME_DIRS, by path relative to src/server/coa
+ * (`../game/Spells/AscensionPooledVitality.h`).
+ */
 export function readScriptSources(serverDir: string): { file: string; text: string }[] {
   const root = join(serverDir, SCRIPT_DIR)
-  if (!existsSync(root)) return []
   const out: { file: string; text: string }[] = []
-  const walk = (dir: string) => {
+  const walk = (dir: string, only?: RegExp) => {
+    if (!existsSync(dir)) return
     for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const path = join(dir, entry.name)
-      if (entry.isDirectory()) walk(path)
-      else if (/\.(cpp|h)$/.test(entry.name)) {
+      if (entry.isDirectory()) walk(path, only)
+      else if (/\.(cpp|h)$/.test(entry.name) && (!only || only.test(entry.name))) {
         const file = relative(root, path).split('\\').join('/')
         if (!TABLE_HEADERS.has(file) && !NOT_COMBAT.has(file)) out.push({ file, text: readFileSync(path, 'utf8') })
       }
     }
   }
   walk(root)
+  for (const dir of GAME_DIRS) walk(join(serverDir, dir), /^Ascension/)
   return out
 }
 

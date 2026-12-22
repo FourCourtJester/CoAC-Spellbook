@@ -1,6 +1,9 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ExportedSpell } from '../schema/spellSchema.ts'
-import { scriptSpells, spellNumbers, stripComments, wholeNumbers } from './scriptSpells.ts'
+import { readScriptSources, scriptSpells, spellNumbers, stripComments, wholeNumbers } from './scriptSpells.ts'
 import { buildSpellExport } from './spellExport.ts'
 
 // Cut down from src/server/coa/AscensionPrimalistTalents.cpp and AscensionPrimalistSeismicResources.cpp.
@@ -26,6 +29,28 @@ describe("the server scripts' spells", () => {
     expect(stripComments(TALENTS)).toContain('"http://example.com/802886"')
     expect(wholeNumbers(stripComments(TALENTS))).toEqual([802885, 15000, 802886])
     expect(wholeNumbers('a12345 123456789 012345 1234 x_681354')).toEqual([])
+  })
+
+  it("reads CoAC's own files in the core's combat code beside its scripts", () => {
+    const server = mkdtempSync(join(tmpdir(), 'server-'))
+    for (const path of [
+      'coa/AscensionBloodmage.cpp',
+      'coa/AscensionSpellProgressionData.h', // a class table, read elsewhere
+      'game/Spells/AscensionPooledVitality.h',
+      'game/Spells/Auras/AscensionMergedAuraIcons.cpp',
+      'game/Spells/Spell.cpp', // the core's
+      'game/Entities/Item/AscensionBazaarTokenCap.h', // not combat
+    ]) {
+      const file = join(server, 'src/server', path)
+      mkdirSync(dirname(file), { recursive: true })
+      writeFileSync(file, 'VisceralPower = 807687,')
+    }
+    expect(readScriptSources(server).map((s) => s.file)).toEqual([
+      'AscensionBloodmage.cpp',
+      '../game/Spells/AscensionPooledVitality.h',
+      '../game/Spells/Auras/AscensionMergedAuraIcons.cpp',
+    ])
+    expect(readScriptSources(join(server, 'none'))).toEqual([])
   })
 
   it('skips the numbers named or passed as NPCs, items, sounds and visuals', () => {

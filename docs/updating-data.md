@@ -628,7 +628,8 @@ as their names (`"Cast"`, `"AuraStacks"`), and bools as booleans. A header the c
 
 **Spells the scripts cast.** The server's C++ scripts (`src/server/coa`) cast spells no table or
 Spell.dbc field leads to, such as the Rage a Primalist's Geode Barrage gives
-(`extract/scriptSpells.ts`). Every `.cpp` and `.h` there is read with its comments
+(`extract/scriptSpells.ts`). Every `.cpp` and `.h` there, and every `Ascension*` one in the core's
+combat folders (`GAME_DIRS`, such as `src/server/game/Spells`), is read with its comments
 stripped, and every whole number of 5 to 7 digits that Spell.dbc has is kept, with the files it's
 in, but for those a constant names as an NPC, item, quest, sound or the like (`NPC_WAR_FALCON =
 50393`) or a call takes as one (`SummonCreature(50171, ...)`, `SendPlaySpellVisual(10290)`). Left
@@ -637,7 +638,7 @@ the files in `NOT_COMBAT`, whose numbers are creature, display, item or checkpoi
 pet spells, or the server's tests: many of them are also spell IDs, and together they would add
 about 10,000 spells no simulator casts. A spell another file names still comes in. They're listed
 under `server.scriptSpells` as `{ spellId, files }`, by spell ID, files relative to
-`src/server/coa`. Because Spell.dbc's IDs are dense, some numbers that aren't spells (a timer, a
+`src/server/coa` (`../game/Spells/AscensionPooledVitality.h` for one of the core's). Because Spell.dbc's IDs are dense, some numbers that aren't spells (a timer, a
 mask) pass the filter: the file says which spells the scripts name, not which they cast.
 
 These tables arrive with the world database: the first update after they were added rebuilds it on

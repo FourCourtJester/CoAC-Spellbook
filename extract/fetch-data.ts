@@ -30,6 +30,11 @@ const SPARSE_PATTERNS = [
   '/src/server/scripts/',
   // CoAC's own systems: the release stages that open raids and difficulties.
   '/src/server/coa/',
+  // Its own files in the core's combat code, which name spells too (GAME_DIRS in scriptSpells.ts).
+  '/src/server/game/Combat/**/Ascension*',
+  '/src/server/game/Entities/Pet/**/Ascension*',
+  '/src/server/game/Entities/Unit/**/Ascension*',
+  '/src/server/game/Spells/**/Ascension*',
   '/modules/*/src/',
 ]
 
