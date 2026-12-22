@@ -6,6 +6,7 @@ import {
   effectTarget,
   foldScripts,
   harmful,
+  passedValue,
   patchEffects,
   patchValues,
   readRaidAuras,
@@ -386,6 +387,88 @@ describe('auras only a script casts', () => {
     expect(aura(800186)?.effects[2]).toMatchObject({ index: 2, aura: 118, value: 25, category: 'healing' })
     expect(patchEffects(803524, [{ index: 0, aura: 42 }, { index: 1, aura: 138 }])).toEqual([{ index: 0, aura: 42 }])
     expect(patchEffects(1, [{ index: 0, aura: 42 }])).toEqual([{ index: 0, aura: 42 }])
+  })
+})
+
+describe('spells cast by other effects than a plain trigger', () => {
+  const file = readRaidAuras(
+    fakeClient({
+      // Trigger with value: the debuff's own value is a placeholder.
+      10: { name: 'Deluge', effects: [{ effect: 2 }, { effect: 142, value: -25, triggerSpell: 20 }] },
+      11: { name: 'Deluge', effects: [{ effect: 2 }, { effect: 142, value: -140, triggerSpell: 20 }] },
+      20: { name: 'Deluge', effects: [{ aura: 344, value: 1, target: 6 }] },
+      // CoA's proc aura, and a delayed cast.
+      30: { name: 'Dirty Blades', passive: true, effects: [{ aura: 354, value: 20, triggerSpell: 31 }] },
+      31: { name: 'Dirty Blades', effects: [{ effect: 2, target: 6 }, { aura: 118, value: -20, target: 6 }] },
+      40: { name: 'Wrath', effects: [{ effect: 183, triggerSpell: 41 }] },
+      41: { name: 'Wrath', effects: [{ aura: 79, value: -10, target: 6 }] },
+      // Assault, whose debuff the server takes off.
+      803108: { name: 'Assault', effects: [{ effect: 2 }, { effect: 142, value: 5, triggerSpell: 803109 }] },
+      803109: { name: 'Assaulted', effects: [{ aura: 187, value: 3, target: 6 }] },
+    }),
+    { progression: [{ classId: 1, firstSpellId: 10, spellId: 11, requiredLevel: 58 }] },
+    {},
+    new Map([[1, [talent(1, [10]), talent(2, [30]), talent(3, [40]), talent(4, [803108])]]]),
+    [{ id: 1, name: 'Ranger' }],
+    60,
+    { dataVersion: 'v' },
+  )
+  const aura = (id: number) => file.auras.find((a) => a.id === id)
+
+  it('follows them', () => {
+    expect(aura(31)?.providers).toMatchObject([{ talent: 2, via: 'proc', from: 30 }])
+    expect(aura(41)?.providers).toMatchObject([{ talent: 3, via: 'triggered', from: 40 }])
+  })
+
+  it('gives the spell the value passed, at the rank for the level', () => {
+    expect(aura(20)?.effects[0]).toMatchObject({ value: -140, category: 'attackPowerReduction' })
+  })
+
+  it('keeps a value of the spell\'s own, and passes a proc\'s to the first effect only', () => {
+    expect(passedValue({ index: 0, value: -30 }, { value: 10, first: true })).toBe(-30)
+    expect(passedValue({ index: 0, value: 0 }, { value: -40, first: true })).toBe(-40)
+    expect(passedValue({ index: 1, value: 0 }, { value: -40, first: true })).toBe(0)
+    expect(passedValue({ index: 1, value: 1 }, { value: 95 })).toBe(95)
+    expect(passedValue({ index: 0, value: 1 })).toBe(1)
+  })
+
+  it('leaves out a cast the server takes off', () => {
+    expect(aura(803109)).toBeUndefined()
+  })
+})
+
+describe('a talent\'s replacement spell the trainer has more ranks of', () => {
+  it('comes from the talent only', () => {
+    const file = readRaidAuras(
+      fakeClient({
+        60: { name: 'Warbringer', passive: true, effects: [{ aura: 4 }] },
+        70: { name: 'Warbringer', effects: [{ aura: 118, value: -25, target: 6 }] },
+        71: { name: 'Warbringer', effects: [{ aura: 118, value: -50, target: 6 }] },
+      }),
+      {
+        talentReplacements: [
+          {
+            classId: 1,
+            specId: 0,
+            parentSpellId: 60,
+            originalSpellId: 50,
+            ranks: [
+              { spellId: 70, requiredLevel: 0 },
+              { spellId: 71, requiredLevel: 18 },
+            ],
+          },
+        ],
+        trainerOffers: [{ classId: 1, requiredLevel: 18, firstSpellId: 0, spellId: 71 }],
+      },
+      {},
+      new Map([[1, [talent(5, [60])]]]),
+      [{ id: 1, name: 'Knight' }],
+      60,
+      { dataVersion: 'v' },
+    )
+    expect(file.auras.map((a) => a.id)).toEqual([70])
+    expect(file.auras[0]!.providers).toMatchObject([{ talent: 5, via: 'replacement' }])
+    expect(file.auras[0]!.providers).toHaveLength(1)
   })
 })
 
