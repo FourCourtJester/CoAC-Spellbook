@@ -328,7 +328,7 @@ export class ClientData {
   spellEffects(
     id: number,
     level?: number,
-  ): { index: number; effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number }[] {
+  ): { index: number; effect: number; aura: number; misc: number; miscB: number; value: number; triggerSpell: number; target: number; period: number }[] {
     const row = this.spellIndex.get(id)
     if (row === undefined) return []
     return [0, 1, 2]
@@ -346,6 +346,8 @@ export class ClientData {
           triggerSpell: this.spell.uint(row, SPELL.triggerSpell[i]!),
           /** Who the effect lands on (ImplicitTargetA): 6 is the enemy targeted. */
           target: this.spell.uint(row, SPELL.implicitTargetA[i]!),
+          /** How often a periodic aura works, in milliseconds: 0 when the row doesn't say. */
+          period: this.spell.uint(row, SPELL.amplitude[i]!),
         }
       })
       .filter((e) => e.effect !== 0)

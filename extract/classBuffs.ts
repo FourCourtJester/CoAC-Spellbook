@@ -18,6 +18,8 @@ const AURA_EFFECTS = new Set([6, 35, 65])
 const SELF_TARGETS = new Set([1, 20, 21, 30, 31, 56, 57])
 /** SPELL_EFFECT_LEARN_SPELL: a talent's rank teaching a spell whose modifiers count too. */
 const EFFECT_LEARN_SPELL = 36
+/** PERIODIC_TRIGGER_SPELL: casting another spell every so often. */
+const AURA_PERIODIC_TRIGGER = 23
 /** ADD_FLAT_MODIFIER and ADD_PCT_MODIFIER: a talent changing a family of spells. */
 const AURA_FLAT_MODIFIER = 107
 const AURA_PCT_MODIFIER = 108
@@ -26,7 +28,8 @@ const MOD_ALL_EFFECTS = 8
 const MOD_EFFECT: Record<number, number> = { 3: 0, 12: 1, 23: 2 }
 /**
  * Buffs a server script lets one of be up at a time, which no spell group says: casting one
- * removes the others. Each list is a group of its own, numbered below zero.
+ * removes the others. Each list is a group of its own, numbered below zero by its place here, so
+ * new ones go at the end.
  */
 export const SCRIPTED_GROUPS: number[][] = [
   // Felsworn pacts (AscensionFelswornAuras.cpp, Pact).
@@ -46,6 +49,10 @@ export const SCRIPTED_GROUPS: number[][] = [
     300858, 300859, 300862, 300863, 300864, 300865, 300866, 572384, 572385, 572386, 572387, 572388, 572389, 572390, 572552,
     572553, 575040, 575041, 575042, 575043, 575044, 575045, 681160, 800852,
   ],
+  // Chronomancer Aeons of Renewal, Resilience, Protection and Oblivion (AscensionChronomancerTime.cpp).
+  [806290, 806291, 806292, 806293],
+  // Knight of Xoroth Pestilences (AscensionXoroth.cpp, Pestilence; AscensionXorothAuras.cpp).
+  [801053, 801054, 802344, 802345, 804786],
 ]
 
 /**
@@ -106,19 +113,38 @@ function ranksOf(progression: CppRow[], classId: number, first: number): number[
   return [...ranks].sort((a, b) => a - b)
 }
 
-/** What a buff gives the caster, and which of its spell's effects each came from. */
-function buffEffects(client: ClientData, spell: number, level: number): { effects: TalentEffect[]; from: number[] } {
+/** Where one of a buff's stats comes from: the spell, and which of its effects. */
+interface EffectSource {
+  spell: number
+  index: number
+}
+
+/**
+ * What a buff gives the caster, and where each came from. A buff that keeps casting another on the
+ * caster gives what that one does, when it lasts from one cast to the next (the Guardian's Banner
+ * of Conquest, whose crit is a 20 second aura cast every 2). One that stacks up isn't followed: how
+ * much it gives depends on the fight.
+ */
+function buffEffects(client: ClientData, spell: number, level: number, follow = true): { effects: TalentEffect[]; from: EffectSource[] } {
   const req = client.spellRequirements(spell)
   if (!req) return { effects: [], from: [] }
   // On while it's up, in whatever form: read like a passive's.
   const always = { ...req, passive: true, stances: 0 }
   const effects: TalentEffect[] = []
-  const from: number[] = []
+  const from: EffectSource[] = []
   for (const e of client.spellEffects(spell, level)) {
     if (!AURA_EFFECTS.has(e.effect) || !SELF_TARGETS.has(e.target)) continue
+    if (follow && e.aura === AURA_PERIODIC_TRIGGER && e.triggerSpell && e.period) {
+      const duration = client.spellDuration(e.triggerSpell)
+      if (duration === undefined || (duration !== -1 && duration < e.period) || client.spellStacks(e.triggerSpell) > 1) continue
+      const kept = buffEffects(client, e.triggerSpell, level, false)
+      effects.push(...kept.effects)
+      from.push(...kept.from)
+      continue
+    }
     for (const fx of effectToStats(e.aura, e.misc, e.value, always, e.miscB, spell)) {
       effects.push(fx)
-      from.push(e.index)
+      from.push({ spell, index: e.index })
     }
   }
   return { effects, from }
@@ -151,16 +177,23 @@ function modifiersOn(client: ClientData, spell: number, buff: { name: number; fl
 }
 
 /** The talents of a class making a buff stronger, each op of each talent a boost. */
-function buffBoosts(client: ClientData, spell: number, from: number[], talents: TalentInfo[]): BuffBoost[] {
-  const family = client.spellFamily(spell)
-  if (!family || !family.name) return []
+function buffBoosts(client: ClientData, buff: number, from: EffectSource[], talents: TalentInfo[]): BuffBoost[] {
+  // The spell giving each stat is the one a talent changes: the buff, or what it keeps casting. One
+  // giving nothing counted still has its talents (the Starcaller's Aspects).
+  const sources = from.length ? [...new Set(from.map((f) => f.spell))] : [buff]
   const out: BuffBoost[] = []
-  for (const t of talents) {
+  for (const [spell, t] of sources.flatMap((s) => talents.map((t) => [s, t] as const))) {
+    const family = client.spellFamily(spell)
+    if (!family || !family.name) continue
     const perRank = t.ranks.map((r) => modifiersOn(client, r.spell, family))
     const kinds = new Map<string, Modifier>()
     for (const mods of perRank) for (const m of mods) kinds.set(`${m.op}:${m.percent}`, m)
     for (const [key, kind] of kinds) {
-      const effects = kind.op === MOD_ALL_EFFECTS ? undefined : from.flatMap((f, i) => (f === MOD_EFFECT[kind.op] ? [i] : []))
+      const all = kind.op === MOD_ALL_EFFECTS
+      const effects =
+        all && sources.length === 1
+          ? undefined
+          : from.flatMap((f, i) => (f.spell === spell && (all || f.index === MOD_EFFECT[kind.op]) ? [i] : []))
       if (effects && !effects.length) continue
       const ranks = perRank.map((mods) => mods.filter((m) => `${m.op}:${m.percent}` === key).reduce((n, m) => n + m.value, 0))
       if (ranks.every((v) => v === 0)) continue
@@ -275,7 +308,7 @@ export function readClassBuffs(
       const buff = readBuff(classId, id, spell, ranksOf(tables.progression ?? [], classId, id))
       if (buff) buffs.push(buff)
     }
-    // The abilities talents teach (Aspect of the Cosmos, Lich Form): each rank's spell when it's
+    // The abilities talents teach (Aspect of the Cosmos, Burning Blade): each rank's spell when it's
     // cast, or the spell a passive rank teaches. Up only while the talent is learned.
     for (const t of talents.get(classId) ?? []) {
       const ranks = t.ranks.map((r) => talentAbility(client, r.spell)).filter((s): s is number => s !== undefined)
