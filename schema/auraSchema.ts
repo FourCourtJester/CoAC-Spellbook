@@ -151,7 +151,8 @@ export interface AuraEffect {
  * - taught: a spell a spec's spell or talent teaches (TaughtAbilities).
  * - replacement: a spec's talent replacing one of the class's spells (TalentReplacements).
  * - proc, triggered, linked: cast by another aura's proc, by another spell's effect, or with
- *   another spell (spell_linked_spell); `from` is that spell.
+ *   another spell (spell_linked_spell); `from` is that spell. Triggered covers what a class script
+ *   casts for it too, itself or through what it summons (a standard, an idol), with `scripts`.
  * - script: the class's C++ scripts on the server cast it (`scripts` names the files). Only spells
  *   in one of the server's spell groups are read this way.
  */
@@ -168,7 +169,8 @@ export interface AuraProvider {
   from?: number
   /**
    * The server's class scripts (src/server/coa) that cast it: for script, those naming the spell; on
-   * another provider, a script folded into it (Frenzy's script beside the Frenzy talent).
+   * another provider, a script folded into it (Frenzy's script beside the Frenzy talent), or the one
+   * casting it for `from`.
    */
   scripts?: string[]
   /** The level the class learns it at, when the tables give one. */

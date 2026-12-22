@@ -53,6 +53,15 @@ export const SCRIPTED_GROUPS: number[][] = [
   [806290, 806291, 806292, 806293],
   // Knight of Xoroth Pestilences (AscensionXoroth.cpp, Pestilence; AscensionXorothAuras.cpp).
   [801053, 801054, 802344, 802345, 804786],
+  // What those put on enemies: Conquest, Famine and Apocalypse, one from each Knight.
+  [801071, 802347, 804801],
+  // Guardian standards, by what each puts on those around it: Rallying, Recovery, Supremacy,
+  // Spellwarding, Might and Valiance (AscensionGuardianStandards.cpp, ReplaceStandard).
+  [500265, 500266, 500299, 500548, 500602, 800629],
+  // Witch Doctor idols (Serene, Dark, Jungle, Swift) and effigies (Graven, Shadow, Cursed), by what
+  // each puts on those around it (AscensionWitchDoctorSummons.cpp, Slot).
+  [504760, 505195, 505212, 804645],
+  [504767, 504909, 506820],
 ]
 
 /**
