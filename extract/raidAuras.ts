@@ -424,6 +424,9 @@ export function auraCategory(aura: number, misc: number, value: number, hostile:
     case 338:
       return 'penetration'
     case 87:
+      // A school mask: with none the server matches no damage (Abyssal Aura).
+      if (!misc) return 'other'
+      return lower ? 'damageReduction' : 'damageTaken'
     case 14:
     case 113:
     case 114:

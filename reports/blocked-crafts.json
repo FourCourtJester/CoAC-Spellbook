@@ -185,6 +185,14 @@
     ]
   },
   {
+    "material": "354282 Miru Berries",
+    "crafts": 2,
+    "examples": [
+      "354287 Miru Berry Strudel",
+      "354311 Miru Berry Wine"
+    ]
+  },
+  {
     "material": "100578 Lava Eel",
     "crafts": 2,
     "examples": [

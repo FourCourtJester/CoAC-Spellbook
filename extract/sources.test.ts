@@ -58,6 +58,36 @@ describe('collectSources', () => {
     }
   })
 
+  it('reads the recipes filed as plain items, but not tools that need a profession', async () => {
+    const archive = tables({
+      item_template: [
+        // Leyline Research casts a spell that teaches the enchant (355107); the other names its craft.
+        { entry: 354312, name: 'Leyline Research', class: 0, InventoryType: 0, RequiredSkill: 333, RequiredSkillRank: 290, spellid_1: 113224, spelltrigger_1: 0 },
+        { entry: 354286, name: 'Recipe: Miru Berry Strudel', class: 0, InventoryType: 0, RequiredSkill: 185, RequiredSkillRank: 275, spellid_1: 483, spelltrigger_1: 0, spellid_2: 355065, spelltrigger_2: 6 },
+        { entry: 15846, name: 'Salt Shaker', class: 7, InventoryType: 0, RequiredSkill: 165, RequiredSkillRank: 250, spellid_1: 19566, spelltrigger_1: 0 },
+        { entry: 50, name: 'Miru Berry Strudel', class: 0, InventoryType: 0 },
+        { entry: 15409, name: 'Refined Deeprock Salt', class: 7, InventoryType: 0 },
+      ],
+    })
+    const { sources } = await collectSources(archive, {
+      log: () => {},
+      crafting: { skills: { '333': 'Enchanting', '185': 'Cooking', '165': 'Leatherworking' }, maxSkillRank: 300 },
+      craftSpells: [
+        { spell: 355107, item: -355107, skillLine: 333 },
+        { spell: 355065, item: 50, skillLine: 185 },
+        { spell: 19566, item: 15409, skillLine: 165 },
+      ],
+      taughtBy: (spell) => (spell === 113224 ? [113224, 355107] : [spell]),
+      // Where the recipes themselves come from.
+      extraSources: [354312, 354286, 15846].map((item) => ({ item, type: 'object' as const, name: 'Ancient Formula', maps: [0] })),
+    })
+    expect(sources.get(-355107)).toEqual([
+      { type: 'crafted', id: 354312, name: 'Leyline Research', maps: [], requires: [354312], profession: 'Enchanting', skillRank: 290 },
+    ])
+    expect(sources.get(50)).toMatchObject([{ type: 'crafted', id: 354286, profession: 'Cooking', skillRank: 275 }])
+    expect(sources.get(15409)).toMatchObject([{ type: 'crafted', name: 'Use: Salt Shaker' }])
+  })
+
   it("credits a class's own craft to its class trainer, not a craft any class can use", async () => {
     // A Ranger's Burning Toxin, on the Bushcraft skill line; a stock Warlock's Firestone, for anyone.
     const archive = tables({

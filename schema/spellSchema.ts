@@ -233,7 +233,8 @@ export interface TaughtAbility {
 
 /**
  * A spell the server's C++ scripts in src/server/coa name (one Spell.dbc has), with the files it's
- * in, relative to that folder: where to look for what casts it.
+ * in, relative to that folder: where to look for what casts it. CoAC's own files in the core's combat
+ * code count too (`../game/Spells/AscensionPooledVitality.h`).
  */
 export interface ScriptSpell {
   spellId: number

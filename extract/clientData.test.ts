@@ -63,6 +63,8 @@ describe('formatSpellText player scaling', () => {
   })
 })
 
+const PLACEHOLDER = 'If you are reading this you need to update via the launcher and try to clear your cache.'
+
 describe('formatSpellText formulas', () => {
   // m1 = 100, a 4 sec duration ticking every second, up to 3 targets.
   const value = (_id: number | undefined, token: string, _index: number, inFormula: boolean) =>
@@ -222,6 +224,12 @@ describe('spell text values at the level', () => {
     { 0: 34, 37: 60, 38: 1, 39: 1, 71: 6, 95: 22, 74: 1, 80: -1, 77: floatBits(0.66), 136: 'Pact', 170: 'Fire resistance by $ppl1.' },
     // Forbidden Ritual: 225 to 237 at spell level 17, 5 a level to 22, as a range.
     { 0: 35, 37: 22, 38: 17, 39: 17, 71: 6, 95: 69, 74: 12, 80: 224, 77: floatBits(5), 136: 'Ritual', 170: 'Absorbs $s1 damage.' },
+    // The launcher's placeholder for a description, with and without a buff text; and a buff's value.
+    { 0: 36, 71: 65, 95: 87, 74: 1, 80: -6, 136: 'Abyssal Aura', 170: PLACEHOLDER, 187: 'Reduces all damage taken by ${$w1}%.' },
+    { 0: 37, 71: 6, 95: 4, 74: 1, 80: 0, 136: 'Fueling the Fire', 170: PLACEHOLDER },
+    { 0: 38, 71: 6, 95: 69, 74: 1, 80: -1, 136: 'Kiss', 170: 'Absorbs ${$w1} damage.', 187: 'Absorbing.' },
+    // Another spell's description, on Jungle Idol.
+    { 0: 505212, 71: 65, 95: 143, 74: 1, 80: 59, 136: 'Jungle Idol', 170: 'Critical damage increased by $s1%.', 187: 'Nature Resistance increased by ${$w1}.' },
   ]
   writeFileSync(join(dir, 'Spell.dbc'), makeDbc(234, spells))
   for (const name of ['SpellItemEnchantment', 'ItemRandomProperties', 'ItemSet', 'SkillLineAbility']) writeFileSync(join(dir, `${name}.dbc`), makeDbc(2, []))
@@ -231,6 +239,16 @@ describe('spell text values at the level', () => {
     expect(client.spellText(30)).toBe('Increases Armor by 1140.')
     expect(client.spellEffects(30, 60)[0]?.value).toBe(1140)
     expect(client.spellText(35)).toBe('Absorbs 250 to 261 damage.')
+  })
+
+  it("uses the buff's text for a description that is a placeholder or another spell's", () => {
+    expect(client.spellText(36)).toBe('Reduces all damage taken by 5%.')
+    expect(client.spellText(37)).toBe('Fueling the Fire')
+    expect(client.spellText(505212)).toBe('Nature Resistance increased by 60.')
+  })
+
+  it("marks an aura's value the data leaves at 0", () => {
+    expect(client.spellText(38)).toBe('Absorbs ? damage.')
   })
 
   it("doesn't scale the values of a text that adds the scaling itself", () => {

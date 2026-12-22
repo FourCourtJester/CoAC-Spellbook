@@ -57,6 +57,8 @@ const SPELL = {
   miscValueB: [113, 114, 115],
   name: 136,
   description: 170,
+  /** What the client shows on the spell's buff or debuff. */
+  toolTip: 187,
   /** The SpellDescriptionVariables.dbc row naming values its text uses ($<scalingbp>). */
   descriptionVariables: 232,
   /** SpellFamilyName: the class whose spell modifiers can reach the spell. */
@@ -495,7 +497,9 @@ export class ClientData {
     if (cached !== undefined) return cached
     const row = this.spellIndex.get(id)
     if (row === undefined) return ''
-    const raw = this.spell.string(row, SPELL.description) || this.spell.string(row, SPELL.name)
+    const description = this.spell.string(row, SPELL.description)
+    const unusable = PLACEHOLDER_TEXT.test(description) || WRONG_DESCRIPTIONS.has(id)
+    const raw = (unusable ? this.spell.string(row, SPELL.toolTip) : description) || this.spell.string(row, SPELL.name)
     const variables = this.descriptionVariables.get(this.spell.uint(row, SPELL.descriptionVariables))
     // The values are shown as the server gives them, with their per-level scaling, unless the
     // text adds that itself (${$m1+$ppl1}), as the client's own tooltips leave it out.
@@ -533,6 +537,9 @@ export class ClientData {
         const max = sign(base + dice)
         return t === 's' && dice > 1 && max !== min ? `${min} to ${max}` : min
       }
+      case 'w':
+        // The aura's value on its target, in a buff's text. A 0 is a placeholder the server fills in.
+        return sign(base + 1) || undefined
       case 'M':
         return sign(base + Math.max(dice, 1))
       case 'd': {
@@ -884,6 +891,12 @@ const TOKEN = String.raw`((?:${statNames.join('|')})(?![a-zA-Z])|ppl|PPL|PL|pl|[
 const round2 = (n: number) => Math.round(n * 100) / 100
 /** How the client shows a computed value: whole numbers, with one decimal below 10 ("1.5%"). */
 const display = (n: number) => (Math.abs(n) >= 10 ? Math.round(n) : Math.round(n * 10) / 10)
+
+/** The text the client's data has for a spell whose own never got filled in. */
+const PLACEHOLDER_TEXT = /^If you are reading this you need to update via the launcher/
+
+/** Spells described by another's text, whose buff text is right: Jungle Idol's nature resistance. */
+const WRONG_DESCRIPTIONS = new Set([505212])
 
 /** The spells whose tooltips a description links (`@s:503719:0@`, `@s:804378@`), each once, in order. */
 export function linkedSpells(raw: string): number[] {
