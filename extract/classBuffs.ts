@@ -1,8 +1,8 @@
 /**
  * Each class's stances and long buffs it casts on itself, as conditionals for the planner: the
- * class spells learned by the level cap, at their rank there, that put an aura on the caster for
- * a long while (until cancelled, or ten minutes or more), with the stats it gives, the exclusive
- * groups it's in and the talents that make it stronger.
+ * class spells learned by the level cap, at their rank there, and the abilities its talents teach,
+ * that put an aura on the caster for a long while (until cancelled, or ten minutes or more), with
+ * the stats it gives, the exclusive groups it's in and the talents that make it stronger.
  */
 import type { BuffBoost, ClassBuff, TalentEffect, TalentInfo } from '../schema/schema.ts'
 import type { ClassTables, CppRow } from '../schema/spellSchema.ts'
@@ -184,6 +184,15 @@ function buffBoosts(client: ClientData, spell: number, from: number[], talents: 
   }, [])
 }
 
+/** The spell a talent's rank gives to cast: the rank itself, or what a passive rank teaches. */
+function talentAbility(client: ClientData, rank: number): number | undefined {
+  const req = client.spellRequirements(rank)
+  if (!req) return undefined
+  if (!req.passive) return rank
+  const taught = client.spellEffects(rank).find((e) => e.effect === EFFECT_LEARN_SPELL && e.triggerSpell)?.triggerSpell
+  return taught && client.spellRequirements(taught)?.passive === false ? taught : undefined
+}
+
 /** A buff's name to match it with its Greater copy (Greater Blessing of Might). */
 const baseName = (name: string) =>
   name
@@ -198,8 +207,9 @@ const sameEffects = (a: TalentEffect[], b: TalentEffect[]) => JSON.stringify(a) 
  * Each class's stances and long self buffs, by class ID: the class spells learned by `level` at
  * their rank there, with what they give, their exclusive groups (the server's spell groups whose
  * rule lets one be up at a time, and those its scripts keep, below zero) and the talents boosting
- * them. One giving nothing the planner counts is left out, unless it shares a group with one that
- * does or with other stances. A Greater copy giving the same as its buff is left out.
+ * them. The abilities the class's talents teach are read the same way, marked with their talent.
+ * One giving nothing the planner counts is left out, unless it shares a group with one that does
+ * or with other stances. A Greater copy giving the same as its buff is left out.
  */
 export function readClassBuffs(
   client: ClientData,
@@ -219,43 +229,60 @@ export function readClassBuffs(
     list.push(r)
     byClass.set(Number(r.classId), list)
   }
+  /** A buff from its first rank and its rank at the level, or nothing if it isn't one. */
+  const readBuff = (classId: number, id: number, spell: number, ranks: number[], talent?: number): ClassBuff | undefined => {
+    const req = client.spellRequirements(spell)
+    if (!req || req.passive) return undefined
+    const duration = client.spellDuration(spell) ?? client.spellDuration(id)
+    if (duration === undefined || (duration !== -1 && duration < MIN_DURATION)) return undefined
+    const read = buffEffects(client, spell, level)
+    const corrected = CORRECTIONS[spell]
+    const effects = corrected ?? read.effects
+    const buffGroups = exclusive.get(id) ?? (spell !== id ? exclusive.get(spell) : undefined)
+    // One with nothing counted is kept only as a choice among others (below).
+    if (!effects.length && !buffGroups) return undefined
+    const stance = duration === -1
+    const boosts = corrected ? [] : buffBoosts(client, spell, read.from, talents.get(classId) ?? [])
+    const name = client.spellName(spell) ?? client.spellName(id) ?? `Spell ${id}`
+    const icon = client.spellIcon(spell)
+    const text = client.spellText(spell)
+    const auras = ranks.filter((r) => r !== spell && r !== id)
+    return {
+      id,
+      spell,
+      name,
+      ...(icon && { icon }),
+      ...(text && { text }),
+      ...(stance && { stance: true as const }),
+      ...(buffGroups && { groups: buffGroups }),
+      effects,
+      ...(boosts.length && { boosts }),
+      ...(auras.length && { auras }),
+      ...(talent !== undefined && { talent }),
+    }
+  }
+
+  const classIds = new Set([...byClass.keys(), ...talents.keys()])
   const out = new Map<number, ClassBuff[]>()
-  for (const [classId, rows] of byClass) {
+  for (const classId of classIds) {
     const buffs: ClassBuff[] = []
     const seen = new Set<number>()
-    for (const row of rows) {
+    for (const row of byClass.get(classId) ?? []) {
       const id = Number(row.spellId)
       if (seen.has(id)) continue
       seen.add(id)
       const spell = rankAt(tables.progression ?? [], classId, id, level)
-      const req = client.spellRequirements(spell)
-      if (!req || req.passive) continue
-      const duration = client.spellDuration(spell) ?? client.spellDuration(id)
-      if (duration === undefined || (duration !== -1 && duration < MIN_DURATION)) continue
-      const read = buffEffects(client, spell, level)
-      const corrected = CORRECTIONS[spell]
-      const effects = corrected ?? read.effects
-      const buffGroups = exclusive.get(id) ?? (spell !== id ? exclusive.get(spell) : undefined)
-      // One with nothing counted is kept only as a choice among others (below).
-      if (!effects.length && !buffGroups) continue
-      const stance = duration === -1
-      const boosts = corrected ? [] : buffBoosts(client, spell, read.from, talents.get(classId) ?? [])
-      const name = client.spellName(spell) ?? client.spellName(id) ?? `Spell ${id}`
-      const icon = client.spellIcon(spell)
-      const text = client.spellText(spell)
-      const auras = ranksOf(tables.progression ?? [], classId, id).filter((r) => r !== spell)
-      buffs.push({
-        id,
-        spell,
-        name,
-        ...(icon && { icon }),
-        ...(text && { text }),
-        ...(stance && { stance: true as const }),
-        ...(buffGroups && { groups: buffGroups }),
-        effects,
-        ...(boosts.length && { boosts }),
-        ...(auras.length && { auras }),
-      })
+      const buff = readBuff(classId, id, spell, ranksOf(tables.progression ?? [], classId, id))
+      if (buff) buffs.push(buff)
+    }
+    // The abilities talents teach (Aspect of the Cosmos, Lich Form): each rank's spell when it's
+    // cast, or the spell a passive rank teaches. Up only while the talent is learned.
+    for (const t of talents.get(classId) ?? []) {
+      const ranks = t.ranks.map((r) => talentAbility(client, r.spell)).filter((s): s is number => s !== undefined)
+      if (!ranks.length || ranks.some((s) => seen.has(s))) continue
+      for (const s of ranks) seen.add(s)
+      const buff = readBuff(classId, ranks[0]!, ranks[ranks.length - 1]!, ranks, t.id)
+      if (buff) buffs.push(buff)
     }
     // A buff giving nothing counted stays when its group has buffs that do, or when it's one of a
     // group of stances: which one is up is a choice the player makes, and talents and sims read it

@@ -168,6 +168,32 @@ describe('class buffs', () => {
     for (const b of buffs) expect(b).toMatchObject({ stance: true, groups: [group], effects: [] })
   })
 
+  it('reads the stances and buffs talents teach, marked with their talent', () => {
+    // The Starcaller's Aspects: two the class learns, one a talent is, one a passive talent teaches.
+    const aspects: Record<number, FakeSpell> = {
+      500: { name: 'Aspect of the Stars', effects: [{ aura: 42 }], duration: -1 },
+      501: { name: 'Aspect of the Warden', effects: [{ aura: 42 }], duration: -1 },
+      502: { name: 'Aspect of the Cosmos', effects: [{ aura: 42 }], duration: -1 },
+      503: { name: 'Goddess', passive: true, effects: [{ effect: 36, triggerSpell: 504 }] },
+      504: { name: 'Aspect of the Goddess', effects: [stat(1, 10)], duration: -1 },
+      // A talent's cooldown, and a talent teaching a spell the class learns anyway.
+      505: { name: 'Burst', effects: [stat(0, 50)], duration: 20000 },
+      506: { name: 'Again', passive: true, effects: [{ effect: 36, triggerSpell: 500 }] },
+    }
+    const rows = [500, 501].map((spellId) => ({ classId: 26, requiredLevel: 1, spellId }))
+    const aspectGroups = { members: [500, 501, 502, 504].map((spell_id) => ({ id: 9, spell_id })), rules: [{ group_id: 9, stack_rule: 1 }] }
+    const starcaller = new Map([[26, [talent(7254, [502]), talent(7255, [503]), talent(7256, [505]), talent(7257, [506])]]])
+    const buffs = readClassBuffs(fakeClient(aspects), { classSpells: rows }, aspectGroups, starcaller, 60).get(26)!
+    expect(buffs.map((b) => [b.name, b.talent])).toEqual([
+      ['Aspect of the Cosmos', 7254],
+      ['Aspect of the Goddess', 7255],
+      ['Aspect of the Stars', undefined],
+      ['Aspect of the Warden', undefined],
+    ])
+    expect(buffs[1]).toMatchObject({ id: 504, spell: 504, stance: true, groups: [9] })
+    expect(buffs[1]!.effects.length).toBeGreaterThan(0)
+  })
+
   it("follows nested spell groups, and leaves out groups whose rule lets them stack", () => {
     const members = [
       { id: 1, spell_id: -2 },
