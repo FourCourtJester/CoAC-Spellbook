@@ -137,6 +137,8 @@ const UNUPGRADABLE_NAMES = new Set([
   'Poison Staff',
 ])
 const SPELL_TRIGGER_ON_USE = 0
+/** A recipe's second spell: the craft it teaches. */
+const SPELL_TRIGGER_LEARN = 6
 const RECIPE_NAME = /^(?:Plans|Pattern|Schematic|Formula|Recipe|Design|Manual|Technique|Book): (.+)$/
 
 const SMART_ACTION_SUMMON_CREATURE = 12
@@ -651,10 +653,23 @@ export async function collectSources(
       if (spell > 0 && num(r[`spelltrigger_${i}`]) === SPELL_TRIGGER_ON_USE) useSpells.push({ item: num(r.entry), name, spell })
     }
     if (!crafting) return
-    if (num(r.class) === ITEM_CLASS_RECIPE) {
+    // CoAC files some recipes as plain items (class 0): Leyline Research, for Enchant 2H Weapon -
+    // Leyline Conduit, and Recipe: Miru Berry Strudel. Only what such an item teaches counts, not the
+    // spell it casts: a Salt Shaker needs Leatherworking too, but makes the salt itself.
+    const taught =
+      num(r.class) !== ITEM_CLASS_RECIPE && options.craftSpells && num(r.RequiredSkill) > 0
+        ? [1, 2, 3, 4, 5].flatMap((i) => {
+            const spell = num(r[`spellid_${i}`])
+            if (spell <= 0) return []
+            const trigger = num(r[`spelltrigger_${i}`])
+            if (trigger === SPELL_TRIGGER_LEARN) return [spell]
+            return trigger === SPELL_TRIGGER_ON_USE ? (options.taughtBy?.(spell) ?? []).filter((id) => id !== spell) : []
+          })
+        : []
+    if (num(r.class) === ITEM_CLASS_RECIPE || taught.length) {
       const skill = num(r.RequiredSkill)
       if (crafting.skills[String(skill)] && num(r.RequiredSkillRank) <= crafting.maxSkillRank) {
-        const spells = [1, 2, 3, 4, 5].map((i) => num(r[`spellid_${i}`])).filter((id) => id > 0)
+        const spells = taught.length ? taught : [1, 2, 3, 4, 5].map((i) => num(r[`spellid_${i}`])).filter((id) => id > 0)
         const target = RECIPE_NAME.exec(name)?.[1]
         recipes.push({ id: num(r.entry), name, target, skill, rank: num(r.RequiredSkillRank), spells })
       }

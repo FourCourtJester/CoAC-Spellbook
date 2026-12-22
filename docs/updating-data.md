@@ -329,6 +329,10 @@ craft unobtainable: that is what keeps CoAC's Sanguine and Bloodforged sets (Ess
 "Bloody ... Essence" raid materials) out until they can be made. Items CoAC has marked "Deprecated"
 in their names count as unobtainable.
 
+CoAC files some recipes as plain items instead of recipes (Leyline Research, which teaches Enchant
+2H Weapon - Leyline Conduit). An item that needs a profession and teaches a craft counts as a recipe
+whatever its class.
+
 A vendor item is available once the tokens or marks it costs are (from `ItemExtendedCost.dbc`). A
 token with **no source anywhere** makes the vendor's items unobtainable: that keeps the Naxxramas
 tier token exchanges (Desecrated tokens) out. Tokens that come from scripts, such as Mark of Triumph,
