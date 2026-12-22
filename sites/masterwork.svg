@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Masterwork</title>
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#171a21" stroke="#2c313c" stroke-width="2"/>
+  <rect x="11" y="11" width="42" height="42" rx="7" fill="none" stroke="#b8902e" stroke-width="3"/>
+  <g transform="rotate(45 32 32)" stroke="#171a21" stroke-width="3" paint-order="stroke">
+    <rect x="29" y="22" width="6" height="34" rx="2" fill="#b8902e"/>
+    <rect x="17" y="9" width="30" height="13" rx="2.5" fill="#f0c75e"/>
+    <rect x="17" y="9" width="30" height="3" rx="1.5" fill="#fff1c2" stroke="none" opacity=".75"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+{
+  "$comment": "Where npm run data:fetch gets the server data. ref \"latest-live\" picks the newest live-YYYY-MM-DD tag (what the live realm runs); a branch, tag or commit SHA also works.",
+  "repo": "Conquest-of-AzerothCore/azerothcore-wotlk-coa",
+  "ref": "latest-live"
+}

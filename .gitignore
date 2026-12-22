@@ -1,0 +1,16 @@
+node_modules/
+*.tsbuildinfo
+.DS_Store
+
+# Working files for npm run update: never committed. work/ holds the server clone (data:fetch),
+# the built world database cache, the client DBC files (data:dbc), client UI dumped by the probes,
+# the probes' output, and your machine's settings (work/local.json, the client path).
+work/
+
+# Raw server data, should a tool ever drop it beside the generated data
+data/*.zip
+data/*.sql
+data/baseline.json
+
+# Role textures dumped for review (client art)
+reports/role-textures/

@@ -1,0 +1,33 @@
+# Tags each data refresh that reaches main as data-<dataVersion>: the ref the sites pin their
+# coac-spellbook submodule to. A dataVersion that already has a tag is left alone.
+name: Tag the data version
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/manifest.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tag
+        run: |
+          version=$(jq -r .dataVersion data/manifest.json)
+          if ! [[ "$version" =~ ^[0-9a-f]{16}$ ]]; then
+            echo "::error::data/manifest.json has no valid dataVersion ($version)"
+            exit 1
+          fi
+          tag="data-$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists; nothing to do."
+          else
+            git tag "$tag" "$GITHUB_SHA"
+            git push origin "$tag"
+            echo "Tagged $GITHUB_SHA as $tag ($(jq -r '.release // "no release"' data/manifest.json))."
+          fi
