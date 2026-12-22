@@ -66,6 +66,70 @@ export const SCRIPT_GATES: Record<number, number> = {
   803535: 802826,
 }
 
+/**
+ * Other changes the server makes to an aura's effects when it loads the spell, by spell and effect
+ * index: the aura type it becomes, or null for an effect it removes. Sacred Grove's blessing raises
+ * healing taken (AscensionPrimalistSacredGrove.cpp); Hero's March on the raid keeps only its proc,
+ * not the Guardian's haste (AscensionGuardianCompletion.cpp).
+ */
+export const SERVER_EFFECT_PATCHES: Record<number, Record<number, { aura: number } | null>> = {
+  800186: { 2: { aura: 118 } },
+  803524: { 1: null },
+}
+
+/**
+ * What the class scripts cast that the spell data doesn't say, by the spell it comes from: an aura
+ * kept on those around the player, or on those around what the spell summons. Only what reaches
+ * others is listed, with the script that casts it.
+ */
+export const SCRIPT_CASTS: Record<number, { casts: number[]; script: string }> = {
+  // Knight of Xoroth Pestilences of Conquest, Famine and Apocalypse, on every enemy within 10 yards
+  // (War and Death put nothing on them); and the Hellfire Abyssal's aura.
+  801053: { casts: [801071], script: 'AscensionXorothAuras.cpp' },
+  802344: { casts: [802347], script: 'AscensionXorothAuras.cpp' },
+  804786: { casts: [804801], script: 'AscensionXorothAuras.cpp' },
+  704247: { casts: [302580], script: 'AscensionXorothSummons.cpp' },
+  // Guardian standards: Recovery, Rallying, Spellwarding, Might, Supremacy and Valiance's ranks
+  // (each one's `field` in AscensionGuardianStandardData.h); and Hero's March, passed to the raid.
+  500260: { casts: [500266], script: 'AscensionGuardianStandards.cpp' },
+  500263: { casts: [500265], script: 'AscensionGuardianStandards.cpp' },
+  500547: { casts: [500548], script: 'AscensionGuardianStandards.cpp' },
+  706805: { casts: [500602], script: 'AscensionGuardianStandards.cpp' },
+  800346: { casts: [500299], script: 'AscensionGuardianStandards.cpp' },
+  800319: { casts: [800315], script: 'AscensionGuardianStandards.cpp' },
+  803931: { casts: [501538], script: 'AscensionGuardianStandards.cpp' },
+  803932: { casts: [501539], script: 'AscensionGuardianStandards.cpp' },
+  803933: { casts: [501540], script: 'AscensionGuardianStandards.cpp' },
+  803934: { casts: [501541], script: 'AscensionGuardianStandards.cpp' },
+  803935: { casts: [501542], script: 'AscensionGuardianStandards.cpp' },
+  803936: { casts: [501543], script: 'AscensionGuardianStandards.cpp' },
+  803937: { casts: [501544], script: 'AscensionGuardianStandards.cpp' },
+  803938: { casts: [501545], script: 'AscensionGuardianStandards.cpp' },
+  801774: { casts: [803524], script: 'AscensionGuardianCompletion.cpp' },
+  // Witch Doctor idols (Serene, Dark, Jungle, Swift), effigies (Shadow, Graven, Cursed) and Voodoo
+  // Cauldron. Shadow Effigy casts 504761 too, the same slower casting, which doesn't add up.
+  504759: { casts: [504760], script: 'AscensionWitchDoctorSummons.cpp' },
+  507082: { casts: [505195], script: 'AscensionWitchDoctorSummons.cpp' },
+  507084: { casts: [505212], script: 'AscensionWitchDoctorSummons.cpp' },
+  804226: { casts: [804645], script: 'AscensionWitchDoctorSummons.cpp' },
+  505339: { casts: [504909], script: 'AscensionWitchDoctorSummons.cpp' },
+  506635: { casts: [504767], script: 'AscensionWitchDoctorSummons.cpp' },
+  706542: { casts: [506820], script: 'AscensionWitchDoctorSummons.cpp' },
+  804684: { casts: [504419], script: 'AscensionWitchDoctorSummons.cpp' },
+  // Bloodmage Dark Mark and Blood Mark.
+  705731: { casts: [707375], script: 'AscensionBloodmageTalents.cpp' },
+  707624: { casts: [707625], script: 'AscensionBloodmageTalents.cpp' },
+  // Stormbringer Barometric Pressure's slow, and Crushing Pressure's longer crowd control.
+  803563: { casts: [803566], script: 'AscensionStormbringerTalents.cpp' },
+  803564: { casts: [803567, 803569], script: 'AscensionStormbringerTalents.cpp' },
+  // Primalist Sacred Grove and Primal Totem.
+  800180: { casts: [800186], script: 'AscensionPrimalistSacredGrove.cpp' },
+  504229: { casts: [806694], script: 'AscensionPrimalistTotem.cpp' },
+  // Pyromancer Roaring Pyre, and Cultist Tentacle of Yogg-Saron.
+  704278: { casts: [704279], script: 'AscensionPyromancerSummons.cpp' },
+  802042: { casts: [802045], script: 'AscensionCultistSummons.cpp' },
+}
+
 /** The support tracks' families: the server's spell group for each (spell_group_stack_rules). */
 const TRACK_FAMILY_GROUPS: [number, TrackFamily][] = [
   [2113012, 'hit'],
@@ -578,6 +642,13 @@ export function patchValues<T extends { aura: number; value: number }>(spell: nu
   return list.map((e) => (patch[e.aura] === undefined ? e : { ...e, value: patch[e.aura]! }))
 }
 
+/** The effects with the server's other load-time changes (SERVER_EFFECT_PATCHES). */
+export function patchEffects<T extends { index: number; aura: number }>(spell: number, list: T[]): T[] {
+  const patch = SERVER_EFFECT_PATCHES[spell]
+  if (!patch) return list
+  return list.filter((e) => patch[e.index] !== null).map((e) => ({ ...e, ...patch[e.index] }))
+}
+
 const providerKey = ({ level: _level, ...rest }: AuraProvider) => JSON.stringify(rest)
 
 interface Source {
@@ -594,7 +665,8 @@ interface Classes {
 
 /**
  * Every buff and debuff the classes cast or their talents give at `level`, as auras.json: see
- * schema/auraSchema.ts. Pets and totems cast theirs as creatures, which this doesn't read.
+ * schema/auraSchema.ts. Pets and totems cast theirs as creatures, which this doesn't read, but for
+ * those in SCRIPT_CASTS.
  */
 export function readRaidAuras(
   client: ClientData,
@@ -610,7 +682,7 @@ export function readRaidAuras(
   const effectsOf = new Map<number, Effect[]>()
   const effects = (spell: number) => {
     let list = effectsOf.get(spell)
-    if (!list) effectsOf.set(spell, (list = patchValues(spell, client.spellEffects(spell, level))))
+    if (!list) effectsOf.set(spell, (list = patchEffects(spell, patchValues(spell, client.spellEffects(spell, level)))))
     return list
   }
   const auraEffects = (spell: number) => effects(spell).filter((e) => AURA_EFFECTS.has(e.effect) && e.aura)
@@ -752,7 +824,7 @@ export function readRaidAuras(
     }
   }
 
-  // What those spells cast in turn: by a proc, an effect, a periodic trigger or a link.
+  // What those spells cast in turn: by a proc, an effect, a periodic trigger, a link or a script.
   const linked = new Map<number, number[]>()
   for (const r of server.linked ?? []) {
     const trigger = Number(r.spell_trigger)
@@ -761,8 +833,9 @@ export function readRaidAuras(
     linked.set(trigger, [...(linked.get(trigger) ?? []), effect])
   }
   const direct = sources.length
-  const triggered = (spell: number): { spell: number; via: AuraProvider['via'] }[] => {
-    const out: { spell: number; via: AuraProvider['via'] }[] = []
+  type Cast = { spell: number; via: 'triggered' | 'proc' | 'linked'; script?: string }
+  const triggered = (spell: number): Cast[] => {
+    const out: Cast[] = []
     for (const e of effects(spell)) {
       if (!e.triggerSpell) continue
       if (e.effect === EFFECT_TRIGGER_SPELL) out.push({ spell: e.triggerSpell, via: 'triggered' })
@@ -770,6 +843,8 @@ export function readRaidAuras(
       else if (AURA_EFFECTS.has(e.effect) && PERIODIC_TRIGGER_AURAS.has(e.aura)) out.push({ spell: e.triggerSpell, via: 'triggered' })
     }
     for (const s of linked.get(spell) ?? []) out.push({ spell: s, via: 'linked' })
+    const scripted = SCRIPT_CASTS[spell]
+    for (const s of scripted?.casts ?? []) out.push({ spell: s, via: 'triggered', script: scripted!.script })
     return out.filter((t) => t.spell !== spell && client.hasSpell(t.spell))
   }
   let wave = sources.slice()
@@ -779,7 +854,7 @@ export function readRaidAuras(
     for (const s of wave) {
       for (const t of triggered(s.spell)) {
         const { level: _level, ...rest } = s.provider
-        const src = { spell: t.spell, first: first(t.spell), provider: { ...rest, via: t.via, from: s.spell } }
+        const src = { spell: t.spell, first: first(t.spell), provider: { ...rest, via: t.via, from: s.spell, ...(t.script && { scripts: [t.script] }) } }
         hop.set(src, depth)
         next.push(src)
       }
@@ -795,7 +870,7 @@ export function readRaidAuras(
     ...effects(spell)
       .filter((e) => TRACK_CAST_EFFECTS.has(e.effect) && e.triggerSpell && e.triggerSpell !== spell && client.hasSpell(e.triggerSpell))
       .map((e) => ({ spell: e.triggerSpell, via: 'triggered' as const })),
-    ...(triggered(spell) as { spell: number; via: 'triggered' | 'proc' | 'linked' }[]),
+    ...triggered(spell).map(({ spell, via }) => ({ spell, via })),
   ]
   const chainOf = (talent: TalentInfo): Link[] => {
     const out: Link[] = []

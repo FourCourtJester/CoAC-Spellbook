@@ -6,6 +6,7 @@ import {
   effectTarget,
   foldScripts,
   harmful,
+  patchEffects,
   patchValues,
   readRaidAuras,
   scriptPrefixes,
@@ -341,6 +342,50 @@ describe('raid auras', () => {
     const gated = { ...talent, via: 'script' as const, from: 99, scripts: ['AscensionBarbarian.cpp'] }
     expect(foldScripts([otherTalent, gated])).toEqual([otherTalent, gated])
     expect(foldScripts([talent, otherTalent, gated])).toEqual([{ ...talent, scripts: ['AscensionBarbarian.cpp'] }, otherTalent])
+  })
+})
+
+describe('auras only a script casts', () => {
+  const file = readRaidAuras(
+    fakeClient({
+      // Two Pestilences on the Knight, and what each puts on enemies.
+      801053: { name: 'Conquest', effects: [{ aura: 4 }] },
+      801071: { name: 'Conquest', effects: [{ effect: 129, aura: 65, value: -10 }, { aura: 4 }], radius: [12, 0, 0] },
+      802344: { name: 'Famine', effects: [{ aura: 4 }] },
+      802347: { name: 'Famine', effects: [{ effect: 129, aura: 192, value: -10 }] },
+      // A spell only summoning the grove, whose blessing the server changes.
+      800180: { name: 'Grove', effects: [{ effect: 28 }] },
+      800186: { name: 'Blessing', effects: [{ effect: 65, aura: 87 }, { effect: 65, aura: 4 }, { effect: 65, aura: 136, value: 25 }] },
+    }),
+    { classSpells: [{ classId: 1, requiredLevel: 10, spellId: 801053 }, { classId: 1, requiredLevel: 10, spellId: 802344 }] },
+    {},
+    new Map([[2, [talent(5, [800180], 21)]]]),
+    [
+      { id: 1, name: 'Knight of Xoroth' },
+      { id: 2, name: 'Primalist', specs: [{ id: 21, name: 'Grove' }] },
+    ],
+    60,
+    { dataVersion: 'v' },
+  )
+  const aura = (id: number) => file.auras.find((a) => a.id === id)
+
+  it('gives them the spell they come from, with the script', () => {
+    expect(aura(801071)).toMatchObject({ kind: 'mixed', target: 'enemyArea', radius: 12 })
+    expect(aura(801071)?.providers).toEqual([
+      { classId: 1, className: 'Knight of Xoroth', via: 'triggered', from: 801053, scripts: ['AscensionXorothAuras.cpp'] },
+    ])
+    expect(aura(800186)?.providers).toMatchObject([{ classId: 2, talent: 5, specs: [21], via: 'triggered', from: 800180 }])
+  })
+
+  it('keeps one from each caster, beside the buff casting it', () => {
+    expect(file.clashes).toContainEqual({ auras: [801071, 802347], group: -10, rule: 'scripted', sameCasterOnly: true })
+    expect(file.clashes.some((c) => c.auras.includes(801053) && c.auras.includes(801071))).toBe(false)
+  })
+
+  it('has the effects as the server changes them', () => {
+    expect(aura(800186)?.effects[2]).toMatchObject({ index: 2, aura: 118, value: 25, category: 'healing' })
+    expect(patchEffects(803524, [{ index: 0, aura: 42 }, { index: 1, aura: 138 }])).toEqual([{ index: 0, aura: 42 }])
+    expect(patchEffects(1, [{ index: 0, aura: 42 }])).toEqual([{ index: 0, aura: 42 }])
   })
 })
 

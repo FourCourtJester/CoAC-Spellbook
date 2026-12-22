@@ -669,7 +669,11 @@ client data, so `npm run update -- --no-client` doesn't write it.
   (Frenzy's script beside the Frenzy talent): it's folded into those providers, its files in their
   `scripts`. A script that casts the aura only while the player has a talent or spell names it in
   `SCRIPT_GATES` (Devotion of Khaz'goroth, Weaver Form, Vizier Form, Holy Water Tonic), so its
-  provider has that talent and spec, or that class spell's level, with the gate in `from`. The script
+  provider has that talent and spec, or that class spell's level, with the gate in `from`. An aura a
+  script keeps on those around the player, or around what a spell summons (a Pestilence on enemies, a
+  Guardian's standard, a Witch Doctor's idol), is listed by hand in `SCRIPT_CASTS` under the spell it
+  comes from, and is `triggered` with that spell in `from` and the script in `scripts`; what the server
+  changes in an aura when it loads goes in `SERVER_VALUE_PATCHES` and `SERVER_EFFECT_PATCHES`. The script
   providers left are class-wide: the Primalist pet abilities' scaling and the Templar's zone Tithes.
 - `groups`: every row of `spell_group` with its `spell_group_stack_rules` rule, and the planner's
   scripted sets (negative IDs). For exclusiveSameEffect groups, `auraTypes` are the aura types the
