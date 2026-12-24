@@ -5,15 +5,15 @@ From the client's ItemStat.dbc, by the data update. CoAC scales loot and quest r
 ladder's row for level 65, or the ladder's top row when lower. The planner shows the stored item.
 Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are not scaled.
 
-- Gear in the data: 13212
-- Scalable with a ladder: 4890
-- Above its stored item level at level 60: 4865
+- Gear in the data: 13293
+- Scalable with a ladder: 4962
+- Above its stored item level at level 60: 4937
   - +1: 34
-  - +2: 52
+  - +2: 58
   - +3: 60
   - +4: 74
-  - +5: 87
-  - +6: 63
+  - +5: 129
+  - +6: 66
   - +7: 76
   - +8: 691
   - +9: 68
@@ -34,18 +34,18 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
   - +24: 99
   - +25: 128
   - +26: 79
-  - +27: 81
-  - +28: 99
-  - +29: 95
+  - +27: 87
+  - +28: 104
+  - +29: 96
   - +30: 91
   - +31: 76
   - +32: 81
   - +33: 84
   - +34: 91
   - +35: 87
-  - +36: 74
+  - +36: 79
   - +37: 75
-  - +38: 87
+  - +38: 91
   - +39: 90
   - +40: 98
   - +41: 70
@@ -145,6 +145,10 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 406014 Wig's Banger | 4 | 55 / 50 | 65 / 60 | 54s 52c | strength 6, critRating 14 |
 | 500820 Ring of Embered Thought | 4 | 60 / 55 | 65 / 60 | 1g 99s 16c | intellect 11, stamina 7, hasteRating 7, spellPower 10 |
 | 500821 Charstone Warband | 4 | 60 / 55 | 65 / 60 | 1g 98s 36c | strength 6, stamina 7, hasteRating 7, attackPower 11 |
+| 500826 Choker of Thel'dralor | 4 | 60 / 55 | 65 / 60 | 2g 7s 42c | agility 6, stamina 6, hitRating 7, critRating 6, attackPower 9 |
+| 500824 High Priestess Chain | 4 | 55 / 50 | 60 / 55 | 1g 88s 81c | intellect 7, stamina 5, hasteRating 5, spellPower 7, spellPenetration 6 |
+| 500825 Pendant of Lost Love | 4 | 55 / 50 | 60 / 55 | 2g 1s 12c | strength 4, stamina 5, hitRating 6, critRating 5, attackPower 7 |
+| 500827 Moonbathed Necklace | 4 | 55 / 50 | 60 / 55 | 2g 7s 2c | spirit 7, stamina 5, hasteRating 5, manaRegen 7, spellPower 7 |
 | 450607 Hope for Atonement | 4 | 30 / 25 | 35 / 32 | 13s 50c | strength 3 |
 | 720 Brawler Gloves | 3 | 28 / 23 | 65 / 60 | 26s 76c | strength 10, stamina 9 |
 | 754 Shortsword of Vengeance | 3 | 47 / 42 | 65 / 60 | 1g 47s 23c |  |
@@ -1576,6 +1580,11 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 213383 Bracers of Cooled Anger | 3 | 58 / 60 | 65 / 60 | 54s 52c | strength 8, stamina 7, hitRating 4, critRating 7 |
 | 215448 Heat Wave Leggings | 3 | 58 / 60 | 65 / 60 | 2g 20s 92c | intellect 12, stamina 11, critRating 18, spellPower 15 |
 | 217674 Burned Gatherings | 3 | 58 / 60 | 65 / 60 | 54s 52c | stamina 8, hitRating 5, expertiseRating 4, attackPower 19 |
+| 217846 Tattered Tunic | 3 | 60 / 55 | 65 / 60 | 3g 12s 18c | intellect 20, stamina 13, hasteSpellRating 1, spellPower 18 |
+| 217847 Shroud of Infernal Shadows | 3 | 60 / 55 | 65 / 60 | 1g 58s 51c | agility 7, stamina 7, critRating 7, attackPower 10 |
+| 217848 Felthread Warbelt | 3 | 60 / 55 | 65 / 60 | 1g 98s 14c | agility 8, stamina 8, hasteRating 8, attackPower 13 |
+| 217849 Kris of Corrupted Flame | 3 | 60 / 55 | 65 / 60 | 2g 52s 98c | intellect 12, hasteRating 7, spellPower 28 |
+| 217850 Fel Infused Rifle | 3 | 60 / 55 | 65 / 60 | 2g 67s 49c | agility 4, critRating 5, attackPower 7 |
 | 218255 Quicksilver Amulet | 3 | 58 / 60 | 65 / 60 | 54s 52c | spirit 8, stamina 6, critRating 8, spellPower 11 |
 | 218298 Steelbender's Masterpiece | 3 | 61 / 60 | 65 / 60 | 3g 72s 28c | agility 9, stamina 5, hasteRating 14 |
 | 219576 Beauty's Chew Toy | 3 | 58 / 60 | 65 / 60 | 1g 86s 82c | agility 13, stamina 10, hitRating 8, attackPower 26 |
@@ -1602,6 +1611,22 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 269456 Fist of the Damned | 3 | 54 / 49 | 65 / 60 | 2g 21s 64c | strength 9 |
 | 275438 Idol of the Tamed Mauler | 3 | 57 / 55 | 65 / 60 | 1g 60s 42c | stamina 7, defenseRating 5, dodgeRating 4 |
 | 278282 Trickster's Dagger | 3 | 30 / 20 | 65 / 60 | 1g 35s 48c | agility 3, stamina 4, critRating 4, expertiseRating 5, attackPower 5 |
+| 355144 Staff of Dun Algaz | 3 | 29 / 24 | 65 / 60 | 0c | intellect 16, hitRating 13, spellPower 36 |
+| 355146 Dragonbreaking Knife | 3 | 29 / 24 | 65 / 60 | 0c | agility 10, critRating 10 |
+| 355147 Drakepiercer | 3 | 29 / 24 | 65 / 60 | 0c | stamina 13, hitRating 16, attackPower 20 |
+| 355148 Dragonflame Orb | 3 | 29 / 24 | 65 / 60 | 0c | intellect 6, spellPower 6, spellPenetration 6 |
+| 355149 Prized Kite Shield | 3 | 29 / 24 | 65 / 60 | 0c | stamina 9, blockRating 12 |
+| 355155 Rul'han's Necklace | 3 | 37 / 32 | 65 / 60 | 0c | intellect 9, spirit 9, stamina 7 |
+| 355159 Reclaimed Syndicate Gloves | 3 | 37 / 32 | 65 / 60 | 0c | agility 9, hitRating 9, critRating 9 |
+| 355160 Trollhunting Bracers | 3 | 37 / 32 | 65 / 60 | 0c | agility 8, attackPower 11 |
+| 355161 Caretaker's Spaulders | 3 | 37 / 32 | 65 / 60 | 0c | intellect 20, spellPower 18 |
+| 355162 Defender's Helmet | 3 | 37 / 32 | 65 / 60 | 0c | strength 11, stamina 11, hitRating 13 |
+| 355163 Caretaker's Hand | 3 | 38 / 33 | 65 / 60 | 0c | strength 12, stamina 12, critRating 15 |
+| 355164 Trollcarving Axe | 3 | 38 / 33 | 65 / 60 | 0c | agility 7, stamina 7, hitRating 7 |
+| 355165 Star of the Mad Queen | 3 | 38 / 33 | 65 / 60 | 0c | intellect 5, stamina 5, spellPower 5 |
+| 355166 Arathi Claymore | 3 | 38 / 33 | 65 / 60 | 0c | agility 15, stamina 12, attackPower 20 |
+| 355167 Replica of Trol'kalar | 3 | 38 / 33 | 65 / 60 | 0c | strength 7, stamina 7, hitRating 7 |
+| 355168 Bridgekeeper | 3 | 38 / 33 | 65 / 60 | 0c | agility 5, attackPower 8 |
 | 406004 Calibrated Puncher | 3 | 40 / 34 | 65 / 60 | 61s 42c | stamina 9 |
 | 406011 Torque Shot | 3 | 35 / 30 | 65 / 60 | 94s 30c | agility 3, strength 3, intellect 3, spirit 3, stamina 3, spellPower 6 |
 | 406012 T.H.U.N.D.R | 3 | 33 / 28 | 65 / 60 | 1g 11s 47c |  |
@@ -1688,6 +1713,10 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 875716 Warlock Mouthcover | 3 | 36 / 30 | 65 / 60 | 95s 53c | intellect 5, stamina 5, spellPower 13 |
 | 875718 Infernal Staff | 3 | 53 / 50 | 65 / 60 | 3g 23s 78c | intellect 21, stamina 18, critSpellRating 1, spellPower 17 |
 | 875720 Rookie Stance Shield | 3 | 15 / 10 | 65 / 60 | 52s 95c | stamina 10, blockRating 7 |
+| 500838 Andriel's Blanket | 3 | 55 / 50 | 60 / 55 | 1g 31s 17c | intellect 7, stamina 5, hitRating 5, critRating 5, spellPenetration 6 |
+| 500839 Cloak of Lost Friends | 3 | 55 / 50 | 60 / 55 | 1g 32s 22c | spirit 6, stamina 5, hasteRating 4, manaRegen 7, spellPower 6 |
+| 500840 Drape of Thel'dralor | 3 | 55 / 50 | 60 / 55 | 1g 26s 44c | agility 5, stamina 5, hitRating 5, critRating 5, attackPower 7 |
+| 500841 Caretaker's Cloak | 3 | 55 / 50 | 60 / 55 | 1g 20s 6c | strength 4, stamina 5, hitRating 5, attackPower 7, armorPenetrationRating 5 |
 | 3595662 Dwarven Crossbow | 3 | 43 / 38 | 48 / 44 | 1g 35s 19c | agility 4, attackPower 5 |
 | 217843 Apprentice's Cane | 3 | 35 / 30 | 40 / 36 | 70s 7c | intellect 10, stamina 7, spellPower 20 |
 | 217844 Dustworn Saber | 3 | 35 / 30 | 40 / 36 | 45s 97c | agility 5, stamina 4, attackPower 6 |
@@ -4878,6 +4907,10 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 221306 Wolfmane Wristwraps | 2 | 20 / 10 | 65 / 60 | 5s 0c | agility 5, stamina 5 |
 | 222310 Craftman's Trousers | 2 | 20 / 10 | 65 / 60 | 5s 0c | agility 8, strength 8 |
 | 225311 Cleric's Boots | 2 | 21 / 10 | 65 / 60 | 5s 0c | spirit 2, stamina 9, spellPower 5 |
+| 355139 Huntsman's Gloves | 2 | 27 / 22 | 65 / 60 | 0c | agility 6, stamina 6, attackPower 9 |
+| 355140 Dragonmaw Treads | 2 | 27 / 22 | 65 / 60 | 0c | strength 8, critRating 8 |
+| 355141 Bracers of Burndural | 2 | 27 / 22 | 65 / 60 | 0c | stamina 7, hitRating 7 |
+| 355142 Seer's Cowl | 2 | 27 / 22 | 65 / 60 | 0c | intellect 11, stamina 7, spellPower 11 |
 | 355151 Woven Band | 2 | 22 / 17 | 65 / 60 | 0c | agility 5, hitRating 5, critRating 5 |
 | 355152 Theramore Signet | 2 | 22 / 17 | 65 / 60 | 0c | strength 5, critRating 5, expertiseRating 5 |
 | 355153 Spellstone Ring | 2 | 22 / 17 | 65 / 60 | 0c | intellect 6, critRating 6, spellPower 6 |
@@ -4898,6 +4931,7 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 2063774 Faded Enclave Shirt | 2 | 64 / 59 | 65 / 60 | 54s 52c |  |
 | 2067258 Mystic Whispershade Belt | 2 | 45 / 40 | 65 / 60 | 72s 52c | agility 3, strength 3, intellect 4, stamina 4, critRating 5, spellPower 4 |
 | 2072023 Spiritbound Whispershade Bindings | 2 | 45 / 40 | 65 / 60 | 60s 74c | agility 2, strength 2, intellect 3, stamina 4, critRating 5, spellPower 3 |
+| 2075068 Felshade Shiv | 2 | 36 / 31 | 65 / 60 | 89s 30c | agility 3, stamina 3, critRating 3, attackPower 4 |
 | 2302003 Calmwind Leggings | 2 | 8 / 3 | 65 / 60 | 4s 85c | intellect 12, spirit 12 |
 | 2302004 Prairie Bracers | 2 | 8 / 3 | 65 / 60 | 4s 52c | stamina 5, hasteRating 5 |
 | 2302005 Thunderhorn Boots | 2 | 8 / 3 | 65 / 60 | 4s 37c | strength 6, stamina 6 |
@@ -4922,12 +4956,50 @@ Worldforged-tagged items, heirlooms and items with ScalingStatDistribution are n
 | 2302060 Defender's Hauberk | 2 | 9 / 4 | 65 / 60 | 3s 97c | strength 6, stamina 12 |
 | 2302061 Forsaken Defender's Hauberk | 2 | 9 / 4 | 65 / 60 | 4s 16c | strength 6, stamina 12 |
 | 3595661 Handcrafted Crossbow | 2 | 15 / 17 | 65 / 60 | 62s 78c | agility 2, attackPower 8 |
+| 4050664 Hewer of Afyllian | 2 | 59 / 54 | 65 / 60 | 93s 54c | strength 6, stamina 8 |
+| 4050666 Staff of Nesrixia | 2 | 59 / 54 | 65 / 60 | 66s 33c | intellect 16, stamina 8, hasteRating 5, spellPower 42 |
+| 4050667 Hewer of Afyllian | 2 | 59 / 54 | 65 / 60 | 68s 13c | strength 11, stamina 15 |
+| 4050804 Flameweaving Staff | 2 | 63 / 58 | 65 / 60 | 78s 50c | intellect 17, stamina 8, hasteRating 6, spellPower 45 |
+| 4050805 Ilvission's Cleaver | 2 | 63 / 58 | 65 / 60 | 82s 66c | strength 12, stamina 16 |
+| 4050806 Ilvission's Ripper | 2 | 63 / 58 | 65 / 60 | 79s 80c | strength 12, stamina 16 |
+| 4050807 Enocia's Cutter | 2 | 63 / 58 | 65 / 60 | 81s 59c | strength 5, stamina 7 |
+| 4050808 Enocia's Bastion | 2 | 63 / 58 | 65 / 60 | 77s 54c | strength 5, stamina 7 |
+| 4050809 Shadowtwisting Staff | 2 | 63 / 58 | 65 / 60 | 75s 87c | intellect 17, stamina 8, hasteRating 6, spellPower 45 |
 | 4050874 Dragon Tender's Spaulders | 2 | 28 / 23 | 65 / 60 | 58s 15c | strength 6, stamina 9 |
 | 4050875 Dragon Tender's Harness | 2 | 28 / 23 | 65 / 60 | 63s 30c | strength 8, stamina 11 |
 | 4050876 Dragon Tender's Belt | 2 | 28 / 23 | 65 / 60 | 39s 5c | strength 7, stamina 7 |
 | 4050877 Dragon Tender's Pants | 2 | 28 / 23 | 65 / 60 | 71s 48c | strength 7, stamina 11 |
 | 4050878 Dragon Tender's Cuffs | 2 | 28 / 23 | 65 / 60 | 33s 45c | strength 7, stamina 7 |
 | 4050879 Dragon Tender's Mace | 2 | 28 / 23 | 65 / 60 | 1g 4s 45c | strength 4, stamina 7 |
+| 500828 Caretaker's Mantle | 2 | 55 / 50 | 60 / 55 | 1g 29s 42c | intellect 9, stamina 6, critRating 7, spellPower 9 |
+| 500829 Highborne's Tunic of Mourning | 2 | 55 / 50 | 60 / 55 | 1g 83s 8c | agility 8, stamina 8, hasteRating 7, attackPower 12 |
+| 500830 Arcane-Infused Leggings | 2 | 55 / 50 | 60 / 55 | 1g 53s 63c | agility 8, stamina 8, critRating 8, attackPower 11 |
+| 500831 Engraved Greaves | 2 | 55 / 50 | 60 / 55 | 1g 17s 27c | strength 5, stamina 6, critRating 6, attackPower 9 |
+| 500833 Grave-Bound Wraps | 2 | 55 / 50 | 60 / 55 | 1g 7s 41c | intellect 7, stamina 5, hasteRating 4, spellPower 6 |
+| 500834 Ornate Shoulderpads of Eld | 2 | 55 / 50 | 60 / 55 | 1g 43s 40c | agility 6, stamina 6, hasteRating 6, attackPower 10 |
+| 500835 Thel'dralor Protector's Crown | 2 | 55 / 50 | 60 / 55 | 1g 51s 58c | agility 7, stamina 7, hasteRating 7, attackPower 11 |
+| 500836 Forgotten Spirit's Gauntlets | 2 | 55 / 50 | 60 / 55 | 1g 8s 52c | strength 5, stamina 6, hasteRating 5, attackPower 9 |
+| 500837 Embroidered Highborne Robes | 2 | 55 / 50 | 60 / 55 | 1g 77s 11c | intellect 12, stamina 8, critRating 8, spellPower 11 |
+| 500843 Silver Embroidered Sash | 2 | 55 / 50 | 60 / 55 | 1g 23s 75c | intellect 8, stamina 6, critRating 6, spellPower 8 |
+| 500844 Highborne Bangles | 2 | 55 / 50 | 60 / 55 | 1g 14s 90c | agility 6, stamina 6, hitRating 7, attackPower 9 |
+| 500845 Decayed Spaulders | 2 | 55 / 50 | 60 / 55 | 1g 40s 34c | intellect 9, stamina 6, critRating 7, hasteRating 6 |
+| 500846 Ancient Sentinel Leggaurds | 2 | 55 / 50 | 60 / 55 | 1g 61s 22c | strength 7, stamina 8, hitRating 9, attackPower 11 |
+| 500847 Faded Ranger's Gloves | 2 | 55 / 50 | 60 / 55 | 1g 8s 6c | intellect 8, stamina 6, hasteRating 5, spellPower 8 |
+| 500848 Hood of Ancient Paths | 2 | 55 / 50 | 60 / 55 | 1g 39s 75c | intellect 11, stamina 7, critRating 7, spellPower 10 |
+| 500849 Elune-Blessed Walkers | 2 | 55 / 50 | 60 / 55 | 1g 11s 46c | agility 6, stamina 6, critRating 6, attackPower 9 |
+| 500850 Highborne's Chainmail | 2 | 55 / 50 | 60 / 55 | 1g 87s 4c | agility 8, stamina 8, hasteRating 7, attackPower 12 |
+| 500851 Rusted Azsharan Spaulders | 2 | 55 / 50 | 60 / 55 | 1g 45s 2c | strength 6, stamina 6, attackPower 10, armorPenetrationRating 6 |
+| 500852 Bands of the Divine Follower | 2 | 55 / 50 | 60 / 55 | 98s 74c | intellect 7, stamina 5, critRating 5, spellPower 6 |
+| 500853 Architect's Apron | 2 | 55 / 50 | 60 / 55 | 1g 75s 14c | intellect 11, stamina 8, hasteRating 7, spellPower 10 |
+| 500854 Dusty Belt | 2 | 55 / 50 | 60 / 55 | 1g 10s 80c | agility 6, stamina 6, critRating 6, attackPower 9 |
+| 500855 Bracelets of Eld | 2 | 55 / 50 | 60 / 55 | 92s 71c | agility 5, stamina 5, hasteRating 4, attackPower 7 |
+| 500856 Ancient Headdress | 2 | 55 / 50 | 60 / 55 | 1g 58s 56c | strength 6, stamina 7, critRating 7, attackPower 11 |
+| 500857 Highborne Shoulderguards | 2 | 55 / 50 | 60 / 55 | 1g 31s 82c | intellect 9, stamina 6, hasteRating 6, spellPower 9 |
+| 500858 Lowborn's Shirt | 2 | 55 / 50 | 60 / 55 | 1g 89s 84c | intellect 12, stamina 8, hasteRating 7, spellPower 11 |
+| 500859 Groundskeeper's Wraps | 2 | 55 / 50 | 60 / 55 | 1g 20s 37c | agility 6, stamina 6, critRating 6, attackPower 9 |
+| 500860 Satyr Stompers | 2 | 55 / 50 | 60 / 55 | 1g 13s 8c | agility 6, stamina 6, hasteRating 5, attackPower 9 |
+| 500861 Decorative Legguards | 2 | 55 / 50 | 60 / 55 | 1g 63s 12c | strength 7, stamina 8, critRating 8, spellPower 10 |
+| 500862 Ornamental Circlet | 2 | 55 / 50 | 60 / 55 | 1g 59s 31c | intellect 11, stamina 7, hasteRating 7, spellPower 10 |
 | 450580 Ribchaser's Loop | 2 | 23 / 18 | 28 / 26 | 8s 36c | spirit 1, stamina 1, attackPower 1 |
 | 450683 Edan's Stripe | 2 | 12 / 7 | 17 / 16 | 2s 87c | stamina 2, hasteRating 2 |
 | 559187 Cruel-Edged Axe | 2 | 7 / 3 | 16 / 15 | 1s 67c | agility 1, strength 1 |
