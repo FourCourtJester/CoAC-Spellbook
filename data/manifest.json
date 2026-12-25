@@ -1,7 +1,7 @@
 {
   "schemaVersion": 7,
-  "dataVersion": "abfc1302c38c4988",
-  "release": "2026-12-24+1",
+  "dataVersion": "2a3a217339084cd8",
+  "release": "2026-12-24+2",
   "phase": 2,
   "source": {
     "archive": "coa-world-20260912.zip",
@@ -17,7 +17,7 @@
     "auras": "auras.json"
   },
   "counts": {
-    "items": 13293,
+    "items": 13292,
     "enchants": 210,
     "consumables": 131
   }
