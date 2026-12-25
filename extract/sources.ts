@@ -98,10 +98,16 @@ interface Spawns {
   byGuid: Map<number, number>
 }
 
+/**
+ * The spawns of a table. The server hides a spawn by setting its spawnMask to 0, which puts it in
+ * no difficulty at all: such a row is skipped, so an entry counts as spawned only while one of its
+ * spawns is still on.
+ */
 async function loadSpawns(archive: TableSource, table: string): Promise<Spawns> {
   const byEntry = new Map<number, Set<number>>()
   const byGuid = new Map<number, number>()
   await archive.readTable(table, (r) => {
+    if (r.spawnMask != null && num(r.spawnMask) === 0) return
     const id = num(r.id)
     const map = num(r.map)
     let maps = byEntry.get(id)

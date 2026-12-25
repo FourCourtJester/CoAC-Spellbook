@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Row, TableSource } from './dumpArchive.ts'
+import { createPhaseResolver } from './phases.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
 
 const drop = (id: number, maps: number[]): RawSource => ({ type: 'drop', id, name: `c${id}`, maps })
@@ -112,6 +113,31 @@ describe('collectSources', () => {
       { type: 'crafted', id: 808027, name: 'Class trainer', maps: [], reagents: [{ id: 2000155, count: 1 }], requires: [2000155] },
     ])
     expect(sources.get(1254)).toBeUndefined()
+  })
+
+  it('skips spawns the server has switched off, unless another is still on', async () => {
+    const pickup = (entry: number, name: string) => ({ entry, name, type: 3, Data1: entry })
+    const loot = (Entry: number, Item: number) => ({ Entry, Item, Chance: 100, Reference: 0, GroupId: 0 })
+    const archive = tables({
+      gameobject_template: [pickup(1, 'Hidden Lantern'), pickup(2, 'Old Barrel'), pickup(3, 'Moved Crate')],
+      gameobject_loot_template: [loot(1, 10), loot(2, 20), loot(3, 30)],
+      gameobject: [
+        { guid: 1, id: 1, map: 1, spawnMask: 0 },
+        { guid: 2, id: 2, map: 0, spawnMask: 0 },
+        { guid: 3, id: 2, map: 0, spawnMask: 1 },
+        // The copy on map 1 was hidden: only map 0 is left.
+        { guid: 4, id: 3, map: 1, spawnMask: 0 },
+        { guid: 5, id: 3, map: 0, spawnMask: 1 },
+      ],
+    })
+    const { sources, quests } = await collectSources(archive, { log: () => {} })
+    expect(sources.get(10)?.[0]?.maps).toEqual([])
+    expect(sources.get(20)?.[0]?.maps).toEqual([0])
+    expect(sources.get(30)?.[0]?.maps).toEqual([0])
+    // With no spawn left the item can't be placed, so it drops out of the data.
+    const { itemPhase } = createPhaseResolver(sources, quests, () => 0, { firstPhase: 0 })
+    expect(itemPhase(10)).toBe(Infinity)
+    expect(itemPhase(20)).toBe(0)
   })
 
   it('takes sources the data lacks from the config', async () => {
