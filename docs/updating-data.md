@@ -366,7 +366,8 @@ Both kinds of upgrade are real items in the database, so they're listed as items
   level 64 ranks, then Ragnaros, Onyxia, Nefarian, C'Thun), so it waits for that raid's stage
   without being listed as found in the raid. A rank whose base can't be placed (a Worldforged
   pickup in a zone the data doesn't place, such as Sunstrider Isle) is in
-  `reports/unplaced-sources.json` under the Guardian's name, with every rank above it.
+  `reports/unplaced-sources.json` under the Guardian's name, with every rank above it. When a
+  pickup's loot has both a rank and the next one, the pickup counts only for the lower rank.
 - **Crafted**: a profession upgrade kit raises a crafted item to its Refined, Superior and
   Masterwork copies (same name and look, tagged with the tier). `crafting.maxUpgradeSteps` is how
   far kits go, as `CoA.Crafting.MaxUpgradeSteps` on the server: 2 (Superior) by default.

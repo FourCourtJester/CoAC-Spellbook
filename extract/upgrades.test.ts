@@ -72,6 +72,38 @@ describe('Worldforged upgrades', () => {
     sources.set(400, [{ type: 'upgrade', id: 300, name: 'Guardian of Time', maps: [0, 1], gateMaps: [], requires: [300] }])
     expect(createPhaseResolver(sources, quests, mapPhase, { firstPhase: 0 }).itemPhase(400)).toBe(Infinity)
   })
+
+  it('counts a pickup only for the lower rank when its loot has the next one too', async () => {
+    const loot = (Entry: number, Item: number) => ({ Entry, Item, Chance: 100, Reference: 0, GroupId: 0 })
+    const archive = tables({
+      item_template: [gear(200, 'Vial of Dread Water'), gear(300, 'Vial of Dread Water')],
+      creature_template: [
+        { entry: 14834, name: 'Hakkar' },
+        { entry: 9780012, name: 'Guardian of Time' },
+      ],
+      creature: [
+        { guid: 1, id: 14834, map: 309 },
+        { guid: 2, id: 9780012, map: 0 },
+      ],
+      gameobject_template: [
+        { entry: 9, name: 'Vial of Dread Water', type: 3, Data1: 9 },
+        { entry: 10, name: 'Old Chest', type: 3, Data1: 10 },
+      ],
+      gameobject: [
+        { guid: 1, id: 9, map: 0 },
+        { guid: 2, id: 10, map: 1 },
+      ],
+      gameobject_loot_template: [loot(9, 200), loot(9, 300), loot(10, 300)],
+      worldforged_upgrade: [{ base_item: 200, target_item: 300, cost: 0, unlock_creature: 14834 }],
+    })
+    const { sources } = await collectSources(archive, { log: () => {} })
+    expect(sources.get(200)?.map((s) => [s.type, s.id])).toEqual([['object', 9]])
+    // Its own pickup elsewhere still counts.
+    expect(sources.get(300)?.map((s) => [s.type, s.id])).toEqual([
+      ['object', 10],
+      ['upgrade', 200],
+    ])
+  })
 })
 
 describe('crafted upgrade kits', () => {

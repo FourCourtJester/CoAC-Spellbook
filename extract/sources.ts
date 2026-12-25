@@ -1003,6 +1003,8 @@ export async function collectSources(
   // stands in Stormwind and Orgrimmar like a vendor, so that's where a rank comes from. A rank past
   // the first opens once a raid's last boss is dead (Hakkar for the item level 64 epics), so it
   // waits for that raid's phase without being found there.
+  // A pickup holds one rank. Where the server's loot has a rank and its next one in the same object
+  // (Vial of Dread Water: the 60 was added and the 64 left behind), the pickup is the lower one's.
   if (archive.has('worldforged_upgrade')) {
     const creatureName = new Map(creatures.map((c) => [num(c.entry), String(c.name ?? '')]))
     const guardianMaps = [
@@ -1014,6 +1016,11 @@ export async function collectSources(
       const target = num(r.target_item)
       const unlock = num(r.unlock_creature)
       const cost = num(r.cost)
+      const pickups = new Set(sources.get(base)?.filter((s) => s.type === 'object').map((s) => s.id))
+      const targetSources = sources.get(target)
+      if (targetSources?.some((s) => s.type === 'object' && pickups.has(s.id))) {
+        sources.set(target, targetSources.filter((s) => !(s.type === 'object' && pickups.has(s.id))))
+      }
       add(target, {
         type: 'upgrade',
         id: base,
