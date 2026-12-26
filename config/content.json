@@ -135,7 +135,7 @@
     "14846": [21887, 22572, 22573, 22574, 22575, 22576, 22577, 22578, 22787, 22789, 22790, 22791, 22792, 22793, 22794, 23436, 23437, 23438, 23439, 23440, 23441, 23793, 25707, 25708, 33568, 36901, 36903, 36904, 36905, 36906, 36907, 36908, 37700, 37701, 37702, 37703, 37704, 37705, 37921, 38425, 44128, 46812]
   },
   "creatureMaps": {
-    "$comment": "Bosses summoned mid-encounter have no spawn for the data to place them by. Creature entry: maps.",
+    "$comment": "Bosses the server's scripts summon, mid-encounter or from an object, have no spawn for the data to place them by. Creature entry: maps.",
     "643": [36],
     "8443": [109],
     "7796": [209],
@@ -147,11 +147,23 @@
     "10439": [329],
     "10813": [329],
     "14516": [289],
-    "11502": [409]
+    "11502": [409],
+    "15209": [1],
+    "15211": [1],
+    "15212": [1],
+    "15307": [1],
+    "15206": [1],
+    "15207": [1],
+    "15208": [1],
+    "15220": [1],
+    "15203": [1],
+    "15204": [1],
+    "15205": [1],
+    "15305": [1]
   },
-  "$creatureMapsNames": "643 Sneed (Deadmines), 8443 Avatar of Hakkar (Sunken Temple), 7796 Nekrum Gutchewer and 7789 Sandfury Cretin (Zul'Farrak), 9476 Watchman Doomgrip and 16059 Theldren (Blackrock Depths), 10268 Gizrul the Slavener and 10680 Summoned Blackhand Dreadweaver (Blackrock Spire), 10439 Ramstein the Gorger and 10813 Balnazzar (Stratholme), 14516 Death Knight Darkreaver (Scholomance), 11502 Ragnaros (Molten Core).",
-  "uncappedSources": ["quest:8574", "vendor:11557", "vendor:115175", "vendor:11536", "vendor:12944", "object:340043", "object:96236", "object:254233", "drop:6109", "drop:14471", "drop:12397", "container:978059", "container:1615011"],
-  "$uncappedSourcesComment": "Sources whose gear is above the item level cap and still live. quest:8574 is Stalwart's Battlegear in Silithus (Deeprock and Rockfury Bracers, epic item level 62). vendor:11557 is Meilosh, the Timbermaw quartermaster (67 blues at Revered, 71 epics at Exalted; checked in game), and the other reputation quartermasters sell the same way: vendor:115175 Halrin Kenari (Cenarion Circle), vendor:11536 Quartermaster Miranda Breechlock (Argent Dawn), vendor:12944 Lokhtos Darkbargainer (Thorium Brotherhood). Three Worldforged pickups hold epics above the cap (checked in game: a player has the staff): object:340043 Morvanth's Chest in Western Plaguelands (Staff of the Twisted Spirit, item level 63), object:96236 Plagued Bow in Eastern Plaguelands (Blight Bomber, 63), object:254233 Crimson Dragonscale in the Wetlands (65). The world bosses drop their own gear (item level 66 to 71) wherever they're fought: their encounter maps are in uncappedMaps, and their open-world spawns are listed here (drop:6109 Azuregos, drop:14471 Setis, drop:12397 Lord Kazzak), as are the Treasures of Azeroth chests (container:978059, container:1615011) that roll their items. Vendor lists use their own itemLevelCap: false.",
+  "$creatureMapsNames": "643 Sneed (Deadmines), 8443 Avatar of Hakkar (Sunken Temple), 7796 Nekrum Gutchewer and 7789 Sandfury Cretin (Zul'Farrak), 9476 Watchman Doomgrip and 16059 Theldren (Blackrock Depths), 10268 Gizrul the Slavener and 10680 Summoned Blackhand Dreadweaver (Blackrock Spire), 10439 Ramstein the Gorger and 10813 Balnazzar (Stratholme), 14516 Death Knight Darkreaver (Scholomance), 11502 Ragnaros (Molten Core). The Abyssal Council, called at the Wind Stones in Silithus (go_wind_stone in zone_silithus.cpp): the templars 15209 Crimson, 15211 Azure, 15212 Hoary and 15307 Earthen, the dukes 15206 Cynders, 15207 Fathoms, 15208 Shards and 15220 Zephyrs, and the lords 15203 Prince Skaldrenox, 15204 High Marshal Whirlaxis, 15205 Baron Kazum and 15305 Lord Skwol. Their crests, signets and scepters also buy the chests of spoils from Bor Wildmane.",
+  "uncappedSources": ["quest:8574", "vendor:11557", "vendor:115175", "vendor:11536", "vendor:12944", "object:340043", "object:96236", "object:254233", "drop:6109", "drop:14471", "drop:12397", "drop:15203", "drop:15204", "drop:15205", "drop:15305", "container:978059", "container:1615011"],
+  "$uncappedSourcesComment": "Sources whose gear is above the item level cap and still live. quest:8574 is Stalwart's Battlegear in Silithus (Deeprock and Rockfury Bracers, epic item level 62). vendor:11557 is Meilosh, the Timbermaw quartermaster (67 blues at Revered, 71 epics at Exalted; checked in game), and the other reputation quartermasters sell the same way: vendor:115175 Halrin Kenari (Cenarion Circle), vendor:11536 Quartermaster Miranda Breechlock (Argent Dawn), vendor:12944 Lokhtos Darkbargainer (Thorium Brotherhood). Three Worldforged pickups hold epics above the cap (checked in game: a player has the staff): object:340043 Morvanth's Chest in Western Plaguelands (Staff of the Twisted Spirit, item level 63), object:96236 Plagued Bow in Eastern Plaguelands (Blight Bomber, 63), object:254233 Crimson Dragonscale in the Wetlands (65). The world bosses drop their own gear (item level 66 to 71) wherever they're fought: their encounter maps are in uncappedMaps, and their open-world spawns are listed here (drop:6109 Azuregos, drop:14471 Setis, drop:12397 Lord Kazzak), as are the Treasures of Azeroth chests (container:978059, container:1615011) that roll their items. The four Abyssal lords of Silithus (drop:15203 Prince Skaldrenox, drop:15204 High Marshal Whirlaxis, drop:15205 Baron Kazum, drop:15305 Lord Skwol) drop rares of item level 68 and epics of 65 (checked in game: Skwol dropped Abyssal Plate Epaulets at 68). Vendor lists use their own itemLevelCap: false.",
   "uncappedMaps": [880, 881, 882, 883, 884, 889, 890],
   "includeItems": [],
   "excludeItems": []
