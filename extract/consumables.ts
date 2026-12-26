@@ -1,7 +1,8 @@
 /**
  * Consumables whose buffs change stats: flasks and elixirs, food, and weapon oils and stones. Which
  * of them stack is the server's spell_group table (SpellMgr): group 1 is the battle elixirs, group 2
- * the guardian elixirs, a flask is in both, and group 1001 is CoAC's Well Fed. A weapon oil or stone
+ * the guardian elixirs, a flask is in both, and group 1001 is CoAC's Well Fed (the High-Risk foods'
+ * buffs aren't in it, and are found by what they do). A weapon oil or stone
  * enchants the weapon for a while (Spell.dbc effect 54), one per hand. A coating one class makes
  * for itself (the Ranger's Weapon Crafts, trade goods) is kept for its chance on hit alone.
  */
@@ -33,6 +34,8 @@ const ENCHANT_TYPE_RESISTANCE = 4
 const ENCHANT_TYPE_STAT = 5
 /** A fishing pole: lures enchant it. */
 const WEAPON_FISHING_POLE = 1 << 20
+/** Spells from here on are CoAC's own: the stock client's end at 80864. */
+const FIRST_COAC_SPELL = 100000
 /** How deep food's spells are followed to its Well Fed buff (Refreshment, then Food, then Well Fed). */
 const MAX_TRIGGER_DEPTH = 3
 
@@ -75,15 +78,39 @@ function buffEffects(client: ClientData, spell: number, level: number): TalentEf
   })
 }
 
+/** The spells `spell` sets off, at once or while its aura lasts. */
+function triggered(client: ClientData, spell: number): number[] {
+  return client.spellEffects(spell).flatMap((e) =>
+    (e.effect === SPELL_EFFECT_TRIGGER_SPELL || e.aura === AURA_PERIODIC_TRIGGER_SPELL) && e.triggerSpell && e.triggerSpell !== spell
+      ? [e.triggerSpell]
+      : [],
+  )
+}
+
 /** The first spell in `group` that `spell` is or leads to, through its triggered spells. */
 function findInGroup(client: ClientData, groups: Map<number, number[]>, spell: number, group: number, depth = 0): number | undefined {
   if (groups.get(spell)?.includes(group)) return spell
   if (depth >= MAX_TRIGGER_DEPTH) return undefined
-  for (const e of client.spellEffects(spell)) {
-    const next =
-      e.effect === SPELL_EFFECT_TRIGGER_SPELL || e.aura === AURA_PERIODIC_TRIGGER_SPELL ? e.triggerSpell : undefined
-    if (!next || next === spell) continue
+  for (const next of triggered(client, spell)) {
     const found = findInGroup(client, groups, next, group, depth + 1)
+    if (found) return found
+  }
+  return undefined
+}
+
+/**
+ * The buff of a food whose spells are CoAC's own. The server's Well Fed group lists the stock buffs
+ * and the ones CoAC added at stock ids, but not those of the High-Risk foods (Fused Living Soup).
+ * It's the first spell, from the food's on, that is named Well Fed or gives a stat other than
+ * regeneration, which eating and drinking give by themselves.
+ */
+function ownFoodBuff(client: ClientData, spell: number, level: number, depth = 0): number | undefined {
+  if (spell < FIRST_COAC_SPELL) return undefined
+  const stats = buffEffects(client, spell, level).filter((e) => e.target !== 'healthRegen' && e.target !== 'manaRegen')
+  if (client.spellName(spell) === 'Well Fed' || useful(stats)) return spell
+  if (depth >= MAX_TRIGGER_DEPTH) return undefined
+  for (const next of triggered(client, spell)) {
+    const found = ownFoodBuff(client, next, level, depth + 1)
     if (found) return found
   }
   return undefined
@@ -167,7 +194,7 @@ export function consumableEffects(
   }
 
   if (subclass === SUBCLASS_FOOD) {
-    const wellFed = findInGroup(client, groups, spell, GROUP_WELL_FED)
+    const wellFed = findInGroup(client, groups, spell, GROUP_WELL_FED) ?? ownFoodBuff(client, spell, level)
     if (!wellFed) return undefined
     const stats = buffEffects(client, wellFed, level)
     return useful(stats) ? { kind: 'food', spell: wellFed, effects: stats } : undefined

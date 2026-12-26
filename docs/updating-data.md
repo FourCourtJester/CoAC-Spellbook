@@ -344,8 +344,10 @@ quest item) with no source anywhere can't be completed either: that keeps out th
 exchange quests, which ask for Desecrated tokens nothing drops.
 
 After each extract, `reports/blocked-crafts.json` lists the materials with no source and how many
-crafts each holds back. If a material there is actually obtainable in game, it's usually learned or
-gathered in a way the data doesn't record: add the craft to `extraCrafts`, or tell a developer.
+crafts each holds back, itself or through what's made from it (Feralhide through Cured Feralhide).
+If a material there is actually obtainable in game, it's usually learned or gathered in a way the
+data doesn't record: add the craft to `extraCrafts` or the material to `extraSources`, or tell a
+developer.
 
 A craft a class trainer teaches with no profession (`ReqSkillLine` 0) is credited to "Class
 trainer" when the item it makes is for some classes only (a positive `AllowableClass`): the
