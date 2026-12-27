@@ -980,51 +980,6 @@
     ]
   },
   {
-    "material": "20548 Pattern: Runed Stygian Belt",
-    "crafts": 3,
-    "examples": [
-      "20539 Runed Stygian Belt",
-      "1156344 Runed Stygian Belt",
-      "1156345 Runed Stygian Belt"
-    ]
-  },
-  {
-    "material": "20547 Pattern: Runed Stygian Boots",
-    "crafts": 3,
-    "examples": [
-      "20537 Runed Stygian Boots",
-      "1156347 Runed Stygian Boots",
-      "1156348 Runed Stygian Boots"
-    ]
-  },
-  {
-    "material": "20553 Plans: Darkrune Gauntlets",
-    "crafts": 3,
-    "examples": [
-      "20549 Darkrune Gauntlets",
-      "1153146 Darkrune Gauntlets",
-      "1153147 Darkrune Gauntlets"
-    ]
-  },
-  {
-    "material": "20555 Plans: Darkrune Helm",
-    "crafts": 3,
-    "examples": [
-      "20551 Darkrune Helm",
-      "1153149 Darkrune Helm",
-      "1153150 Darkrune Helm"
-    ]
-  },
-  {
-    "material": "20554 Plans: Darkrune Breastplate",
-    "crafts": 3,
-    "examples": [
-      "20550 Darkrune Breastplate",
-      "1153152 Darkrune Breastplate",
-      "1153153 Darkrune Breastplate"
-    ]
-  },
-  {
     "material": "10814 Plans: Basalt Slammer",
     "crafts": 3,
     "examples": [
@@ -3107,13 +3062,6 @@
     "crafts": 1,
     "examples": [
       "6290 Brilliant Smallfish"
-    ]
-  },
-  {
-    "material": "19697 Bounty of the Harvest",
-    "crafts": 1,
-    "examples": [
-      "19696 Harvest Bread"
     ]
   },
   {
@@ -9808,69 +9756,6 @@
     "crafts": 1,
     "examples": [
       "33803 Adamantite Stinger"
-    ]
-  },
-  {
-    "material": "20526 Scroll: Create Crest of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20418 Crest of Beckoning: Thunder"
-    ]
-  },
-  {
-    "material": "20527 Scroll: Create Crest of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20419 Crest of Beckoning: Earth"
-    ]
-  },
-  {
-    "material": "20528 Scroll: Create Crest of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20420 Crest of Beckoning: Water"
-    ]
-  },
-  {
-    "material": "20533 Scroll: Create Signet of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20435 Signet of Beckoning: Stone"
-    ]
-  },
-  {
-    "material": "20535 Scroll: Create Signet of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20436 Signet of Beckoning: Water"
-    ]
-  },
-  {
-    "material": "20540 Scroll: Create Scepter of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20447 Scepter of Beckoning: Fire"
-    ]
-  },
-  {
-    "material": "20542 Scroll: Create Scepter of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20448 Scepter of Beckoning: Thunder"
-    ]
-  },
-  {
-    "material": "20543 Scroll: Create Scepter of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20449 Scepter of Beckoning: Stone"
-    ]
-  },
-  {
-    "material": "20544 Scroll: Create Scepter of Beckoning",
-    "crafts": 1,
-    "examples": [
-      "20450 Scepter of Beckoning: Water"
     ]
   },
   {
