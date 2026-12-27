@@ -54,7 +54,7 @@ async function main() {
     const source = { search: (mask: string) => client.search(mask), read: (inner: string) => client.read(inner)?.data }
     const result = writeIcons(names, source.read, args.out!, ROLES.map(roleIconFile))
     console.log(
-      `${result.written} written, ${result.unchanged} unchanged, ${result.removed} removed (no longer used)`,
+      `${result.written} written, ${result.unchanged} unchanged, ${result.unused} kept that the data no longer uses`,
     )
     if (result.missing.length) {
       console.log(`Not in any archive (the site shows a question mark): ${result.missing.join(', ')}`)

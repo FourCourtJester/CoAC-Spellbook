@@ -50,6 +50,26 @@ describe('quest start items', () => {
   })
 })
 
+describe('quest mail', () => {
+  it('is a reward, so what comes out of a mailed bundle can be had', async () => {
+    // True Believers mails the Clippings, which hold the pattern (20547) that teaches the boots.
+    const archive = tables({
+      quest_template: [
+        { ID: 8323, LogTitle: 'True Believers' },
+        { ID: 8325, LogTitle: 'Sends nothing' },
+      ],
+      quest_template_addon: [{ ID: 8323, RewardMailTemplateID: 92 }, { ID: 8325, RewardMailTemplateID: 0 }],
+      mail_loot_template: [{ Entry: 92, Item: 20469, Reference: 0, Chance: 100 }],
+      item_loot_template: [{ Entry: 20469, Item: 20547, Reference: 0, Chance: 3 }],
+      creature_queststarter: [{ id: 1, quest: 8323 }, { id: 1, quest: 8325 }],
+      creature: [{ guid: 1, id: 1, map: 1 }],
+    })
+    const { sources } = await collectSources(archive, { log: () => {} })
+    expect(sources.get(20469)).toEqual([{ type: 'quest', id: 8323, name: 'True Believers', maps: [1] }])
+    expect(sources.get(20547)).toMatchObject([{ type: 'container', id: 20469, maps: [1] }])
+  })
+})
+
 describe('quest costs', () => {
   it('are the items asked for, with counts, the money charged and the reputation needed', async () => {
     const archive = tables({

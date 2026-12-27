@@ -14,6 +14,8 @@ import { inferCreatureMaps, type SummonEdge } from './placement.ts'
  *   `gameobject` give the maps.
  * - npc_vendor -> the vendor creature's spawns.
  * - quest_template rewards -> quest givers in creature_queststarter / gameobject_queststarter.
+ * - quest_template_addon.RewardMailTemplateID -> mail_loot_template: what a quest sends by mail once
+ *   done, a reward like any other.
  * - item_loot_template: items inside containers take the locations of the container's sources.
  */
 
@@ -417,6 +419,7 @@ export async function collectSources(
   const skinningLoot = await optionalLoot('skinning_loot_template')
   const pickpocketLoot = await optionalLoot('pickpocketing_loot_template')
   const disenchantLoot = await optionalLoot('disenchant_loot_template')
+  const mailLoot = await optionalLoot('mail_loot_template')
 
   log('Loading spawns')
   const creatureSpawns = await loadSpawns(archive, 'creature')
@@ -701,11 +704,15 @@ export async function collectSources(
   }
   const addPrerequisite = (quest: number, prev: number) => link(prerequisites, quest, prev)
   const questReputation = new Map<number, { faction: number; rank: number }>()
+  /** Quest -> the mail it sends once done. */
+  const questMail = new Map<number, number>()
   if (archive.has('quest_template_addon')) {
     await archive.readTable('quest_template_addon', (r) => {
       addPrerequisite(num(r.ID), num(r.PrevQuestID))
       const faction = num(r.RequiredMinRepFaction)
       if (faction > 0) questReputation.set(num(r.ID), { faction, rank: reputationRank(num(r.RequiredMinRepValue)) })
+      const mail = num(r.RewardMailTemplateID)
+      if (mail > 0) questMail.set(num(r.ID), mail)
     })
   }
   const rewardsByQuest = new Map<number, { name: string; rewards: Set<number> }>()
@@ -765,6 +772,9 @@ export async function collectSources(
     const rewards = new Set<number>()
     for (let i = 1; i <= 4; i++) rewards.add(num(q[`RewardItem${i}`]))
     for (let i = 1; i <= 6; i++) rewards.add(num(q[`RewardChoiceItemID${i}`]))
+    const mailed = new Map<number, number | undefined>()
+    expandLoot(questMail.get(id) ?? 0, mailLoot, references, mailed)
+    for (const item of mailed.keys()) rewards.add(item)
     rewards.delete(0)
     if (rewards.size > 0) rewardsByQuest.set(id, { name: String(q.LogTitle ?? ''), rewards })
   })

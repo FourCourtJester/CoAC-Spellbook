@@ -420,8 +420,9 @@ The last step of `npm run update` reads `Interface\Icons\<name>.blp` from the cl
 every icon the item data uses (items, materials, tokens, set pieces) and every spell's icon in
 `spells.json` (for simulators; the planner doesn't show them), decodes it and writes
 `icons/<name>.png`. Like the DBC files, each icon comes from the highest-priority archive, so
-CoAC's own icons are the ones the game shows. Only icons whose image changed are rewritten, and icons
-no longer used are deleted, so a refresh only commits real changes. To run the step on its own,
+CoAC's own icons are the ones the game shows. Only icons whose image changed are rewritten, so a
+refresh only commits real changes. Icons the data no longer uses are kept: Pages serves the latest
+`main`, and a site on an older data version still links to them. To run the step on its own,
 after `npm run data:extract`:
 
 ```bash
