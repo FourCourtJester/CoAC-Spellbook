@@ -98,11 +98,11 @@ describe('role icons', () => {
     })
   })
 
-  it("keeps the role icons when the icon step removes icons no longer used", () => {
+  it("doesn't count the role icons as no longer used", () => {
     const dir = mkdtempSync(join(tmpdir(), 'roles-'))
     writeFileSync(join(dir, 'role_tank.png'), 'x')
     writeFileSync(join(dir, 'stale.png'), 'x')
-    expect(writeIcons([], () => undefined, dir, ['role_tank.png']).removed).toBe(1)
-    expect(readdirSync(dir)).toEqual(['role_tank.png'])
+    expect(writeIcons([], () => undefined, dir, ['role_tank.png']).unused).toBe(1)
+    expect(readdirSync(dir).sort()).toEqual(['role_tank.png', 'stale.png'])
   })
 })

@@ -419,6 +419,594 @@
     ]
   },
   {
+    "source": "crafted:10814",
+    "name": "Plans: Basalt Slammer",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10810 Basalt Slammer",
+      "10811 Basalt Slammer",
+      "10812 Basalt Slammer"
+    ]
+  },
+  {
+    "source": "crafted:10853",
+    "name": "Plans: Runed Slag Axe",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10849 Runed Slag Axe",
+      "10850 Runed Slag Axe",
+      "10851 Runed Slag Axe"
+    ]
+  },
+  {
+    "source": "crafted:10866",
+    "name": "Plans: Magma Windblade",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10862 Magma Windblade",
+      "10863 Magma Windblade",
+      "10864 Magma Windblade"
+    ]
+  },
+  {
+    "source": "crafted:10871",
+    "name": "Plans: Luminous Flame Dagger",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10867 Luminous Flame Dagger",
+      "10868 Luminous Flame Dagger",
+      "10869 Luminous Flame Dagger"
+    ]
+  },
+  {
+    "source": "crafted:10876",
+    "name": "Plans: Vol'karo, the Soul Forged",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10872 Vol'karo, the Soul Forged",
+      "10873 Vol'karo, the Soul Forged",
+      "10874 Vol'karo, the Soul Forged"
+    ]
+  },
+  {
+    "source": "crafted:10883",
+    "name": "Formula: Elementium Dragonfire",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10879 Elementium Dragonfire",
+      "10880 Elementium Dragonfire",
+      "10881 Elementium Dragonfire"
+    ]
+  },
+  {
+    "source": "crafted:10888",
+    "name": "Schematic: Moon Spirit Goggles",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10884 Moon Spirit Goggles",
+      "10885 Moon Spirit Goggles",
+      "10886 Moon Spirit Goggles"
+    ]
+  },
+  {
+    "source": "crafted:10893",
+    "name": "Schematic: Shimmering Soul Goggles",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10889 Shimmering Soul Goggles",
+      "10890 Shimmering Soul Goggles",
+      "10891 Shimmering Soul Goggles"
+    ]
+  },
+  {
+    "source": "crafted:10931",
+    "name": "Schematic: Primal Stalker Goggles",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10927 Primal Stalker Goggles",
+      "10928 Primal Stalker Goggles",
+      "10929 Primal Stalker Goggles"
+    ]
+  },
+  {
+    "source": "crafted:10936",
+    "name": "Schematic: Dark Mojo Goggles",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10932 Dark Mojo Goggles",
+      "10933 Dark Mojo Goggles",
+      "10934 Dark Mojo Goggles"
+    ]
+  },
+  {
+    "source": "crafted:10945",
+    "name": "Pattern: Felfire Cord",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10941 Felfire Cord",
+      "10942 Felfire Cord",
+      "10943 Felfire Cord"
+    ]
+  },
+  {
+    "source": "crafted:10950",
+    "name": "Pattern: Lunaris Cord",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10946 Lunaris Cord",
+      "10947 Lunaris Cord",
+      "10948 Lunaris Cord"
+    ]
+  },
+  {
+    "source": "crafted:10955",
+    "name": "Pattern: Felfire Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10951 Felfire Boots",
+      "10952 Felfire Boots",
+      "10953 Felfire Boots"
+    ]
+  },
+  {
+    "source": "crafted:10970",
+    "name": "Pattern: Lunaris Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "10966 Lunaris Boots",
+      "10967 Lunaris Boots",
+      "10968 Lunaris Boots"
+    ]
+  },
+  {
+    "source": "crafted:10975",
+    "name": "Pattern: tailor cloth gloves caster (int,sp,crit,haste)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "10971 tailor cloth gloves caster (int,sp,crit,haste)",
+      "10972 tailor cloth gloves caster (int,sp,crit,haste)",
+      "10973 tailor cloth gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "source": "crafted:10996",
+    "name": "Pattern: tailor cloth gloves healer (int,sp,spirit,haste)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "10992 tailor cloth gloves healer (int,sp,spirit,haste)",
+      "10993 tailor cloth gloves healer (int,sp,spirit,haste)",
+      "10994 tailor cloth gloves healer (int,sp,spirit,haste)"
+    ]
+  },
+  {
+    "source": "crafted:11009",
+    "name": "Pattern: Felfire Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11005 Felfire Bracers",
+      "11006 Felfire Bracers",
+      "11007 Felfire Bracers"
+    ]
+  },
+  {
+    "source": "crafted:11014",
+    "name": "Pattern: Lunaris Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11010 Lunaris Bracers",
+      "11011 Lunaris Bracers",
+      "11012 Lunaris Bracers"
+    ]
+  },
+  {
+    "source": "crafted:11035",
+    "name": "Pattern: Wildweave Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11031 Wildweave Belt",
+      "11032 Wildweave Belt",
+      "11033 Wildweave Belt"
+    ]
+  },
+  {
+    "source": "crafted:11048",
+    "name": "Pattern: Duskhide Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11044 Duskhide Belt",
+      "11045 Duskhide Belt",
+      "11046 Duskhide Belt"
+    ]
+  },
+  {
+    "source": "crafted:11053",
+    "name": "Pattern: Wildweave Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11049 Wildweave Boots",
+      "11050 Wildweave Boots",
+      "11051 Wildweave Boots"
+    ]
+  },
+  {
+    "source": "crafted:11076",
+    "name": "Pattern: Duskhide Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11072 Duskhide Boots",
+      "11073 Duskhide Boots",
+      "11074 Duskhide Boots"
+    ]
+  },
+  {
+    "source": "crafted:11092",
+    "name": "Pattern: lw leather gloves caster (int,sp,mp5,crit)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "11088 lw leather gloves caster (int,sp,mp5,crit)",
+      "11089 lw leather gloves caster (int,sp,mp5,crit)",
+      "11090 lw leather gloves caster (int,sp,mp5,crit)"
+    ]
+  },
+  {
+    "source": "crafted:11097",
+    "name": "Pattern: lw leather gloves agi (agi,crit,haste,stam)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "11093 lw leather gloves agi (agi,crit,haste,stam)",
+      "11094 lw leather gloves agi (agi,crit,haste,stam)",
+      "11095 lw leather gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "source": "crafted:11157",
+    "name": "Pattern: Wildweave Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11153 Wildweave Bracers",
+      "11154 Wildweave Bracers",
+      "11155 Wildweave Bracers"
+    ]
+  },
+  {
+    "source": "crafted:11217",
+    "name": "Pattern: Duskhide Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11213 Duskhide Bracers",
+      "11214 Duskhide Bracers",
+      "11215 Duskhide Bracers"
+    ]
+  },
+  {
+    "source": "crafted:11256",
+    "name": "Pattern: Verdant Scale Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11252 Verdant Scale Belt",
+      "11253 Verdant Scale Belt",
+      "11254 Verdant Scale Belt"
+    ]
+  },
+  {
+    "source": "crafted:11261",
+    "name": "Pattern: Gleamscale Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11257 Gleamscale Belt",
+      "11258 Gleamscale Belt",
+      "11259 Gleamscale Belt"
+    ]
+  },
+  {
+    "source": "crafted:11296",
+    "name": "Pattern: Verdant Scale Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11292 Verdant Scale Boots",
+      "11293 Verdant Scale Boots",
+      "11294 Verdant Scale Boots"
+    ]
+  },
+  {
+    "source": "crafted:11301",
+    "name": "Pattern: Gleamscale Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11297 Gleamscale Boots",
+      "11298 Gleamscale Boots",
+      "11299 Gleamscale Boots"
+    ]
+  },
+  {
+    "source": "crafted:11335",
+    "name": "Pattern: lw mail gloves caster (int,sp,hit,crit)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "11331 lw mail gloves caster (int,sp,hit,crit)",
+      "11332 lw mail gloves caster (int,sp,hit,crit)",
+      "11333 lw mail gloves caster (int,sp,hit,crit)"
+    ]
+  },
+  {
+    "source": "crafted:11340",
+    "name": "Pattern: lw mail gloves agi (agi,crit,haste,stam)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "11336 lw mail gloves agi (agi,crit,haste,stam)",
+      "11337 lw mail gloves agi (agi,crit,haste,stam)",
+      "11338 lw mail gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "source": "crafted:11350",
+    "name": "Pattern: Verdant Scale Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11346 Verdant Scale Bracers",
+      "11347 Verdant Scale Bracers",
+      "11348 Verdant Scale Bracers"
+    ]
+  },
+  {
+    "source": "crafted:11355",
+    "name": "Pattern: Gleamscale Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11351 Gleamscale Bracers",
+      "11352 Gleamscale Bracers",
+      "11353 Gleamscale Bracers"
+    ]
+  },
+  {
+    "source": "crafted:11360",
+    "name": "Plans: Soulforged Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11356 Soulforged Belt",
+      "11357 Soulforged Belt",
+      "11358 Soulforged Belt"
+    ]
+  },
+  {
+    "source": "crafted:11376",
+    "name": "Plans: Drakeforged Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11372 Drakeforged Belt",
+      "11373 Drakeforged Belt",
+      "11374 Drakeforged Belt"
+    ]
+  },
+  {
+    "source": "crafted:11381",
+    "name": "Plans: Soulforged Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11377 Soulforged Boots",
+      "11378 Soulforged Boots",
+      "11379 Soulforged Boots"
+    ]
+  },
+  {
+    "source": "crafted:11400",
+    "name": "Plans: Drakeforged Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11396 Drakeforged Boots",
+      "11397 Drakeforged Boots",
+      "11398 Drakeforged Boots"
+    ]
+  },
+  {
+    "source": "crafted:11438",
+    "name": "Plans: bs plate gloves caster (int,sp,crit,haste)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "11434 bs plate gloves caster (int,sp,crit,haste)",
+      "11435 bs plate gloves caster (int,sp,crit,haste)",
+      "11436 bs plate gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "source": "crafted:11451",
+    "name": "Plans: bs plate gloves str (str,hit,haste,stam)",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "11447 bs plate gloves str (str,hit,haste,stam)",
+      "11448 bs plate gloves str (str,hit,haste,stam)",
+      "11449 bs plate gloves str (str,hit,haste,stam)"
+    ]
+  },
+  {
+    "source": "crafted:11456",
+    "name": "Plans: Soulforged Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11452 Soulforged Bracers",
+      "11453 Soulforged Bracers",
+      "11454 Soulforged Bracers"
+    ]
+  },
+  {
+    "source": "crafted:11461",
+    "name": "Plans: Drakeforged Bracers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "11457 Drakeforged Bracers",
+      "11458 Drakeforged Bracers",
+      "11459 Drakeforged Bracers"
+    ]
+  },
+  {
     "source": "quest:4510",
     "name": "Calm Before the Storm",
     "gearItems": 3,
@@ -472,6 +1060,20 @@
       "12061 Blade of Reckoning",
       "12062 Skilled Fighting Blade",
       "12065 Ward of the Elements"
+    ]
+  },
+  {
+    "source": "crafted:15780",
+    "name": "Pattern: Onyxia Scale Breastplate",
+    "gearItems": 3,
+    "itemLevels": [
+      62,
+      66
+    ],
+    "examples": [
+      "15141 Onyxia Scale Breastplate",
+      "1154760 Onyxia Scale Breastplate",
+      "1154761 Onyxia Scale Breastplate"
     ]
   },
   {
@@ -601,6 +1203,62 @@
     ]
   },
   {
+    "source": "crafted:196694",
+    "name": "Recipe: Defender's Philosopher Stone",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "196690 Defender's Philosopher Stone",
+      "196698 Defender's Philosopher Stone",
+      "196699 Defender's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "crafted:196695",
+    "name": "Recipe: Wizard's Philosopher Stone",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "196691 Wizard's Philosopher Stone",
+      "196703 Wizard's Philosopher Stone",
+      "196704 Wizard's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "crafted:196696",
+    "name": "Recipe: Cleric's Philosopher Stone",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "196692 Cleric's Philosopher Stone",
+      "196705 Cleric's Philosopher Stone",
+      "196706 Cleric's Philosopher Stone"
+    ]
+  },
+  {
+    "source": "crafted:196697",
+    "name": "Recipe: Slayer's Philosopher Stone",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      77
+    ],
+    "examples": [
+      "196693 Slayer's Philosopher Stone",
+      "196707 Slayer's Philosopher Stone",
+      "196708 Slayer's Philosopher Stone"
+    ]
+  },
+  {
     "source": "vendor:9990325",
     "name": "",
     "gearItems": 3,
@@ -612,6 +1270,132 @@
       "354067 Exodar Fragment",
       "521049 Rusty Falchion",
       "650024 Farmstead Carver"
+    ]
+  },
+  {
+    "source": "crafted:403344",
+    "name": "Pattern: Rattle Chain Cord",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403313 Rattle Chain Cord",
+      "403314 Rattle Chain Cord",
+      "403315 Rattle Chain Cord"
+    ]
+  },
+  {
+    "source": "crafted:403345",
+    "name": "Pattern: Rattle Chain Boots",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403317 Rattle Chain Boots",
+      "403318 Rattle Chain Boots",
+      "403319 Rattle Chain Boots"
+    ]
+  },
+  {
+    "source": "crafted:403346",
+    "name": "Pattern: Rattle Chain Guards",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403321 Rattle Chain Guards",
+      "403322 Rattle Chain Guards",
+      "403323 Rattle Chain Guards"
+    ]
+  },
+  {
+    "source": "crafted:403347",
+    "name": "Plans: Dark Steel Belt",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403325 Dark Steel Belt",
+      "403326 Dark Steel Belt",
+      "403327 Dark Steel Belt"
+    ]
+  },
+  {
+    "source": "crafted:403348",
+    "name": "Plans: Dark Steel Stompers",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403329 Dark Steel Stompers",
+      "403330 Dark Steel Stompers",
+      "403331 Dark Steel Stompers"
+    ]
+  },
+  {
+    "source": "crafted:403349",
+    "name": "Plans: Dark Steel Wristguards",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403333 Dark Steel Wristguards",
+      "403334 Dark Steel Wristguards",
+      "403335 Dark Steel Wristguards"
+    ]
+  },
+  {
+    "source": "crafted:403350",
+    "name": "Schematic: Swirling Molten Goggles",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403337 Swirling Molten Goggles",
+      "403338 Swirling Molten Goggles",
+      "403339 Swirling Molten Goggles"
+    ]
+  },
+  {
+    "source": "crafted:403372",
+    "name": "new_bwl_addition_schematic_leather_tank_goggles",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403364 Soulstone Goggles",
+      "403365 Soulstone Goggles",
+      "403366 Soulstone Goggles"
+    ]
+  },
+  {
+    "source": "crafted:403373",
+    "name": "Schematic: Shadowforged Elementium Goggles",
+    "gearItems": 3,
+    "itemLevels": [
+      73,
+      79
+    ],
+    "examples": [
+      "403368 Shadowforged Elementium Goggles",
+      "403369 Shadowforged Elementium Goggles",
+      "403370 Shadowforged Elementium Goggles"
     ]
   },
   {
@@ -718,19 +1502,6 @@
     "examples": [
       "10778 Necklace of Sanctuary",
       "10779 Demon's Blood"
-    ]
-  },
-  {
-    "source": "crafted:10883",
-    "name": "Formula: Elementium Dragonfire",
-    "gearItems": 2,
-    "itemLevels": [
-      75,
-      77
-    ],
-    "examples": [
-      "10880 Elementium Dragonfire",
-      "10881 Elementium Dragonfire"
     ]
   },
   {
@@ -981,58 +1752,6 @@
     ]
   },
   {
-    "source": "crafted:196694",
-    "name": "Recipe: Defender's Philosopher Stone",
-    "gearItems": 2,
-    "itemLevels": [
-      75,
-      77
-    ],
-    "examples": [
-      "196698 Defender's Philosopher Stone",
-      "196699 Defender's Philosopher Stone"
-    ]
-  },
-  {
-    "source": "crafted:196695",
-    "name": "Recipe: Wizard's Philosopher Stone",
-    "gearItems": 2,
-    "itemLevels": [
-      75,
-      77
-    ],
-    "examples": [
-      "196703 Wizard's Philosopher Stone",
-      "196704 Wizard's Philosopher Stone"
-    ]
-  },
-  {
-    "source": "crafted:196696",
-    "name": "Recipe: Cleric's Philosopher Stone",
-    "gearItems": 2,
-    "itemLevels": [
-      75,
-      77
-    ],
-    "examples": [
-      "196705 Cleric's Philosopher Stone",
-      "196706 Cleric's Philosopher Stone"
-    ]
-  },
-  {
-    "source": "crafted:196697",
-    "name": "Recipe: Slayer's Philosopher Stone",
-    "gearItems": 2,
-    "itemLevels": [
-      75,
-      77
-    ],
-    "examples": [
-      "196707 Slayer's Philosopher Stone",
-      "196708 Slayer's Philosopher Stone"
-    ]
-  },
-  {
     "source": "vendor:9990343",
     "name": "",
     "gearItems": 2,
@@ -1176,6 +1895,513 @@
     ]
   },
   {
+    "source": "crafted:12720",
+    "name": "Plans: Stronghold Gauntlets",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1152990 Stronghold Gauntlets",
+      "1152991 Stronghold Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:12725",
+    "name": "Plans: Enchanted Thorium Helm",
+    "gearItems": 2,
+    "itemLevels": [
+      64,
+      66
+    ],
+    "examples": [
+      "1152993 Enchanted Thorium Helm",
+      "1152994 Enchanted Thorium Helm"
+    ]
+  },
+  {
+    "source": "crafted:12726",
+    "name": "Plans: Enchanted Thorium Leggings",
+    "gearItems": 2,
+    "itemLevels": [
+      65,
+      67
+    ],
+    "examples": [
+      "1152996 Enchanted Thorium Leggings",
+      "1152997 Enchanted Thorium Leggings"
+    ]
+  },
+  {
+    "source": "crafted:12727",
+    "name": "Plans: Enchanted Thorium Breastplate",
+    "gearItems": 2,
+    "itemLevels": [
+      65,
+      67
+    ],
+    "examples": [
+      "1152999 Enchanted Thorium Breastplate",
+      "1153000 Enchanted Thorium Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:12728",
+    "name": "Plans: Invulnerable Mail",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1153002 Invulnerable Mail",
+      "1153003 Invulnerable Mail"
+    ]
+  },
+  {
+    "source": "crafted:12827",
+    "name": "Plans: Serenity",
+    "gearItems": 2,
+    "itemLevels": [
+      59,
+      61
+    ],
+    "examples": [
+      "1153032 Serenity",
+      "1153033 Serenity"
+    ]
+  },
+  {
+    "source": "crafted:12834",
+    "name": "Plans: Arcanite Champion",
+    "gearItems": 2,
+    "itemLevels": [
+      65,
+      67
+    ],
+    "examples": [
+      "1153050 Arcanite Champion",
+      "1153051 Arcanite Champion"
+    ]
+  },
+  {
+    "source": "crafted:12836",
+    "name": "Plans: Frostguard",
+    "gearItems": 2,
+    "itemLevels": [
+      65,
+      67
+    ],
+    "examples": [
+      "1153056 Frostguard",
+      "1153057 Frostguard"
+    ]
+  },
+  {
+    "source": "crafted:12838",
+    "name": "Plans: Arcanite Reaper",
+    "gearItems": 2,
+    "itemLevels": [
+      65,
+      67
+    ],
+    "examples": [
+      "1153062 Arcanite Reaper",
+      "1153063 Arcanite Reaper"
+    ]
+  },
+  {
+    "source": "crafted:808961",
+    "name": "Plans: Arcanite Spellreaver",
+    "gearItems": 2,
+    "itemLevels": [
+      65,
+      67
+    ],
+    "examples": [
+      "1153062 Arcanite Reaper",
+      "1153063 Arcanite Reaper"
+    ]
+  },
+  {
+    "source": "crafted:12839",
+    "name": "Plans: Heartseeker",
+    "gearItems": 2,
+    "itemLevels": [
+      65,
+      67
+    ],
+    "examples": [
+      "1153065 Heartseeker",
+      "1153066 Heartseeker"
+    ]
+  },
+  {
+    "source": "crafted:18592",
+    "name": "Plans: Sulfuron Hammer",
+    "gearItems": 2,
+    "itemLevels": [
+      68,
+      71
+    ],
+    "examples": [
+      "1153086 Sulfuron Hammer",
+      "1153087 Sulfuron Hammer"
+    ]
+  },
+  {
+    "source": "crafted:19204",
+    "name": "Plans: Heavy Timbermaw Boots",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1153095 Heavy Timbermaw Boots",
+      "1153096 Heavy Timbermaw Boots"
+    ]
+  },
+  {
+    "source": "crafted:19205",
+    "name": "Plans: Gloves of the Dawn",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1153101 Gloves of the Dawn",
+      "1153102 Gloves of the Dawn"
+    ]
+  },
+  {
+    "source": "crafted:19208",
+    "name": "Plans: Black Amnesty",
+    "gearItems": 2,
+    "itemLevels": [
+      68,
+      71
+    ],
+    "examples": [
+      "1153110 Black Amnesty",
+      "1153111 Black Amnesty"
+    ]
+  },
+  {
+    "source": "crafted:19209",
+    "name": "Plans: Blackfury",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1153113 Blackfury",
+      "1153114 Blackfury"
+    ]
+  },
+  {
+    "source": "crafted:19210",
+    "name": "Plans: Ebon Hand",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1153116 Ebon Hand",
+      "1153117 Ebon Hand"
+    ]
+  },
+  {
+    "source": "crafted:19211",
+    "name": "Plans: Blackguard",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1153119 Blackguard",
+      "1153120 Blackguard"
+    ]
+  },
+  {
+    "source": "crafted:19212",
+    "name": "Plans: Nightfall",
+    "gearItems": 2,
+    "itemLevels": [
+      68,
+      71
+    ],
+    "examples": [
+      "1153122 Nightfall",
+      "1153123 Nightfall"
+    ]
+  },
+  {
+    "source": "crafted:22388",
+    "name": "Plans: Titanic Leggings",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1153173 Titanic Leggings",
+      "1153174 Titanic Leggings"
+    ]
+  },
+  {
+    "source": "crafted:22390",
+    "name": "Plans: Persuader",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1153176 Persuader",
+      "1153177 Persuader"
+    ]
+  },
+  {
+    "source": "crafted:22389",
+    "name": "Plans: Sageblade",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1153179 Sageblade",
+      "1153180 Sageblade"
+    ]
+  },
+  {
+    "source": "crafted:22766",
+    "name": "Plans: Ironvine Breastplate",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1153191 Ironvine Breastplate",
+      "1153192 Ironvine Breastplate"
+    ]
+  },
+  {
+    "source": "crafted:17022",
+    "name": "Pattern: Corehound Boots",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1154766 Corehound Boots",
+      "1154767 Corehound Boots"
+    ]
+  },
+  {
+    "source": "crafted:17023",
+    "name": "Pattern: Molten Helm",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1154769 Molten Helm",
+      "1154770 Molten Helm"
+    ]
+  },
+  {
+    "source": "crafted:19330",
+    "name": "Pattern: Lava Belt",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1154814 Lava Belt",
+      "1154815 Lava Belt"
+    ]
+  },
+  {
+    "source": "crafted:19331",
+    "name": "Pattern: Chromatic Gauntlets",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1154817 Chromatic Gauntlets",
+      "1154818 Chromatic Gauntlets"
+    ]
+  },
+  {
+    "source": "crafted:19333",
+    "name": "Pattern: Molten Belt",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1154823 Molten Belt",
+      "1154824 Molten Belt"
+    ]
+  },
+  {
+    "source": "crafted:18265",
+    "name": "Pattern: Flarecore Wraps",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1156293 Flarecore Wraps",
+      "1156294 Flarecore Wraps"
+    ]
+  },
+  {
+    "source": "crafted:19218",
+    "name": "Pattern: Mantle of the Timbermaw",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1156317 Mantle of the Timbermaw",
+      "1156318 Mantle of the Timbermaw"
+    ]
+  },
+  {
+    "source": "crafted:19217",
+    "name": "Pattern: Argent Shoulders",
+    "gearItems": 2,
+    "itemLevels": [
+      66,
+      68
+    ],
+    "examples": [
+      "1156323 Argent Shoulders",
+      "1156324 Argent Shoulders"
+    ]
+  },
+  {
+    "source": "crafted:19219",
+    "name": "Pattern: Flarecore Robe",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1156326 Flarecore Robe",
+      "1156327 Flarecore Robe"
+    ]
+  },
+  {
+    "source": "crafted:19220",
+    "name": "Pattern: Flarecore Leggings",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1156329 Flarecore Leggings",
+      "1156330 Flarecore Leggings"
+    ]
+  },
+  {
+    "source": "crafted:19764",
+    "name": "Pattern: Bloodvine Vest",
+    "gearItems": 2,
+    "itemLevels": [
+      67,
+      70
+    ],
+    "examples": [
+      "1156332 Bloodvine Vest",
+      "1156333 Bloodvine Vest"
+    ]
+  },
+  {
+    "source": "crafted:19765",
+    "name": "Pattern: Bloodvine Leggings",
+    "gearItems": 2,
+    "itemLevels": [
+      67,
+      70
+    ],
+    "examples": [
+      "1156335 Bloodvine Leggings",
+      "1156336 Bloodvine Leggings"
+    ]
+  },
+  {
+    "source": "crafted:19766",
+    "name": "Pattern: Bloodvine Boots",
+    "gearItems": 2,
+    "itemLevels": [
+      67,
+      70
+    ],
+    "examples": [
+      "1156338 Bloodvine Boots",
+      "1156339 Bloodvine Boots"
+    ]
+  },
+  {
+    "source": "crafted:16056",
+    "name": "Schematic: Flawless Arcanite Rifle",
+    "gearItems": 2,
+    "itemLevels": [
+      63,
+      65
+    ],
+    "examples": [
+      "1157874 Flawless Arcanite Rifle",
+      "1157875 Flawless Arcanite Rifle"
+    ]
+  },
+  {
+    "source": "crafted:18292",
+    "name": "Schematic: Core Marksman Rifle",
+    "gearItems": 2,
+    "itemLevels": [
+      73,
+      76
+    ],
+    "examples": [
+      "1157877 Core Marksman Rifle",
+      "1157878 Core Marksman Rifle"
+    ]
+  },
+  {
+    "source": "crafted:18291",
+    "name": "Schematic: Force Reactive Disk",
+    "gearItems": 2,
+    "itemLevels": [
+      68,
+      71
+    ],
+    "examples": [
+      "1157880 Force Reactive Disk",
+      "1157881 Force Reactive Disk"
+    ]
+  },
+  {
     "source": "drop:723",
     "name": "Mosh'Ogg Butcher",
     "gearItems": 1,
@@ -1272,6 +2498,126 @@
     ]
   },
   {
+    "source": "upgrade:10810",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10811 Basalt Slammer"
+    ]
+  },
+  {
+    "source": "upgrade:10811",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10812 Basalt Slammer"
+    ]
+  },
+  {
+    "source": "upgrade:10849",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10850 Runed Slag Axe"
+    ]
+  },
+  {
+    "source": "upgrade:10850",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10851 Runed Slag Axe"
+    ]
+  },
+  {
+    "source": "upgrade:10862",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10863 Magma Windblade"
+    ]
+  },
+  {
+    "source": "upgrade:10863",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10864 Magma Windblade"
+    ]
+  },
+  {
+    "source": "upgrade:10867",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10868 Luminous Flame Dagger"
+    ]
+  },
+  {
+    "source": "upgrade:10868",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10869 Luminous Flame Dagger"
+    ]
+  },
+  {
+    "source": "upgrade:10872",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10873 Vol'karo, the Soul Forged"
+    ]
+  },
+  {
+    "source": "upgrade:10873",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10874 Vol'karo, the Soul Forged"
+    ]
+  },
+  {
     "source": "upgrade:10879",
     "name": "Refined upgrade kit",
     "gearItems": 1,
@@ -1293,6 +2639,870 @@
     ],
     "examples": [
       "10881 Elementium Dragonfire"
+    ]
+  },
+  {
+    "source": "upgrade:10884",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10885 Moon Spirit Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10885",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10886 Moon Spirit Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10889",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10890 Shimmering Soul Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10890",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10891 Shimmering Soul Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10927",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10928 Primal Stalker Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10928",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10929 Primal Stalker Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10932",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10933 Dark Mojo Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10933",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10934 Dark Mojo Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:10941",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10942 Felfire Cord"
+    ]
+  },
+  {
+    "source": "upgrade:10942",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10943 Felfire Cord"
+    ]
+  },
+  {
+    "source": "upgrade:10946",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10947 Lunaris Cord"
+    ]
+  },
+  {
+    "source": "upgrade:10947",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10948 Lunaris Cord"
+    ]
+  },
+  {
+    "source": "upgrade:10951",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10952 Felfire Boots"
+    ]
+  },
+  {
+    "source": "upgrade:10952",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10953 Felfire Boots"
+    ]
+  },
+  {
+    "source": "upgrade:10966",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "10967 Lunaris Boots"
+    ]
+  },
+  {
+    "source": "upgrade:10967",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "10968 Lunaris Boots"
+    ]
+  },
+  {
+    "source": "upgrade:10971",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "10972 tailor cloth gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "source": "upgrade:10972",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "10973 tailor cloth gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "source": "upgrade:10992",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "10993 tailor cloth gloves healer (int,sp,spirit,haste)"
+    ]
+  },
+  {
+    "source": "upgrade:10993",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "10994 tailor cloth gloves healer (int,sp,spirit,haste)"
+    ]
+  },
+  {
+    "source": "upgrade:11005",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11006 Felfire Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11006",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11007 Felfire Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11010",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11011 Lunaris Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11011",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11012 Lunaris Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11031",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11032 Wildweave Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11032",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11033 Wildweave Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11044",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11045 Duskhide Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11045",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11046 Duskhide Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11049",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11050 Wildweave Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11050",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11051 Wildweave Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11072",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11073 Duskhide Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11073",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11074 Duskhide Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11088",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "11089 lw leather gloves caster (int,sp,mp5,crit)"
+    ]
+  },
+  {
+    "source": "upgrade:11089",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "11090 lw leather gloves caster (int,sp,mp5,crit)"
+    ]
+  },
+  {
+    "source": "upgrade:11093",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "11094 lw leather gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "source": "upgrade:11094",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "11095 lw leather gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "source": "upgrade:11153",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11154 Wildweave Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11154",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11155 Wildweave Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11213",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11214 Duskhide Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11214",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11215 Duskhide Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11252",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11253 Verdant Scale Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11253",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11254 Verdant Scale Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11257",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11258 Gleamscale Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11258",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11259 Gleamscale Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11292",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11293 Verdant Scale Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11293",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11294 Verdant Scale Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11297",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11298 Gleamscale Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11298",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11299 Gleamscale Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11331",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "11332 lw mail gloves caster (int,sp,hit,crit)"
+    ]
+  },
+  {
+    "source": "upgrade:11332",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "11333 lw mail gloves caster (int,sp,hit,crit)"
+    ]
+  },
+  {
+    "source": "upgrade:11336",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "11337 lw mail gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "source": "upgrade:11337",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "11338 lw mail gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "source": "upgrade:11346",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11347 Verdant Scale Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11347",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11348 Verdant Scale Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11351",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11352 Gleamscale Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11352",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11353 Gleamscale Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11356",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11357 Soulforged Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11357",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11358 Soulforged Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11372",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11373 Drakeforged Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11373",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11374 Drakeforged Belt"
+    ]
+  },
+  {
+    "source": "upgrade:11377",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11378 Soulforged Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11378",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11379 Soulforged Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11396",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11397 Drakeforged Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11397",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11398 Drakeforged Boots"
+    ]
+  },
+  {
+    "source": "upgrade:11434",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "11435 bs plate gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "source": "upgrade:11435",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "11436 bs plate gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "source": "upgrade:11447",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "11448 bs plate gloves str (str,hit,haste,stam)"
+    ]
+  },
+  {
+    "source": "upgrade:11448",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "11449 bs plate gloves str (str,hit,haste,stam)"
+    ]
+  },
+  {
+    "source": "upgrade:11452",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11453 Soulforged Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11453",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11454 Soulforged Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11457",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      75,
+      75
+    ],
+    "examples": [
+      "11458 Drakeforged Bracers"
+    ]
+  },
+  {
+    "source": "upgrade:11458",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      77,
+      77
+    ],
+    "examples": [
+      "11459 Drakeforged Bracers"
     ]
   },
   {
@@ -2448,6 +4658,246 @@
     ]
   },
   {
+    "source": "upgrade:403313",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403314 Rattle Chain Cord"
+    ]
+  },
+  {
+    "source": "upgrade:403314",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403315 Rattle Chain Cord"
+    ]
+  },
+  {
+    "source": "upgrade:403317",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403318 Rattle Chain Boots"
+    ]
+  },
+  {
+    "source": "upgrade:403318",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403319 Rattle Chain Boots"
+    ]
+  },
+  {
+    "source": "upgrade:403321",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403322 Rattle Chain Guards"
+    ]
+  },
+  {
+    "source": "upgrade:403322",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403323 Rattle Chain Guards"
+    ]
+  },
+  {
+    "source": "upgrade:403325",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403326 Dark Steel Belt"
+    ]
+  },
+  {
+    "source": "upgrade:403326",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403327 Dark Steel Belt"
+    ]
+  },
+  {
+    "source": "upgrade:403329",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403330 Dark Steel Stompers"
+    ]
+  },
+  {
+    "source": "upgrade:403330",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403331 Dark Steel Stompers"
+    ]
+  },
+  {
+    "source": "upgrade:403333",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403334 Dark Steel Wristguards"
+    ]
+  },
+  {
+    "source": "upgrade:403334",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403335 Dark Steel Wristguards"
+    ]
+  },
+  {
+    "source": "upgrade:403337",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403338 Swirling Molten Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:403338",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403339 Swirling Molten Goggles"
+    ]
+  },
+  {
+    "source": "crafted:403362",
+    "name": "Schematic: Elementium Arrows",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "403360 Elementium Arrows"
+    ]
+  },
+  {
+    "source": "crafted:403363",
+    "name": "Schematic: Elementium Bullets",
+    "gearItems": 1,
+    "itemLevels": [
+      62,
+      62
+    ],
+    "examples": [
+      "403361 Elementium Bullets"
+    ]
+  },
+  {
+    "source": "upgrade:403364",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403365 Soulstone Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:403365",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403366 Soulstone Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:403368",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "403369 Shadowforged Elementium Goggles"
+    ]
+  },
+  {
+    "source": "upgrade:403369",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      79,
+      79
+    ],
+    "examples": [
+      "403370 Shadowforged Elementium Goggles"
+    ]
+  },
+  {
     "source": "object:1345088",
     "name": "Lyrath's Pan Flute",
     "gearItems": 1,
@@ -3057,6 +5507,942 @@
     ],
     "examples": [
       "875729 Tome of Hex of Weakness"
+    ]
+  },
+  {
+    "source": "upgrade:12639",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1152990 Stronghold Gauntlets"
+    ]
+  },
+  {
+    "source": "upgrade:1152990",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1152991 Stronghold Gauntlets"
+    ]
+  },
+  {
+    "source": "upgrade:12620",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1152993 Enchanted Thorium Helm"
+    ]
+  },
+  {
+    "source": "upgrade:1152993",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1152994 Enchanted Thorium Helm"
+    ]
+  },
+  {
+    "source": "upgrade:12619",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      65,
+      65
+    ],
+    "examples": [
+      "1152996 Enchanted Thorium Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:1152996",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1152997 Enchanted Thorium Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:12618",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      65,
+      65
+    ],
+    "examples": [
+      "1152999 Enchanted Thorium Breastplate"
+    ]
+  },
+  {
+    "source": "upgrade:1152999",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1153000 Enchanted Thorium Breastplate"
+    ]
+  },
+  {
+    "source": "upgrade:12641",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1153002 Invulnerable Mail"
+    ]
+  },
+  {
+    "source": "upgrade:1153002",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153003 Invulnerable Mail"
+    ]
+  },
+  {
+    "source": "upgrade:12781",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      59,
+      59
+    ],
+    "examples": [
+      "1153032 Serenity"
+    ]
+  },
+  {
+    "source": "upgrade:1153032",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      61,
+      61
+    ],
+    "examples": [
+      "1153033 Serenity"
+    ]
+  },
+  {
+    "source": "upgrade:12790",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      65,
+      65
+    ],
+    "examples": [
+      "1153050 Arcanite Champion"
+    ]
+  },
+  {
+    "source": "upgrade:1153050",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1153051 Arcanite Champion"
+    ]
+  },
+  {
+    "source": "upgrade:12797",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      65,
+      65
+    ],
+    "examples": [
+      "1153056 Frostguard"
+    ]
+  },
+  {
+    "source": "upgrade:1153056",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1153057 Frostguard"
+    ]
+  },
+  {
+    "source": "upgrade:12784",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      65,
+      65
+    ],
+    "examples": [
+      "1153062 Arcanite Reaper"
+    ]
+  },
+  {
+    "source": "upgrade:1153062",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1153063 Arcanite Reaper"
+    ]
+  },
+  {
+    "source": "upgrade:12783",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      65,
+      65
+    ],
+    "examples": [
+      "1153065 Heartseeker"
+    ]
+  },
+  {
+    "source": "upgrade:1153065",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1153066 Heartseeker"
+    ]
+  },
+  {
+    "source": "upgrade:17193",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153086 Sulfuron Hammer"
+    ]
+  },
+  {
+    "source": "upgrade:1153086",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      71,
+      71
+    ],
+    "examples": [
+      "1153087 Sulfuron Hammer"
+    ]
+  },
+  {
+    "source": "upgrade:19048",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1153095 Heavy Timbermaw Boots"
+    ]
+  },
+  {
+    "source": "upgrade:1153095",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153096 Heavy Timbermaw Boots"
+    ]
+  },
+  {
+    "source": "upgrade:19057",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1153101 Gloves of the Dawn"
+    ]
+  },
+  {
+    "source": "upgrade:1153101",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153102 Gloves of the Dawn"
+    ]
+  },
+  {
+    "source": "upgrade:19166",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153110 Black Amnesty"
+    ]
+  },
+  {
+    "source": "upgrade:1153110",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      71,
+      71
+    ],
+    "examples": [
+      "1153111 Black Amnesty"
+    ]
+  },
+  {
+    "source": "upgrade:19167",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1153113 Blackfury"
+    ]
+  },
+  {
+    "source": "upgrade:1153113",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1153114 Blackfury"
+    ]
+  },
+  {
+    "source": "upgrade:19170",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1153116 Ebon Hand"
+    ]
+  },
+  {
+    "source": "upgrade:1153116",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1153117 Ebon Hand"
+    ]
+  },
+  {
+    "source": "upgrade:19168",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1153119 Blackguard"
+    ]
+  },
+  {
+    "source": "upgrade:1153119",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1153120 Blackguard"
+    ]
+  },
+  {
+    "source": "upgrade:19169",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153122 Nightfall"
+    ]
+  },
+  {
+    "source": "upgrade:1153122",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      71,
+      71
+    ],
+    "examples": [
+      "1153123 Nightfall"
+    ]
+  },
+  {
+    "source": "upgrade:22385",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1153173 Titanic Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:1153173",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153174 Titanic Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:22384",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1153176 Persuader"
+    ]
+  },
+  {
+    "source": "upgrade:1153176",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153177 Persuader"
+    ]
+  },
+  {
+    "source": "upgrade:22383",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1153179 Sageblade"
+    ]
+  },
+  {
+    "source": "upgrade:1153179",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1153180 Sageblade"
+    ]
+  },
+  {
+    "source": "upgrade:22762",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1153191 Ironvine Breastplate"
+    ]
+  },
+  {
+    "source": "upgrade:1153191",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1153192 Ironvine Breastplate"
+    ]
+  },
+  {
+    "source": "upgrade:15141",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      64,
+      64
+    ],
+    "examples": [
+      "1154760 Onyxia Scale Breastplate"
+    ]
+  },
+  {
+    "source": "upgrade:1154760",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1154761 Onyxia Scale Breastplate"
+    ]
+  },
+  {
+    "source": "upgrade:16982",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1154766 Corehound Boots"
+    ]
+  },
+  {
+    "source": "upgrade:1154766",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1154767 Corehound Boots"
+    ]
+  },
+  {
+    "source": "upgrade:16983",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1154769 Molten Helm"
+    ]
+  },
+  {
+    "source": "upgrade:1154769",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1154770 Molten Helm"
+    ]
+  },
+  {
+    "source": "upgrade:19149",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1154814 Lava Belt"
+    ]
+  },
+  {
+    "source": "upgrade:1154814",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1154815 Lava Belt"
+    ]
+  },
+  {
+    "source": "upgrade:19157",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1154817 Chromatic Gauntlets"
+    ]
+  },
+  {
+    "source": "upgrade:1154817",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1154818 Chromatic Gauntlets"
+    ]
+  },
+  {
+    "source": "upgrade:19163",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1154823 Molten Belt"
+    ]
+  },
+  {
+    "source": "upgrade:1154823",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1154824 Molten Belt"
+    ]
+  },
+  {
+    "source": "upgrade:18263",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1156293 Flarecore Wraps"
+    ]
+  },
+  {
+    "source": "upgrade:1156293",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1156294 Flarecore Wraps"
+    ]
+  },
+  {
+    "source": "upgrade:19050",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1156317 Mantle of the Timbermaw"
+    ]
+  },
+  {
+    "source": "upgrade:1156317",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1156318 Mantle of the Timbermaw"
+    ]
+  },
+  {
+    "source": "upgrade:19059",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      66,
+      66
+    ],
+    "examples": [
+      "1156323 Argent Shoulders"
+    ]
+  },
+  {
+    "source": "upgrade:1156323",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1156324 Argent Shoulders"
+    ]
+  },
+  {
+    "source": "upgrade:19156",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1156326 Flarecore Robe"
+    ]
+  },
+  {
+    "source": "upgrade:1156326",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1156327 Flarecore Robe"
+    ]
+  },
+  {
+    "source": "upgrade:19165",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1156329 Flarecore Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:1156329",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1156330 Flarecore Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:19682",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1156332 Bloodvine Vest"
+    ]
+  },
+  {
+    "source": "upgrade:1156332",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "1156333 Bloodvine Vest"
+    ]
+  },
+  {
+    "source": "upgrade:19683",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1156335 Bloodvine Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:1156335",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "1156336 Bloodvine Leggings"
+    ]
+  },
+  {
+    "source": "upgrade:19684",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      67,
+      67
+    ],
+    "examples": [
+      "1156338 Bloodvine Boots"
+    ]
+  },
+  {
+    "source": "upgrade:1156338",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      70,
+      70
+    ],
+    "examples": [
+      "1156339 Bloodvine Boots"
+    ]
+  },
+  {
+    "source": "upgrade:16007",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      63,
+      63
+    ],
+    "examples": [
+      "1157874 Flawless Arcanite Rifle"
+    ]
+  },
+  {
+    "source": "upgrade:1157874",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      65,
+      65
+    ],
+    "examples": [
+      "1157875 Flawless Arcanite Rifle"
+    ]
+  },
+  {
+    "source": "upgrade:18282",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      73,
+      73
+    ],
+    "examples": [
+      "1157877 Core Marksman Rifle"
+    ]
+  },
+  {
+    "source": "upgrade:1157877",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      76,
+      76
+    ],
+    "examples": [
+      "1157878 Core Marksman Rifle"
+    ]
+  },
+  {
+    "source": "upgrade:18168",
+    "name": "Refined upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      68,
+      68
+    ],
+    "examples": [
+      "1157880 Force Reactive Disk"
+    ]
+  },
+  {
+    "source": "upgrade:1157880",
+    "name": "Superior upgrade kit",
+    "gearItems": 1,
+    "itemLevels": [
+      71,
+      71
+    ],
+    "examples": [
+      "1157881 Force Reactive Disk"
     ]
   },
   {

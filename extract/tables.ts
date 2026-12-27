@@ -9,6 +9,8 @@ export const EXTRACT_TABLES = [
   'gameobject',
   'gameobject_loot_template',
   'item_loot_template',
+  // What quests send by mail once done.
+  'mail_loot_template',
   'npc_vendor',
   'quest_template',
   'quest_template_addon',

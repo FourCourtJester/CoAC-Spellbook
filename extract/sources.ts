@@ -14,6 +14,8 @@ import { inferCreatureMaps, type SummonEdge } from './placement.ts'
  *   `gameobject` give the maps.
  * - npc_vendor -> the vendor creature's spawns.
  * - quest_template rewards -> quest givers in creature_queststarter / gameobject_queststarter.
+ * - quest_template_addon.RewardMailTemplateID -> mail_loot_template: what a quest sends by mail once
+ *   done, a reward like any other.
  * - item_loot_template: items inside containers take the locations of the container's sources.
  */
 
@@ -36,6 +38,8 @@ export interface RawSource {
   quest?: number
   /** The item used to make this (a "Use:" item), which must itself be obtainable. */
   tool?: number
+  /** The recipe item that teaches this craft, which must itself be obtainable. */
+  recipe?: number
   /** For upgrades: the raid boss whose defeat opens the rank. */
   unlockedBy?: string
   /**
@@ -415,6 +419,7 @@ export async function collectSources(
   const skinningLoot = await optionalLoot('skinning_loot_template')
   const pickpocketLoot = await optionalLoot('pickpocketing_loot_template')
   const disenchantLoot = await optionalLoot('disenchant_loot_template')
+  const mailLoot = await optionalLoot('mail_loot_template')
 
   log('Loading spawns')
   const creatureSpawns = await loadSpawns(archive, 'creature')
@@ -699,11 +704,15 @@ export async function collectSources(
   }
   const addPrerequisite = (quest: number, prev: number) => link(prerequisites, quest, prev)
   const questReputation = new Map<number, { faction: number; rank: number }>()
+  /** Quest -> the mail it sends once done. */
+  const questMail = new Map<number, number>()
   if (archive.has('quest_template_addon')) {
     await archive.readTable('quest_template_addon', (r) => {
       addPrerequisite(num(r.ID), num(r.PrevQuestID))
       const faction = num(r.RequiredMinRepFaction)
       if (faction > 0) questReputation.set(num(r.ID), { faction, rank: reputationRank(num(r.RequiredMinRepValue)) })
+      const mail = num(r.RewardMailTemplateID)
+      if (mail > 0) questMail.set(num(r.ID), mail)
     })
   }
   const rewardsByQuest = new Map<number, { name: string; rewards: Set<number> }>()
@@ -763,6 +772,9 @@ export async function collectSources(
     const rewards = new Set<number>()
     for (let i = 1; i <= 4; i++) rewards.add(num(q[`RewardItem${i}`]))
     for (let i = 1; i <= 6; i++) rewards.add(num(q[`RewardChoiceItemID${i}`]))
+    const mailed = new Map<number, number | undefined>()
+    expandLoot(questMail.get(id) ?? 0, mailLoot, references, mailed)
+    for (const item of mailed.keys()) rewards.add(item)
     rewards.delete(0)
     if (rewards.size > 0) rewardsByQuest.set(id, { name: String(q.LogTitle ?? ''), rewards })
   })
@@ -842,6 +854,7 @@ export async function collectSources(
           id: recipe.id,
           name: recipe.name,
           maps: [],
+          recipe: recipe.id,
           requires: [recipe.id, ...reagents.map((r) => r.id)],
           profession,
           skillRank: recipe.rank,
@@ -942,6 +955,7 @@ export async function collectSources(
         id: recipe.id,
         name: recipe.name,
         maps: [],
+        recipe: recipe.id,
         requires: [recipe.id],
         profession: crafting.skills[String(recipe.skill)]!,
         skillRank: recipe.rank,
@@ -1180,7 +1194,7 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
     for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}:${s.via ?? ''}`, s)
     const deduped = [...unique.values()]
     if (deduped.length <= limit) {
-      for (const { requires: _requires, quest: _quest, tool: _tool, given: _given, gateMaps: _gateMaps, ...s } of deduped) {
+      for (const { requires: _requires, quest: _quest, tool: _tool, recipe: _recipe, given: _given, gateMaps: _gateMaps, ...s } of deduped) {
         out.push(s)
       }
     } else {

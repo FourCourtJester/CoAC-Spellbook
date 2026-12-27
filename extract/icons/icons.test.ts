@@ -153,17 +153,17 @@ describe('icons', () => {
     expect(iconPath('INV_Sword_04')).toBe('Interface\\Icons\\INV_Sword_04.blp')
   })
 
-  it('writes PNGs, keeps unchanged files and removes unused ones', () => {
+  it('writes PNGs, keeps unchanged files and ones no longer used', () => {
     const out = mkdtempSync(join(tmpdir(), 'coa-icons-'))
     writeFileSync(join(out, 'old_icon.png'), 'x')
     const file = blp({ compression: 3, alphaDepth: 8, width: 1, height: 1, data: [1, 2, 3, 4] })
     const read = (inner: string) => (inner === 'Interface\\Icons\\INV_Sword_04.blp' ? file : undefined)
     const first = writeIcons(['INV_Sword_04', 'INV_Missing'], read, out)
-    expect(first).toMatchObject({ written: 1, unchanged: 0, removed: 1, missing: ['INV_Missing'] })
-    expect(readdirSync(out)).toEqual(['inv_sword_04.png'])
+    expect(first).toMatchObject({ written: 1, unchanged: 0, unused: 1, missing: ['INV_Missing'] })
+    expect(readdirSync(out)).toEqual(['inv_sword_04.png', 'old_icon.png'])
     expect(readPng(readFileSync(join(out, 'inv_sword_04.png'))).rgba).toEqual(new Uint8Array([3, 2, 1, 4]))
     const second = writeIcons(['INV_Sword_04'], read, out)
-    expect(second).toMatchObject({ written: 0, unchanged: 1, removed: 0 })
+    expect(second).toMatchObject({ written: 0, unchanged: 1, unused: 1 })
     expect(existsSync(join(out, 'inv_sword_04.png'))).toBe(true)
   })
 })
