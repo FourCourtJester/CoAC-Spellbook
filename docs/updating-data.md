@@ -344,8 +344,10 @@ quest item) with no source anywhere can't be completed either: that keeps out th
 exchange quests, which ask for Desecrated tokens nothing drops.
 
 After each extract, `reports/blocked-crafts.json` lists the materials with no source and how many
-crafts each holds back. If a material there is actually obtainable in game, it's usually learned or
-gathered in a way the data doesn't record: add the craft to `extraCrafts`, or tell a developer.
+crafts each holds back, itself or through what's made from it (Feralhide through Cured Feralhide).
+If a material there is actually obtainable in game, it's usually learned or gathered in a way the
+data doesn't record: add the craft to `extraCrafts` or the material to `extraSources`, or tell a
+developer.
 
 A craft a class trainer teaches with no profession (`ReqSkillLine` 0) is credited to "Class
 trainer" when the item it makes is for some classes only (a positive `AllowableClass`): the
@@ -396,8 +398,7 @@ These are missing on purpose (as noted in Masterwork before the extraction moved
 - **Winter Veil vendors** (13420, 13429, 13433, 13435): Musket of the Gate Warden (item level 68)
   and Crystalized Water Spike (72) are above the item level cap and weren't found in game on
   2026-12-11. If they turn out to be sold, add a `vendorLists` entry with `itemLevelCap: false`.
-- **The Silithus Abyssal Council** (Templars, Dukes, Lords) and **Alterac Valley's bosses**: disabled
-  on the server.
+- **Alterac Valley's bosses**: disabled on the server.
 - **Heroic Gahz'rilla Fang and Scale Armor**: Gahz'rilla has no Heroic copy, and their only source
   was a roll on the random dungeon pool.
 - **The Held In Off-hand enchants and Enchant Bracer - Minor Health**: no source on the server as of

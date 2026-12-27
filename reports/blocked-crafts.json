@@ -1,5 +1,313 @@
 [
   {
+    "material": "967144 Perfect Battle Scarred Hide",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967020 Perfect Sandworm Leather",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967023 Perfect Plaguebat Leather",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967026 Perfect Black Dragonscale",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967029 Perfect Blue Dragonscale",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967032 Perfect Devilsaur Leather",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967035 Perfect Yeti Leather",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967147 Pure Homicite",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967038 Pure Chitin Alloy",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967041 Pure Plague Iron",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967044 Pure Dragonsteel",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967047 Pure Living Iron",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967050 Pure Star Metal",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967053 Pure Wintersteel",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967153 Interlaced Profane Cloth",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967017 Interlaced Winterweave",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967014 Interlaced Plagueweave",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967011 Interlaced Dragonweave Cloth",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967008 Interlaced Scarlet Cloth",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967005 Interlaced Infused Deadwind Cloth",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967002 Interlaced Twilight Cloth",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967661 Sanguine Lotus",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967074 Flourishing Desert Root",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967077 Flourishing Necrotic Lotus",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967080 Flourishing Corruption Cap",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967083 Flourishing Jurassic Bulp",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967086 Flourishing Storm Frond",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "967089 Flourishing Winterbloom",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "1201023 Essence of Blood",
     "crafts": 258,
     "examples": [
@@ -60,6 +368,14 @@
     "examples": []
   },
   {
+    "material": "1203148 Shattered Nether Shard",
+    "crafts": 12,
+    "examples": [
+      "1201002 Silver Mark of War",
+      "1203149 Malicious Nether Shard"
+    ]
+  },
+  {
     "material": "1203150 Forbidding Nether Shard",
     "crafts": 10,
     "examples": []
@@ -84,6 +400,17 @@
       "967552 Fused Savory Steak",
       "967555 Fused Savory Wontons",
       "967561 Fused Blazing Stew"
+    ]
+  },
+  {
+    "material": "6218 Runed Copper Rod",
+    "crafts": 5,
+    "examples": [
+      "6339 Runed Silver Rod",
+      "11130 Runed Golden Rod",
+      "11145 Runed Truesilver Rod",
+      "16207 Runed Arcanite Rod",
+      "22461 Runed Fel Iron Rod"
     ]
   },
   {
@@ -153,6 +480,24 @@
     ]
   },
   {
+    "material": "1703120 Holy Water",
+    "crafts": 3,
+    "examples": [
+      "1703121 Frozen Light",
+      "134879 Worldforged Scroll: Cryotherapist",
+      "2202022 Skill Card - Lesser Frozen Light"
+    ]
+  },
+  {
+    "material": "1703122 Frozen Giant's Tears",
+    "crafts": 3,
+    "examples": [
+      "1703121 Frozen Light",
+      "134879 Worldforged Scroll: Cryotherapist",
+      "2202022 Skill Card - Lesser Frozen Light"
+    ]
+  },
+  {
     "material": "1303768 Stegodon Hide Scraps",
     "crafts": 2,
     "examples": [
@@ -201,6 +546,190 @@
     ]
   },
   {
+    "material": "22176 Homemade Bread",
+    "crafts": 2,
+    "examples": [
+      "22131 Stormwind Gift Collection",
+      "22283 Sack of Homemade Bread"
+    ]
+  },
+  {
+    "material": "22143 Stormwind Guard's Card",
+    "crafts": 2,
+    "examples": [
+      "22131 Stormwind Gift Collection",
+      "22284 Bundle of Cards"
+    ]
+  },
+  {
+    "material": "22117 Pledge of Loyalty: Stormwind",
+    "crafts": 2,
+    "examples": [
+      "22131 Stormwind Gift Collection",
+      "22285 Stormwind Pledge Collection"
+    ]
+  },
+  {
+    "material": "22175 Freshly Baked Pie",
+    "crafts": 2,
+    "examples": [
+      "22136 Orgrimmar Gift Collection",
+      "22292 Box of Fresh Pies"
+    ]
+  },
+  {
+    "material": "22142 Grunt's Card",
+    "crafts": 2,
+    "examples": [
+      "22136 Orgrimmar Gift Collection",
+      "22293 Package of Cards"
+    ]
+  },
+  {
+    "material": "22140 Sentinel's Card",
+    "crafts": 2,
+    "examples": [
+      "22133 Darnassus Gift Collection",
+      "22289 Stack of Cards"
+    ]
+  },
+  {
+    "material": "21960 Handmade Woodcraft",
+    "crafts": 2,
+    "examples": [
+      "22133 Darnassus Gift Collection",
+      "22291 Box of Woodcrafts"
+    ]
+  },
+  {
+    "material": "22120 Pledge of Loyalty: Darnassus",
+    "crafts": 2,
+    "examples": [
+      "22133 Darnassus Gift Collection",
+      "22290 Darnassus Pledge Collection"
+    ]
+  },
+  {
+    "material": "22174 Romantic Poem",
+    "crafts": 2,
+    "examples": [
+      "22134 Undercity Gift Collection",
+      "22298 Book of Romantic Poems"
+    ]
+  },
+  {
+    "material": "22145 Guardian's Moldy Card",
+    "crafts": 2,
+    "examples": [
+      "22134 Undercity Gift Collection",
+      "22299 Sheaf of Cards"
+    ]
+  },
+  {
+    "material": "22121 Pledge of Loyalty: Undercity",
+    "crafts": 2,
+    "examples": [
+      "22134 Undercity Gift Collection",
+      "22300 Undercity Pledge Collection"
+    ]
+  },
+  {
+    "material": "22144 Bluffwatcher's Card",
+    "crafts": 2,
+    "examples": [
+      "22135 Thunder Bluff Gift Collection",
+      "22295 Satchel of Cards"
+    ]
+  },
+  {
+    "material": "22177 Freshly Picked Flowers",
+    "crafts": 2,
+    "examples": [
+      "22135 Thunder Bluff Gift Collection",
+      "22296 Basket of Flowers"
+    ]
+  },
+  {
+    "material": "22122 Pledge of Loyalty: Thunder Bluff",
+    "crafts": 2,
+    "examples": [
+      "22135 Thunder Bluff Gift Collection",
+      "22297 Thunder Bluff Pledge Collection"
+    ]
+  },
+  {
+    "material": "22119 Pledge of Loyalty: Ironforge",
+    "crafts": 2,
+    "examples": [
+      "22132 Ironforge Gift Collection",
+      "22286 Ironforge Pledge Collection"
+    ]
+  },
+  {
+    "material": "22173 Dwarven Homebrew",
+    "crafts": 2,
+    "examples": [
+      "22132 Ironforge Gift Collection",
+      "22288 Case of Homebrew"
+    ]
+  },
+  {
+    "material": "22141 Ironforge Guard's Card",
+    "crafts": 2,
+    "examples": [
+      "22132 Ironforge Gift Collection",
+      "22287 Parcel of Cards"
+    ]
+  },
+  {
+    "material": "18584 Warglaive of Azzinoth (Left)",
+    "crafts": 2,
+    "examples": [
+      "18583 Warglaive of Azzinoth (Right)",
+      "18582 The Twin Blades of Azzinoth"
+    ]
+  },
+  {
+    "material": "248923 Warglaive of Azzinoth (Right)",
+    "crafts": 2,
+    "examples": [
+      "18583 Warglaive of Azzinoth (Right)",
+      "18582 The Twin Blades of Azzinoth"
+    ]
+  },
+  {
+    "material": "248924 Bloodforged Warglaive of Azzinoth (Right)",
+    "crafts": 2,
+    "examples": [
+      "18583 Warglaive of Azzinoth (Right)",
+      "18582 The Twin Blades of Azzinoth"
+    ]
+  },
+  {
+    "material": "248910 The Twin Blades of Azzinoth",
+    "crafts": 2,
+    "examples": [
+      "18583 Warglaive of Azzinoth (Right)",
+      "18582 The Twin Blades of Azzinoth"
+    ]
+  },
+  {
+    "material": "248911 Bloodforged The Twin Blades of Azzinoth",
+    "crafts": 2,
+    "examples": [
+      "18583 Warglaive of Azzinoth (Right)",
+      "18582 The Twin Blades of Azzinoth"
+    ]
+  },
+  {
+    "material": "19464 Basalthane Mutagen Sample",
+    "crafts": 2,
+    "examples": [
+      "19465 Coalesced Magma Element",
+      "18129 Infernos, the Ignited"
+    ]
+  },
+  {
     "material": "37663 Titansteel Bar",
     "crafts": 2,
     "examples": []
@@ -246,9 +775,33 @@
     ]
   },
   {
+    "material": "185000 Mystic Coin",
+    "crafts": 2,
+    "examples": [
+      "121423 Capering Harlequin's Cleaver",
+      "98570 Mystic Orb"
+    ]
+  },
+  {
+    "material": "121422 Darkmoon Harlequin's Cleaver",
+    "crafts": 2,
+    "examples": [
+      "121423 Capering Harlequin's Cleaver",
+      "98570 Mystic Orb"
+    ]
+  },
+  {
     "material": "17019 Arcane Dust",
     "crafts": 2,
     "examples": []
+  },
+  {
+    "material": "219464 Basalthane Mutagen Sample",
+    "crafts": 2,
+    "examples": [
+      "219465 Coalesced Magma Element",
+      "218129 Infernos, the Ignited"
+    ]
   },
   {
     "material": "254033 Shard of Despair",
@@ -280,6 +833,14 @@
     "examples": [
       "1234984 Worldforged Scroll: Wave of Despair",
       "2013338 Golden Skill Card - Frost Maul"
+    ]
+  },
+  {
+    "material": "319464 Basalthane Mutagen Sample",
+    "crafts": 2,
+    "examples": [
+      "319465 Coalesced Magma Element",
+      "318129 Infernos, the Ignited"
     ]
   },
   {
@@ -368,14 +929,6 @@
     "examples": [
       "1201002 Silver Mark of War",
       "1203146 Scored Void Leather"
-    ]
-  },
-  {
-    "material": "1203148 Shattered Nether Shard",
-    "crafts": 2,
-    "examples": [
-      "1201002 Silver Mark of War",
-      "1203149 Malicious Nether Shard"
     ]
   },
   {
@@ -963,11 +1516,27 @@
     ]
   },
   {
+    "material": "1319464 Basalthane Mutagen Sample",
+    "crafts": 2,
+    "examples": [
+      "1319465 Coalesced Magma Element",
+      "1318129 Infernos, the Ignited"
+    ]
+  },
+  {
     "material": "1450007 Depleted Warglaive of Azzinoth",
     "crafts": 2,
     "examples": [
       "1332838 Vengeance, Warglaive of Azzinoth",
       "1332837 Havoc, Warglaive of Azzinoth"
+    ]
+  },
+  {
+    "material": "1703100 Tick's Time Lost Formula",
+    "crafts": 2,
+    "examples": [
+      "132434 Worldforged Scroll: Time Bomb",
+      "2216277 Skill Card - Time Bomb"
     ]
   },
   {
@@ -987,7 +1556,7 @@
     ]
   },
   {
-    "material": "1703105 Ancient Magram Tablet",
+    "material": "1703104 Ancient Gelkis Tablet",
     "crafts": 2,
     "examples": [
       "132680 Worldforged Scroll: Desolate Wind Bolt",
@@ -995,7 +1564,7 @@
     ]
   },
   {
-    "material": "1703104 Ancient Gelkis Tablet",
+    "material": "1703105 Ancient Magram Tablet",
     "crafts": 2,
     "examples": [
       "132680 Worldforged Scroll: Desolate Wind Bolt",
@@ -1107,14 +1676,6 @@
     ]
   },
   {
-    "material": "1703120 Holy Water",
-    "crafts": 2,
-    "examples": [
-      "134879 Worldforged Scroll: Cryotherapist",
-      "2202022 Skill Card - Lesser Frozen Light"
-    ]
-  },
-  {
     "material": "1703124 Time Crystal",
     "crafts": 2,
     "examples": [
@@ -1152,10 +1713,45 @@
     ]
   },
   {
+    "material": "399199 Commendation of War",
+    "crafts": 1,
+    "examples": [
+      "375250 Rune of Descension"
+    ]
+  },
+  {
     "material": "414045 Challenge Reward: Mark of Descension",
     "crafts": 1,
     "examples": [
       "375250 Rune of Descension"
+    ]
+  },
+  {
+    "material": "32895 Scroll of the Maelstrom",
+    "crafts": 1,
+    "examples": [
+      "32897 Mark of the Illidari"
+    ]
+  },
+  {
+    "material": "32896 Scroll of the Sun",
+    "crafts": 1,
+    "examples": [
+      "32897 Mark of the Illidari"
+    ]
+  },
+  {
+    "material": "231088 Tainted Core",
+    "crafts": 1,
+    "examples": [
+      "31088 Tainted Core"
+    ]
+  },
+  {
+    "material": "261527 Necro Bone Shard",
+    "crafts": 1,
+    "examples": [
+      "31088 Tainted Core"
     ]
   },
   {
@@ -1173,14 +1769,14 @@
     ]
   },
   {
-    "material": "450010 Frame of Thori'dal",
+    "material": "450009 The String of Time",
     "crafts": 1,
     "examples": [
       "34334 Thori'dal, the Stars' Fury"
     ]
   },
   {
-    "material": "450009 The String of Time",
+    "material": "450010 Frame of Thori'dal",
     "crafts": 1,
     "examples": [
       "34334 Thori'dal, the Stars' Fury"
@@ -1191,6 +1787,13 @@
     "crafts": 1,
     "examples": [
       "44834 Wild Turkey"
+    ]
+  },
+  {
+    "material": "415162 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "1659372 Sul'thraze the Lasher"
     ]
   },
   {
@@ -1215,6 +1818,13 @@
     ]
   },
   {
+    "material": "3986006 Inscriptions of the Thunder",
+    "crafts": 1,
+    "examples": [
+      "200203 Mystic Scroll: Stormhammer"
+    ]
+  },
+  {
     "material": "590054 Blessed Hammer of the Third War",
     "crafts": 1,
     "examples": [
@@ -1222,14 +1832,14 @@
     ]
   },
   {
-    "material": "1703200 Invasion Plans - Light's Guidance (Horde)",
+    "material": "1703199 Invasion Plans - Light's Guidance (Alliance)",
     "crafts": 1,
     "examples": [
       "201438 Mystic Scroll: Synergistic Light"
     ]
   },
   {
-    "material": "1703199 Invasion Plans - Light's Guidance (Alliance)",
+    "material": "1703200 Invasion Plans - Light's Guidance (Horde)",
     "crafts": 1,
     "examples": [
       "201438 Mystic Scroll: Synergistic Light"
@@ -1278,10 +1888,45 @@
     ]
   },
   {
+    "material": "1352 Cracked Skull Mortar",
+    "crafts": 1,
+    "examples": [
+      "1450 Potion of Fervor"
+    ]
+  },
+  {
+    "material": "142347 Bloodforged Staff of Conjuring",
+    "crafts": 1,
+    "examples": [
+      "5349 Conjured Muffin"
+    ]
+  },
+  {
+    "material": "142348 Staff of Conjuring",
+    "crafts": 1,
+    "examples": [
+      "5349 Conjured Muffin"
+    ]
+  },
+  {
     "material": "6291 Raw Brilliant Smallfish",
     "crafts": 1,
     "examples": [
       "6290 Brilliant Smallfish"
+    ]
+  },
+  {
+    "material": "19697 Bounty of the Harvest",
+    "crafts": 1,
+    "examples": [
+      "19696 Harvest Bread"
+    ]
+  },
+  {
+    "material": "6028111 Bloodforged Everlasting Underspore Frond",
+    "crafts": 1,
+    "examples": [
+      "28112 Underspore Pod"
     ]
   },
   {
@@ -1317,6 +1962,13 @@
     "crafts": 1,
     "examples": [
       "13935 Baked Salmon"
+    ]
+  },
+  {
+    "material": "80026 Milk Bucket",
+    "crafts": 1,
+    "examples": [
+      "80027 Fresh Farm Milk"
     ]
   },
   {
@@ -1439,10 +2091,87 @@
     ]
   },
   {
-    "material": "39738 Thunderbrew's Hard Ale",
+    "material": "777800 100 Bazaar Tokens",
     "crafts": 1,
     "examples": [
-      "39737 Secret Strength of the Frenzyheart"
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "777801 321 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "777802 560 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "777803 868 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "777804 1350 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "777805 2800 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "777806 20 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "778021 2000 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "778022 1000 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "778023 500 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "778024 50 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
+    ]
+  },
+  {
+    "material": "778025 25 Bazaar Tokens",
+    "crafts": 1,
+    "examples": [
+      "975001 Bazaar Token"
     ]
   },
   {
@@ -1453,206 +2182,17 @@
     ]
   },
   {
-    "material": "6218 Runed Copper Rod",
+    "material": "39738 Thunderbrew's Hard Ale",
     "crafts": 1,
     "examples": [
-      "6339 Runed Silver Rod"
+      "39737 Secret Strength of the Frenzyheart"
     ]
   },
   {
-    "material": "967144 Perfect Battle Scarred Hide",
+    "material": "39303 Swift Flying Carpet",
     "crafts": 1,
     "examples": [
-      "1201026 Battle Scarred Leather Straps"
-    ]
-  },
-  {
-    "material": "967020 Perfect Sandworm Leather",
-    "crafts": 1,
-    "examples": [
-      "1201026 Battle Scarred Leather Straps"
-    ]
-  },
-  {
-    "material": "967023 Perfect Plaguebat Leather",
-    "crafts": 1,
-    "examples": [
-      "1201026 Battle Scarred Leather Straps"
-    ]
-  },
-  {
-    "material": "967026 Perfect Black Dragonscale",
-    "crafts": 1,
-    "examples": [
-      "1201026 Battle Scarred Leather Straps"
-    ]
-  },
-  {
-    "material": "967029 Perfect Blue Dragonscale",
-    "crafts": 1,
-    "examples": [
-      "1201026 Battle Scarred Leather Straps"
-    ]
-  },
-  {
-    "material": "967032 Perfect Devilsaur Leather",
-    "crafts": 1,
-    "examples": [
-      "1201026 Battle Scarred Leather Straps"
-    ]
-  },
-  {
-    "material": "967035 Perfect Yeti Leather",
-    "crafts": 1,
-    "examples": [
-      "1201026 Battle Scarred Leather Straps"
-    ]
-  },
-  {
-    "material": "967147 Pure Homicite",
-    "crafts": 1,
-    "examples": [
-      "1201027 Homicite Buckle"
-    ]
-  },
-  {
-    "material": "967038 Pure Chitin Alloy",
-    "crafts": 1,
-    "examples": [
-      "1201027 Homicite Buckle"
-    ]
-  },
-  {
-    "material": "967041 Pure Plague Iron",
-    "crafts": 1,
-    "examples": [
-      "1201027 Homicite Buckle"
-    ]
-  },
-  {
-    "material": "967044 Pure Dragonsteel",
-    "crafts": 1,
-    "examples": [
-      "1201027 Homicite Buckle"
-    ]
-  },
-  {
-    "material": "967047 Pure Living Iron",
-    "crafts": 1,
-    "examples": [
-      "1201027 Homicite Buckle"
-    ]
-  },
-  {
-    "material": "967050 Pure Star Metal",
-    "crafts": 1,
-    "examples": [
-      "1201027 Homicite Buckle"
-    ]
-  },
-  {
-    "material": "967053 Pure Wintersteel",
-    "crafts": 1,
-    "examples": [
-      "1201027 Homicite Buckle"
-    ]
-  },
-  {
-    "material": "967153 Interlaced Profane Cloth",
-    "crafts": 1,
-    "examples": [
-      "1201028 Profane Thread"
-    ]
-  },
-  {
-    "material": "967017 Interlaced Winterweave",
-    "crafts": 1,
-    "examples": [
-      "1201028 Profane Thread"
-    ]
-  },
-  {
-    "material": "967014 Interlaced Plagueweave",
-    "crafts": 1,
-    "examples": [
-      "1201028 Profane Thread"
-    ]
-  },
-  {
-    "material": "967011 Interlaced Dragonweave Cloth",
-    "crafts": 1,
-    "examples": [
-      "1201028 Profane Thread"
-    ]
-  },
-  {
-    "material": "967008 Interlaced Scarlet Cloth",
-    "crafts": 1,
-    "examples": [
-      "1201028 Profane Thread"
-    ]
-  },
-  {
-    "material": "967005 Interlaced Infused Deadwind Cloth",
-    "crafts": 1,
-    "examples": [
-      "1201028 Profane Thread"
-    ]
-  },
-  {
-    "material": "967002 Interlaced Twilight Cloth",
-    "crafts": 1,
-    "examples": [
-      "1201028 Profane Thread"
-    ]
-  },
-  {
-    "material": "967661 Sanguine Lotus",
-    "crafts": 1,
-    "examples": [
-      "1201030 Sanguine Lacquer"
-    ]
-  },
-  {
-    "material": "967074 Flourishing Desert Root",
-    "crafts": 1,
-    "examples": [
-      "1201030 Sanguine Lacquer"
-    ]
-  },
-  {
-    "material": "967077 Flourishing Necrotic Lotus",
-    "crafts": 1,
-    "examples": [
-      "1201030 Sanguine Lacquer"
-    ]
-  },
-  {
-    "material": "967080 Flourishing Corruption Cap",
-    "crafts": 1,
-    "examples": [
-      "1201030 Sanguine Lacquer"
-    ]
-  },
-  {
-    "material": "967083 Flourishing Jurassic Bulp",
-    "crafts": 1,
-    "examples": [
-      "1201030 Sanguine Lacquer"
-    ]
-  },
-  {
-    "material": "967086 Flourishing Storm Frond",
-    "crafts": 1,
-    "examples": [
-      "1201030 Sanguine Lacquer"
-    ]
-  },
-  {
-    "material": "967089 Flourishing Winterbloom",
-    "crafts": 1,
-    "examples": [
-      "1201030 Sanguine Lacquer"
+      "44554 Flying Carpet"
     ]
   },
   {
@@ -3462,7 +4002,962 @@
     ]
   },
   {
+    "material": "38766 Scroll of Enchant Chest - Minor Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38767 Scroll of Enchant Chest - Minor Absorption",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38768 Scroll of Enchant Bracer - Minor Deflection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38769 Scroll of Enchant Chest - Minor Mana",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38770 Scroll of Enchant Cloak - Minor Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38771 Scroll of Enchant Bracer - Minor Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38772 Scroll of Enchant 2H Weapon - Minor Impact",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38773 Scroll of Enchant Chest - Lesser Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38774 Scroll of Enchant Bracer - Minor Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38775 Scroll of Enchant Cloak - Minor Protection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38776 Scroll of Enchant Chest - Lesser Mana",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38777 Scroll of Enchant Bracer - Minor Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38778 Scroll of Enchant Bracer - Minor Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38779 Scroll of Enchant Weapon - Minor Beastslayer",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38780 Scroll of Enchant Weapon - Minor Striking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38781 Scroll of Enchant 2H Weapon - Lesser Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38782 Scroll of Enchant Chest - Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38783 Scroll of Enchant Bracer - Lesser Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38784 Scroll of Enchant Cloak - Lesser Fire Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38785 Scroll of Enchant Boots - Minor Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38786 Scroll of Enchant Boots - Minor Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38787 Scroll of Enchant Shield - Minor Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38788 Scroll of Enchant 2H Weapon - Lesser Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38789 Scroll of Enchant Cloak - Minor Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38790 Scroll of Enchant Cloak - Lesser Protection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38791 Scroll of Enchant Shield - Lesser Protection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38792 Scroll of Enchant Shield - Lesser Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38793 Scroll of Enchant Bracer - Lesser Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38794 Scroll of Enchant Weapon - Lesser Striking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38795 Scroll of Enchant Cloak - Lesser Shadow Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38796 Scroll of Enchant 2H Weapon - Lesser Impact",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38797 Scroll of Enchant Bracer - Lesser Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38798 Scroll of Enchant Chest - Lesser Absorption",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38799 Scroll of Enchant Chest - Mana",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38800 Scroll of Enchant Gloves - Mining",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38801 Scroll of Enchant Gloves - Herbalism",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38802 Scroll of Enchant Gloves - Fishing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38803 Scroll of Enchant Bracer - Lesser Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38804 Scroll of Enchant Chest - Minor Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38805 Scroll of Enchant Shield - Lesser Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38806 Scroll of Enchant Cloak - Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38807 Scroll of Enchant Boots - Lesser Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38808 Scroll of Enchant Chest - Greater Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38809 Scroll of Enchant Bracer - Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38810 Scroll of Enchant Boots - Lesser Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38811 Scroll of Enchant Bracer - Lesser Deflection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38812 Scroll of Enchant Bracer - Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38813 Scroll of Enchant Weapon - Lesser Beastslayer",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38814 Scroll of Enchant Weapon - Lesser Elemental Slayer",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38815 Scroll of Enchant Cloak - Fire Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38816 Scroll of Enchant Shield - Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38817 Scroll of Enchant Bracer - Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38818 Scroll of Enchant Chest - Greater Mana",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38819 Scroll of Enchant Boots - Lesser Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38820 Scroll of Enchant Shield - Lesser Block",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38821 Scroll of Enchant Weapon - Striking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38822 Scroll of Enchant 2H Weapon - Impact",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38823 Scroll of Enchant Gloves - Skinning",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38824 Scroll of Enchant Chest - Lesser Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38825 Scroll of Enchant Cloak - Greater Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38826 Scroll of Enchant Cloak - Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38827 Scroll of Enchant Gloves - Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38828 Scroll of Enchant Shield - Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38829 Scroll of Enchant Bracer - Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38830 Scroll of Enchant Boots - Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38831 Scroll of Enchant Gloves - Advanced Mining",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38832 Scroll of Enchant Bracer - Greater Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38833 Scroll of Enchant Chest - Superior Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38834 Scroll of Enchant Gloves - Advanced Herbalism",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38835 Scroll of Enchant Cloak - Lesser Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38836 Scroll of Enchant Gloves - Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38837 Scroll of Enchant Boots - Minor Speed",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38838 Scroll of Enchant Weapon - Fiery Weapon",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38839 Scroll of Enchant Shield - Greater Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38840 Scroll of Enchant Weapon - Demonslaying",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38841 Scroll of Enchant Chest - Superior Mana",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38842 Scroll of Enchant Bracer - Deflection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38843 Scroll of Enchant Shield - Frost Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38844 Scroll of Enchant Boots - Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38845 Scroll of Enchant 2H Weapon - Greater Impact",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38846 Scroll of Enchant Bracer - Greater Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38847 Scroll of Enchant Chest - Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38848 Scroll of Enchant Weapon - Greater Striking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38849 Scroll of Enchant Bracer - Greater Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38850 Scroll of Enchant Gloves - Riding Skill",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38851 Scroll of Enchant Gloves - Minor Haste",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38852 Scroll of Enchant Bracer - Greater Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38853 Scroll of Enchant Bracer - Superior Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38854 Scroll of Enchant Bracer - Superior Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38855 Scroll of Enchant Bracer - Superior Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38856 Scroll of Enchant Gloves - Greater Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38857 Scroll of Enchant Gloves - Greater Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38858 Scroll of Enchant Cloak - Greater Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38859 Scroll of Enchant Cloak - Superior Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38860 Scroll of Enchant Shield - Vitality",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38861 Scroll of Enchant Shield - Greater Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38862 Scroll of Enchant Boots - Greater Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38863 Scroll of Enchant Boots - Greater Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38864 Scroll of Enchant Boots - Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38865 Scroll of Enchant Chest - Greater Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38866 Scroll of Enchant Chest - Major Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38867 Scroll of Enchant Chest - Major Mana",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38868 Scroll of Enchant Weapon - Icy Chill",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38869 Scroll of Enchant 2H Weapon - Superior Impact",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38870 Scroll of Enchant Weapon - Superior Striking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38871 Scroll of Enchant Weapon - Lifestealing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38872 Scroll of Enchant Weapon - Unholy Weapon",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38873 Scroll of Enchant Weapon - Crusader",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38874 Scroll of Enchant 2H Weapon - Major Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38875 Scroll of Enchant 2H Weapon - Major Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46510 Scroll of Enchant Weapon - Strider",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38876 Scroll of Enchant Weapon - Winter's Might",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38877 Scroll of Enchant Weapon - Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38878 Scroll of Enchant Weapon - Spell Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38879 Scroll of Enchant Weapon - Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38880 Scroll of Enchant Weapon - Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38881 Scroll of Enchant Bracer - Mana Regeneration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38882 Scroll of Enchant Bracer - Healing Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38883 Scroll of Enchant Weapon - Mighty Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38884 Scroll of Enchant Weapon - Mighty Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38885 Scroll of Enchant Gloves - Threat",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38886 Scroll of Enchant Gloves - Shadow Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38887 Scroll of Enchant Gloves - Frost Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38888 Scroll of Enchant Gloves - Fire Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38889 Scroll of Enchant Gloves - Healing Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38890 Scroll of Enchant Gloves - Superior Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "338890 Scroll of Enchant Gloves - Superior Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38891 Scroll of Enchant Cloak - Greater Fire Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38892 Scroll of Enchant Cloak - Greater Nature Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38893 Scroll of Enchant Cloak - Stealth",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38894 Scroll of Enchant Cloak - Subtlety",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38895 Scroll of Enchant Cloak - Dodge",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38896 Scroll of Enchant 2H Weapon - Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "53141 Scroll of Enchant Cloak - Dragon Fire",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "53143 Scroll of Enchant Cloak - Draconic Might",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "53145 Scroll of Enchant Cloak - Blazing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38929 Scroll of Enchant Chest - Restore Mana Prime",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46508 Scroll of Enchant Gloves - Minor Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38938 Scroll of Enchant Bracer - Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46504 Scroll of Enchant Gloves - Minor Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201960 Scroll of Enchant Gloves - Minor Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46505 Scroll of Enchant Gloves - Lesser Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201961 Scroll of Enchant Gloves - Lesser Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46506 Scroll of Enchant Bracer - Minor Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201963 Scroll of Enchant Bracer - Minor Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46507 Scroll of Enchant Bracer - Lesser Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201964 Scroll of Enchant Bracer - Lesser Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201966 Scroll of Enchant Bracer - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201967 Scroll of Enchant Bracer - Serration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201968 Scroll of Enchant Bracer - Swiftness",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "45628 Scroll of Enchant Boots - Lesser Accuracy",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423160 Scroll of Enchant Boots - Prismatic Step",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423161 Scroll of Enchant Boots - Greater Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423162 Scroll of Enchant Boots - Superior Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423163 Scroll of Enchant Boots - Greater Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423164 Scroll of Enchant Bracer - Superior Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423165 Scroll of Enchant Gloves - Lesser Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423166 Scroll of Enchant Gloves - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423167 Scroll of Enchant Gloves - Armor Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423168 Scroll of Enchant Shield - Expertise Rating",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423169 Scroll of Enchant Shield - Superior Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423170 Scroll of Enchant Shield - Spell Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423171 Scroll of Enchant Shield - Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423172 Scroll of Enchant Shield - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423173 Scroll of Enchant Shield - Armor Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423174 Scroll of Enchant Boots - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423175 Scroll of Enchant Boots - Experties Rating",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423176 Scroll of Enchant Boots - Lesser Haste",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423177 Scroll of Enchant Bracer - Haste",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423178 Scroll of Enchant Bracer - Lesser Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423179 Scroll of Enchant Bracer - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "423180 Scroll of Enchant Bracer - Accuracy",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "238885 Scroll of Enchant Gloves - Greater Threat",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "238893 Scroll of Enchant Cloak - Superior Stealth",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "238894 Scroll of Enchant Cloak - Superior Subtlety",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "238895 Scroll of Enchant Cloak - Superior Dodge",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "354267 Scroll of Enchant Weapon - Everdark",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "354298 Scroll of Enchant Shield - Power Crystal Resonance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "354313 Scroll of Enchant 2H Weapon - Leyline Conduit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911429 Scroll of Enchant Cloak - Lesser Armor Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911431 Scroll of Enchant Cloak - Lesser Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967761 Scroll of Enchant Weapon - Unstoppable Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967764 Scroll of Enchant Weapon - Lucid Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967767 Scroll of Enchant Weapon - Spellbinder's Rage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967770 Scroll of Enchant Weapon - Ninja's Focus",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967773 Scroll of Enchant Weapon - Grovewarden's Blessing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967776 Scroll of Enchant Weapon - Viscious Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967779 Scroll of Enchant Weapon - Arcane Dexterity",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967782 Scroll of Enchant Weapon - Arcane Artillery",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "1303160 Malicious Core Dust (Deprecated)",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967785 Scroll of Enchant Weapon - Arcane Precision",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967787 Scroll of Enchant Weapon - Brutal Crusader",
     "crafts": 1,
     "examples": []
   },
@@ -3474,10 +4969,388 @@
     ]
   },
   {
-    "material": "11616 DEBUG Samophlange Manual Page",
+    "material": "201315 Lei of Lilies",
     "crafts": 1,
     "examples": [
-      "11149 Samophlange Manual"
+      "14894 Lily Root"
+    ]
+  },
+  {
+    "material": "6001315 Bloodforged Lei of Lilies",
+    "crafts": 1,
+    "examples": [
+      "14894 Lily Root"
+    ]
+  },
+  {
+    "material": "4704 OLDCeremonial Club",
+    "crafts": 1,
+    "examples": [
+      "4703 Broken Tools"
+    ]
+  },
+  {
+    "material": "5410 OLDCeremonial Club",
+    "crafts": 1,
+    "examples": [
+      "4703 Broken Tools"
+    ]
+  },
+  {
+    "material": "6183 Unlit Poor Torch",
+    "crafts": 1,
+    "examples": [
+      "6182 Dim Torch"
+    ]
+  },
+  {
+    "material": "201882 Signet of Expertise",
+    "crafts": 1,
+    "examples": [
+      "8708 Hammer of Expertise"
+    ]
+  },
+  {
+    "material": "201883 Bloodforged Signet of Expertise",
+    "crafts": 1,
+    "examples": [
+      "8708 Hammer of Expertise"
+    ]
+  },
+  {
+    "material": "201884 Signet of Expertise",
+    "crafts": 1,
+    "examples": [
+      "8708 Hammer of Expertise"
+    ]
+  },
+  {
+    "material": "9380 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "202138 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "213443 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415165 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415166 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415167 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415168 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415169 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415170 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415171 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415172 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415173 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415174 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415175 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415176 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415177 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415178 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415179 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415180 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415181 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415182 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415183 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415184 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415185 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415186 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415187 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415188 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415189 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415190 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415191 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415192 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415193 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415194 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415195 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415196 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415197 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415198 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415199 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415200 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415201 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415202 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415203 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "415204 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "1511086 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "1611086 Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "6415162 Bloodforged Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "6715162 Bloodforged Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "9372 Sul'thraze the Lasher"
     ]
   },
   {
@@ -3488,17 +5361,229 @@
     ]
   },
   {
-    "material": "18584 Warglaive of Azzinoth (Left)",
+    "material": "11616 DEBUG Samophlange Manual Page",
     "crafts": 1,
     "examples": [
-      "18582 The Twin Blades of Azzinoth"
+      "11149 Samophlange Manual"
     ]
   },
   {
-    "material": "19464 Basalthane Mutagen Sample",
+    "material": "11609 Altered Black Dragonflight Molt",
     "crafts": 1,
     "examples": [
-      "19465 Coalesced Magma Element"
+      "11230 Encased Fiery Essence"
+    ]
+  },
+  {
+    "material": "11671 [PH] Greater Arcane Amalgamation (AGI/FR)",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "11672 [PH] Greater Arcane Amalgamation (SPI/FR)",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "128860 Jimmy's Doll Head",
+    "crafts": 1,
+    "examples": [
+      "12885 Pamela's Doll"
+    ]
+  },
+  {
+    "material": "128870 Jimmy's Doll Left Side",
+    "crafts": 1,
+    "examples": [
+      "12885 Pamela's Doll"
+    ]
+  },
+  {
+    "material": "128880 Jimmy's Doll Right Side",
+    "crafts": 1,
+    "examples": [
+      "12885 Pamela's Doll"
+    ]
+  },
+  {
+    "material": "67827 BWL upgrade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "67828 AQ upgrade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "67829 Naxx upgrade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "100622 Fel Salt Shaker",
+    "crafts": 1,
+    "examples": [
+      "15409 Refined Deeprock Salt"
+    ]
+  },
+  {
+    "material": "113510 Eye of Sulfuras",
+    "crafts": 1,
+    "examples": [
+      "17182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "material": "113511 Bloodforged Eye of Sulfuras",
+    "crafts": 1,
+    "examples": [
+      "17182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "material": "414001 Felforged Glaivehead",
+    "crafts": 1,
+    "examples": [
+      "17182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "material": "414002 Felforged Effigy",
+    "crafts": 1,
+    "examples": [
+      "17182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "material": "414003 Purified Soul Essence",
+    "crafts": 1,
+    "examples": [
+      "17182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "material": "414004 Tainted Soul Essence",
+    "crafts": 1,
+    "examples": [
+      "17182 Sulfuras, Hand of Ragnaros"
+    ]
+  },
+  {
+    "material": "17882 QAEnchant Chest +100 Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "17887 QAEnchant 2H Weapon +9 Damage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "318646 The Eye of Divinity",
+    "crafts": 1,
+    "examples": [
+      "18608 Benediction"
+    ]
+  },
+  {
+    "material": "19791 Warrior's Might",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "19792 Syncretist's Vengeance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "19793 Syncretist's Blessing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "19794 Vodouisant's Danger",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "19795 Prophetic Focus",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "19796 Animist's Embrace",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "20475 Adamantite Arrow Maker",
+    "crafts": 1,
+    "examples": [
+      "33803 Adamantite Stinger"
+    ]
+  },
+  {
+    "material": "20526 Scroll: Create Crest of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20418 Crest of Beckoning: Thunder"
+    ]
+  },
+  {
+    "material": "20527 Scroll: Create Crest of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20419 Crest of Beckoning: Earth"
+    ]
+  },
+  {
+    "material": "20528 Scroll: Create Crest of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20420 Crest of Beckoning: Water"
+    ]
+  },
+  {
+    "material": "20533 Scroll: Create Signet of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20435 Signet of Beckoning: Stone"
+    ]
+  },
+  {
+    "material": "20535 Scroll: Create Signet of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20436 Signet of Beckoning: Water"
+    ]
+  },
+  {
+    "material": "20540 Scroll: Create Scepter of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20447 Scepter of Beckoning: Fire"
+    ]
+  },
+  {
+    "material": "20542 Scroll: Create Scepter of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20448 Scepter of Beckoning: Thunder"
+    ]
+  },
+  {
+    "material": "20543 Scroll: Create Scepter of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20449 Scepter of Beckoning: Stone"
+    ]
+  },
+  {
+    "material": "20544 Scroll: Create Scepter of Beckoning",
+    "crafts": 1,
+    "examples": [
+      "20450 Scepter of Beckoning: Water"
     ]
   },
   {
@@ -3523,129 +5608,354 @@
     ]
   },
   {
-    "material": "21960 Handmade Woodcraft",
+    "material": "22020 QAEnchant Weapon +15 Agility",
     "crafts": 1,
-    "examples": [
-      "22291 Box of Woodcrafts"
-    ]
+    "examples": []
   },
   {
-    "material": "22117 Pledge of Loyalty: Stormwind",
+    "material": "22023 QAEnchant Weapon +20 Spirit",
     "crafts": 1,
-    "examples": [
-      "22285 Stormwind Pledge Collection"
-    ]
+    "examples": []
   },
   {
-    "material": "22119 Pledge of Loyalty: Ironforge",
+    "material": "22024 QAEnchant Weapon Unholy",
     "crafts": 1,
-    "examples": [
-      "22286 Ironforge Pledge Collection"
-    ]
+    "examples": []
   },
   {
-    "material": "22120 Pledge of Loyalty: Darnassus",
+    "material": "22042 QAEnchant Cloak -2% Threat",
     "crafts": 1,
-    "examples": [
-      "22290 Darnassus Pledge Collection"
-    ]
+    "examples": []
   },
   {
-    "material": "22121 Pledge of Loyalty: Undercity",
+    "material": "22584 QAEnchant Cloak +3 Agility",
     "crafts": 1,
-    "examples": [
-      "22300 Undercity Pledge Collection"
-    ]
-  },
-  {
-    "material": "22122 Pledge of Loyalty: Thunder Bluff",
-    "crafts": 1,
-    "examples": [
-      "22297 Thunder Bluff Pledge Collection"
-    ]
-  },
-  {
-    "material": "22140 Sentinel's Card",
-    "crafts": 1,
-    "examples": [
-      "22289 Stack of Cards"
-    ]
-  },
-  {
-    "material": "22141 Ironforge Guard's Card",
-    "crafts": 1,
-    "examples": [
-      "22287 Parcel of Cards"
-    ]
-  },
-  {
-    "material": "22142 Grunt's Card",
-    "crafts": 1,
-    "examples": [
-      "22293 Package of Cards"
-    ]
-  },
-  {
-    "material": "22143 Stormwind Guard's Card",
-    "crafts": 1,
-    "examples": [
-      "22284 Bundle of Cards"
-    ]
-  },
-  {
-    "material": "22144 Bluffwatcher's Card",
-    "crafts": 1,
-    "examples": [
-      "22295 Satchel of Cards"
-    ]
-  },
-  {
-    "material": "22145 Guardian's Moldy Card",
-    "crafts": 1,
-    "examples": [
-      "22299 Sheaf of Cards"
-    ]
-  },
-  {
-    "material": "22173 Dwarven Homebrew",
-    "crafts": 1,
-    "examples": [
-      "22288 Case of Homebrew"
-    ]
-  },
-  {
-    "material": "22174 Romantic Poem",
-    "crafts": 1,
-    "examples": [
-      "22298 Book of Romantic Poems"
-    ]
-  },
-  {
-    "material": "22175 Freshly Baked Pie",
-    "crafts": 1,
-    "examples": [
-      "22292 Box of Fresh Pies"
-    ]
-  },
-  {
-    "material": "22176 Homemade Bread",
-    "crafts": 1,
-    "examples": [
-      "22283 Sack of Homemade Bread"
-    ]
-  },
-  {
-    "material": "22177 Freshly Picked Flowers",
-    "crafts": 1,
-    "examples": [
-      "22296 Basket of Flowers"
-    ]
+    "examples": []
   },
   {
     "material": "22726 Splinter of Atiesh",
     "crafts": 1,
     "examples": [
       "22727 Frame of Atiesh"
+    ]
+  },
+  {
+    "material": "23545 Power of the Scourge",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "23547 Resilience of the Scourge",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "23548 Might of the Scourge",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "23549 Fortitude of the Scourge",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "23714 Perpetual Purple Firework",
+    "crafts": 1,
+    "examples": [
+      "49703 Perpetual Purple Firework"
+    ]
+  },
+  {
+    "material": "265030 Bloodforged Perpetual Purple Firework",
+    "crafts": 1,
+    "examples": [
+      "49703 Perpetual Purple Firework"
+    ]
+  },
+  {
+    "material": "23716 Carved Ogre Idol",
+    "crafts": 1,
+    "examples": [
+      "49704 Carved Ogre Idol"
+    ]
+  },
+  {
+    "material": "265043 Bloodforged Carved Ogre Idol",
+    "crafts": 1,
+    "examples": [
+      "49704 Carved Ogre Idol"
+    ]
+  },
+  {
+    "material": "23764 Adamantite Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "23765 Khorium Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "23766 Stabilized Eternium Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028878 Inscription of Faith",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028881 Inscription of Discipline",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028882 Inscription of Warding",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028885 Inscription of Vengeance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028886 Greater Inscription of Discipline",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028887 Greater Inscription of Faith",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028888 Greater Inscription of Vengeance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028889 Greater Inscription of Warding",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028903 Inscription of the Orb",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028904 Inscription of the Oracle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028907 Inscription of the Blade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028908 Inscription of the Knight",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "35731 Greater Inscription of the Orb",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028909 Greater Inscription of the Orb",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "8263149 QA Greater Inscription of the Orb",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "35728 Greater Inscription of the Blade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028910 Greater Inscription of the Blade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "35729 Greater Inscription of the Knight",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028911 Greater Inscription of the Knight",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "8263150 QA Greater Inscription of the Knight",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "35730 Greater Inscription of the Oracle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2028912 Greater Inscription of the Oracle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29483 Shadow Armor Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29485 Flame Armor Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29486 Frost Armor Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29487 Nature Armor Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29488 Arcane Armor Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29839 QAEnchant Weapon Mongoose",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29840 QAEnchant Weapon Soulfrost",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29841 QAEnchant Weapon Sunfire",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29842 QAEnchant Weapon +40 Spell Damage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29852 QAEnchant Boots +9 Stamina &amp; +8% Speed",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29856 QAEnchant Boots +12 Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29857 QAEnchant Boots +12 Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29860 QAEnchant Cloak +12 Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29861 QAEnchant Cloak +20 Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29863 QAEnchant Gloves +20 Spell Damage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29868 QAEnchant Gloves +26 Attack Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29871 QAEnchant Chest +15 Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29872 QAEnchant Chest +6 Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "29874 QAEnchant Chest +150 Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "30193 QAEnchant Ring +12 Spell Damage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "30845 Glyph of Chromatic Warding",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "31843 QAEnchant Bracer +24 Attack Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "31845 QAEnchant Bracer +15 Spell Damage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "31849 QAEnchant Bracer +12 Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "33315 QAEnchant Weapon Executioner",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "34499 Paper Flying Machine Kit",
+    "crafts": 1,
+    "examples": [
+      "34497 Paper Flying Machine"
+    ]
+  },
+  {
+    "material": "34504 Adamantite Shell Machine",
+    "crafts": 1,
+    "examples": [
+      "23773 Adamantite Shells"
+    ]
+  },
+  {
+    "material": "37140 Ace of Rogues",
+    "crafts": 1,
+    "examples": [
+      "37163 Rogues Deck"
     ]
   },
   {
@@ -3656,7 +5966,7 @@
     ]
   },
   {
-    "material": "37140 Ace of Rogues",
+    "material": "37157 Four of Rogues",
     "crafts": 1,
     "examples": [
       "37163 Rogues Deck"
@@ -3670,10 +5980,10 @@
     ]
   },
   {
-    "material": "37157 Four of Rogues",
+    "material": "37145 Ace of Swords",
     "crafts": 1,
     "examples": [
-      "37163 Rogues Deck"
+      "37164 Swords Deck"
     ]
   },
   {
@@ -3698,16 +6008,675 @@
     ]
   },
   {
-    "material": "37145 Ace of Swords",
+    "material": "37311 Skybreaker Whip",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "37313 Riding Crop",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "6037311 Bloodforged Skybreaker Whip",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "6037313 Bloodforged Riding Crop",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "37312 Carrot on a Stick",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "37567 Healing Injector Kit",
     "crafts": 1,
     "examples": [
-      "37164 Swords Deck"
+      "41166 Runic Healing Injector"
     ]
+  },
+  {
+    "material": "37603 Scroll of Enchant Boots - Dexterity",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38371 Jormungar Leg Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38372 Nerubian Leg Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38373 Frosthide Leg Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38374 Icescale Leg Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38375 Borean Armor Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38376 Heavy Borean Armor Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38377 Dragonscale Leg Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38378 Wyrmscale Leg Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38679 Scroll of Enchant Bracer - Minor Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38897 Scroll of Enchant Bracer - Brawn",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38898 Scroll of Enchant Bracer - Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38899 Scroll of Enchant Bracer - Major Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38900 Scroll of Enchant Bracer - Superior Healing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38901 Scroll of Enchant Bracer - Restore Mana Prime",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38902 Scroll of Enchant Bracer - Fortitude",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38903 Scroll of Enchant Bracer - Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38904 Scroll of Enchant Shield - Tough Shield",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38905 Scroll of Enchant Shield - Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38906 Scroll of Enchant Shield - Shield Block",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38907 Scroll of Enchant Shield - Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38908 Scroll of Enchant Boots - Vitality",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38909 Scroll of Enchant Boots - Fortitude",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38910 Scroll of Enchant Boots - Surefooted",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38911 Scroll of Enchant Chest - Exceptional Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38912 Scroll of Enchant Chest - Exceptional Mana",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38913 Scroll of Enchant Chest - Exceptional Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38914 Scroll of Enchant Cloak - Major Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38915 Scroll of Enchant Cloak - Major Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38916 Enchant Weapon - Major Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38917 Scroll of Enchant Weapon - Major Striking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38918 Scroll of Enchant Weapon - Major Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38919 Scroll of Enchant 2H Weapon - Savagery",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38920 Scroll of Enchant Weapon - Potency",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38921 Scroll of Enchant Weapon - Major Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38922 Scroll of Enchant 2H Weapon - Major Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38923 Scroll of Enchant Weapon - Sunfire",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38924 Scroll of Enchant Weapon - Soulfrost",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38925 Scroll of Enchant Weapon - Mongoose",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38926 Scroll of Enchant Weapon - Spellsurge",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38927 Scroll of Enchant Weapon - Battlemaster",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38928 Scroll of Enchant Chest - Major Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38930 Scroll of Enchant Chest - Major Resilience",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38931 Scroll of Enchant Gloves - Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38932 Scroll of Enchant Gloves - Precise Strikes",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38933 Scroll of Enchant Gloves - Major Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38934 Scroll of Enchant Gloves - Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "72070 Enchant Gloves - Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38935 Scroll of Enchant Gloves - Major Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38936 Scroll of Enchant Gloves - Major Healing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38937 Scroll of Enchant Bracer - Major Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38939 Scroll of Enchant Cloak - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38940 Scroll of Enchant Cloak - Greater Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38941 Scroll of Enchant Cloak - Greater Arcane Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38942 Scroll of Enchant Cloak - Greater Shadow Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38943 Scroll of Enchant Boots - Cat's Swiftness",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38944 Scroll of Enchant Boots - Boar's Speed",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38945 Scroll of Enchant Shield - Major Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38946 Scroll of Enchant Weapon - Major Healing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38947 Scroll of Enchant Weapon - Greater Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38948 Scroll of Enchant Weapon - Executioner",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38949 Scroll of Enchant Shield - Resilience",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38950 Scroll of Enchant Cloak - Superior Frost Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38951 Scroll of Enchant Gloves - Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38953 Scroll of Enchant Gloves - Precision",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38954 Scroll of Enchant Shield - Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38955 Scroll of Enchant Chest - Mighty Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38956 Scroll of Enchant Cloak - Superior Nature Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38959 Scroll of Enchant Cloak - Superior Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38960 Scroll of Enchant Gloves - Gatherer",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38961 Scroll of Enchant Boots - Greater Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38962 Scroll of Enchant Chest - Greater Mana Restoration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38963 Scroll of Enchant Weapon - Exceptional Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38964 Scroll of Enchant Gloves - Greater Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38965 Scroll of Enchant Weapon - Icebreaker",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38966 Scroll of Enchant Boots - Greater Fortitude",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38967 Scroll of Enchant Gloves - Major Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38968 Scroll of Enchant Bracer - Exceptional Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38969 Scroll of Enchant Cloak - Superior Fire Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38971 Scroll of Enchant Bracer - Striking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38972 Scroll of Enchant Weapon - Lifeward",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38973 Scroll of Enchant Cloak - Spell Piercing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38974 Scroll of Enchant Boots - Greater Vitality",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38975 Scroll of Enchant Chest - Exceptional Resilience",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38976 Scroll of Enchant Boots - Superior Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38977 Scroll of Enchant Cloak - Superior Shadow Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38978 Scroll of Enchant Cloak - Titanweave",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "41163 Titanium Bar",
     "crafts": 1,
     "examples": []
+  },
+  {
+    "material": "38979 Scroll of Enchant Gloves - Exceptional Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38980 Scroll of Enchant Bracer - Major Spirit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38981 Scroll of Enchant 2H Weapon - Scourgebane",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38982 Scroll of Enchant Cloak - Superior Arcane Resistance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38984 Scroll of Enchant Bracer - Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38985 Scroll of Enchant Gloves - Greater Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38986 Scroll of Enchant Boots - Icewalker",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38987 Scroll of Enchant Bracer - Greater Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38988 Scroll of Enchant Weapon - Giant Slayer",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38989 Scroll of Enchant Chest - Super Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38990 Scroll of Enchant Gloves - Armsman",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38991 Scroll of Enchant Weapon - Exceptional Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38992 Scroll of Enchant 2H Weapon - Greater Savagery",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38993 Scroll of Enchant Cloak - Shadow Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38995 Scroll of Enchant Weapon - Exceptional Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38997 Scroll of Enchant Bracer - Greater Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38998 Scroll of Enchant Weapon - Deathfrost",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "38999 Scroll of Enchant Chest - Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "39000 Scroll of Enchant Cloak - Steelweave",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "39001 Scroll of Enchant Cloak - Mighty Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "39002 Scroll of Enchant Chest - Greater Defense",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "39003 Scroll of Enchant Cloak - Greater Speed",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "39004 Scroll of Enchant Cloak - Wisdom",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "39005 Scroll of Enchant Chest - Super Health",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "39006 Scroll of Enchant Boots - Tuskarr's Vitality",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "40776 Personal Electromagnetic Pulse Generator",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41091 Hand-Mounted Pyro Rocket",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41111 Flexweave Underlay",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41118 Nitro Boosts",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41146 Sun Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41167 Heartseeker Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41601 Shining Spellthread",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41602 Brilliant Spellthread",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41603 Azure Spellthread",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41604 Sapphire Spellthread",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "41976 Titanium Weapon Chain",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "42500 Titanium Shield Spike",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "42546 Mana Injector Kit",
+    "crafts": 1,
+    "examples": [
+      "42545 Runic Mana Injector"
+    ]
+  },
+  {
+    "material": "42975 Ace of Lords",
+    "crafts": 1,
+    "examples": [
+      "42976 Lords Deck"
+    ]
   },
   {
     "material": "42977 Two of Lords",
@@ -3759,11 +6728,9 @@
     ]
   },
   {
-    "material": "42975 Ace of Lords",
+    "material": "43097 Fur Lining - Attack Power",
     "crafts": 1,
-    "examples": [
-      "42976 Lords Deck"
-    ]
+    "examples": []
   },
   {
     "material": "34752 Rhino Dogs",
@@ -3771,6 +6738,21 @@
     "examples": [
       "43144 Mustard Dog Basket!"
     ]
+  },
+  {
+    "material": "43302 Inscription of High Discipline",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "43303 Inscription of the Frostblade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "43304 Inscription of Kings",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "43614 Broken Wrath Elixir",
@@ -3784,6 +6766,63 @@
     "crafts": 1,
     "examples": [
       "40070 Spellpower Elixir"
+    ]
+  },
+  {
+    "material": "43987 Scroll of Enchant Weapon - Black Magic",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44871 Greater Inscription of the Axe",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44872 Greater Inscription of the Crag",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44874 Greater Inscription of the Storm",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44873 Greater Inscription of the Pinnacle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44884 Arcanum of the Frosty Soul",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44883 Arcanum of Toxic Warding",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44882 Arcanum of the Fleeing Shadow",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44881 Arcanum of the Eclipsed Moon",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44880 Arcanum of the Flame's Soul",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44143 Ace of Demons",
+    "crafts": 1,
+    "examples": [
+      "44158 Demons Deck"
     ]
   },
   {
@@ -3815,10 +6854,10 @@
     ]
   },
   {
-    "material": "44143 Ace of Demons",
+    "material": "44144 Two of Mages",
     "crafts": 1,
     "examples": [
-      "44158 Demons Deck"
+      "44148 Mages Deck"
     ]
   },
   {
@@ -3850,10 +6889,30 @@
     ]
   },
   {
-    "material": "44144 Two of Mages",
+    "material": "44879 Arcanum of Torment",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44878 Arcanum of the Stalwart Protector",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44876 Arcanum of Blissful Mending",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44877 Arcanum of Burning Mysteries",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44260 Ace of Prisms",
     "crafts": 1,
     "examples": [
-      "44148 Mages Deck"
+      "44259 Prisms Deck"
     ]
   },
   {
@@ -3906,10 +6965,10 @@
     ]
   },
   {
-    "material": "44260 Ace of Prisms",
+    "material": "44268 Ace of Nobles",
     "crafts": 1,
     "examples": [
-      "44259 Prisms Deck"
+      "44326 Nobles Deck"
     ]
   },
   {
@@ -3962,10 +7021,10 @@
     ]
   },
   {
-    "material": "44268 Ace of Nobles",
+    "material": "44277 Ace of Chaos",
     "crafts": 1,
     "examples": [
-      "44326 Nobles Deck"
+      "44276 Chaos Deck"
     ]
   },
   {
@@ -4018,10 +7077,10 @@
     ]
   },
   {
-    "material": "44277 Ace of Chaos",
+    "material": "44286 Ace of Undeath",
     "crafts": 1,
     "examples": [
-      "44276 Chaos Deck"
+      "44294 Undeath Deck"
     ]
   },
   {
@@ -4074,11 +7133,133 @@
     ]
   },
   {
-    "material": "44286 Ace of Undeath",
+    "material": "44449 Scroll of Enchant Boots - Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44453 Scroll of Enchant Weapon - Greater Potency",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44455 Scroll of Enchant Shield - Greater Intellect",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44456 Scroll of Enchant Cloak - Speed",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44457 Scroll of Enchant Cloak - Major Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44458 Scroll of Enchant Gloves - Crusher",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44463 Scroll of Enchant 2H Weapon - Massacre",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44465 Scroll of Enchant Chest - Powerful Stats",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44466 Scroll of Enchant Weapon - Superior Potency",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44467 Scroll of Enchant Weapon - Mighty Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44469 Scroll of Enchant Boots - Greater Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44470 Scroll of Enchant Bracer - Superior Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44493 Scroll of Enchant Weapon - Berserking",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44497 Scroll of Enchant Weapon - Accuracy",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44506 Saronite Arrow Maker",
     "crafts": 1,
     "examples": [
-      "44294 Undeath Deck"
+      "41165 Saronite Razorheads"
     ]
+  },
+  {
+    "material": "44507 Ultrasafe Bullet Machine",
+    "crafts": 1,
+    "examples": [
+      "41164 Mammoth Cutters"
+    ]
+  },
+  {
+    "material": "44875 Arcanum of the Savage Gladiator",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44739 Diamond-cut Refractor Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44815 Scroll of Enchant Bracer - Greater Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44936 Titanium Plating",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44946 Scroll of Enchant Weapon - Titanguard",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44947 Scroll of Enchant Bracer - Major Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "44963 Earthen Leg Armor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "45056 Scroll of Enchant Staff - Greater Spellpower",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "45060 Scroll of Enchant Staff - Spellpower",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "45924 Certificate of Appreciation",
@@ -4088,11 +7269,376 @@
     ]
   },
   {
+    "material": "46026 Scroll of Enchant Weapon - Blade Ward",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46098 Scroll of Enchant Weapon - Blood Draining",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "388432 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388433 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388434 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388435 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388436 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388437 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388438 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388439 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388440 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388441 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "388442 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615378 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615379 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615380 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615381 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615382 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615383 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615384 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615385 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615386 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "615387 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126879 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126880 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126881 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126882 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126883 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126884 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126885 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126886 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126887 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126888 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126889 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126890 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126891 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126892 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126893 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126894 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126895 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126896 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126897 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "1126898 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "4149302 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "4249302 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "4349302 Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "6049302 Bloodforged Reclaimed Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49301 Reclaimed Thunderstrike"
+    ]
+  },
+  {
+    "material": "249496 Reinforced Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49497 Reinforced Thunderstrike"
+    ]
+  },
+  {
+    "material": "4149496 Reinforced Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49497 Reinforced Thunderstrike"
+    ]
+  },
+  {
+    "material": "4249496 Reinforced Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49497 Reinforced Thunderstrike"
+    ]
+  },
+  {
+    "material": "4349496 Reinforced Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49497 Reinforced Thunderstrike"
+    ]
+  },
+  {
+    "material": "6049496 Bloodforged Reinforced Shadowstrike",
+    "crafts": 1,
+    "examples": [
+      "49497 Reinforced Thunderstrike"
+    ]
+  },
+  {
     "material": "49655 Lovely Charm",
     "crafts": 1,
     "examples": [
       "49916 Lovely Charm Bracelet"
     ]
+  },
+  {
+    "material": "50816 Scroll of Enchant Gloves - Angler",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "44958 Ethereal Oil",
@@ -4104,6 +7650,13 @@
     "crafts": 1,
     "examples": [
       "54739 Unstable Fel Core"
+    ]
+  },
+  {
+    "material": "54752 Empty Sack",
+    "crafts": 1,
+    "examples": [
+      "54753 Sack of Heads"
     ]
   },
   {
@@ -4135,17 +7688,67 @@
     ]
   },
   {
-    "material": "54752 Empty Sack",
+    "material": "100562 Scroll of Enchant Weapon - Headsman",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "3100563 Lesser Arcanum of the Mind",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "3100564 Lesser Arcanum of Bravery",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "121424 Mystic Shatterer",
     "crafts": 1,
     "examples": [
-      "54753 Sack of Heads"
+      "121423 Capering Harlequin's Cleaver"
     ]
   },
   {
-    "material": "121422 Darkmoon Harlequin's Cleaver",
+    "material": "135039 Iron Bar Upgrade Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "135143 Adamantite Bar Upgrade Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "135203 Saronite Bar Upgrade Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "135290 Fel Iron Bar Upgrade Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "135292 Adamantite Bar Upgrade Kit",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201962 Scroll of Enchant Gloves - Major Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "201965 Scroll of Enchant Bracer - Major Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "218563 Bindings of the Windseeker",
     "crafts": 1,
     "examples": [
-      "98570 Mystic Orb"
+      "219016 Vessel of Rebirth"
     ]
   },
   {
@@ -4156,17 +7759,87 @@
     ]
   },
   {
-    "material": "218563 Bindings of the Windseeker",
+    "material": "1003612 Bindings of the Windseeker",
     "crafts": 1,
     "examples": [
       "219016 Vessel of Rebirth"
     ]
   },
   {
-    "material": "219464 Basalthane Mutagen Sample",
+    "material": "1011039 Bindings of the Windseeker",
     "crafts": 1,
     "examples": [
-      "219465 Coalesced Magma Element"
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1017706 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1024319 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1030883 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1037446 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1044009 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1050572 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1057135 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "1063698 Bindings of the Windseeker",
+    "crafts": 1,
+    "examples": [
+      "219016 Vessel of Rebirth"
+    ]
+  },
+  {
+    "material": "218646 The Eye of Divinity",
+    "crafts": 1,
+    "examples": [
+      "218608 Benediction"
+    ]
+  },
+  {
+    "material": "218724 Enchanted Black Dragon Sinew",
+    "crafts": 1,
+    "examples": [
+      "218713 Rhok'delar, Longbow of the Ancient Keepers"
     ]
   },
   {
@@ -4182,6 +7855,151 @@
     "examples": [
       "222727 Frame of Atiesh"
     ]
+  },
+  {
+    "material": "228886 Masters Inscription of Discipline",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228886 Masters Inscription of Discipline",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228887 Masters Inscription of Faith",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228887 Masters Inscription of Faith",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228888 Masters Inscription of Vengeance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228888 Masters Inscription of Vengeance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228889 Masters Inscription of Warding",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228889 Masters Inscription of Warding",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228890 Masters Inscription of Vigilance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228890 Masters Inscription of Vigilance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228891 Masters Inscription of Protection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228891 Masters Inscription of Protection",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228909 Masters Inscription of the Orb",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228909 Masters Inscription of the Orb",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228910 Masters Inscription of the Blade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228910 Masters Inscription of the Blade",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228911 Masters Inscription of the Knight",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228911 Masters Inscription of the Knight",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228912 Masters Inscription of the Oracle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228912 Masters Inscription of the Oracle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228913 Masters Inscription of the Guardian",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228913 Masters Inscription of the Guardian",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "228914 Masters Inscription of the Phalanx",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "2228914 Masters Inscription of the Phalanx",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "229192 Fury of the Bear",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "229193 Prowess of the Lynx",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "229194 Wit of the Dragonhawk",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "229195 Elegance of the Eagle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "229196 Madness of the Berserker",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "254056 Manastorm Manipulator Core",
@@ -4219,6 +8037,27 @@
     ]
   },
   {
+    "material": "282685 Netherstrand Longbow",
+    "crafts": 1,
+    "examples": [
+      "30320 Bundle of Nether Spikes"
+    ]
+  },
+  {
+    "material": "282686 Bloodforged Netherstrand Longbow",
+    "crafts": 1,
+    "examples": [
+      "30320 Bundle of Nether Spikes"
+    ]
+  },
+  {
+    "material": "6030318 Bloodforged Netherstrand Longbow",
+    "crafts": 1,
+    "examples": [
+      "30320 Bundle of Nether Spikes"
+    ]
+  },
+  {
     "material": "317204 Eye of Sulfuras",
     "crafts": 1,
     "examples": [
@@ -4233,10 +8072,10 @@
     ]
   },
   {
-    "material": "319464 Basalthane Mutagen Sample",
+    "material": "318724 Enchanted Black Dragon Sinew",
     "crafts": 1,
     "examples": [
-      "319465 Coalesced Magma Element"
+      "318713 Rhok'delar, Longbow of the Ancient Keepers"
     ]
   },
   {
@@ -4252,6 +8091,53 @@
     "examples": [
       "322727 Frame of Atiesh"
     ]
+  },
+  {
+    "material": "354680 Runed Sampling Vial",
+    "crafts": 1,
+    "examples": [
+      "354681 Filled Runed Sampling Vial"
+    ]
+  },
+  {
+    "material": "449572 Superior Inscription of the Archmage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "449573 Superior Inscription of the Brawler",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "449574 Major Inscription of the Archmage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "449575 Major Inscription of the Brawler",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "449576 Arcanum of the Archmage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "449577 Arcanum of the Brawler",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "449578 Arcanum of the Archmage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "449579 Arcanum of the Brawler",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "450002 Intact Vial of Lady Vashj",
@@ -4282,13 +8168,6 @@
     ]
   },
   {
-    "material": "450012 Frame of Thori'dal",
-    "crafts": 1,
-    "examples": [
-      "334334 Thori'dal, the Stars' Fury"
-    ]
-  },
-  {
     "material": "450011 The String of Time",
     "crafts": 1,
     "examples": [
@@ -4296,10 +8175,10 @@
     ]
   },
   {
-    "material": "450014 Frame of Thori'dal",
+    "material": "450012 Frame of Thori'dal",
     "crafts": 1,
     "examples": [
-      "1334334 Thori'dal, the Stars' Fury"
+      "334334 Thori'dal, the Stars' Fury"
     ]
   },
   {
@@ -4310,10 +8189,10 @@
     ]
   },
   {
-    "material": "450016 Frame of Thori'dal",
+    "material": "450014 Frame of Thori'dal",
     "crafts": 1,
     "examples": [
-      "234334 Thori'dal, the Stars' Fury"
+      "1334334 Thori'dal, the Stars' Fury"
     ]
   },
   {
@@ -4324,6 +8203,20 @@
     ]
   },
   {
+    "material": "450016 Frame of Thori'dal",
+    "crafts": 1,
+    "examples": [
+      "234334 Thori'dal, the Stars' Fury"
+    ]
+  },
+  {
+    "material": "457061 Commendation of Heroism",
+    "crafts": 1,
+    "examples": [
+      "43307 Conquest Points"
+    ]
+  },
+  {
     "material": "499179 Ancient Broken Leaf",
     "crafts": 1,
     "examples": [
@@ -4331,14 +8224,24 @@
     ]
   },
   {
-    "material": "558510 [UNUSED] Manzana caramelizada",
+    "material": "549570 Lesser Inscription of the Warrior",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "549571 Lesser Inscription of the Wizard",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "558511 [UNUSED] Algodon de azucar",
     "crafts": 1,
     "examples": [
       "558512 [UNUSED Gancho de golosinas"
     ]
   },
   {
-    "material": "558511 [UNUSED] Algodon de azucar",
+    "material": "558510 [UNUSED] Manzana caramelizada",
     "crafts": 1,
     "examples": [
       "558512 [UNUSED Gancho de golosinas"
@@ -4364,6 +8267,191 @@
     "examples": [
       "590052 Radiant Oshu'gun Diamond"
     ]
+  },
+  {
+    "material": "838873 Scroll of Enchant Weapon - Undaunted Might",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "838874 Scroll of Enchant Weapon - Faith",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "838875 Scroll of Enchant Cloak - Crushing Wave",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "901400 Scroll of Enchant Ring - Stamina",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "901402 Scroll of Enchant Ring - Resilience",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "901404 Scroll of Enchant Ring - Steadfast",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "901406 Scroll of Enchant Bracer - Constitution",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "901408 Scroll of Enchant Bracer - Steadfast",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911410 Scroll of Enchant Gloves - Constitution",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911412 Scroll of Enchant Cloak - Constitution",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911414 Scroll of Enchant Cloak - Steadfast",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911416 Scroll of Enchant Chest - Constitution",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911418 Scroll of Enchant Boots - Constitution",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "911420 Scroll of Enchant Boots - Steadfast",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967156 Mastercraft Flamescale Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967159 Mastercraft Devilsaur Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967162 Mastercraft Magescale Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967165 Mastercraft Scorpion Strike Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967168 Mastercraft Earth Warder Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967171 Mastercraft Riverscale Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967174 Mastercraft Mountainous Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967177 Mastercraft Deflecting Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967180 Mastercraft Roguish Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967183 Mastercraft Dancing Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967186 Mastercraft Magus Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967187 Cleric's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967189 Mastercraft Cleric's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967192 Mastercraft Warlord's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967195 Mastercraft Guardman's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967198 Fine Gold Magnification Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967201 Fine Mithril Sharpening Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967204 Fine Silver Prismatic Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967207 Focused Iron Sights Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967210 Calibrated Precision Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967213 Mastercraft Reflex Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "967225 Mastercraft Rampager's Cloak Lining",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "998530 Contestant's Armor Kit",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "1002017 Abyssal Spark",
@@ -4394,6 +8482,396 @@
     ]
   },
   {
+    "material": "1204021 Cobra Strike Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204022 Mastercraft Cobra Strike Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204023 Fel Strike Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204024 Mastercraft Fel Strike Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204025 Wind Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204026 Mastercraft Wind Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204027 True Strike Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204028 Mastercraft True Strike Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204029 Clefthoof Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204030 Mastercraft Clefthoof Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204031 Subtle Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204032 Mastercraft Subtle Gambeson",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204033 Hulking Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204034 Mastercraft Hulking Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204035 Blade Master's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204036 Mastercraft Blade Master's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204037 Agile Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204038 Mastercraft Agile Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204039 Eluding Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204040 Mastercraft Eluding Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204041 Scholar's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204042 Mastercraft Scholar's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204043 Priestly Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204044 Mastercraft Priestly Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204045 Champion's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204046 Mastercraft Champion's Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204047 Guarded Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204048 Mastercraft Guarded Belt Buckle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204049 Gnomish Magnification Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204050 Fine Gnomish Magnification Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204051 Gnomish Sharpening Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204052 Fine Gnomish Sharpening Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204053 Gnomish Prismatic Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204054 Fine Gnomish Prismatic Polish",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204055 Felfire Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204056 Focused Felfire Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204057 Sighted Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204058 Focused Sighted Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204059 Quickshot Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204060 Focused Quickshot Scope",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204125 Scroll of Enchant Weapon - Void Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204126 Scroll of Enchant Weapon - Overpowering Void Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204127 Scroll of Enchant Weapon - Dread Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204128 Scroll of Enchant Weapon - Overpowering Dread Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204129 Scroll of Enchant Weapon - Twisted Evoker",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204130 Scroll of Enchant Weapon - Overpowering Twisted Evoker",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204131 Scroll of Enchant Weapon - Twisted Onslaught",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204132 Scroll of Enchant Weapon - Overpowering Twisted Onslaught",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204133 Scroll of Enchant Weapon - Twisted Channeler",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204134 Scroll of Enchant Weapon - Overpowering Twisted Channeler",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204135 Scroll of Enchant Weapon - Twisted Omen Strikes",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204136 Scroll of Enchant Weapon - Overpowering Twisted Omen Strikes",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204137 Scroll of Enchant Weapon - Void Flows",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204138 Scroll of Enchant Weapon - Overpowering Void Flows",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204139 Scroll of Enchant Weapon - Void Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204140 Scroll of Enchant Weapon - Overpowering Void Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204141 Scroll of Enchant Weapon - Dread Precision",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204142 Scroll of Enchant Weapon - Overpowering Dread Precision",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204143 Scroll of Enchant Weapon - Twisted Crusader",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204144 Scroll of Enchant Weapon - Overpowering Twisted Crusader",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204165 Deep Gold Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204166 Engraved Deep Gold Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204167 Bloodshadow Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204168 Engraved Bloodshadow Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204169 Azureflame Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204170 Engraved Azureflame Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204171 Shadowgold Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204172 Engraved Shadowgold Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204173 Deep Azure Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204174 Engraved Deep Azure Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204175 Bloodflame Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204176 Engraved Bloodflame Twisted Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204177 Living Night Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204178 Engraved Living Night Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204179 Dawnstar Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204180 Engraved Dawnstar Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204181 Noble Talasite Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1204182 Engraved Noble Talasite Void Pendant",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "1303148 Shattered Sanguine Shard",
     "crafts": 1,
     "examples": [
@@ -4415,10 +8893,17 @@
     ]
   },
   {
-    "material": "1319464 Basalthane Mutagen Sample",
+    "material": "1318646 The Eye of Divinity",
     "crafts": 1,
     "examples": [
-      "1319465 Coalesced Magma Element"
+      "1318608 Benediction"
+    ]
+  },
+  {
+    "material": "1318724 Enchanted Black Dragon Sinew",
+    "crafts": 1,
+    "examples": [
+      "1318713 Rhok'delar, Longbow of the Ancient Keepers"
     ]
   },
   {
@@ -4429,11 +8914,116 @@
     ]
   },
   {
+    "material": "1319782 Inscription of the Conqueror",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319783 Inscription of the Avenger",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319784 Inscription of the Deathdealer",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319785 Inscription of the Stalker",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319786 Inscription of the Stormcaller",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319787 Inscription of the Enigma",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319788 Inscription of the Doomcaller",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319789 Inscription of the Oracle",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319790 Inscription of the Genesis",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319791 Inscription of the Warrior's Might",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319792 Inscription of the Syncretist's Vengeance",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319793 Inscription of the Syncretist's Blessing",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319794 Inscription of the Vodouisant's Danger",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319795 Inscription of the Prophetic Focus",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1319796 Inscription of the Animist's Embrace",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "1322726 Splinter of Atiesh",
     "crafts": 1,
     "examples": [
       "1322727 Frame of Atiesh"
     ]
+  },
+  {
+    "material": "1449572 Vindicator's Inscription of the Archmage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1449573 Vindicator's Inscription of the Brawler",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1449576 Vindicator's Arcanum of the Archmage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1449577 Vindicator's Arcanum of the Brawler",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1449578 Vindicator's of the Archmage",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "1449579 Vindicator's of the Brawler",
+    "crafts": 1,
+    "examples": []
   },
   {
     "material": "1450002 Intact Vial of Lady Vashj",
@@ -4450,11 +9040,9 @@
     ]
   },
   {
-    "material": "1703122 Frozen Giant's Tears",
+    "material": "1838875 Scroll of Enchant Cloak - Phoenix Fire",
     "crafts": 1,
-    "examples": [
-      "1703121 Frozen Light"
-    ]
+    "examples": []
   },
   {
     "material": "2010159 Bloodbound Core Forged Hidden Cache",
@@ -4702,6 +9290,11 @@
     ]
   },
   {
+    "material": "2038948 Scroll of Enchant Weapon - Witchdoctor",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "2967692 Bloodbound Core Forged Hidden Cache",
     "crafts": 1,
     "examples": [
@@ -4723,7 +9316,21 @@
     ]
   },
   {
+    "material": "6009380 Bloodforged Jang'thraze the Protector",
+    "crafts": 1,
+    "examples": [
+      "6009372 Bloodforged Sul'thraze the Lasher"
+    ]
+  },
+  {
     "material": "6009379 Bloodforged Sang'thraze the Deflector",
+    "crafts": 1,
+    "examples": [
+      "6009372 Bloodforged Sul'thraze the Lasher"
+    ]
+  },
+  {
+    "material": "6011086 Bloodforged Jang'thraze the Protector",
     "crafts": 1,
     "examples": [
       "6009372 Bloodforged Sul'thraze the Lasher"

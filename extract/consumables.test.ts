@@ -11,8 +11,10 @@ function fakeClient(
   spells: Record<number, Effect[]>,
   reqs: Record<number, Partial<Req>> = {},
   enchants: Record<number, { type: number; amount: number; arg: number }[]> = {},
+  names: Record<number, string> = {},
 ): ClientData {
   return {
+    spellName: (id: number) => names[id],
     spellEffects: (id: number) =>
       (spells[id] ?? []).map((e) => ({ aura: 0, misc: 0, miscB: 0, value: 0, triggerSpell: 0, target: 0, ...e })),
     spellRequirements: (id: number) =>
@@ -86,6 +88,36 @@ describe('consumables', () => {
       ],
     })
     expect(consumableEffects(client, groups, item(5, 22), 60)).toBeUndefined()
+  })
+
+  it("finds the buff of CoAC's own foods, which the Well Fed group doesn't list", () => {
+    const eating: Effect = { effect: 6, aura: 84, value: 50 }
+    const periodic = (triggerSpell: number): Effect => ({ effect: 6, aura: 23, triggerSpell })
+    const client = fakeClient(
+      {
+        // A buff eating leads to, one the food gives at once, and one that only regenerates.
+        900001: [eating, periodic(900002)],
+        900002: [statAura(2, 40)],
+        900003: [eating, statAura(0, 30)],
+        900004: [eating, periodic(900005)],
+        900005: [eating],
+        // Just food: health while seated, directly or through another spell.
+        900006: [eating, periodic(900007)],
+        900007: [eating],
+        // A stock food whose buff the group leaves out stays out.
+        50: [eating, { effect: 64, triggerSpell: 51 }],
+        51: [statAura(2, 12)],
+      },
+      {},
+      {},
+      { 900005: 'Well Fed', 900007: 'Food' },
+    )
+    const food = (spell: number) => consumableEffects(client, new Map(), item(5, spell), 60)
+    expect(food(900001)).toEqual({ kind: 'food', spell: 900002, effects: [{ target: 'stamina', value: 40 }] })
+    expect(food(900003)?.spell).toBe(900003)
+    expect(food(900004)?.spell).toBe(900005)
+    expect(food(900006)).toBeUndefined()
+    expect(food(50)).toBeUndefined()
   })
 
   it('keeps weapon oils with the weapons they fit, not lures or armor kits', () => {

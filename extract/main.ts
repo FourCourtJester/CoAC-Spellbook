@@ -43,6 +43,7 @@ import { auraLinks, readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
+import { blockedCrafts } from './blockedCrafts.ts'
 import { consumableEffects, readSpellGroups } from './consumables.ts'
 import { auraProc, readEnchantProcs, readSpellProcs } from './procs.ts'
 import { ENCHANT_TYPE_EQUIP_SPELL, enchantCrafts, enchantEffects, equipSpellStats, enchantShownText, enchantTarget, enchantsGear } from './enchants.ts'
@@ -754,19 +755,8 @@ async function main() {
   )
 
   // Crafts held back because a material has no known source anywhere: which materials, and how
-  // many gear crafts each blocks. Worth a look when it changes.
-  const blocked = new Map<number, Set<number>>()
-  for (const [item, list] of rawSources) {
-    for (const s of list) {
-      if (s.type !== 'crafted') continue
-      for (const r of s.reagents ?? []) {
-        if (rawSources.has(r.id)) continue
-        let set = blocked.get(r.id)
-        if (!set) blocked.set(r.id, (set = new Set()))
-        set.add(item)
-      }
-    }
-  }
+  // many crafts each blocks, itself or through what's made from it. Worth a look when it changes.
+  const blocked = blockedCrafts(rawSources)
   const gearIds = new Set(refs.keys())
   const blockedReport = [...blocked]
     .map(([material, crafted]) => ({
