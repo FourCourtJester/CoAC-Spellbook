@@ -36,6 +36,8 @@ export interface RawSource {
   quest?: number
   /** The item used to make this (a "Use:" item), which must itself be obtainable. */
   tool?: number
+  /** The recipe item that teaches this craft, which must itself be obtainable. */
+  recipe?: number
   /** For upgrades: the raid boss whose defeat opens the rank. */
   unlockedBy?: string
   /**
@@ -842,6 +844,7 @@ export async function collectSources(
           id: recipe.id,
           name: recipe.name,
           maps: [],
+          recipe: recipe.id,
           requires: [recipe.id, ...reagents.map((r) => r.id)],
           profession,
           skillRank: recipe.rank,
@@ -942,6 +945,7 @@ export async function collectSources(
         id: recipe.id,
         name: recipe.name,
         maps: [],
+        recipe: recipe.id,
         requires: [recipe.id],
         profession: crafting.skills[String(recipe.skill)]!,
         skillRank: recipe.rank,
@@ -1180,7 +1184,7 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
     for (const s of list) unique.set(`${s.id}:${s.difficulty ?? 0}:${s.via ?? ''}`, s)
     const deduped = [...unique.values()]
     if (deduped.length <= limit) {
-      for (const { requires: _requires, quest: _quest, tool: _tool, given: _given, gateMaps: _gateMaps, ...s } of deduped) {
+      for (const { requires: _requires, quest: _quest, tool: _tool, recipe: _recipe, given: _given, gateMaps: _gateMaps, ...s } of deduped) {
         out.push(s)
       }
     } else {

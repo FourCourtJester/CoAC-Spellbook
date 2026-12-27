@@ -35,4 +35,15 @@ describe('blockedCrafts', () => {
     ])
     expect(blockedCrafts(sources)).toEqual(new Map([[1, new Set([2])], [9, new Set([5, 6])]]))
   })
+
+  it('counts a craft against its recipe when nothing gives the recipe', () => {
+    const learned = (recipe: number): RawSource => ({ ...craft([4]), id: recipe, recipe })
+    const sources = new Map([
+      [2, [learned(9)]],
+      [3, [learned(8)]],
+      [4, [drop]],
+      [8, [drop]],
+    ])
+    expect(blockedCrafts(sources)).toEqual(new Map([[9, new Set([2])]]))
+  })
 })

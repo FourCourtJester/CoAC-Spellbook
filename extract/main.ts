@@ -754,7 +754,7 @@ async function main() {
     ) + '\n',
   )
 
-  // Crafts held back because a material has no known source anywhere: which materials, and how
+  // Crafts held back because a material or recipe has no known source anywhere: which ones, and how
   // many crafts each blocks, itself or through what's made from it. Worth a look when it changes.
   const blocked = blockedCrafts(rawSources)
   const gearIds = new Set(refs.keys())
@@ -767,7 +767,7 @@ async function main() {
     .sort((a, b) => b.crafts - a.crafts)
   writeFileSync('reports/blocked-crafts.json', JSON.stringify(blockedReport, null, 2) + '\n')
   log(
-    `${blockedReport.length} materials have no source, holding back crafts; see reports/blocked-crafts.json` +
+    `${blockedReport.length} materials and recipes have no source, holding back crafts; see reports/blocked-crafts.json` +
       (blockedReport.length ? ` (most: ${blockedReport.slice(0, 3).map((b) => `${b.material} x${b.crafts}`).join(', ')})` : ''),
   )
 

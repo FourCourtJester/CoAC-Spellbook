@@ -114,6 +114,22 @@ describe('createPhaseResolver', () => {
     expect(itemPhase(81)).toBe(Infinity)
   })
 
+  it('blocks crafts whose recipe has no source, unless there is another way or it is pinned', () => {
+    const taught = (recipe: number): RawSource => ({ type: 'crafted', id: recipe, name: 'Formula', maps: [], recipe, requires: [recipe] })
+    const s = new Map<number, RawSource[]>([
+      [70, [{ type: 'drop', id: 1, name: 'Boss', maps: [0] }]],
+      [80, [taught(70)]],
+      [81, [taught(999)]],
+      [82, [taught(999), { type: 'crafted', id: 5, name: 'Trainer', maps: [] }]],
+      [83, [taught(998)]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, new Map(), mapPhase, { overrides: { 'crafted:998': 1 } })
+    expect(itemPhase(80)).toBe(1)
+    expect(itemPhase(81)).toBe(Infinity)
+    expect(itemPhase(82)).toBe(1)
+    expect(itemPhase(83)).toBe(1)
+  })
+
   it('places a quest that asks for an item made from the item it hands out', () => {
     // A Taste of Flame: the quest gives a Stone of Relu (SHELL); using it makes the Filled
     // Cursed Ooze Jar (JAR) the quest asks for; the reward is REWARD.

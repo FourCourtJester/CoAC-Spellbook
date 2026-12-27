@@ -83,7 +83,7 @@ describe('collectSources', () => {
       extraSources: [354312, 354286, 15846].map((item) => ({ item, type: 'object' as const, name: 'Ancient Formula', maps: [0] })),
     })
     expect(sources.get(-355107)).toEqual([
-      { type: 'crafted', id: 354312, name: 'Leyline Research', maps: [], requires: [354312], profession: 'Enchanting', skillRank: 290 },
+      { type: 'crafted', id: 354312, name: 'Leyline Research', maps: [], recipe: 354312, requires: [354312], profession: 'Enchanting', skillRank: 290 },
     ])
     expect(sources.get(50)).toMatchObject([{ type: 'crafted', id: 354286, profession: 'Cooking', skillRank: 275 }])
     expect(sources.get(15409)).toMatchObject([{ type: 'crafted', name: 'Use: Salt Shaker' }])

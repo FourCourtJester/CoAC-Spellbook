@@ -329,6 +329,11 @@ craft unobtainable: that is what keeps CoAC's Sanguine and Bloodforged sets (Ess
 "Bloody ... Essence" raid materials) out until they can be made. Items CoAC has marked "Deprecated"
 in their names count as unobtainable.
 
+A **recipe** with no source anywhere holds its craft back the same way, unless the craft can also be
+learned another way (a trainer, a quest, another recipe). The craft comes back by itself once the
+server gives the recipe a source. If players have the recipe in game, add it to `extraSources`, or pin
+the craft with `"crafted:RECIPE_ID": 0` in `sourcePhases`.
+
 CoAC files some recipes as plain items instead of recipes (Leyline Research, which teaches Enchant
 2H Weapon - Leyline Conduit). An item that needs a profession and teaches a craft counts as a recipe
 whatever its class.
@@ -343,10 +348,10 @@ Divinity") likewise need that item to have a source. A quest that asks for an or
 quest item) with no source anywhere can't be completed either: that keeps out the Naxxramas tier 3
 exchange quests, which ask for Desecrated tokens nothing drops.
 
-After each extract, `reports/blocked-crafts.json` lists the materials with no source and how many
-crafts each holds back, itself or through what's made from it (Feralhide through Cured Feralhide).
-If a material there is actually obtainable in game, it's usually learned or gathered in a way the
-data doesn't record: add the craft to `extraCrafts` or the material to `extraSources`, or tell a
+After each extract, `reports/blocked-crafts.json` lists the materials and recipes with no source and how
+many crafts each holds back, itself or through what's made from it (Feralhide through Cured Feralhide).
+If something there is actually obtainable in game, it's usually learned or gathered in a way the
+data doesn't record: add the craft to `extraCrafts` or the material or recipe to `extraSources`, or tell a
 developer.
 
 A craft a class trainer teaches with no profession (`ReqSkillLine` 0) is credited to "Class
@@ -403,6 +408,11 @@ These are missing on purpose (as noted in Masterwork before the extraction moved
   was a roll on the random dungeon pool.
 - **The Held In Off-hand enchants and Enchant Bracer - Minor Health**: no source on the server as of
   2026-12-04.
+- **25 enchants and two consumables whose recipes have no source** on the server as of
+  live-2026-12-25. Among them: Enchant Cloak - Dragon Fire, Draconic Might and Blazing, the Expertise
+  enchants, Enchant Bracer - Superior Agility, the six Cloak Linings (the High-Risk black market
+  recipe drops skip exactly those), Radley's Scope, Mossflayer Armor Patch, Dirge's Nevermelt Ice
+  Cream and Brilliant Alchemist Oil. They return by themselves if the server adds a source.
 
 ## Icons
 
