@@ -1,5 +1,16 @@
 [
   {
+    "material": "1201031 Pattern: Battle Scarred Leather Straps (Sandworm Leather)",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967144 Perfect Battle Scarred Hide",
     "crafts": 259,
     "examples": [
@@ -22,7 +33,29 @@
     ]
   },
   {
+    "material": "1203853 Pattern: Battle Scarred Leather Straps (\tPlague Leather)",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967023 Perfect Plaguebat Leather",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203854 Pattern: Battle Scarred Leather Straps (\tBlack Dragonscale)",
     "crafts": 259,
     "examples": [
       "1201026 Battle Scarred Leather Straps",
@@ -44,7 +77,29 @@
     ]
   },
   {
+    "material": "1203855 Pattern: Battle Scarred Leather Straps (\tBlue Dragonscale)",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967029 Perfect Blue Dragonscale",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203856 Pattern: Battle Scarred Leather Straps (\tDevilsaur Leather)",
     "crafts": 259,
     "examples": [
       "1201026 Battle Scarred Leather Straps",
@@ -66,10 +121,32 @@
     ]
   },
   {
+    "material": "1203857 Pattern: Battle Scarred Leather Straps (\tYeti Leather)",
+    "crafts": 259,
+    "examples": [
+      "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967035 Perfect Yeti Leather",
     "crafts": 259,
     "examples": [
       "1201026 Battle Scarred Leather Straps",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1201032 Plans: Homicite Buckle",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
       "7010900 Sanguine Wristguards of Wrath",
       "7010901 Sanguine Belt of Wrath",
       "7010902 Sanguine Shoulderpads of Wrath",
@@ -99,7 +176,40 @@
     ]
   },
   {
+    "material": "1201033 Schematic: Homicite Buckle",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203858 Plans: Homicite Buckle (\tPlague Iron)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967041 Pure Plague Iron",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203859 Plans: Homicite Buckle (\tDragonsteel)",
     "crafts": 259,
     "examples": [
       "1201027 Homicite Buckle",
@@ -121,7 +231,29 @@
     ]
   },
   {
+    "material": "1203860 Plans: Homicite Buckle (\tLiving Iron)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967047 Pure Living Iron",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203861 Plans: Homicite Buckle (\tStar Metal)",
     "crafts": 259,
     "examples": [
       "1201027 Homicite Buckle",
@@ -143,10 +275,87 @@
     ]
   },
   {
+    "material": "1203862 Plans: Homicite Buckle (\tWintersteel)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967053 Pure Wintersteel",
     "crafts": 259,
     "examples": [
       "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203863 Schematics: Homicite Buckle (\tPlague Iron)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203864 Schematics: Homicite Buckle (\tDragonsteel)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203865 Schematics: Homicite Buckle (\tLiving Iron)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203866 Schematics: Homicite Buckle (\tStar Metal)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203867 Schematics: Homicite Buckle (\tWintersteel)",
+    "crafts": 259,
+    "examples": [
+      "1201027 Homicite Buckle",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1201034 Pattern: Profane Thread",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
       "7010900 Sanguine Wristguards of Wrath",
       "7010901 Sanguine Belt of Wrath",
       "7010902 Sanguine Shoulderpads of Wrath",
@@ -176,7 +385,29 @@
     ]
   },
   {
+    "material": "1203868 Pattern: Profane Thread (\tPlagueweave)",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967014 Interlaced Plagueweave",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203869 Pattern: Profane Thread (\tDragonweave Cloth)",
     "crafts": 259,
     "examples": [
       "1201028 Profane Thread",
@@ -198,7 +429,29 @@
     ]
   },
   {
+    "material": "1203870 Pattern: Profane Thread (\tScarlet Cloth)",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967008 Interlaced Scarlet Cloth",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203871 Pattern: Profane Thread (\tInfused Deadwind Cloth)",
     "crafts": 259,
     "examples": [
       "1201028 Profane Thread",
@@ -220,10 +473,32 @@
     ]
   },
   {
+    "material": "1203872 Pattern: Profane Thread (\tTwilight Cloth)",
+    "crafts": 259,
+    "examples": [
+      "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967002 Interlaced Twilight Cloth",
     "crafts": 259,
     "examples": [
       "1201028 Profane Thread",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1201036 Recipe: Sanguine Lacquer (Deep Desert Root)",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
       "7010900 Sanguine Wristguards of Wrath",
       "7010901 Sanguine Belt of Wrath",
       "7010902 Sanguine Shoulderpads of Wrath",
@@ -253,7 +528,29 @@
     ]
   },
   {
+    "material": "1203878 Recipe: Sanguine Lacquer (Necrotic Lotus)",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967077 Flourishing Necrotic Lotus",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203879 Recipe: Sanguine Lacquer (Corruption Cap)",
     "crafts": 259,
     "examples": [
       "1201030 Sanguine Lacquer",
@@ -275,6 +572,17 @@
     ]
   },
   {
+    "material": "1203880 Recipe: Sanguine Lacquer (Jurassic Bulb)",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967083 Flourishing Jurassic Bulp",
     "crafts": 259,
     "examples": [
@@ -286,7 +594,29 @@
     ]
   },
   {
+    "material": "1203881 Recipe: Sanguine Lacquer (Storm Frond)",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "967086 Flourishing Storm Frond",
+    "crafts": 259,
+    "examples": [
+      "1201030 Sanguine Lacquer",
+      "7010900 Sanguine Wristguards of Wrath",
+      "7010901 Sanguine Belt of Wrath",
+      "7010902 Sanguine Shoulderpads of Wrath",
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1203882 Recipe: Sanguine Lacquer (Winterbloom)",
     "crafts": 259,
     "examples": [
       "1201030 Sanguine Lacquer",
@@ -327,6 +657,28 @@
       "7010902 Sanguine Shoulderpads of Wrath",
       "7010905 Sanguine Grips of Wrath",
       "7010906 Sanguine Stompers of Wrath"
+    ]
+  },
+  {
+    "material": "11481 Plans: Refine Elementium",
+    "crafts": 170,
+    "examples": [
+      "18562 Elementium Ore",
+      "14357 Metalsmith's Elementium Upgrade Kit",
+      "14358 Technician's Elementium Upgrade Kit",
+      "14360 Clothier's Elementium Upgrade Kit",
+      "14361 Tanner's Elementium Upgrade Kit"
+    ]
+  },
+  {
+    "material": "16018 Schematic: Refine Elementium",
+    "crafts": 170,
+    "examples": [
+      "18562 Elementium Ore",
+      "14357 Metalsmith's Elementium Upgrade Kit",
+      "14358 Technician's Elementium Upgrade Kit",
+      "14360 Clothier's Elementium Upgrade Kit",
+      "14361 Tanner's Elementium Upgrade Kit"
     ]
   },
   {
@@ -457,12 +809,714 @@
     ]
   },
   {
+    "material": "7986 Plans: Ornate Mithril Breastplate",
+    "crafts": 3,
+    "examples": [
+      "7935 Ornate Mithril Breastplate",
+      "1152807 Ornate Mithril Breastplate",
+      "1152808 Ornate Mithril Breastplate"
+    ]
+  },
+  {
+    "material": "74274 Plans: Phantom Blade",
+    "crafts": 3,
+    "examples": [
+      "7961 Phantom Blade",
+      "1152849 Phantom Blade",
+      "1152850 Phantom Blade"
+    ]
+  },
+  {
+    "material": "72027 Pattern: Tough Scorpid Shoulders",
+    "crafts": 3,
+    "examples": [
+      "8207 Tough Scorpid Shoulders",
+      "1154571 Tough Scorpid Shoulders",
+      "1154572 Tough Scorpid Shoulders"
+    ]
+  },
+  {
+    "material": "72029 Pattern: Tough Scorpid Breastplate",
+    "crafts": 3,
+    "examples": [
+      "8203 Tough Scorpid Breastplate",
+      "1154526 Tough Scorpid Breastplate",
+      "1154527 Tough Scorpid Breastplate"
+    ]
+  },
+  {
+    "material": "72030 Pattern: Tough Scorpid Leggings",
+    "crafts": 3,
+    "examples": [
+      "8206 Tough Scorpid Leggings",
+      "1154577 Tough Scorpid Leggings",
+      "1154578 Tough Scorpid Leggings"
+    ]
+  },
+  {
+    "material": "72026 Pattern: Tough Scorpid Bracers",
+    "crafts": 3,
+    "examples": [
+      "8205 Tough Scorpid Bracers",
+      "1154535 Tough Scorpid Bracers",
+      "1154536 Tough Scorpid Bracers"
+    ]
+  },
+  {
+    "material": "72025 Pattern: Tough Scorpid Gloves",
+    "crafts": 3,
+    "examples": [
+      "8204 Tough Scorpid Gloves",
+      "1154538 Tough Scorpid Gloves",
+      "1154539 Tough Scorpid Gloves"
+    ]
+  },
+  {
+    "material": "72028 Pattern: Tough Scorpid Boots",
+    "crafts": 3,
+    "examples": [
+      "8209 Tough Scorpid Boots",
+      "1154556 Tough Scorpid Boots",
+      "1154557 Tough Scorpid Boots"
+    ]
+  },
+  {
+    "material": "72033 Pattern: Tough Scorpid Helm",
+    "crafts": 3,
+    "examples": [
+      "8208 Tough Scorpid Helm",
+      "1154580 Tough Scorpid Helm",
+      "1154581 Tough Scorpid Helm"
+    ]
+  },
+  {
+    "material": "45050 Formula: Smoking Heart of the Mountain",
+    "crafts": 3,
+    "examples": [
+      "11811 Smoking Heart of the Mountain",
+      "1158102 Smoking Heart of the Mountain",
+      "1158103 Smoking Heart of the Mountain"
+    ]
+  },
+  {
+    "material": "808961 Plans: Arcanite Spellreaver",
+    "crafts": 3,
+    "examples": [
+      "12784 Arcanite Reaper",
+      "1153062 Arcanite Reaper",
+      "1153063 Arcanite Reaper"
+    ]
+  },
+  {
     "material": "800405 Fel Blood",
     "crafts": 3,
     "examples": [
       "12360 Arcanite Bar",
       "14342 Mooncloth",
       "15409 Refined Deeprock Salt"
+    ]
+  },
+  {
+    "material": "14481 Pattern: Runecloth Gloves",
+    "crafts": 3,
+    "examples": [
+      "13863 Runecloth Gloves",
+      "1156188 Runecloth Gloves",
+      "1156189 Runecloth Gloves"
+    ]
+  },
+  {
+    "material": "14488 Pattern: Runecloth Boots",
+    "crafts": 3,
+    "examples": [
+      "13864 Runecloth Boots",
+      "1156206 Runecloth Boots",
+      "1156207 Runecloth Boots"
+    ]
+  },
+  {
+    "material": "29120 Pattern: Truefaith Vestments",
+    "crafts": 3,
+    "examples": [
+      "14154 Truefaith Vestments",
+      "1156272 Truefaith Vestments",
+      "1156273 Truefaith Vestments"
+    ]
+  },
+  {
+    "material": "78346 Pattern: Green Dragonscale Breastplate",
+    "crafts": 3,
+    "examples": [
+      "15045 Green Dragonscale Breastplate",
+      "1154613 Green Dragonscale Breastplate",
+      "1154614 Green Dragonscale Breastplate"
+    ]
+  },
+  {
+    "material": "78345 Pattern: Green Dragonscale Leggings",
+    "crafts": 3,
+    "examples": [
+      "15046 Green Dragonscale Leggings",
+      "1154634 Green Dragonscale Leggings",
+      "1154635 Green Dragonscale Leggings"
+    ]
+  },
+  {
+    "material": "15756 Pattern: Runic Leather Headband",
+    "crafts": 3,
+    "examples": [
+      "15094 Runic Leather Headband",
+      "1154697 Runic Leather Headband",
+      "1154698 Runic Leather Headband"
+    ]
+  },
+  {
+    "material": "15780 Pattern: Onyxia Scale Breastplate",
+    "crafts": 3,
+    "examples": [
+      "15141 Onyxia Scale Breastplate",
+      "1154760 Onyxia Scale Breastplate",
+      "1154761 Onyxia Scale Breastplate"
+    ]
+  },
+  {
+    "material": "20548 Pattern: Runed Stygian Belt",
+    "crafts": 3,
+    "examples": [
+      "20539 Runed Stygian Belt",
+      "1156344 Runed Stygian Belt",
+      "1156345 Runed Stygian Belt"
+    ]
+  },
+  {
+    "material": "20547 Pattern: Runed Stygian Boots",
+    "crafts": 3,
+    "examples": [
+      "20537 Runed Stygian Boots",
+      "1156347 Runed Stygian Boots",
+      "1156348 Runed Stygian Boots"
+    ]
+  },
+  {
+    "material": "20553 Plans: Darkrune Gauntlets",
+    "crafts": 3,
+    "examples": [
+      "20549 Darkrune Gauntlets",
+      "1153146 Darkrune Gauntlets",
+      "1153147 Darkrune Gauntlets"
+    ]
+  },
+  {
+    "material": "20555 Plans: Darkrune Helm",
+    "crafts": 3,
+    "examples": [
+      "20551 Darkrune Helm",
+      "1153149 Darkrune Helm",
+      "1153150 Darkrune Helm"
+    ]
+  },
+  {
+    "material": "20554 Plans: Darkrune Breastplate",
+    "crafts": 3,
+    "examples": [
+      "20550 Darkrune Breastplate",
+      "1153152 Darkrune Breastplate",
+      "1153153 Darkrune Breastplate"
+    ]
+  },
+  {
+    "material": "10814 Plans: Basalt Slammer",
+    "crafts": 3,
+    "examples": [
+      "10810 Basalt Slammer",
+      "10811 Basalt Slammer",
+      "10812 Basalt Slammer"
+    ]
+  },
+  {
+    "material": "10853 Plans: Runed Slag Axe",
+    "crafts": 3,
+    "examples": [
+      "10849 Runed Slag Axe",
+      "10850 Runed Slag Axe",
+      "10851 Runed Slag Axe"
+    ]
+  },
+  {
+    "material": "10866 Plans: Magma Windblade",
+    "crafts": 3,
+    "examples": [
+      "10862 Magma Windblade",
+      "10863 Magma Windblade",
+      "10864 Magma Windblade"
+    ]
+  },
+  {
+    "material": "10871 Plans: Luminous Flame Dagger",
+    "crafts": 3,
+    "examples": [
+      "10867 Luminous Flame Dagger",
+      "10868 Luminous Flame Dagger",
+      "10869 Luminous Flame Dagger"
+    ]
+  },
+  {
+    "material": "10876 Plans: Vol'karo, the Soul Forged",
+    "crafts": 3,
+    "examples": [
+      "10872 Vol'karo, the Soul Forged",
+      "10873 Vol'karo, the Soul Forged",
+      "10874 Vol'karo, the Soul Forged"
+    ]
+  },
+  {
+    "material": "10883 Formula: Elementium Dragonfire",
+    "crafts": 3,
+    "examples": [
+      "10879 Elementium Dragonfire",
+      "10880 Elementium Dragonfire",
+      "10881 Elementium Dragonfire"
+    ]
+  },
+  {
+    "material": "10888 Schematic: Moon Spirit Goggles",
+    "crafts": 3,
+    "examples": [
+      "10884 Moon Spirit Goggles",
+      "10885 Moon Spirit Goggles",
+      "10886 Moon Spirit Goggles"
+    ]
+  },
+  {
+    "material": "10893 Schematic: Shimmering Soul Goggles",
+    "crafts": 3,
+    "examples": [
+      "10889 Shimmering Soul Goggles",
+      "10890 Shimmering Soul Goggles",
+      "10891 Shimmering Soul Goggles"
+    ]
+  },
+  {
+    "material": "10931 Schematic: Primal Stalker Goggles",
+    "crafts": 3,
+    "examples": [
+      "10927 Primal Stalker Goggles",
+      "10928 Primal Stalker Goggles",
+      "10929 Primal Stalker Goggles"
+    ]
+  },
+  {
+    "material": "10936 Schematic: Dark Mojo Goggles",
+    "crafts": 3,
+    "examples": [
+      "10932 Dark Mojo Goggles",
+      "10933 Dark Mojo Goggles",
+      "10934 Dark Mojo Goggles"
+    ]
+  },
+  {
+    "material": "10945 Pattern: Felfire Cord",
+    "crafts": 3,
+    "examples": [
+      "10941 Felfire Cord",
+      "10942 Felfire Cord",
+      "10943 Felfire Cord"
+    ]
+  },
+  {
+    "material": "10950 Pattern: Lunaris Cord",
+    "crafts": 3,
+    "examples": [
+      "10946 Lunaris Cord",
+      "10947 Lunaris Cord",
+      "10948 Lunaris Cord"
+    ]
+  },
+  {
+    "material": "10955 Pattern: Felfire Boots",
+    "crafts": 3,
+    "examples": [
+      "10951 Felfire Boots",
+      "10952 Felfire Boots",
+      "10953 Felfire Boots"
+    ]
+  },
+  {
+    "material": "10970 Pattern: Lunaris Boots",
+    "crafts": 3,
+    "examples": [
+      "10966 Lunaris Boots",
+      "10967 Lunaris Boots",
+      "10968 Lunaris Boots"
+    ]
+  },
+  {
+    "material": "10975 Pattern: tailor cloth gloves caster (int,sp,crit,haste)",
+    "crafts": 3,
+    "examples": [
+      "10971 tailor cloth gloves caster (int,sp,crit,haste)",
+      "10972 tailor cloth gloves caster (int,sp,crit,haste)",
+      "10973 tailor cloth gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "material": "10996 Pattern: tailor cloth gloves healer (int,sp,spirit,haste)",
+    "crafts": 3,
+    "examples": [
+      "10992 tailor cloth gloves healer (int,sp,spirit,haste)",
+      "10993 tailor cloth gloves healer (int,sp,spirit,haste)",
+      "10994 tailor cloth gloves healer (int,sp,spirit,haste)"
+    ]
+  },
+  {
+    "material": "11009 Pattern: Felfire Bracers",
+    "crafts": 3,
+    "examples": [
+      "11005 Felfire Bracers",
+      "11006 Felfire Bracers",
+      "11007 Felfire Bracers"
+    ]
+  },
+  {
+    "material": "11014 Pattern: Lunaris Bracers",
+    "crafts": 3,
+    "examples": [
+      "11010 Lunaris Bracers",
+      "11011 Lunaris Bracers",
+      "11012 Lunaris Bracers"
+    ]
+  },
+  {
+    "material": "11035 Pattern: Wildweave Belt",
+    "crafts": 3,
+    "examples": [
+      "11031 Wildweave Belt",
+      "11032 Wildweave Belt",
+      "11033 Wildweave Belt"
+    ]
+  },
+  {
+    "material": "11048 Pattern: Duskhide Belt",
+    "crafts": 3,
+    "examples": [
+      "11044 Duskhide Belt",
+      "11045 Duskhide Belt",
+      "11046 Duskhide Belt"
+    ]
+  },
+  {
+    "material": "11053 Pattern: Wildweave Boots",
+    "crafts": 3,
+    "examples": [
+      "11049 Wildweave Boots",
+      "11050 Wildweave Boots",
+      "11051 Wildweave Boots"
+    ]
+  },
+  {
+    "material": "11076 Pattern: Duskhide Boots",
+    "crafts": 3,
+    "examples": [
+      "11072 Duskhide Boots",
+      "11073 Duskhide Boots",
+      "11074 Duskhide Boots"
+    ]
+  },
+  {
+    "material": "11092 Pattern: lw leather gloves caster (int,sp,mp5,crit)",
+    "crafts": 3,
+    "examples": [
+      "11088 lw leather gloves caster (int,sp,mp5,crit)",
+      "11089 lw leather gloves caster (int,sp,mp5,crit)",
+      "11090 lw leather gloves caster (int,sp,mp5,crit)"
+    ]
+  },
+  {
+    "material": "11097 Pattern: lw leather gloves agi (agi,crit,haste,stam)",
+    "crafts": 3,
+    "examples": [
+      "11093 lw leather gloves agi (agi,crit,haste,stam)",
+      "11094 lw leather gloves agi (agi,crit,haste,stam)",
+      "11095 lw leather gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "material": "11157 Pattern: Wildweave Bracers",
+    "crafts": 3,
+    "examples": [
+      "11153 Wildweave Bracers",
+      "11154 Wildweave Bracers",
+      "11155 Wildweave Bracers"
+    ]
+  },
+  {
+    "material": "11217 Pattern: Duskhide Bracers",
+    "crafts": 3,
+    "examples": [
+      "11213 Duskhide Bracers",
+      "11214 Duskhide Bracers",
+      "11215 Duskhide Bracers"
+    ]
+  },
+  {
+    "material": "11256 Pattern: Verdant Scale Belt",
+    "crafts": 3,
+    "examples": [
+      "11252 Verdant Scale Belt",
+      "11253 Verdant Scale Belt",
+      "11254 Verdant Scale Belt"
+    ]
+  },
+  {
+    "material": "11261 Pattern: Gleamscale Belt",
+    "crafts": 3,
+    "examples": [
+      "11257 Gleamscale Belt",
+      "11258 Gleamscale Belt",
+      "11259 Gleamscale Belt"
+    ]
+  },
+  {
+    "material": "11296 Pattern: Verdant Scale Boots",
+    "crafts": 3,
+    "examples": [
+      "11292 Verdant Scale Boots",
+      "11293 Verdant Scale Boots",
+      "11294 Verdant Scale Boots"
+    ]
+  },
+  {
+    "material": "11301 Pattern: Gleamscale Boots",
+    "crafts": 3,
+    "examples": [
+      "11297 Gleamscale Boots",
+      "11298 Gleamscale Boots",
+      "11299 Gleamscale Boots"
+    ]
+  },
+  {
+    "material": "11335 Pattern: lw mail gloves caster (int,sp,hit,crit)",
+    "crafts": 3,
+    "examples": [
+      "11331 lw mail gloves caster (int,sp,hit,crit)",
+      "11332 lw mail gloves caster (int,sp,hit,crit)",
+      "11333 lw mail gloves caster (int,sp,hit,crit)"
+    ]
+  },
+  {
+    "material": "11340 Pattern: lw mail gloves agi (agi,crit,haste,stam)",
+    "crafts": 3,
+    "examples": [
+      "11336 lw mail gloves agi (agi,crit,haste,stam)",
+      "11337 lw mail gloves agi (agi,crit,haste,stam)",
+      "11338 lw mail gloves agi (agi,crit,haste,stam)"
+    ]
+  },
+  {
+    "material": "11350 Pattern: Verdant Scale Bracers",
+    "crafts": 3,
+    "examples": [
+      "11346 Verdant Scale Bracers",
+      "11347 Verdant Scale Bracers",
+      "11348 Verdant Scale Bracers"
+    ]
+  },
+  {
+    "material": "11355 Pattern: Gleamscale Bracers",
+    "crafts": 3,
+    "examples": [
+      "11351 Gleamscale Bracers",
+      "11352 Gleamscale Bracers",
+      "11353 Gleamscale Bracers"
+    ]
+  },
+  {
+    "material": "11360 Plans: Soulforged Belt",
+    "crafts": 3,
+    "examples": [
+      "11356 Soulforged Belt",
+      "11357 Soulforged Belt",
+      "11358 Soulforged Belt"
+    ]
+  },
+  {
+    "material": "11376 Plans: Drakeforged Belt",
+    "crafts": 3,
+    "examples": [
+      "11372 Drakeforged Belt",
+      "11373 Drakeforged Belt",
+      "11374 Drakeforged Belt"
+    ]
+  },
+  {
+    "material": "11381 Plans: Soulforged Boots",
+    "crafts": 3,
+    "examples": [
+      "11377 Soulforged Boots",
+      "11378 Soulforged Boots",
+      "11379 Soulforged Boots"
+    ]
+  },
+  {
+    "material": "11400 Plans: Drakeforged Boots",
+    "crafts": 3,
+    "examples": [
+      "11396 Drakeforged Boots",
+      "11397 Drakeforged Boots",
+      "11398 Drakeforged Boots"
+    ]
+  },
+  {
+    "material": "11438 Plans: bs plate gloves caster (int,sp,crit,haste)",
+    "crafts": 3,
+    "examples": [
+      "11434 bs plate gloves caster (int,sp,crit,haste)",
+      "11435 bs plate gloves caster (int,sp,crit,haste)",
+      "11436 bs plate gloves caster (int,sp,crit,haste)"
+    ]
+  },
+  {
+    "material": "11451 Plans: bs plate gloves str (str,hit,haste,stam)",
+    "crafts": 3,
+    "examples": [
+      "11447 bs plate gloves str (str,hit,haste,stam)",
+      "11448 bs plate gloves str (str,hit,haste,stam)",
+      "11449 bs plate gloves str (str,hit,haste,stam)"
+    ]
+  },
+  {
+    "material": "11456 Plans: Soulforged Bracers",
+    "crafts": 3,
+    "examples": [
+      "11452 Soulforged Bracers",
+      "11453 Soulforged Bracers",
+      "11454 Soulforged Bracers"
+    ]
+  },
+  {
+    "material": "11461 Plans: Drakeforged Bracers",
+    "crafts": 3,
+    "examples": [
+      "11457 Drakeforged Bracers",
+      "11458 Drakeforged Bracers",
+      "11459 Drakeforged Bracers"
+    ]
+  },
+  {
+    "material": "403344 Pattern: Rattle Chain Cord",
+    "crafts": 3,
+    "examples": [
+      "403313 Rattle Chain Cord",
+      "403314 Rattle Chain Cord",
+      "403315 Rattle Chain Cord"
+    ]
+  },
+  {
+    "material": "403345 Pattern: Rattle Chain Boots",
+    "crafts": 3,
+    "examples": [
+      "403317 Rattle Chain Boots",
+      "403318 Rattle Chain Boots",
+      "403319 Rattle Chain Boots"
+    ]
+  },
+  {
+    "material": "403346 Pattern: Rattle Chain Guards",
+    "crafts": 3,
+    "examples": [
+      "403321 Rattle Chain Guards",
+      "403322 Rattle Chain Guards",
+      "403323 Rattle Chain Guards"
+    ]
+  },
+  {
+    "material": "403347 Plans: Dark Steel Belt",
+    "crafts": 3,
+    "examples": [
+      "403325 Dark Steel Belt",
+      "403326 Dark Steel Belt",
+      "403327 Dark Steel Belt"
+    ]
+  },
+  {
+    "material": "403348 Plans: Dark Steel Stompers",
+    "crafts": 3,
+    "examples": [
+      "403329 Dark Steel Stompers",
+      "403330 Dark Steel Stompers",
+      "403331 Dark Steel Stompers"
+    ]
+  },
+  {
+    "material": "403349 Plans: Dark Steel Wristguards",
+    "crafts": 3,
+    "examples": [
+      "403333 Dark Steel Wristguards",
+      "403334 Dark Steel Wristguards",
+      "403335 Dark Steel Wristguards"
+    ]
+  },
+  {
+    "material": "403350 Schematic: Swirling Molten Goggles",
+    "crafts": 3,
+    "examples": [
+      "403337 Swirling Molten Goggles",
+      "403338 Swirling Molten Goggles",
+      "403339 Swirling Molten Goggles"
+    ]
+  },
+  {
+    "material": "403372 new_bwl_addition_schematic_leather_tank_goggles",
+    "crafts": 3,
+    "examples": [
+      "403364 Soulstone Goggles",
+      "403365 Soulstone Goggles",
+      "403366 Soulstone Goggles"
+    ]
+  },
+  {
+    "material": "403373 Schematic: Shadowforged Elementium Goggles",
+    "crafts": 3,
+    "examples": [
+      "403368 Shadowforged Elementium Goggles",
+      "403369 Shadowforged Elementium Goggles",
+      "403370 Shadowforged Elementium Goggles"
+    ]
+  },
+  {
+    "material": "196694 Recipe: Defender's Philosopher Stone",
+    "crafts": 3,
+    "examples": [
+      "196690 Defender's Philosopher Stone",
+      "196698 Defender's Philosopher Stone",
+      "196699 Defender's Philosopher Stone"
+    ]
+  },
+  {
+    "material": "196695 Recipe: Wizard's Philosopher Stone",
+    "crafts": 3,
+    "examples": [
+      "196691 Wizard's Philosopher Stone",
+      "196703 Wizard's Philosopher Stone",
+      "196704 Wizard's Philosopher Stone"
+    ]
+  },
+  {
+    "material": "196696 Recipe: Cleric's Philosopher Stone",
+    "crafts": 3,
+    "examples": [
+      "196692 Cleric's Philosopher Stone",
+      "196705 Cleric's Philosopher Stone",
+      "196706 Cleric's Philosopher Stone"
+    ]
+  },
+  {
+    "material": "196697 Recipe: Slayer's Philosopher Stone",
+    "crafts": 3,
+    "examples": [
+      "196693 Slayer's Philosopher Stone",
+      "196707 Slayer's Philosopher Stone",
+      "196708 Slayer's Philosopher Stone"
     ]
   },
   {
@@ -679,6 +1733,13 @@
     "examples": [
       "22132 Ironforge Gift Collection",
       "22287 Parcel of Cards"
+    ]
+  },
+  {
+    "material": "510608 Schematic: Radley's Special Scope",
+    "crafts": 2,
+    "examples": [
+      "400548 Radley's Scope"
     ]
   },
   {
@@ -1692,6 +2753,20 @@
     ]
   },
   {
+    "material": "13477 Recipe: Superior Mana Potion",
+    "crafts": 1,
+    "examples": [
+      "13443 Superior Mana Potion"
+    ]
+  },
+  {
+    "material": "13480 Recipe: Major Healing Potion",
+    "crafts": 1,
+    "examples": [
+      "13446 Major Healing Potion"
+    ]
+  },
+  {
     "material": "8365 Raw Mithril Head Trout",
     "crafts": 1,
     "examples": [
@@ -1706,10 +2781,45 @@
     ]
   },
   {
+    "material": "1378285 Recipe: Freshly Brewed Firewater",
+    "crafts": 1,
+    "examples": [
+      "12820 Winterfall Firewater"
+    ]
+  },
+  {
     "material": "354299 Pure Frostfire Water",
     "crafts": 1,
     "examples": [
       "12820 Winterfall Firewater"
+    ]
+  },
+  {
+    "material": "1380285 Recipe: Freshly Brewed Firewater",
+    "crafts": 1,
+    "examples": [
+      "12820 Winterfall Firewater"
+    ]
+  },
+  {
+    "material": "1388263 Recipe: Freshly Brewed Firewater",
+    "crafts": 1,
+    "examples": [
+      "12820 Winterfall Firewater"
+    ]
+  },
+  {
+    "material": "16042 Schematic: Thorium Widget",
+    "crafts": 1,
+    "examples": [
+      "15994 Thorium Widget"
+    ]
+  },
+  {
+    "material": "18651 Schematic: Truesilver Transformer",
+    "crafts": 1,
+    "examples": [
+      "18631 Truesilver Transformer"
     ]
   },
   {
@@ -1724,6 +2834,13 @@
     "crafts": 1,
     "examples": [
       "375250 Rune of Descension"
+    ]
+  },
+  {
+    "material": "16020 Manual: Refine Elementium Ore",
+    "crafts": 1,
+    "examples": [
+      "18562 Elementium Ore"
     ]
   },
   {
@@ -1804,10 +2921,24 @@
     ]
   },
   {
+    "material": "354081 Recipe: Fairbreeze Feast",
+    "crafts": 1,
+    "examples": [
+      "354079 Fairbreeze Feast"
+    ]
+  },
+  {
     "material": "354080 Dragonhawk Meat",
     "crafts": 1,
     "examples": [
       "354079 Fairbreeze Feast"
+    ]
+  },
+  {
+    "material": "666605 Recipe: Sizzling Potion",
+    "crafts": 1,
+    "examples": [
+      "515542 Sizzling Potion"
     ]
   },
   {
@@ -1895,6 +3026,69 @@
     ]
   },
   {
+    "material": "6003 Recipe: Potion of Spell Power",
+    "crafts": 1,
+    "examples": [
+      "6002 Potion of Spell Power"
+    ]
+  },
+  {
+    "material": "6005 Recipe: Potency Potion",
+    "crafts": 1,
+    "examples": [
+      "6004 Potency Potion"
+    ]
+  },
+  {
+    "material": "6007 Recipe: Potion of Lesser Haste",
+    "crafts": 1,
+    "examples": [
+      "6006 Potion of Lesser Haste"
+    ]
+  },
+  {
+    "material": "6009 Recipe: Warding Potion",
+    "crafts": 1,
+    "examples": [
+      "6008 Warding Potion"
+    ]
+  },
+  {
+    "material": "6021 Recipe: Antivenom Serum",
+    "crafts": 1,
+    "examples": [
+      "6014 Disease Cleansing Potion"
+    ]
+  },
+  {
+    "material": "6015 Recipe: Disease Cleansing Potion",
+    "crafts": 1,
+    "examples": [
+      "6014 Disease Cleansing Potion"
+    ]
+  },
+  {
+    "material": "6019 Recipe: Decursive Potion",
+    "crafts": 1,
+    "examples": [
+      "6018 Decursive Potion"
+    ]
+  },
+  {
+    "material": "666604 Recipe: Vampiric Blood Potion",
+    "crafts": 1,
+    "examples": [
+      "716756 Vampiric Blood"
+    ]
+  },
+  {
+    "material": "339080 Recipe: Greater Detect Invisibility Potion",
+    "crafts": 1,
+    "examples": [
+      "339073 Elixir of Greater Detect Invisibility"
+    ]
+  },
+  {
     "material": "142347 Bloodforged Staff of Conjuring",
     "crafts": 1,
     "examples": [
@@ -1930,6 +3124,27 @@
     ]
   },
   {
+    "material": "354310 Recipe: Miru Berry Wine",
+    "crafts": 1,
+    "examples": [
+      "354311 Miru Berry Wine"
+    ]
+  },
+  {
+    "material": "7678 Recipe: Thistle Tea",
+    "crafts": 1,
+    "examples": [
+      "7676 Thistle Tea"
+    ]
+  },
+  {
+    "material": "44851 Thanksgiving Cookbook",
+    "crafts": 1,
+    "examples": [
+      "13851 Hot Wolf Ribs"
+    ]
+  },
+  {
     "material": "13754 Raw Glossy Mightfish",
     "crafts": 1,
     "examples": [
@@ -1948,6 +3163,13 @@
     "crafts": 1,
     "examples": [
       "13930 Filet of Redgill"
+    ]
+  },
+  {
+    "material": "813945 Recipe: Nightfin Soup",
+    "crafts": 1,
+    "examples": [
+      "13931 Nightfin Soup"
     ]
   },
   {
@@ -2007,10 +3229,24 @@
     ]
   },
   {
+    "material": "100581 Recipe: Seared Cunning Carp",
+    "crafts": 1,
+    "examples": [
+      "100583 Seared Cunning Carp"
+    ]
+  },
+  {
     "material": "100579 Cunning Carp",
     "crafts": 1,
     "examples": [
       "100583 Seared Cunning Carp"
+    ]
+  },
+  {
+    "material": "100610 Recipe: Ghostly Goulash",
+    "crafts": 1,
+    "examples": [
+      "100597 Ghostly Goulash"
     ]
   },
   {
@@ -2021,10 +3257,24 @@
     ]
   },
   {
+    "material": "100611 Recipe: Hydra Scale Soup",
+    "crafts": 1,
+    "examples": [
+      "100598 Hydra Scale Soup"
+    ]
+  },
+  {
     "material": "100585 Large Hydra Scale",
     "crafts": 1,
     "examples": [
       "100598 Hydra Scale Soup"
+    ]
+  },
+  {
+    "material": "100612 Recipe: Silithid Snack",
+    "crafts": 1,
+    "examples": [
+      "100599 Silithid Snack"
     ]
   },
   {
@@ -2035,10 +3285,31 @@
     ]
   },
   {
+    "material": "100613 Recipe: Dirge's Nevermelt Ice Cream",
+    "crafts": 1,
+    "examples": [
+      "100601 Dirge's Nevermelt Ice Cream"
+    ]
+  },
+  {
+    "material": "100615 Recipe: Crispy Pterrordax Wing",
+    "crafts": 1,
+    "examples": [
+      "100603 Crispy Pterrordax Wing"
+    ]
+  },
+  {
     "material": "100590 Pterrordax Wing",
     "crafts": 1,
     "examples": [
       "100603 Crispy Pterrordax Wing"
+    ]
+  },
+  {
+    "material": "100616 Recipe: Hearty Stegodon Stew",
+    "crafts": 1,
+    "examples": [
+      "100604 Hearty Stegodon Stew"
     ]
   },
   {
@@ -2049,10 +3320,24 @@
     ]
   },
   {
+    "material": "100617 Recipe: Rubbed Ravasaur Ribs",
+    "crafts": 1,
+    "examples": [
+      "100605 Rubbed Ravasaur Ribs"
+    ]
+  },
+  {
     "material": "100592 Ravasaur Ribs",
     "crafts": 1,
     "examples": [
       "100605 Rubbed Ravasaur Ribs"
+    ]
+  },
+  {
+    "material": "100618 Recipe: Steamed Makrinni Claw",
+    "crafts": 1,
+    "examples": [
+      "100606 Steamed Makrinni Claw"
     ]
   },
   {
@@ -2063,10 +3348,24 @@
     ]
   },
   {
+    "material": "100619 Recipe: Hippogryph Steak",
+    "crafts": 1,
+    "examples": [
+      "100607 Hippogryph Steak"
+    ]
+  },
+  {
     "material": "100594 Hippogryph Meat",
     "crafts": 1,
     "examples": [
       "100607 Hippogryph Steak"
+    ]
+  },
+  {
+    "material": "100620 Recipe: Chillwind Flank Steak",
+    "crafts": 1,
+    "examples": [
+      "100608 Chillwind Flank Steak"
     ]
   },
   {
@@ -2081,6 +3380,62 @@
     "crafts": 1,
     "examples": [
       "967579 Fused Heightened Wontons"
+    ]
+  },
+  {
+    "material": "422692 Plans: Elementium Reinforced Shield Spike",
+    "crafts": 1,
+    "examples": [
+      "422645 Elementium Reinforced Shield Spike"
+    ]
+  },
+  {
+    "material": "510145 Pattern: Mossflayer Armor Patch",
+    "crafts": 1,
+    "examples": [
+      "654294 Mossflayer Armor Patch"
+    ]
+  },
+  {
+    "material": "967293 Pattern: Chain Cloak Lining",
+    "crafts": 1,
+    "examples": [
+      "967215 Chain Cloak Lining"
+    ]
+  },
+  {
+    "material": "967296 Pattern: Sustaining Cloak Lining",
+    "crafts": 1,
+    "examples": [
+      "967218 Sustaining Cloak Lining"
+    ]
+  },
+  {
+    "material": "967299 Pattern: Flowing Cloak Lining",
+    "crafts": 1,
+    "examples": [
+      "967221 Flowing Cloak Lining"
+    ]
+  },
+  {
+    "material": "967302 Pattern: Rampager's Cloak Lining",
+    "crafts": 1,
+    "examples": [
+      "967224 Rampager's Cloak Lining"
+    ]
+  },
+  {
+    "material": "967305 Pattern: Absorptive Cloak Lining",
+    "crafts": 1,
+    "examples": [
+      "967227 Absorptive Cloak Lining"
+    ]
+  },
+  {
+    "material": "967308 Pattern: Nimble Cloak Lining",
+    "crafts": 1,
+    "examples": [
+      "967230 Nimble Cloak Lining"
     ]
   },
   {
@@ -2189,10 +3544,108 @@
     ]
   },
   {
+    "material": "100623 Recipe: Transmute Arcanite",
+    "crafts": 1,
+    "examples": [
+      "12360 Arcanite Bar"
+    ]
+  },
+  {
+    "material": "100624 Pattern: Mooncloth",
+    "crafts": 1,
+    "examples": [
+      "14342 Mooncloth"
+    ]
+  },
+  {
+    "material": "16041 Schematic: Thorium Grenade",
+    "crafts": 1,
+    "examples": [
+      "15993 Thorium Grenade"
+    ]
+  },
+  {
+    "material": "16047 Schematic: Thorium Tube",
+    "crafts": 1,
+    "examples": [
+      "16000 Thorium Tube"
+    ]
+  },
+  {
     "material": "39303 Swift Flying Carpet",
     "crafts": 1,
     "examples": [
       "44554 Flying Carpet"
+    ]
+  },
+  {
+    "material": "403362 Schematic: Elementium Arrows",
+    "crafts": 1,
+    "examples": [
+      "403360 Elementium Arrows"
+    ]
+  },
+  {
+    "material": "403363 Schematic: Elementium Bullets",
+    "crafts": 1,
+    "examples": [
+      "403361 Elementium Bullets"
+    ]
+  },
+  {
+    "material": "16015 Schematic: Fiery Elementium Bomb",
+    "crafts": 1,
+    "examples": [
+      "16012 Fiery Elementium Bomb"
+    ]
+  },
+  {
+    "material": "16090 Schematic: Shadowforged Elementium Bomb",
+    "crafts": 1,
+    "examples": [
+      "16021 Shadowforged Elementium Bomb"
+    ]
+  },
+  {
+    "material": "16881 Schematic: Arcane Elementium Bomb",
+    "crafts": 1,
+    "examples": [
+      "16874 Arcane Elementium Bomb"
+    ]
+  },
+  {
+    "material": "16016 Schematic: Frozen Elementium Bomb",
+    "crafts": 1,
+    "examples": [
+      "16013 Frozen Elementium Bomb"
+    ]
+  },
+  {
+    "material": "16017 Schematic: Acidic Elementium Bomb",
+    "crafts": 1,
+    "examples": [
+      "16014 Acidic Elementium Bomb"
+    ]
+  },
+  {
+    "material": "16019 Schematic: Shadow Elementium Bomb",
+    "crafts": 1,
+    "examples": [
+      "16014 Acidic Elementium Bomb"
+    ]
+  },
+  {
+    "material": "420756 Formula: Brilliant Alchemist Oil",
+    "crafts": 1,
+    "examples": [
+      "420749 Brilliant Alchemist Oil"
+    ]
+  },
+  {
+    "material": "1201063 Plans: Sanguine Wristguards of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010900 Sanguine Wristguards of Wrath"
     ]
   },
   {
@@ -2203,10 +3656,24 @@
     ]
   },
   {
+    "material": "1201064 Plans: Sanguine Belt of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010901 Sanguine Belt of Wrath"
+    ]
+  },
+  {
     "material": "6010901 Bloodforged Belt of Wrath",
     "crafts": 1,
     "examples": [
       "7010901 Sanguine Belt of Wrath"
+    ]
+  },
+  {
+    "material": "1201065 Plans: Sanguine Shoulderpads of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010902 Sanguine Shoulderpads of Wrath"
     ]
   },
   {
@@ -2217,10 +3684,24 @@
     ]
   },
   {
+    "material": "1201066 Plans: Sanguine Grips of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
     "material": "6010905 Bloodforged Grips of Wrath",
     "crafts": 1,
     "examples": [
       "7010905 Sanguine Grips of Wrath"
+    ]
+  },
+  {
+    "material": "1201067 Plans: Sanguine Stompers of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010906 Sanguine Stompers of Wrath"
     ]
   },
   {
@@ -2231,10 +3712,24 @@
     ]
   },
   {
+    "material": "1201068 Plans: Sanguine Chestplate of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7010907 Sanguine Chestplate of Wrath"
+    ]
+  },
+  {
     "material": "6010907 Bloodforged Chestplate of Wrath",
     "crafts": 1,
     "examples": [
       "7010907 Sanguine Chestplate of Wrath"
+    ]
+  },
+  {
+    "material": "1201069 Plans: Sanguine Judgement Bindings",
+    "crafts": 1,
+    "examples": [
+      "7016951 Sanguine Judgement Bindings"
     ]
   },
   {
@@ -2245,10 +3740,24 @@
     ]
   },
   {
+    "material": "1201070 Plans: Sanguine Judgement Belt",
+    "crafts": 1,
+    "examples": [
+      "7016952 Sanguine Judgement Belt"
+    ]
+  },
+  {
     "material": "6016952 Bloodforged Judgement Belt",
     "crafts": 1,
     "examples": [
       "7016952 Sanguine Judgement Belt"
+    ]
+  },
+  {
+    "material": "1201071 Plans: Sanguine Judgement Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016953 Sanguine Judgement Spaulders"
     ]
   },
   {
@@ -2259,10 +3768,24 @@
     ]
   },
   {
+    "material": "1201072 Plans: Sanguine Judgement Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016956 Sanguine Judgement Gauntlets"
+    ]
+  },
+  {
     "material": "6016956 Bloodforged Judgement Gauntlets",
     "crafts": 1,
     "examples": [
       "7016956 Sanguine Judgement Gauntlets"
+    ]
+  },
+  {
+    "material": "1201073 Plans: Sanguine Judgement Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7016957 Sanguine Judgement Sabatons"
     ]
   },
   {
@@ -2273,10 +3796,24 @@
     ]
   },
   {
+    "material": "1201074 Plans: Sanguine Judgement Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7016958 Sanguine Judgement Breastplate"
+    ]
+  },
+  {
     "material": "6016958 Bloodforged Judgement Breastplate",
     "crafts": 1,
     "examples": [
       "7016958 Sanguine Judgement Breastplate"
+    ]
+  },
+  {
+    "material": "1201075 Plans: Sanguine Bracelets of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016959 Sanguine Bracelets of Wrath"
     ]
   },
   {
@@ -2287,10 +3824,24 @@
     ]
   },
   {
+    "material": "1201076 Plans: Sanguine Waistband of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016960 Sanguine Waistband of Wrath"
+    ]
+  },
+  {
     "material": "6016960 Bloodforged Waistband of Wrath",
     "crafts": 1,
     "examples": [
       "7016960 Sanguine Waistband of Wrath"
+    ]
+  },
+  {
+    "material": "1201077 Plans: Sanguine Pauldrons of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016961 Sanguine Pauldrons of Wrath"
     ]
   },
   {
@@ -2301,10 +3852,24 @@
     ]
   },
   {
+    "material": "1201078 Plans: Sanguine Gauntlets of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016964 Sanguine Gauntlets of Wrath"
+    ]
+  },
+  {
     "material": "6016964 Bloodforged Gauntlets of Wrath",
     "crafts": 1,
     "examples": [
       "7016964 Sanguine Gauntlets of Wrath"
+    ]
+  },
+  {
+    "material": "1201079 Plans: Sanguine Sabatons of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016965 Sanguine Sabatons of Wrath"
     ]
   },
   {
@@ -2315,10 +3880,24 @@
     ]
   },
   {
+    "material": "1201080 Plans: Sanguine Breastplate of Wrath",
+    "crafts": 1,
+    "examples": [
+      "7016966 Sanguine Breastplate of Wrath"
+    ]
+  },
+  {
     "material": "6016966 Bloodforged Breastplate of Wrath",
     "crafts": 1,
     "examples": [
       "7016966 Sanguine Breastplate of Wrath"
+    ]
+  },
+  {
+    "material": "1201081 Pattern: Sanguine Stormrage Chestguard",
+    "crafts": 1,
+    "examples": [
+      "7016897 Sanguine Stormrage Chestguard"
     ]
   },
   {
@@ -2329,10 +3908,24 @@
     ]
   },
   {
+    "material": "1201082 Pattern: Sanguine Stormrage Boots",
+    "crafts": 1,
+    "examples": [
+      "7016898 Sanguine Stormrage Boots"
+    ]
+  },
+  {
     "material": "6016898 Bloodforged Stormrage Boots",
     "crafts": 1,
     "examples": [
       "7016898 Sanguine Stormrage Boots"
+    ]
+  },
+  {
+    "material": "1201083 Pattern: Sanguine Stormrage Handguards",
+    "crafts": 1,
+    "examples": [
+      "7016899 Sanguine Stormrage Handguards"
     ]
   },
   {
@@ -2343,10 +3936,24 @@
     ]
   },
   {
+    "material": "1201084 Pattern: Sanguine Stormrage Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7016902 Sanguine Stormrage Pauldrons"
+    ]
+  },
+  {
     "material": "6016902 Bloodforged Stormrage Pauldrons",
     "crafts": 1,
     "examples": [
       "7016902 Sanguine Stormrage Pauldrons"
+    ]
+  },
+  {
+    "material": "1201085 Pattern: Sanguine Stormrage Belt",
+    "crafts": 1,
+    "examples": [
+      "7016903 Sanguine Stormrage Belt"
     ]
   },
   {
@@ -2357,10 +3964,24 @@
     ]
   },
   {
+    "material": "1201086 Pattern: Sanguine Stormrage Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016904 Sanguine Stormrage Bracers"
+    ]
+  },
+  {
     "material": "6016904 Bloodforged Stormrage Bracers",
     "crafts": 1,
     "examples": [
       "7016904 Sanguine Stormrage Bracers"
+    ]
+  },
+  {
+    "material": "1201087 Pattern: Sanguine Bloodfang Chestpiece",
+    "crafts": 1,
+    "examples": [
+      "7016905 Sanguine Bloodfang Chestpiece"
     ]
   },
   {
@@ -2371,10 +3992,24 @@
     ]
   },
   {
+    "material": "1201088 Pattern: Sanguine Bloodfang Boots",
+    "crafts": 1,
+    "examples": [
+      "7016906 Sanguine Bloodfang Boots"
+    ]
+  },
+  {
     "material": "6016906 Bloodforged Bloodfang Boots",
     "crafts": 1,
     "examples": [
       "7016906 Sanguine Bloodfang Boots"
+    ]
+  },
+  {
+    "material": "1201089 Pattern: Sanguine Bloodfang Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016907 Sanguine Bloodfang Gloves"
     ]
   },
   {
@@ -2385,10 +4020,24 @@
     ]
   },
   {
+    "material": "1201090 Pattern: Sanguine Bloodfang Belt",
+    "crafts": 1,
+    "examples": [
+      "7016910 Sanguine Bloodfang Belt"
+    ]
+  },
+  {
     "material": "6016910 Bloodforged Bloodfang Belt",
     "crafts": 1,
     "examples": [
       "7016910 Sanguine Bloodfang Belt"
+    ]
+  },
+  {
+    "material": "1201091 Pattern: Sanguine Bloodfang Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016911 Sanguine Bloodfang Bracers"
     ]
   },
   {
@@ -2399,10 +4048,24 @@
     ]
   },
   {
+    "material": "1201092 Pattern: Sanguine Bloodfang Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016832 Sanguine Bloodfang Spaulders"
+    ]
+  },
+  {
     "material": "6016832 Bloodforged Bloodfang Spaulders",
     "crafts": 1,
     "examples": [
       "7016832 Sanguine Bloodfang Spaulders"
+    ]
+  },
+  {
+    "material": "1201093 Pattern: Sanguine Dragonstalker's Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016935 Sanguine Dragonstalker's Bracers"
     ]
   },
   {
@@ -2413,10 +4076,24 @@
     ]
   },
   {
+    "material": "1201094 Pattern: Sanguine Dragonstalker's Belt",
+    "crafts": 1,
+    "examples": [
+      "7016936 Sanguine Dragonstalker's Belt"
+    ]
+  },
+  {
     "material": "6016936 Bloodforged Dragonstalker's Belt",
     "crafts": 1,
     "examples": [
       "7016936 Sanguine Dragonstalker's Belt"
+    ]
+  },
+  {
+    "material": "1201095 Pattern: Sanguine Dragonstalker's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016937 Sanguine Dragonstalker's Spaulders"
     ]
   },
   {
@@ -2427,10 +4104,24 @@
     ]
   },
   {
+    "material": "1201096 Pattern: Sanguine Dragonstalker's Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016940 Sanguine Dragonstalker's Gauntlets"
+    ]
+  },
+  {
     "material": "6016940 Bloodforged Dragonstalker's Gauntlets",
     "crafts": 1,
     "examples": [
       "7016940 Sanguine Dragonstalker's Gauntlets"
+    ]
+  },
+  {
+    "material": "1201097 Pattern: Sanguine Dragonstalker's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7016941 Sanguine Dragonstalker's Greaves"
     ]
   },
   {
@@ -2441,10 +4132,24 @@
     ]
   },
   {
+    "material": "1201098 Pattern: Sanguine Dragonstalker's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7016942 Sanguine Dragonstalker's Breastplate"
+    ]
+  },
+  {
     "material": "6016942 Bloodforged Dragonstalker's Breastplate",
     "crafts": 1,
     "examples": [
       "7016942 Sanguine Dragonstalker's Breastplate"
+    ]
+  },
+  {
+    "material": "1201099 Pattern: Sanguine Bracers of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016943 Sanguine Bracers of Ten Storms"
     ]
   },
   {
@@ -2455,10 +4160,24 @@
     ]
   },
   {
+    "material": "1201100 Pattern: Sanguine Belt of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016944 Sanguine Belt of Ten Storms"
+    ]
+  },
+  {
     "material": "6016944 Bloodforged Belt of Ten Storms",
     "crafts": 1,
     "examples": [
       "7016944 Sanguine Belt of Ten Storms"
+    ]
+  },
+  {
+    "material": "1201101 Pattern: Sanguine Epaulets of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016945 Sanguine Epaulets of Ten Storms"
     ]
   },
   {
@@ -2469,10 +4188,24 @@
     ]
   },
   {
+    "material": "1201102 Pattern: Sanguine Gauntlets of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016948 Sanguine Gauntlets of Ten Storms"
+    ]
+  },
+  {
     "material": "6016948 Bloodforged Gloves of Ten Storms",
     "crafts": 1,
     "examples": [
       "7016948 Sanguine Gauntlets of Ten Storms"
+    ]
+  },
+  {
+    "material": "1201103 Pattern: Sanguine Greaves of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016949 Sanguine Greaves of Ten Storms"
     ]
   },
   {
@@ -2483,10 +4216,24 @@
     ]
   },
   {
+    "material": "1201104 Pattern: Sanguine Breastplate of Ten Storms",
+    "crafts": 1,
+    "examples": [
+      "7016950 Sanguine Breastplate of Ten Storms"
+    ]
+  },
+  {
     "material": "6016950 Bloodforged Breastplate of Ten Storms",
     "crafts": 1,
     "examples": [
       "7016950 Sanguine Breastplate of Ten Storms"
+    ]
+  },
+  {
+    "material": "1201105 Pattern: Sanguine Netherwind Boots",
+    "crafts": 1,
+    "examples": [
+      "7016912 Sanguine Netherwind Boots"
     ]
   },
   {
@@ -2497,10 +4244,24 @@
     ]
   },
   {
+    "material": "1201106 Pattern: Sanguine Netherwind Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016913 Sanguine Netherwind Gloves"
+    ]
+  },
+  {
     "material": "6016913 Bloodforged Netherwind Gloves",
     "crafts": 1,
     "examples": [
       "7016913 Sanguine Netherwind Gloves"
+    ]
+  },
+  {
+    "material": "1201107 Pattern: Sanguine Netherwind Robes",
+    "crafts": 1,
+    "examples": [
+      "7016916 Sanguine Netherwind Robes"
     ]
   },
   {
@@ -2511,10 +4272,24 @@
     ]
   },
   {
+    "material": "1201108 Pattern: Sanguine Netherwind Mantle",
+    "crafts": 1,
+    "examples": [
+      "7016917 Sanguine Netherwind Mantle"
+    ]
+  },
+  {
     "material": "6016917 Bloodforged Netherwind Mantle",
     "crafts": 1,
     "examples": [
       "7016917 Sanguine Netherwind Mantle"
+    ]
+  },
+  {
+    "material": "1201109 Pattern: Sanguine Netherwind Bindings",
+    "crafts": 1,
+    "examples": [
+      "7016918 Sanguine Netherwind Bindings"
     ]
   },
   {
@@ -2525,10 +4300,24 @@
     ]
   },
   {
+    "material": "1201110 Pattern: Sanguine Boots of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016919 Sanguine Boots of Transcendence"
+    ]
+  },
+  {
     "material": "6016919 Bloodforged Boots of Transcendence",
     "crafts": 1,
     "examples": [
       "7016919 Sanguine Boots of Transcendence"
+    ]
+  },
+  {
+    "material": "1201111 Pattern: Sanguine Handguards of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016920 Sanguine Handguards of Transcendence"
     ]
   },
   {
@@ -2539,10 +4328,24 @@
     ]
   },
   {
+    "material": "1201112 Pattern: Sanguine Robes of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016923 Sanguine Robes of Transcendence"
+    ]
+  },
+  {
     "material": "6016923 Bloodforged Robes of Transcendence",
     "crafts": 1,
     "examples": [
       "7016923 Sanguine Robes of Transcendence"
+    ]
+  },
+  {
+    "material": "1201113 Pattern: Sanguine Pauldrons of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016924 Sanguine Pauldrons of Transcendence"
     ]
   },
   {
@@ -2553,10 +4356,24 @@
     ]
   },
   {
+    "material": "1201114 Pattern: Sanguine Belt of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016925 Sanguine Belt of Transcendence"
+    ]
+  },
+  {
     "material": "6016925 Bloodforged Belt of Transcendence",
     "crafts": 1,
     "examples": [
       "7016925 Sanguine Belt of Transcendence"
+    ]
+  },
+  {
+    "material": "1201115 Pattern: Sanguine Bindings of Transcendence",
+    "crafts": 1,
+    "examples": [
+      "7016926 Sanguine Bindings of Transcendence"
     ]
   },
   {
@@ -2567,10 +4384,24 @@
     ]
   },
   {
+    "material": "1201116 Pattern: Sanguine Nemesis Boots",
+    "crafts": 1,
+    "examples": [
+      "7016927 Sanguine Nemesis Boots"
+    ]
+  },
+  {
     "material": "6016927 Bloodforged Nemesis Boots",
     "crafts": 1,
     "examples": [
       "7016927 Sanguine Nemesis Boots"
+    ]
+  },
+  {
+    "material": "1201117 Pattern: Sanguine Nemesis Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016928 Sanguine Nemesis Gloves"
     ]
   },
   {
@@ -2581,10 +4412,24 @@
     ]
   },
   {
+    "material": "1201118 Pattern: Sanguine Nemesis Robes",
+    "crafts": 1,
+    "examples": [
+      "7016931 Sanguine Nemesis Robes"
+    ]
+  },
+  {
     "material": "6016931 Bloodforged Nemesis Robes",
     "crafts": 1,
     "examples": [
       "7016931 Sanguine Nemesis Robes"
+    ]
+  },
+  {
+    "material": "1201119 Pattern: Sanguine Nemesis Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016932 Sanguine Nemesis Spaulders"
     ]
   },
   {
@@ -2595,10 +4440,24 @@
     ]
   },
   {
+    "material": "1201120 Pattern: Sanguine Nemesis Belt",
+    "crafts": 1,
+    "examples": [
+      "7016933 Sanguine Nemesis Belt"
+    ]
+  },
+  {
     "material": "6016933 Bloodforged Nemesis Belt",
     "crafts": 1,
     "examples": [
       "7016933 Sanguine Nemesis Belt"
+    ]
+  },
+  {
+    "material": "1201121 Pattern: Sanguine Nemesis Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016934 Sanguine Nemesis Bracers"
     ]
   },
   {
@@ -2609,10 +4468,24 @@
     ]
   },
   {
+    "material": "1201122 Pattern: Sanguine Netherwind Belt",
+    "crafts": 1,
+    "examples": [
+      "7016818 Sanguine Netherwind Belt"
+    ]
+  },
+  {
     "material": "6016818 Bloodforged Netherwind Belt",
     "crafts": 1,
     "examples": [
       "7016818 Sanguine Netherwind Belt"
+    ]
+  },
+  {
+    "material": "1203888 Plans: Sanguine Conqueror's Crown",
+    "crafts": 1,
+    "examples": [
+      "7021329 Sanguine Conqueror's Crown"
     ]
   },
   {
@@ -2623,10 +4496,38 @@
     ]
   },
   {
+    "material": "1202071 Plans: Sanguine Conqueror's Crown",
+    "crafts": 1,
+    "examples": [
+      "7021329 Sanguine Conqueror's Crown"
+    ]
+  },
+  {
+    "material": "1203889 Plans: Sanguine Conqueror's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7021330 Sanguine Conqueror's Spaulders"
+    ]
+  },
+  {
     "material": "6021330 Bloodforged Conqueror's Spaulders",
     "crafts": 1,
     "examples": [
       "7021330 Sanguine Conqueror's Spaulders"
+    ]
+  },
+  {
+    "material": "1202072 Plans: Sanguine Conqueror's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7021330 Sanguine Conqueror's Spaulders"
+    ]
+  },
+  {
+    "material": "1203890 Plans: Sanguine Conqueror's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7021331 Sanguine Conqueror's Breastplate"
     ]
   },
   {
@@ -2637,10 +4538,38 @@
     ]
   },
   {
+    "material": "1202073 Plans: Sanguine Conqueror's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7021331 Sanguine Conqueror's Breastplate"
+    ]
+  },
+  {
+    "material": "1203891 Plans: Sanguine Conqueror's Legguards",
+    "crafts": 1,
+    "examples": [
+      "7021332 Sanguine Conqueror's Legguards"
+    ]
+  },
+  {
     "material": "6021332 Bloodforged Conqueror's Legguards",
     "crafts": 1,
     "examples": [
       "7021332 Sanguine Conqueror's Legguards"
+    ]
+  },
+  {
+    "material": "1202074 Plans: Sanguine Conqueror's Legguards",
+    "crafts": 1,
+    "examples": [
+      "7021332 Sanguine Conqueror's Legguards"
+    ]
+  },
+  {
+    "material": "1203892 Plans: Sanguine Conqueror's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7021333 Sanguine Conqueror's Greaves"
     ]
   },
   {
@@ -2651,10 +4580,38 @@
     ]
   },
   {
+    "material": "1202075 Plans: Sanguine Conqueror's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7021333 Sanguine Conqueror's Greaves"
+    ]
+  },
+  {
+    "material": "1203893 Plans: Sanguine Avenger's Crown",
+    "crafts": 1,
+    "examples": [
+      "7021387 Sanguine Avenger's Crown"
+    ]
+  },
+  {
     "material": "6021387 Bloodforged Avenger's Crown",
     "crafts": 1,
     "examples": [
       "7021387 Sanguine Avenger's Crown"
+    ]
+  },
+  {
+    "material": "1202076 Plans: Sanguine Avenger's Crown",
+    "crafts": 1,
+    "examples": [
+      "7021387 Sanguine Avenger's Crown"
+    ]
+  },
+  {
+    "material": "1203894 Plans: Sanguine Avenger's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7021388 Sanguine Avenger's Greaves"
     ]
   },
   {
@@ -2665,10 +4622,38 @@
     ]
   },
   {
+    "material": "1202077 Plans: Sanguine Avenger's Greaves",
+    "crafts": 1,
+    "examples": [
+      "7021388 Sanguine Avenger's Greaves"
+    ]
+  },
+  {
+    "material": "1203895 Plans: Sanguine Avenger's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7021389 Sanguine Avenger's Breastplate"
+    ]
+  },
+  {
     "material": "6021389 Bloodforged Avenger's Breastplate",
     "crafts": 1,
     "examples": [
       "7021389 Sanguine Avenger's Breastplate"
+    ]
+  },
+  {
+    "material": "1202078 Plans: Sanguine Avenger's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7021389 Sanguine Avenger's Breastplate"
+    ]
+  },
+  {
+    "material": "1203896 Plans: Sanguine Avenger's Legguards",
+    "crafts": 1,
+    "examples": [
+      "7021390 Sanguine Avenger's Legguards"
     ]
   },
   {
@@ -2679,10 +4664,38 @@
     ]
   },
   {
+    "material": "1202079 Plans: Sanguine Avenger's Legguards",
+    "crafts": 1,
+    "examples": [
+      "7021390 Sanguine Avenger's Legguards"
+    ]
+  },
+  {
+    "material": "1203897 Plans: Sanguine Avenger's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021391 Sanguine Avenger's Pauldrons"
+    ]
+  },
+  {
     "material": "6021391 Bloodforged Avenger's Pauldrons",
     "crafts": 1,
     "examples": [
       "7021391 Sanguine Avenger's Pauldrons"
+    ]
+  },
+  {
+    "material": "1202080 Plans: Sanguine Avenger's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021391 Sanguine Avenger's Pauldrons"
+    ]
+  },
+  {
+    "material": "1203898 Plans: Sanguine Dreadnaught Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7022416 Sanguine Dreadnaught Breastplate"
     ]
   },
   {
@@ -2693,10 +4706,38 @@
     ]
   },
   {
+    "material": "1202081 Plans: Sanguine Dreadnaught Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7022416 Sanguine Dreadnaught Breastplate"
+    ]
+  },
+  {
+    "material": "1203899 Plans: Sanguine Dreadnaught Legplates",
+    "crafts": 1,
+    "examples": [
+      "7022417 Sanguine Dreadnaught Legplates"
+    ]
+  },
+  {
     "material": "6022417 Bloodforged Dreadnaught Legplates",
     "crafts": 1,
     "examples": [
       "7022417 Sanguine Dreadnaught Legplates"
+    ]
+  },
+  {
+    "material": "1202082 Plans: Sanguine Dreadnaught Legplates",
+    "crafts": 1,
+    "examples": [
+      "7022417 Sanguine Dreadnaught Legplates"
+    ]
+  },
+  {
+    "material": "1203900 Plans: Sanguine Dreadnaught Helmet",
+    "crafts": 1,
+    "examples": [
+      "7022418 Sanguine Dreadnaught Helmet"
     ]
   },
   {
@@ -2707,10 +4748,38 @@
     ]
   },
   {
+    "material": "1202083 Plans: Sanguine Dreadnaught Helmet",
+    "crafts": 1,
+    "examples": [
+      "7022418 Sanguine Dreadnaught Helmet"
+    ]
+  },
+  {
+    "material": "1203901 Plans: Sanguine Dreadnaught Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7022419 Sanguine Dreadnaught Pauldrons"
+    ]
+  },
+  {
     "material": "6022419 Bloodforged Dreadnaught Pauldrons",
     "crafts": 1,
     "examples": [
       "7022419 Sanguine Dreadnaught Pauldrons"
+    ]
+  },
+  {
+    "material": "1202084 Plans: Sanguine Dreadnaught Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7022419 Sanguine Dreadnaught Pauldrons"
+    ]
+  },
+  {
+    "material": "1203902 Plans: Sanguine Dreadnaught Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7022420 Sanguine Dreadnaught Sabatons"
     ]
   },
   {
@@ -2721,10 +4790,38 @@
     ]
   },
   {
+    "material": "1202085 Plans: Sanguine Dreadnaught Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7022420 Sanguine Dreadnaught Sabatons"
+    ]
+  },
+  {
+    "material": "1203903 Plans: Sanguine Dreadnaught Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7022421 Sanguine Dreadnaught Gauntlets"
+    ]
+  },
+  {
     "material": "6022421 Bloodforged Dreadnaught Gauntlets",
     "crafts": 1,
     "examples": [
       "7022421 Sanguine Dreadnaught Gauntlets"
+    ]
+  },
+  {
+    "material": "1202086 Plans: Sanguine Dreadnaught Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7022421 Sanguine Dreadnaught Gauntlets"
+    ]
+  },
+  {
+    "material": "1203904 Plans: Sanguine Dreadnaught Waistguard",
+    "crafts": 1,
+    "examples": [
+      "7022422 Sanguine Dreadnaught Waistguard"
     ]
   },
   {
@@ -2735,10 +4832,38 @@
     ]
   },
   {
+    "material": "1202087 Plans: Sanguine Dreadnaught Waistguard",
+    "crafts": 1,
+    "examples": [
+      "7022422 Sanguine Dreadnaught Waistguard"
+    ]
+  },
+  {
+    "material": "1203905 Plans: Sanguine Dreadnaught Bracers",
+    "crafts": 1,
+    "examples": [
+      "7022423 Sanguine Dreadnaught Bracers"
+    ]
+  },
+  {
     "material": "6022423 Bloodforged Dreadnaught Bracers",
     "crafts": 1,
     "examples": [
       "7022423 Sanguine Dreadnaught Bracers"
+    ]
+  },
+  {
+    "material": "1202088 Plans: Sanguine Dreadnaught Bracers",
+    "crafts": 1,
+    "examples": [
+      "7022423 Sanguine Dreadnaught Bracers"
+    ]
+  },
+  {
+    "material": "1203906 Plans: Sanguine Redemption Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022424 Sanguine Redemption Wristguards"
     ]
   },
   {
@@ -2749,10 +4874,38 @@
     ]
   },
   {
+    "material": "1202089 Plans: Sanguine Redemption Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022424 Sanguine Redemption Wristguards"
+    ]
+  },
+  {
+    "material": "1203907 Plans: Sanguine Redemption Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022425 Sanguine Redemption Tunic"
+    ]
+  },
+  {
     "material": "6022425 Bloodforged Redemption Tunic",
     "crafts": 1,
     "examples": [
       "7022425 Sanguine Redemption Tunic"
+    ]
+  },
+  {
+    "material": "1202090 Plans: Sanguine Redemption Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022425 Sanguine Redemption Tunic"
+    ]
+  },
+  {
+    "material": "1203908 Plans: Sanguine Redemption Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022426 Sanguine Redemption Handguards"
     ]
   },
   {
@@ -2763,10 +4916,38 @@
     ]
   },
   {
+    "material": "1202091 Plans: Sanguine Redemption Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022426 Sanguine Redemption Handguards"
+    ]
+  },
+  {
+    "material": "1203909 Plans: Sanguine Redemption Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022427 Sanguine Redemption Legguards"
+    ]
+  },
+  {
     "material": "6022427 Bloodforged Redemption Legguards",
     "crafts": 1,
     "examples": [
       "7022427 Sanguine Redemption Legguards"
+    ]
+  },
+  {
+    "material": "1202092 Plans: Sanguine Redemption Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022427 Sanguine Redemption Legguards"
+    ]
+  },
+  {
+    "material": "1203910 Plans: Sanguine Redemption Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022428 Sanguine Redemption Headpiece"
     ]
   },
   {
@@ -2777,10 +4958,38 @@
     ]
   },
   {
+    "material": "1202093 Plans: Sanguine Redemption Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022428 Sanguine Redemption Headpiece"
+    ]
+  },
+  {
+    "material": "1203911 Plans: Sanguine Redemption Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022429 Sanguine Redemption Spaulders"
+    ]
+  },
+  {
     "material": "6022429 Bloodforged Redemption Spaulders",
     "crafts": 1,
     "examples": [
       "7022429 Sanguine Redemption Spaulders"
+    ]
+  },
+  {
+    "material": "1202094 Plans: Sanguine Redemption Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022429 Sanguine Redemption Spaulders"
+    ]
+  },
+  {
+    "material": "1203912 Plans: Sanguine Redemption Boots",
+    "crafts": 1,
+    "examples": [
+      "7022430 Sanguine Redemption Boots"
     ]
   },
   {
@@ -2791,10 +5000,38 @@
     ]
   },
   {
+    "material": "1202095 Plans: Sanguine Redemption Boots",
+    "crafts": 1,
+    "examples": [
+      "7022430 Sanguine Redemption Boots"
+    ]
+  },
+  {
+    "material": "1203913 Plans: Sanguine Redemption Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022431 Sanguine Redemption Girdle"
+    ]
+  },
+  {
     "material": "6022431 Bloodforged Redemption Girdle",
     "crafts": 1,
     "examples": [
       "7022431 Sanguine Redemption Girdle"
+    ]
+  },
+  {
+    "material": "1202096 Plans: Sanguine Redemption Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022431 Sanguine Redemption Girdle"
+    ]
+  },
+  {
+    "material": "1203914 Plans: Sanguine Ring of the Dreadnaught",
+    "crafts": 1,
+    "examples": [
+      "7023059 Sanguine Ring of the Dreadnaught"
     ]
   },
   {
@@ -2805,10 +5042,31 @@
     ]
   },
   {
+    "material": "1202097 Plans: Sanguine Ring of the Dreadnaught",
+    "crafts": 1,
+    "examples": [
+      "7023059 Sanguine Ring of the Dreadnaught"
+    ]
+  },
+  {
+    "material": "1203915 Plans: Sanguine Ring of Redemption",
+    "crafts": 1,
+    "examples": [
+      "7023066 Sanguine Ring of Redemption"
+    ]
+  },
+  {
     "material": "6023066 Bloodforged Ring of Redemption",
     "crafts": 1,
     "examples": [
       "7023066 Sanguine Ring of Redemption"
+    ]
+  },
+  {
+    "material": "1203916 Pattern: Sanguine Genesis Helm",
+    "crafts": 1,
+    "examples": [
+      "7021353 Sanguine Genesis Helm"
     ]
   },
   {
@@ -2819,10 +5077,38 @@
     ]
   },
   {
+    "material": "1202099 Pattern: Sanguine Genesis Helm",
+    "crafts": 1,
+    "examples": [
+      "7021353 Sanguine Genesis Helm"
+    ]
+  },
+  {
+    "material": "1203917 Pattern: Sanguine Genesis Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7021354 Sanguine Genesis Shoulderpads"
+    ]
+  },
+  {
     "material": "6021354 Bloodforged Genesis Shoulderpads",
     "crafts": 1,
     "examples": [
       "7021354 Sanguine Genesis Shoulderpads"
+    ]
+  },
+  {
+    "material": "1202100 Pattern: Sanguine Genesis Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7021354 Sanguine Genesis Shoulderpads"
+    ]
+  },
+  {
+    "material": "1203918 Pattern: Sanguine Genesis Boots",
+    "crafts": 1,
+    "examples": [
+      "7021355 Sanguine Genesis Boots"
     ]
   },
   {
@@ -2833,10 +5119,38 @@
     ]
   },
   {
+    "material": "1202101 Pattern: Sanguine Genesis Boots",
+    "crafts": 1,
+    "examples": [
+      "7021355 Sanguine Genesis Boots"
+    ]
+  },
+  {
+    "material": "1203919 Pattern: Sanguine Genesis Trousers",
+    "crafts": 1,
+    "examples": [
+      "7021356 Sanguine Genesis Trousers"
+    ]
+  },
+  {
     "material": "6021356 Bloodforged Genesis Trousers",
     "crafts": 1,
     "examples": [
       "7021356 Sanguine Genesis Trousers"
+    ]
+  },
+  {
+    "material": "1202102 Pattern: Sanguine Genesis Trousers",
+    "crafts": 1,
+    "examples": [
+      "7021356 Sanguine Genesis Trousers"
+    ]
+  },
+  {
+    "material": "1203920 Pattern: Sanguine Genesis Vest",
+    "crafts": 1,
+    "examples": [
+      "7021357 Sanguine Genesis Vest"
     ]
   },
   {
@@ -2847,10 +5161,38 @@
     ]
   },
   {
+    "material": "1202103 Pattern: Sanguine Genesis Vest",
+    "crafts": 1,
+    "examples": [
+      "7021357 Sanguine Genesis Vest"
+    ]
+  },
+  {
+    "material": "1203921 Pattern: Sanguine Deathdealer's Boots",
+    "crafts": 1,
+    "examples": [
+      "7021359 Sanguine Deathdealer's Boots"
+    ]
+  },
+  {
     "material": "6021359 Bloodforged Deathdealer's Boots",
     "crafts": 1,
     "examples": [
       "7021359 Sanguine Deathdealer's Boots"
+    ]
+  },
+  {
+    "material": "1202104 Pattern: Sanguine Deathdealer's Boots",
+    "crafts": 1,
+    "examples": [
+      "7021359 Sanguine Deathdealer's Boots"
+    ]
+  },
+  {
+    "material": "1203922 Pattern: Sanguine Deathdealer's Helm",
+    "crafts": 1,
+    "examples": [
+      "7021360 Sanguine Deathdealer's Helm"
     ]
   },
   {
@@ -2861,10 +5203,38 @@
     ]
   },
   {
+    "material": "1202105 Pattern: Sanguine Deathdealer's Helm",
+    "crafts": 1,
+    "examples": [
+      "7021360 Sanguine Deathdealer's Helm"
+    ]
+  },
+  {
+    "material": "1203923 Pattern: Sanguine Deathdealer's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7021361 Sanguine Deathdealer's Spaulders"
+    ]
+  },
+  {
     "material": "6021361 Bloodforged Deathdealer's Spaulders",
     "crafts": 1,
     "examples": [
       "7021361 Sanguine Deathdealer's Spaulders"
+    ]
+  },
+  {
+    "material": "1202106 Pattern: Sanguine Deathdealer's Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7021361 Sanguine Deathdealer's Spaulders"
+    ]
+  },
+  {
+    "material": "1203924 Pattern: Sanguine Deathdealer's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021362 Sanguine Deathdealer's Leggings"
     ]
   },
   {
@@ -2875,10 +5245,38 @@
     ]
   },
   {
+    "material": "1202107 Pattern: Sanguine Deathdealer's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021362 Sanguine Deathdealer's Leggings"
+    ]
+  },
+  {
+    "material": "1203925 Pattern: Sanguine Deathdealer's Vest",
+    "crafts": 1,
+    "examples": [
+      "7021364 Sanguine Deathdealer's Vest"
+    ]
+  },
+  {
     "material": "6021364 Bloodforged Deathdealer's Vest",
     "crafts": 1,
     "examples": [
       "7021364 Sanguine Deathdealer's Vest"
+    ]
+  },
+  {
+    "material": "1202108 Pattern: Sanguine Deathdealer's Vest",
+    "crafts": 1,
+    "examples": [
+      "7021364 Sanguine Deathdealer's Vest"
+    ]
+  },
+  {
+    "material": "1203926 Pattern: Sanguine Striker's Footguards",
+    "crafts": 1,
+    "examples": [
+      "7021365 Sanguine Striker's Footguards"
     ]
   },
   {
@@ -2889,10 +5287,38 @@
     ]
   },
   {
+    "material": "1202109 Pattern: Sanguine Striker's Footguards",
+    "crafts": 1,
+    "examples": [
+      "7021365 Sanguine Striker's Footguards"
+    ]
+  },
+  {
+    "material": "1203927 Pattern: Sanguine Striker's Diadem",
+    "crafts": 1,
+    "examples": [
+      "7021366 Sanguine Striker's Diadem"
+    ]
+  },
+  {
     "material": "6021366 Bloodforged Striker's Diadem",
     "crafts": 1,
     "examples": [
       "7021366 Sanguine Striker's Diadem"
+    ]
+  },
+  {
+    "material": "1202110 Pattern: Sanguine Striker's Diadem",
+    "crafts": 1,
+    "examples": [
+      "7021366 Sanguine Striker's Diadem"
+    ]
+  },
+  {
+    "material": "1203928 Pattern: Sanguine Striker's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021367 Sanguine Striker's Pauldrons"
     ]
   },
   {
@@ -2903,10 +5329,38 @@
     ]
   },
   {
+    "material": "1202111 Pattern: Sanguine Striker's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021367 Sanguine Striker's Pauldrons"
+    ]
+  },
+  {
+    "material": "1203929 Pattern: Sanguine Striker's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021368 Sanguine Striker's Leggings"
+    ]
+  },
+  {
     "material": "6021368 Bloodforged Striker's Leggings",
     "crafts": 1,
     "examples": [
       "7021368 Sanguine Striker's Leggings"
+    ]
+  },
+  {
+    "material": "1202112 Pattern: Sanguine Striker's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021368 Sanguine Striker's Leggings"
+    ]
+  },
+  {
+    "material": "1203930 Pattern: Sanguine Striker's Hauberk",
+    "crafts": 1,
+    "examples": [
+      "7021370 Sanguine Striker's Hauberk"
     ]
   },
   {
@@ -2917,10 +5371,38 @@
     ]
   },
   {
+    "material": "1202113 Pattern: Sanguine Striker's Hauberk",
+    "crafts": 1,
+    "examples": [
+      "7021370 Sanguine Striker's Hauberk"
+    ]
+  },
+  {
+    "material": "1203931 Pattern: Sanguine Stormcaller's Diadem",
+    "crafts": 1,
+    "examples": [
+      "7021372 Sanguine Stormcaller's Diadem"
+    ]
+  },
+  {
     "material": "6021372 Bloodforged Stormcaller's Diadem",
     "crafts": 1,
     "examples": [
       "7021372 Sanguine Stormcaller's Diadem"
+    ]
+  },
+  {
+    "material": "1202114 Pattern: Sanguine Stormcaller's Diadem",
+    "crafts": 1,
+    "examples": [
+      "7021372 Sanguine Stormcaller's Diadem"
+    ]
+  },
+  {
+    "material": "1203932 Pattern: Sanguine Stormcaller's Footguards",
+    "crafts": 1,
+    "examples": [
+      "7021373 Sanguine Stormcaller's Footguards"
     ]
   },
   {
@@ -2931,10 +5413,38 @@
     ]
   },
   {
+    "material": "1202115 Pattern: Sanguine Stormcaller's Footguards",
+    "crafts": 1,
+    "examples": [
+      "7021373 Sanguine Stormcaller's Footguards"
+    ]
+  },
+  {
+    "material": "1203933 Pattern: Sanguine Stormcaller's Hauberk",
+    "crafts": 1,
+    "examples": [
+      "7021374 Sanguine Stormcaller's Hauberk"
+    ]
+  },
+  {
     "material": "6021374 Bloodforged Stormcaller's Hauberk",
     "crafts": 1,
     "examples": [
       "7021374 Sanguine Stormcaller's Hauberk"
+    ]
+  },
+  {
+    "material": "1202116 Pattern: Sanguine Stormcaller's Hauberk",
+    "crafts": 1,
+    "examples": [
+      "7021374 Sanguine Stormcaller's Hauberk"
+    ]
+  },
+  {
+    "material": "1203934 Pattern: Sanguine Stormcaller's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021375 Sanguine Stormcaller's Leggings"
     ]
   },
   {
@@ -2945,10 +5455,38 @@
     ]
   },
   {
+    "material": "1202117 Pattern: Sanguine Stormcaller's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021375 Sanguine Stormcaller's Leggings"
+    ]
+  },
+  {
+    "material": "1203935 Pattern: Sanguine Stormcaller's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021376 Sanguine Stormcaller's Pauldrons"
+    ]
+  },
+  {
     "material": "6021376 Bloodforged Stormcaller's Pauldrons",
     "crafts": 1,
     "examples": [
       "7021376 Sanguine Stormcaller's Pauldrons"
+    ]
+  },
+  {
+    "material": "1202118 Pattern: Sanguine Stormcaller's Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7021376 Sanguine Stormcaller's Pauldrons"
+    ]
+  },
+  {
+    "material": "1203936 Pattern: Sanguine Dreamwalker Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022488 Sanguine Dreamwalker Tunic"
     ]
   },
   {
@@ -2959,10 +5497,38 @@
     ]
   },
   {
+    "material": "1202119 Pattern: Sanguine Dreamwalker Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022488 Sanguine Dreamwalker Tunic"
+    ]
+  },
+  {
+    "material": "1203937 Pattern: Sanguine Dreamwalker Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022489 Sanguine Dreamwalker Legguards"
+    ]
+  },
+  {
     "material": "6022489 Bloodforged Dreamwalker Legguards",
     "crafts": 1,
     "examples": [
       "7022489 Sanguine Dreamwalker Legguards"
+    ]
+  },
+  {
+    "material": "1202120 Pattern: Sanguine Dreamwalker Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022489 Sanguine Dreamwalker Legguards"
+    ]
+  },
+  {
+    "material": "1203938 Pattern: Sanguine Dreamwalker Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022490 Sanguine Dreamwalker Headpiece"
     ]
   },
   {
@@ -2973,10 +5539,38 @@
     ]
   },
   {
+    "material": "1202121 Pattern: Sanguine Dreamwalker Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022490 Sanguine Dreamwalker Headpiece"
+    ]
+  },
+  {
+    "material": "1203939 Pattern: Sanguine Dreamwalker Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022491 Sanguine Dreamwalker Spaulders"
+    ]
+  },
+  {
     "material": "6022491 Bloodforged Dreamwalker Spaulders",
     "crafts": 1,
     "examples": [
       "7022491 Sanguine Dreamwalker Spaulders"
+    ]
+  },
+  {
+    "material": "1202122 Pattern: Sanguine Dreamwalker Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022491 Sanguine Dreamwalker Spaulders"
+    ]
+  },
+  {
+    "material": "1203940 Pattern: Sanguine Dreamwalker Boots",
+    "crafts": 1,
+    "examples": [
+      "7022492 Sanguine Dreamwalker Boots"
     ]
   },
   {
@@ -2987,10 +5581,38 @@
     ]
   },
   {
+    "material": "1202123 Pattern: Sanguine Dreamwalker Boots",
+    "crafts": 1,
+    "examples": [
+      "7022492 Sanguine Dreamwalker Boots"
+    ]
+  },
+  {
+    "material": "1203941 Pattern: Sanguine Dreamwalker Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022493 Sanguine Dreamwalker Handguards"
+    ]
+  },
+  {
     "material": "6022493 Bloodforged Dreamwalker Handguards",
     "crafts": 1,
     "examples": [
       "7022493 Sanguine Dreamwalker Handguards"
+    ]
+  },
+  {
+    "material": "1202124 Pattern: Sanguine Dreamwalker Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022493 Sanguine Dreamwalker Handguards"
+    ]
+  },
+  {
+    "material": "1203942 Pattern: Sanguine Dreamwalker Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022494 Sanguine Dreamwalker Girdle"
     ]
   },
   {
@@ -3001,10 +5623,38 @@
     ]
   },
   {
+    "material": "1202125 Pattern: Sanguine Dreamwalker Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022494 Sanguine Dreamwalker Girdle"
+    ]
+  },
+  {
+    "material": "1203943 Pattern: Sanguine Dreamwalker Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022495 Sanguine Dreamwalker Wristguards"
+    ]
+  },
+  {
     "material": "6022495 Bloodforged Dreamwalker Wristguards",
     "crafts": 1,
     "examples": [
       "7022495 Sanguine Dreamwalker Wristguards"
+    ]
+  },
+  {
+    "material": "1202126 Pattern: Sanguine Dreamwalker Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022495 Sanguine Dreamwalker Wristguards"
+    ]
+  },
+  {
+    "material": "1203944 Pattern: Sanguine Bonescythe Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7022476 Sanguine Bonescythe Breastplate"
     ]
   },
   {
@@ -3015,10 +5665,38 @@
     ]
   },
   {
+    "material": "1202127 Pattern: Sanguine Bonescythe Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7022476 Sanguine Bonescythe Breastplate"
+    ]
+  },
+  {
+    "material": "1203945 Pattern: Sanguine Bonescythe Legplates",
+    "crafts": 1,
+    "examples": [
+      "7022477 Sanguine Bonescythe Legplates"
+    ]
+  },
+  {
     "material": "6022477 Bloodforged Bonescythe Legplates",
     "crafts": 1,
     "examples": [
       "7022477 Sanguine Bonescythe Legplates"
+    ]
+  },
+  {
+    "material": "1202128 Pattern: Sanguine Bonescythe Legplates",
+    "crafts": 1,
+    "examples": [
+      "7022477 Sanguine Bonescythe Legplates"
+    ]
+  },
+  {
+    "material": "1203946 Pattern: Sanguine Bonescythe Helmet",
+    "crafts": 1,
+    "examples": [
+      "7022478 Sanguine Bonescythe Helmet"
     ]
   },
   {
@@ -3029,10 +5707,38 @@
     ]
   },
   {
+    "material": "1202129 Pattern: Sanguine Bonescythe Helmet",
+    "crafts": 1,
+    "examples": [
+      "7022478 Sanguine Bonescythe Helmet"
+    ]
+  },
+  {
+    "material": "1203947 Pattern: Sanguine Bonescythe Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7022479 Sanguine Bonescythe Pauldrons"
+    ]
+  },
+  {
     "material": "6022479 Bloodforged Bonescythe Pauldrons",
     "crafts": 1,
     "examples": [
       "7022479 Sanguine Bonescythe Pauldrons"
+    ]
+  },
+  {
+    "material": "1202130 Pattern: Sanguine Bonescythe Pauldrons",
+    "crafts": 1,
+    "examples": [
+      "7022479 Sanguine Bonescythe Pauldrons"
+    ]
+  },
+  {
+    "material": "1203948 Pattern: Sanguine Bonescythe Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7022480 Sanguine Bonescythe Sabatons"
     ]
   },
   {
@@ -3043,10 +5749,38 @@
     ]
   },
   {
+    "material": "1202131 Pattern: Sanguine Bonescythe Sabatons",
+    "crafts": 1,
+    "examples": [
+      "7022480 Sanguine Bonescythe Sabatons"
+    ]
+  },
+  {
+    "material": "1203949 Pattern: Sanguine Bonescythe Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7022481 Sanguine Bonescythe Gauntlets"
+    ]
+  },
+  {
     "material": "6022481 Bloodforged Bonescythe Gauntlets",
     "crafts": 1,
     "examples": [
       "7022481 Sanguine Bonescythe Gauntlets"
+    ]
+  },
+  {
+    "material": "1202132 Pattern: Sanguine Bonescythe Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7022481 Sanguine Bonescythe Gauntlets"
+    ]
+  },
+  {
+    "material": "1203950 Pattern: Sanguine Bonescythe Waistguard",
+    "crafts": 1,
+    "examples": [
+      "7022482 Sanguine Bonescythe Waistguard"
     ]
   },
   {
@@ -3057,10 +5791,38 @@
     ]
   },
   {
+    "material": "1202133 Pattern: Sanguine Bonescythe Waistguard",
+    "crafts": 1,
+    "examples": [
+      "7022482 Sanguine Bonescythe Waistguard"
+    ]
+  },
+  {
+    "material": "1203951 Pattern: Sanguine Bonescythe Bracers",
+    "crafts": 1,
+    "examples": [
+      "7022483 Sanguine Bonescythe Bracers"
+    ]
+  },
+  {
     "material": "6022483 Bloodforged Bonescythe Bracers",
     "crafts": 1,
     "examples": [
       "7022483 Sanguine Bonescythe Bracers"
+    ]
+  },
+  {
+    "material": "1202134 Pattern: Sanguine Bonescythe Bracers",
+    "crafts": 1,
+    "examples": [
+      "7022483 Sanguine Bonescythe Bracers"
+    ]
+  },
+  {
+    "material": "1203952 Pattern: Sanguine Cryptstalker Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022436 Sanguine Cryptstalker Tunic"
     ]
   },
   {
@@ -3071,10 +5833,38 @@
     ]
   },
   {
+    "material": "1202135 Pattern: Sanguine Cryptstalker Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022436 Sanguine Cryptstalker Tunic"
+    ]
+  },
+  {
+    "material": "1203953 Pattern: Sanguine Cryptstalker Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022437 Sanguine Cryptstalker Legguards"
+    ]
+  },
+  {
     "material": "6022437 Bloodforged Cryptstalker Legguards",
     "crafts": 1,
     "examples": [
       "7022437 Sanguine Cryptstalker Legguards"
+    ]
+  },
+  {
+    "material": "1202136 Pattern: Sanguine Cryptstalker Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022437 Sanguine Cryptstalker Legguards"
+    ]
+  },
+  {
+    "material": "1203954 Pattern: Sanguine Cryptstalker Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022438 Sanguine Cryptstalker Headpiece"
     ]
   },
   {
@@ -3085,10 +5875,38 @@
     ]
   },
   {
+    "material": "1202137 Pattern: Sanguine Cryptstalker Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022438 Sanguine Cryptstalker Headpiece"
+    ]
+  },
+  {
+    "material": "1203955 Pattern: Sanguine Cryptstalker Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022439 Sanguine Cryptstalker Spaulders"
+    ]
+  },
+  {
     "material": "6022439 Bloodforged Cryptstalker Spaulders",
     "crafts": 1,
     "examples": [
       "7022439 Sanguine Cryptstalker Spaulders"
+    ]
+  },
+  {
+    "material": "1202138 Pattern: Sanguine Cryptstalker Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022439 Sanguine Cryptstalker Spaulders"
+    ]
+  },
+  {
+    "material": "1203956 Pattern: Sanguine Cryptstalker Boots",
+    "crafts": 1,
+    "examples": [
+      "7022440 Sanguine Cryptstalker Boots"
     ]
   },
   {
@@ -3099,10 +5917,38 @@
     ]
   },
   {
+    "material": "1202139 Pattern: Sanguine Cryptstalker Boots",
+    "crafts": 1,
+    "examples": [
+      "7022440 Sanguine Cryptstalker Boots"
+    ]
+  },
+  {
+    "material": "1203957 Pattern: Sanguine Cryptstalker Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022441 Sanguine Cryptstalker Handguards"
+    ]
+  },
+  {
     "material": "6022441 Bloodforged Cryptstalker Handguards",
     "crafts": 1,
     "examples": [
       "7022441 Sanguine Cryptstalker Handguards"
+    ]
+  },
+  {
+    "material": "1202140 Pattern: Sanguine Cryptstalker Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022441 Sanguine Cryptstalker Handguards"
+    ]
+  },
+  {
+    "material": "1203958 Pattern: Sanguine Cryptstalker Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022442 Sanguine Cryptstalker Girdle"
     ]
   },
   {
@@ -3113,10 +5959,38 @@
     ]
   },
   {
+    "material": "1202141 Pattern: Sanguine Cryptstalker Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022442 Sanguine Cryptstalker Girdle"
+    ]
+  },
+  {
+    "material": "1203959 Pattern: Sanguine Cryptstalker Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022443 Sanguine Cryptstalker Wristguards"
+    ]
+  },
+  {
     "material": "6022443 Bloodforged Cryptstalker Wristguards",
     "crafts": 1,
     "examples": [
       "7022443 Sanguine Cryptstalker Wristguards"
+    ]
+  },
+  {
+    "material": "1202142 Pattern: Sanguine Cryptstalker Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022443 Sanguine Cryptstalker Wristguards"
+    ]
+  },
+  {
+    "material": "1203960 Pattern: Sanguine Earthshatter Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022464 Sanguine Earthshatter Tunic"
     ]
   },
   {
@@ -3127,10 +6001,38 @@
     ]
   },
   {
+    "material": "1202143 Pattern: Sanguine Earthshatter Tunic",
+    "crafts": 1,
+    "examples": [
+      "7022464 Sanguine Earthshatter Tunic"
+    ]
+  },
+  {
+    "material": "1203961 Pattern: Sanguine Earthshatter Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022465 Sanguine Earthshatter Legguards"
+    ]
+  },
+  {
     "material": "6022465 Bloodforged Earthshatter Legguards",
     "crafts": 1,
     "examples": [
       "7022465 Sanguine Earthshatter Legguards"
+    ]
+  },
+  {
+    "material": "1202144 Pattern: Sanguine Earthshatter Legguards",
+    "crafts": 1,
+    "examples": [
+      "7022465 Sanguine Earthshatter Legguards"
+    ]
+  },
+  {
+    "material": "1203962 Pattern: Sanguine Earthshatter Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022466 Sanguine Earthshatter Headpiece"
     ]
   },
   {
@@ -3141,10 +6043,38 @@
     ]
   },
   {
+    "material": "1202145 Pattern: Sanguine Earthshatter Headpiece",
+    "crafts": 1,
+    "examples": [
+      "7022466 Sanguine Earthshatter Headpiece"
+    ]
+  },
+  {
+    "material": "1203963 Pattern: Sanguine Earthshatter Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022467 Sanguine Earthshatter Spaulders"
+    ]
+  },
+  {
     "material": "6022467 Bloodforged Earthshatter Spaulders",
     "crafts": 1,
     "examples": [
       "7022467 Sanguine Earthshatter Spaulders"
+    ]
+  },
+  {
+    "material": "1202146 Pattern: Sanguine Earthshatter Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7022467 Sanguine Earthshatter Spaulders"
+    ]
+  },
+  {
+    "material": "1203964 Pattern: Sanguine Earthshatter Boots",
+    "crafts": 1,
+    "examples": [
+      "7022468 Sanguine Earthshatter Boots"
     ]
   },
   {
@@ -3155,10 +6085,38 @@
     ]
   },
   {
+    "material": "1202147 Pattern: Sanguine Earthshatter Boots",
+    "crafts": 1,
+    "examples": [
+      "7022468 Sanguine Earthshatter Boots"
+    ]
+  },
+  {
+    "material": "1203965 Pattern: Sanguine Earthshatter Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022469 Sanguine Earthshatter Handguards"
+    ]
+  },
+  {
     "material": "6022469 Bloodforged Earthshatter Handguards",
     "crafts": 1,
     "examples": [
       "7022469 Sanguine Earthshatter Handguards"
+    ]
+  },
+  {
+    "material": "1202148 Pattern: Sanguine Earthshatter Handguards",
+    "crafts": 1,
+    "examples": [
+      "7022469 Sanguine Earthshatter Handguards"
+    ]
+  },
+  {
+    "material": "1203966 Pattern: Sanguine Earthshatter Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022470 Sanguine Earthshatter Girdle"
     ]
   },
   {
@@ -3169,10 +6127,38 @@
     ]
   },
   {
+    "material": "1202149 Pattern: Sanguine Earthshatter Girdle",
+    "crafts": 1,
+    "examples": [
+      "7022470 Sanguine Earthshatter Girdle"
+    ]
+  },
+  {
+    "material": "1203967 Pattern: Sanguine Earthshatter Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022471 Sanguine Earthshatter Wristguards"
+    ]
+  },
+  {
     "material": "6022471 Bloodforged Earthshatter Wristguards",
     "crafts": 1,
     "examples": [
       "7022471 Sanguine Earthshatter Wristguards"
+    ]
+  },
+  {
+    "material": "1202150 Pattern: Sanguine Earthshatter Wristguards",
+    "crafts": 1,
+    "examples": [
+      "7022471 Sanguine Earthshatter Wristguards"
+    ]
+  },
+  {
+    "material": "1203968 Pattern: Sanguine Ring of the Dreamwalker",
+    "crafts": 1,
+    "examples": [
+      "7023064 Sanguine Ring of the Dreamwalker"
     ]
   },
   {
@@ -3183,10 +6169,38 @@
     ]
   },
   {
+    "material": "1202151 Pattern: Sanguine Ring of the Dreamwalker",
+    "crafts": 1,
+    "examples": [
+      "7023064 Sanguine Ring of the Dreamwalker"
+    ]
+  },
+  {
+    "material": "1203969 Pattern: Sanguine Bonescythe Ring",
+    "crafts": 1,
+    "examples": [
+      "7023060 Sanguine Bonescythe Ring"
+    ]
+  },
+  {
     "material": "6023060 Bloodforged Bonescythe Ring",
     "crafts": 1,
     "examples": [
       "7023060 Sanguine Bonescythe Ring"
+    ]
+  },
+  {
+    "material": "1202152 Pattern: Sanguine Bonescythe Ring",
+    "crafts": 1,
+    "examples": [
+      "7023060 Sanguine Bonescythe Ring"
+    ]
+  },
+  {
+    "material": "1203970 Pattern: Sanguine Ring of the Cryptstalker",
+    "crafts": 1,
+    "examples": [
+      "7023067 Sanguine Ring of the Cryptstalker"
     ]
   },
   {
@@ -3197,10 +6211,38 @@
     ]
   },
   {
+    "material": "1202153 Pattern: Sanguine Ring of the Cryptstalker",
+    "crafts": 1,
+    "examples": [
+      "7023067 Sanguine Ring of the Cryptstalker"
+    ]
+  },
+  {
+    "material": "1203971 Pattern: Sanguine Ring of the Earthshatterer",
+    "crafts": 1,
+    "examples": [
+      "7023065 Sanguine Ring of the Earthshatterer"
+    ]
+  },
+  {
     "material": "6023065 Bloodforged Ring of the Earthshatterer",
     "crafts": 1,
     "examples": [
       "7023065 Sanguine Ring of the Earthshatterer"
+    ]
+  },
+  {
+    "material": "1202154 Pattern: Sanguine Ring of the Earthshatterer",
+    "crafts": 1,
+    "examples": [
+      "7023065 Sanguine Ring of the Earthshatterer"
+    ]
+  },
+  {
+    "material": "1203972 Pattern: Sanguine Enigma Robes",
+    "crafts": 1,
+    "examples": [
+      "7021343 Sanguine Enigma Robes"
     ]
   },
   {
@@ -3211,10 +6253,38 @@
     ]
   },
   {
+    "material": "1202187 Pattern: Sanguine Enigma Robes",
+    "crafts": 1,
+    "examples": [
+      "7021343 Sanguine Enigma Robes"
+    ]
+  },
+  {
+    "material": "1203973 Pattern: Sanguine Enigma Boots",
+    "crafts": 1,
+    "examples": [
+      "7021344 Sanguine Enigma Boots"
+    ]
+  },
+  {
     "material": "6021344 Bloodforged Enigma Boots",
     "crafts": 1,
     "examples": [
       "7021344 Sanguine Enigma Boots"
+    ]
+  },
+  {
+    "material": "1202188 Pattern: Sanguine Enigma Boots",
+    "crafts": 1,
+    "examples": [
+      "7021344 Sanguine Enigma Boots"
+    ]
+  },
+  {
+    "material": "1203974 Pattern: Sanguine Enigma Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7021345 Sanguine Enigma Shoulderpads"
     ]
   },
   {
@@ -3225,10 +6295,38 @@
     ]
   },
   {
+    "material": "1202189 Pattern: Sanguine Enigma Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7021345 Sanguine Enigma Shoulderpads"
+    ]
+  },
+  {
+    "material": "1203975 Pattern: Sanguine Enigma Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021346 Sanguine Enigma Leggings"
+    ]
+  },
+  {
     "material": "6021346 Bloodforged Enigma Leggings",
     "crafts": 1,
     "examples": [
       "7021346 Sanguine Enigma Leggings"
+    ]
+  },
+  {
+    "material": "1202190 Pattern: Sanguine Enigma Leggings",
+    "crafts": 1,
+    "examples": [
+      "7021346 Sanguine Enigma Leggings"
+    ]
+  },
+  {
+    "material": "1203976 Pattern: Sanguine Enigma Circlet",
+    "crafts": 1,
+    "examples": [
+      "7021347 Sanguine Enigma Circlet"
     ]
   },
   {
@@ -3239,10 +6337,38 @@
     ]
   },
   {
+    "material": "1202191 Pattern: Sanguine Enigma Circlet",
+    "crafts": 1,
+    "examples": [
+      "7021347 Sanguine Enigma Circlet"
+    ]
+  },
+  {
+    "material": "1203977 Pattern: Sanguine Tiara of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021348 Sanguine Tiara of the Oracle"
+    ]
+  },
+  {
     "material": "6021348 Bloodforged Oracle's Tiara",
     "crafts": 1,
     "examples": [
       "7021348 Sanguine Tiara of the Oracle"
+    ]
+  },
+  {
+    "material": "1202192 Pattern: Sanguine Tiara of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021348 Sanguine Tiara of the Oracle"
+    ]
+  },
+  {
+    "material": "1203978 Pattern: Sanguine Footwraps of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021349 Sanguine Footwraps of the Oracle"
     ]
   },
   {
@@ -3253,10 +6379,38 @@
     ]
   },
   {
+    "material": "1202193 Pattern: Sanguine Footwraps of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021349 Sanguine Footwraps of the Oracle"
+    ]
+  },
+  {
+    "material": "1203979 Pattern: Sanguine Mantle of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021350 Sanguine Mantle of the Oracle"
+    ]
+  },
+  {
     "material": "6021350 Bloodforged Oracle's Mantle",
     "crafts": 1,
     "examples": [
       "7021350 Sanguine Mantle of the Oracle"
+    ]
+  },
+  {
+    "material": "1202194 Pattern: Sanguine Mantle of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021350 Sanguine Mantle of the Oracle"
+    ]
+  },
+  {
+    "material": "1203980 Pattern: Sanguine Vestments of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021351 Sanguine Vestments of the Oracle"
     ]
   },
   {
@@ -3267,10 +6421,38 @@
     ]
   },
   {
+    "material": "1202195 Pattern: Sanguine Vestments of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021351 Sanguine Vestments of the Oracle"
+    ]
+  },
+  {
+    "material": "1203981 Pattern: Sanguine Trousers of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021352 Sanguine Trousers of the Oracle"
+    ]
+  },
+  {
     "material": "6021352 Bloodforged Oracle's Trousers",
     "crafts": 1,
     "examples": [
       "7021352 Sanguine Trousers of the Oracle"
+    ]
+  },
+  {
+    "material": "1202196 Pattern: Sanguine Trousers of the Oracle",
+    "crafts": 1,
+    "examples": [
+      "7021352 Sanguine Trousers of the Oracle"
+    ]
+  },
+  {
+    "material": "1203982 Pattern: Sanguine Doomcaller's Robes",
+    "crafts": 1,
+    "examples": [
+      "7021334 Sanguine Doomcaller's Robes"
     ]
   },
   {
@@ -3281,10 +6463,38 @@
     ]
   },
   {
+    "material": "1202197 Pattern: Sanguine Doomcaller's Robes",
+    "crafts": 1,
+    "examples": [
+      "7021334 Sanguine Doomcaller's Robes"
+    ]
+  },
+  {
+    "material": "1203983 Pattern: Sanguine Doomcaller's Mantle",
+    "crafts": 1,
+    "examples": [
+      "7021335 Sanguine Doomcaller's Mantle"
+    ]
+  },
+  {
     "material": "6021335 Bloodforged Doomcaller's Mantle",
     "crafts": 1,
     "examples": [
       "7021335 Sanguine Doomcaller's Mantle"
+    ]
+  },
+  {
+    "material": "1202198 Pattern: Sanguine Doomcaller's Mantle",
+    "crafts": 1,
+    "examples": [
+      "7021335 Sanguine Doomcaller's Mantle"
+    ]
+  },
+  {
+    "material": "1203984 Pattern: Sanguine Doomcaller's Trousers",
+    "crafts": 1,
+    "examples": [
+      "7021336 Sanguine Doomcaller's Trousers"
     ]
   },
   {
@@ -3295,10 +6505,38 @@
     ]
   },
   {
+    "material": "1202199 Pattern: Sanguine Doomcaller's Trousers",
+    "crafts": 1,
+    "examples": [
+      "7021336 Sanguine Doomcaller's Trousers"
+    ]
+  },
+  {
+    "material": "1203985 Pattern: Sanguine Doomcaller's Circlet",
+    "crafts": 1,
+    "examples": [
+      "7021337 Sanguine Doomcaller's Circlet"
+    ]
+  },
+  {
     "material": "6021337 Bloodforged Doomcaller's Circlet",
     "crafts": 1,
     "examples": [
       "7021337 Sanguine Doomcaller's Circlet"
+    ]
+  },
+  {
+    "material": "1202200 Pattern: Sanguine Doomcaller's Circlet",
+    "crafts": 1,
+    "examples": [
+      "7021337 Sanguine Doomcaller's Circlet"
+    ]
+  },
+  {
+    "material": "1203986 Pattern: Sanguine Doomcaller's Footwraps",
+    "crafts": 1,
+    "examples": [
+      "7021338 Sanguine Doomcaller's Footwraps"
     ]
   },
   {
@@ -3309,10 +6547,38 @@
     ]
   },
   {
+    "material": "1202201 Pattern: Sanguine Doomcaller's Footwraps",
+    "crafts": 1,
+    "examples": [
+      "7021338 Sanguine Doomcaller's Footwraps"
+    ]
+  },
+  {
+    "material": "1203987 Pattern: Sanguine Frostfire Robe",
+    "crafts": 1,
+    "examples": [
+      "7022496 Sanguine Frostfire Robe"
+    ]
+  },
+  {
     "material": "6022496 Bloodforged Frostfire Robe",
     "crafts": 1,
     "examples": [
       "7022496 Sanguine Frostfire Robe"
+    ]
+  },
+  {
+    "material": "1202202 Pattern: Sanguine Frostfire Robe",
+    "crafts": 1,
+    "examples": [
+      "7022496 Sanguine Frostfire Robe"
+    ]
+  },
+  {
+    "material": "1203988 Pattern: Sanguine Frostfire Leggings",
+    "crafts": 1,
+    "examples": [
+      "7022497 Sanguine Frostfire Leggings"
     ]
   },
   {
@@ -3323,10 +6589,38 @@
     ]
   },
   {
+    "material": "1202203 Pattern: Sanguine Frostfire Leggings",
+    "crafts": 1,
+    "examples": [
+      "7022497 Sanguine Frostfire Leggings"
+    ]
+  },
+  {
+    "material": "1203989 Pattern: Sanguine Frostfire Circlet",
+    "crafts": 1,
+    "examples": [
+      "7022498 Sanguine Frostfire Circlet"
+    ]
+  },
+  {
     "material": "6022498 Bloodforged Frostfire Circlet",
     "crafts": 1,
     "examples": [
       "7022498 Sanguine Frostfire Circlet"
+    ]
+  },
+  {
+    "material": "1202204 Pattern: Sanguine Frostfire Circlet",
+    "crafts": 1,
+    "examples": [
+      "7022498 Sanguine Frostfire Circlet"
+    ]
+  },
+  {
+    "material": "1203990 Pattern: Sanguine Frostfire Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7022499 Sanguine Frostfire Shoulderpads"
     ]
   },
   {
@@ -3337,10 +6631,38 @@
     ]
   },
   {
+    "material": "1202205 Pattern: Sanguine Frostfire Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7022499 Sanguine Frostfire Shoulderpads"
+    ]
+  },
+  {
+    "material": "1203991 Pattern: Sanguine Frostfire Sandals",
+    "crafts": 1,
+    "examples": [
+      "7022500 Sanguine Frostfire Sandals"
+    ]
+  },
+  {
     "material": "6022500 Bloodforged Frostfire Sandals",
     "crafts": 1,
     "examples": [
       "7022500 Sanguine Frostfire Sandals"
+    ]
+  },
+  {
+    "material": "1202206 Pattern: Sanguine Frostfire Sandals",
+    "crafts": 1,
+    "examples": [
+      "7022500 Sanguine Frostfire Sandals"
+    ]
+  },
+  {
+    "material": "1203992 Pattern: Sanguine Frostfire Gloves",
+    "crafts": 1,
+    "examples": [
+      "7022501 Sanguine Frostfire Gloves"
     ]
   },
   {
@@ -3351,10 +6673,38 @@
     ]
   },
   {
+    "material": "1202207 Pattern: Sanguine Frostfire Gloves",
+    "crafts": 1,
+    "examples": [
+      "7022501 Sanguine Frostfire Gloves"
+    ]
+  },
+  {
+    "material": "1203993 Pattern: Sanguine Frostfire Belt",
+    "crafts": 1,
+    "examples": [
+      "7022502 Sanguine Frostfire Belt"
+    ]
+  },
+  {
     "material": "6022502 Bloodforged Frostfire Belt",
     "crafts": 1,
     "examples": [
       "7022502 Sanguine Frostfire Belt"
+    ]
+  },
+  {
+    "material": "1202208 Pattern: Sanguine Frostfire Belt",
+    "crafts": 1,
+    "examples": [
+      "7022502 Sanguine Frostfire Belt"
+    ]
+  },
+  {
+    "material": "1203994 Pattern: Sanguine Frostfire Bindings",
+    "crafts": 1,
+    "examples": [
+      "7022503 Sanguine Frostfire Bindings"
     ]
   },
   {
@@ -3365,10 +6715,38 @@
     ]
   },
   {
+    "material": "1202209 Pattern: Sanguine Frostfire Bindings",
+    "crafts": 1,
+    "examples": [
+      "7022503 Sanguine Frostfire Bindings"
+    ]
+  },
+  {
+    "material": "1203995 Pattern: Sanguine Robe of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022512 Sanguine Robe of Faith"
+    ]
+  },
+  {
     "material": "6022512 Bloodforged Robe of Faith",
     "crafts": 1,
     "examples": [
       "7022512 Sanguine Robe of Faith"
+    ]
+  },
+  {
+    "material": "1202210 Pattern: Sanguine Robe of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022512 Sanguine Robe of Faith"
+    ]
+  },
+  {
+    "material": "1203996 Pattern: Sanguine Leggings of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022513 Sanguine Leggings of Faith"
     ]
   },
   {
@@ -3379,10 +6757,38 @@
     ]
   },
   {
+    "material": "1202211 Pattern: Sanguine Leggings of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022513 Sanguine Leggings of Faith"
+    ]
+  },
+  {
+    "material": "1203997 Pattern: Sanguine Circlet of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022514 Sanguine Circlet of Faith"
+    ]
+  },
+  {
     "material": "6022514 Bloodforged Circlet of Faith",
     "crafts": 1,
     "examples": [
       "7022514 Sanguine Circlet of Faith"
+    ]
+  },
+  {
+    "material": "1202212 Pattern: Sanguine Circlet of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022514 Sanguine Circlet of Faith"
+    ]
+  },
+  {
+    "material": "1203998 Pattern: Sanguine Shoulderpads of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022515 Sanguine Shoulderpads of Faith"
     ]
   },
   {
@@ -3393,10 +6799,38 @@
     ]
   },
   {
+    "material": "1202213 Pattern: Sanguine Shoulderpads of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022515 Sanguine Shoulderpads of Faith"
+    ]
+  },
+  {
+    "material": "1203999 Pattern: Sanguine Sandals of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022516 Sanguine Sandals of Faith"
+    ]
+  },
+  {
     "material": "6022516 Bloodforged Sandals of Faith",
     "crafts": 1,
     "examples": [
       "7022516 Sanguine Sandals of Faith"
+    ]
+  },
+  {
+    "material": "1202214 Pattern: Sanguine Sandals of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022516 Sanguine Sandals of Faith"
+    ]
+  },
+  {
+    "material": "1204000 Pattern: Sanguine Gloves of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022517 Sanguine Gloves of Faith"
     ]
   },
   {
@@ -3407,10 +6841,38 @@
     ]
   },
   {
+    "material": "1202215 Pattern: Sanguine Gloves of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022517 Sanguine Gloves of Faith"
+    ]
+  },
+  {
+    "material": "1204001 Pattern: Sanguine Belt of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022518 Sanguine Belt of Faith"
+    ]
+  },
+  {
     "material": "6022518 Bloodforged Belt of Faith",
     "crafts": 1,
     "examples": [
       "7022518 Sanguine Belt of Faith"
+    ]
+  },
+  {
+    "material": "1202216 Pattern: Sanguine Belt of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022518 Sanguine Belt of Faith"
+    ]
+  },
+  {
+    "material": "1204002 Pattern: Sanguine Bindings of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022519 Sanguine Bindings of Faith"
     ]
   },
   {
@@ -3421,10 +6883,38 @@
     ]
   },
   {
+    "material": "1202217 Pattern: Sanguine Bindings of Faith",
+    "crafts": 1,
+    "examples": [
+      "7022519 Sanguine Bindings of Faith"
+    ]
+  },
+  {
+    "material": "1204003 Pattern: Sanguine Plagueheart Robe",
+    "crafts": 1,
+    "examples": [
+      "7022504 Sanguine Plagueheart Robe"
+    ]
+  },
+  {
     "material": "6022504 Bloodforged Plagueheart Robe",
     "crafts": 1,
     "examples": [
       "7022504 Sanguine Plagueheart Robe"
+    ]
+  },
+  {
+    "material": "1202218 Pattern: Sanguine Plagueheart Robe",
+    "crafts": 1,
+    "examples": [
+      "7022504 Sanguine Plagueheart Robe"
+    ]
+  },
+  {
+    "material": "1204004 Pattern: Sanguine Plagueheart Leggings",
+    "crafts": 1,
+    "examples": [
+      "7022505 Sanguine Plagueheart Leggings"
     ]
   },
   {
@@ -3435,10 +6925,38 @@
     ]
   },
   {
+    "material": "1202219 Pattern: Sanguine Plagueheart Leggings",
+    "crafts": 1,
+    "examples": [
+      "7022505 Sanguine Plagueheart Leggings"
+    ]
+  },
+  {
+    "material": "1204005 Pattern: Sanguine Plagueheart Circlet",
+    "crafts": 1,
+    "examples": [
+      "7022506 Sanguine Plagueheart Circlet"
+    ]
+  },
+  {
     "material": "6022506 Bloodforged Plagueheart Circlet",
     "crafts": 1,
     "examples": [
       "7022506 Sanguine Plagueheart Circlet"
+    ]
+  },
+  {
+    "material": "1202220 Pattern: Sanguine Plagueheart Circlet",
+    "crafts": 1,
+    "examples": [
+      "7022506 Sanguine Plagueheart Circlet"
+    ]
+  },
+  {
+    "material": "1204006 Pattern: Sanguine Plagueheart Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7022507 Sanguine Plagueheart Shoulderpads"
     ]
   },
   {
@@ -3449,10 +6967,38 @@
     ]
   },
   {
+    "material": "1202221 Pattern: Sanguine Plagueheart Shoulderpads",
+    "crafts": 1,
+    "examples": [
+      "7022507 Sanguine Plagueheart Shoulderpads"
+    ]
+  },
+  {
+    "material": "1204007 Pattern: Sanguine Plagueheart Sandals",
+    "crafts": 1,
+    "examples": [
+      "7022508 Sanguine Plagueheart Sandals"
+    ]
+  },
+  {
     "material": "6022508 Bloodforged Plagueheart Sandals",
     "crafts": 1,
     "examples": [
       "7022508 Sanguine Plagueheart Sandals"
+    ]
+  },
+  {
+    "material": "1202222 Pattern: Sanguine Plagueheart Sandals",
+    "crafts": 1,
+    "examples": [
+      "7022508 Sanguine Plagueheart Sandals"
+    ]
+  },
+  {
+    "material": "1204008 Pattern: Sanguine Plagueheart Gloves",
+    "crafts": 1,
+    "examples": [
+      "7022509 Sanguine Plagueheart Gloves"
     ]
   },
   {
@@ -3463,10 +7009,38 @@
     ]
   },
   {
+    "material": "1202223 Pattern: Sanguine Plagueheart Gloves",
+    "crafts": 1,
+    "examples": [
+      "7022509 Sanguine Plagueheart Gloves"
+    ]
+  },
+  {
+    "material": "1204009 Pattern: Sanguine Plagueheart Belt",
+    "crafts": 1,
+    "examples": [
+      "7022510 Sanguine Plagueheart Belt"
+    ]
+  },
+  {
     "material": "6022510 Bloodforged Plagueheart Belt",
     "crafts": 1,
     "examples": [
       "7022510 Sanguine Plagueheart Belt"
+    ]
+  },
+  {
+    "material": "1202224 Pattern: Sanguine Plagueheart Belt",
+    "crafts": 1,
+    "examples": [
+      "7022510 Sanguine Plagueheart Belt"
+    ]
+  },
+  {
+    "material": "1204010 Pattern: Sanguine Plagueheart Bindings",
+    "crafts": 1,
+    "examples": [
+      "7022511 Sanguine Plagueheart Bindings"
     ]
   },
   {
@@ -3477,10 +7051,38 @@
     ]
   },
   {
+    "material": "1202225 Pattern: Sanguine Plagueheart Bindings",
+    "crafts": 1,
+    "examples": [
+      "7022511 Sanguine Plagueheart Bindings"
+    ]
+  },
+  {
+    "material": "1204011 Pattern: Sanguine Plagueheart Ring",
+    "crafts": 1,
+    "examples": [
+      "7023063 Sanguine Plagueheart Ring"
+    ]
+  },
+  {
     "material": "6023063 Bloodforged Plagueheart Ring",
     "crafts": 1,
     "examples": [
       "7023063 Sanguine Plagueheart Ring"
+    ]
+  },
+  {
+    "material": "1202226 Pattern: Sanguine Plagueheart Ring",
+    "crafts": 1,
+    "examples": [
+      "7023063 Sanguine Plagueheart Ring"
+    ]
+  },
+  {
+    "material": "1204012 Pattern: Sanguine Frostfire Ring",
+    "crafts": 1,
+    "examples": [
+      "7023062 Sanguine Frostfire Ring"
     ]
   },
   {
@@ -3491,10 +7093,38 @@
     ]
   },
   {
+    "material": "1202227 Pattern: Sanguine Frostfire Ring",
+    "crafts": 1,
+    "examples": [
+      "7023062 Sanguine Frostfire Ring"
+    ]
+  },
+  {
+    "material": "1204013 Pattern: Sanguine Ring of Faith",
+    "crafts": 1,
+    "examples": [
+      "7023061 Sanguine Ring of Faith"
+    ]
+  },
+  {
     "material": "6023061 Bloodforged Ring of Faith",
     "crafts": 1,
     "examples": [
       "7023061 Sanguine Ring of Faith"
+    ]
+  },
+  {
+    "material": "1202228 Pattern: Sanguine Ring of Faith",
+    "crafts": 1,
+    "examples": [
+      "7023061 Sanguine Ring of Faith"
+    ]
+  },
+  {
+    "material": "1202042 Plans: Sanguine Lawbringer Chestguard",
+    "crafts": 1,
+    "examples": [
+      "7016853 Sanguine Lawbringer Chestguard"
     ]
   },
   {
@@ -3505,10 +7135,24 @@
     ]
   },
   {
+    "material": "1202043 Plans: Sanguine Lawbringer Helm",
+    "crafts": 1,
+    "examples": [
+      "7016854 Sanguine Lawbringer Helm"
+    ]
+  },
+  {
     "material": "6016854 Bloodforged Lawbringer Helm",
     "crafts": 1,
     "examples": [
       "7016854 Sanguine Lawbringer Helm"
+    ]
+  },
+  {
+    "material": "1202044 Plans: Sanguine Lawbringer Legplates",
+    "crafts": 1,
+    "examples": [
+      "7016855 Sanguine Lawbringer Legplates"
     ]
   },
   {
@@ -3519,10 +7163,24 @@
     ]
   },
   {
+    "material": "1202045 Plans: Sanguine Lawbringer Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016856 Sanguine Lawbringer Spaulders"
+    ]
+  },
+  {
     "material": "6016856 Bloodforged Lawbringer Spaulders",
     "crafts": 1,
     "examples": [
       "7016856 Sanguine Lawbringer Spaulders"
+    ]
+  },
+  {
+    "material": "1202046 Plans: Sanguine Lawbringer Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016857 Sanguine Lawbringer Bracers"
     ]
   },
   {
@@ -3533,10 +7191,24 @@
     ]
   },
   {
+    "material": "1202047 Plans: Sanguine Lawbringer Belt",
+    "crafts": 1,
+    "examples": [
+      "7016858 Sanguine Lawbringer Belt"
+    ]
+  },
+  {
     "material": "6016858 Bloodforged Lawbringer Belt",
     "crafts": 1,
     "examples": [
       "7016858 Sanguine Lawbringer Belt"
+    ]
+  },
+  {
+    "material": "1202048 Plans: Sanguine Lawbringer Boots",
+    "crafts": 1,
+    "examples": [
+      "7016859 Sanguine Lawbringer Boots"
     ]
   },
   {
@@ -3547,10 +7219,24 @@
     ]
   },
   {
+    "material": "1202049 Plans: Sanguine Lawbringer Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016860 Sanguine Lawbringer Gauntlets"
+    ]
+  },
+  {
     "material": "6016860 Bloodforged Lawbringer Gauntlets",
     "crafts": 1,
     "examples": [
       "7016860 Sanguine Lawbringer Gauntlets"
+    ]
+  },
+  {
+    "material": "1202050 Plans: Sanguine Faceguard of Might",
+    "crafts": 1,
+    "examples": [
+      "7010480 Sanguine Faceguard of Might"
     ]
   },
   {
@@ -3561,10 +7247,24 @@
     ]
   },
   {
+    "material": "1202051 Plans: Sanguine Shoulderpads of Might",
+    "crafts": 1,
+    "examples": [
+      "7010481 Sanguine Shoulderpads of Might"
+    ]
+  },
+  {
     "material": "6010481 Bloodforged Shoulderpads of Might",
     "crafts": 1,
     "examples": [
       "7010481 Sanguine Shoulderpads of Might"
+    ]
+  },
+  {
+    "material": "1202052 Plans: Sanguine Chestplate of Might",
+    "crafts": 1,
+    "examples": [
+      "7010482 Sanguine Chestplate of Might"
     ]
   },
   {
@@ -3575,10 +7275,24 @@
     ]
   },
   {
+    "material": "1202053 Plans: Sanguine Wristguards of Might",
+    "crafts": 1,
+    "examples": [
+      "7010483 Sanguine Wristguards of Might"
+    ]
+  },
+  {
     "material": "6010483 Bloodforged Wristguards of Might",
     "crafts": 1,
     "examples": [
       "7010483 Sanguine Wristguards of Might"
+    ]
+  },
+  {
+    "material": "1202054 Plans: Sanguine Handguards of Might",
+    "crafts": 1,
+    "examples": [
+      "7010484 Sanguine Handguards of Might"
     ]
   },
   {
@@ -3589,10 +7303,24 @@
     ]
   },
   {
+    "material": "1202055 Plans: Sanguine Girdle of Might",
+    "crafts": 1,
+    "examples": [
+      "7010485 Sanguine Girdle of Might"
+    ]
+  },
+  {
     "material": "6010485 Bloodforged Girdle of Might",
     "crafts": 1,
     "examples": [
       "7010485 Sanguine Girdle of Might"
+    ]
+  },
+  {
+    "material": "1202056 Plans: Sanguine Legguards of Might",
+    "crafts": 1,
+    "examples": [
+      "7010486 Sanguine Legguards of Might"
     ]
   },
   {
@@ -3603,10 +7331,24 @@
     ]
   },
   {
+    "material": "1202057 Plans: Sanguine Stompers of Might",
+    "crafts": 1,
+    "examples": [
+      "7010487 Sanguine Stompers of Might"
+    ]
+  },
+  {
     "material": "6010487 Bloodforged Stompers of Might",
     "crafts": 1,
     "examples": [
       "7010487 Sanguine Stompers of Might"
+    ]
+  },
+  {
+    "material": "1202058 Plans: Sanguine Bracers of Might",
+    "crafts": 1,
+    "examples": [
+      "7016861 Sanguine Bracers of Might"
     ]
   },
   {
@@ -3617,10 +7359,24 @@
     ]
   },
   {
+    "material": "1202059 Plans: Sanguine Sabatons of Might",
+    "crafts": 1,
+    "examples": [
+      "7016862 Sanguine Sabatons of Might"
+    ]
+  },
+  {
     "material": "6016862 Bloodforged Sabatons of Might",
     "crafts": 1,
     "examples": [
       "7016862 Sanguine Sabatons of Might"
+    ]
+  },
+  {
+    "material": "1202060 Plans: Sanguine Gauntlets of Might",
+    "crafts": 1,
+    "examples": [
+      "7016863 Sanguine Gauntlets of Might"
     ]
   },
   {
@@ -3631,10 +7387,24 @@
     ]
   },
   {
+    "material": "1202061 Plans: Sanguine Belt of Might",
+    "crafts": 1,
+    "examples": [
+      "7016864 Sanguine Belt of Might"
+    ]
+  },
+  {
     "material": "6016864 Bloodforged Belt of Might",
     "crafts": 1,
     "examples": [
       "7016864 Sanguine Belt of Might"
+    ]
+  },
+  {
+    "material": "1202062 Plans: Sanguine Breastplate of Might",
+    "crafts": 1,
+    "examples": [
+      "7016865 Sanguine Breastplate of Might"
     ]
   },
   {
@@ -3645,10 +7415,24 @@
     ]
   },
   {
+    "material": "1202063 Plans: Sanguine Helm of Might",
+    "crafts": 1,
+    "examples": [
+      "7016866 Sanguine Helm of Might"
+    ]
+  },
+  {
     "material": "6016866 Bloodforged Helm of Might",
     "crafts": 1,
     "examples": [
       "7016866 Sanguine Helm of Might"
+    ]
+  },
+  {
+    "material": "1202064 Plans: Sanguine Legplates of Might",
+    "crafts": 1,
+    "examples": [
+      "7016867 Sanguine Legplates of Might"
     ]
   },
   {
@@ -3659,10 +7443,24 @@
     ]
   },
   {
+    "material": "1202065 Plans: Sanguine Pauldrons of Might",
+    "crafts": 1,
+    "examples": [
+      "7016868 Sanguine Pauldrons of Might"
+    ]
+  },
+  {
     "material": "6016868 Bloodforged Pauldrons of Might",
     "crafts": 1,
     "examples": [
       "7016868 Sanguine Pauldrons of Might"
+    ]
+  },
+  {
+    "material": "1202155 Pattern: Sanguine Cenarion Belt",
+    "crafts": 1,
+    "examples": [
+      "7016828 Sanguine Cenarion Belt"
     ]
   },
   {
@@ -3673,10 +7471,24 @@
     ]
   },
   {
+    "material": "1202156 Pattern: Sanguine Cenarion Boots",
+    "crafts": 1,
+    "examples": [
+      "7016829 Sanguine Cenarion Boots"
+    ]
+  },
+  {
     "material": "6016829 Bloodforged Cenarion Boots",
     "crafts": 1,
     "examples": [
       "7016829 Sanguine Cenarion Boots"
+    ]
+  },
+  {
+    "material": "1202157 Pattern: Sanguine Cenarion Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016830 Sanguine Cenarion Bracers"
     ]
   },
   {
@@ -3687,10 +7499,24 @@
     ]
   },
   {
+    "material": "1202158 Pattern: Sanguine Cenarion Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016831 Sanguine Cenarion Gloves"
+    ]
+  },
+  {
     "material": "6016831 Bloodforged Cenarion Gloves",
     "crafts": 1,
     "examples": [
       "7016831 Sanguine Cenarion Gloves"
+    ]
+  },
+  {
+    "material": "1202159 Pattern: Sanguine Cenarion Vestments",
+    "crafts": 1,
+    "examples": [
+      "7016833 Sanguine Cenarion Vestments"
     ]
   },
   {
@@ -3701,10 +7527,24 @@
     ]
   },
   {
+    "material": "1202160 Pattern: Sanguine Cenarion Helm",
+    "crafts": 1,
+    "examples": [
+      "7016834 Sanguine Cenarion Helm"
+    ]
+  },
+  {
     "material": "6016834 Bloodforged Cenarion Helm",
     "crafts": 1,
     "examples": [
       "7016834 Sanguine Cenarion Helm"
+    ]
+  },
+  {
+    "material": "1202161 Pattern: Sanguine Cenarion Leggings",
+    "crafts": 1,
+    "examples": [
+      "7016835 Sanguine Cenarion Leggings"
     ]
   },
   {
@@ -3715,10 +7555,24 @@
     ]
   },
   {
+    "material": "1202162 Pattern: Sanguine Cenarion Spaulders",
+    "crafts": 1,
+    "examples": [
+      "7016836 Sanguine Cenarion Spaulders"
+    ]
+  },
+  {
     "material": "6016836 Bloodforged Cenarion Spaulders",
     "crafts": 1,
     "examples": [
       "7016836 Sanguine Cenarion Spaulders"
+    ]
+  },
+  {
+    "material": "1202163 Pattern: Sanguine Nightslayer Chestpiece",
+    "crafts": 1,
+    "examples": [
+      "7016820 Sanguine Nightslayer Chestpiece"
     ]
   },
   {
@@ -3729,10 +7583,24 @@
     ]
   },
   {
+    "material": "1202164 Pattern: Sanguine Nightslayer Cover",
+    "crafts": 1,
+    "examples": [
+      "7016821 Sanguine Nightslayer Cover"
+    ]
+  },
+  {
     "material": "6016821 Bloodforged Nightslayer Cover",
     "crafts": 1,
     "examples": [
       "7016821 Sanguine Nightslayer Cover"
+    ]
+  },
+  {
+    "material": "1202165 Pattern: Sanguine Nightslayer Pants",
+    "crafts": 1,
+    "examples": [
+      "7016822 Sanguine Nightslayer Pants"
     ]
   },
   {
@@ -3743,10 +7611,24 @@
     ]
   },
   {
+    "material": "1202166 Pattern: Sanguine Nightslayer Shoulder Pads",
+    "crafts": 1,
+    "examples": [
+      "7016823 Sanguine Nightslayer Shoulder Pads"
+    ]
+  },
+  {
     "material": "6016823 Bloodforged Nightslayer Shoulder Pads",
     "crafts": 1,
     "examples": [
       "7016823 Sanguine Nightslayer Shoulder Pads"
+    ]
+  },
+  {
+    "material": "1202167 Pattern: Sanguine Nightslayer Boots",
+    "crafts": 1,
+    "examples": [
+      "7016824 Sanguine Nightslayer Boots"
     ]
   },
   {
@@ -3757,10 +7639,24 @@
     ]
   },
   {
+    "material": "1202168 Pattern: Sanguine Nightslayer Bracelets",
+    "crafts": 1,
+    "examples": [
+      "7016825 Sanguine Nightslayer Bracelets"
+    ]
+  },
+  {
     "material": "6016825 Bloodforged Nightslayer Bracelets",
     "crafts": 1,
     "examples": [
       "7016825 Sanguine Nightslayer Bracelets"
+    ]
+  },
+  {
+    "material": "1202169 Pattern: Sanguine Nightslayer Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016826 Sanguine Nightslayer Gloves"
     ]
   },
   {
@@ -3771,10 +7667,24 @@
     ]
   },
   {
+    "material": "1202170 Pattern: Sanguine Nightslayer Belt",
+    "crafts": 1,
+    "examples": [
+      "7016827 Sanguine Nightslayer Belt"
+    ]
+  },
+  {
     "material": "6016827 Bloodforged Nightslayer Belt",
     "crafts": 1,
     "examples": [
       "7016827 Sanguine Nightslayer Belt"
+    ]
+  },
+  {
+    "material": "1202171 Pattern: Sanguine Earthfury Boots",
+    "crafts": 1,
+    "examples": [
+      "7016837 Sanguine Earthfury Boots"
     ]
   },
   {
@@ -3785,10 +7695,24 @@
     ]
   },
   {
+    "material": "1202172 Pattern: Sanguine Earthfury Belt",
+    "crafts": 1,
+    "examples": [
+      "7016838 Sanguine Earthfury Belt"
+    ]
+  },
+  {
     "material": "6016838 Bloodforged Earthfury Belt",
     "crafts": 1,
     "examples": [
       "7016838 Sanguine Earthfury Belt"
+    ]
+  },
+  {
+    "material": "1202173 Pattern: Sanguine Earthfury Gauntlets",
+    "crafts": 1,
+    "examples": [
+      "7016839 Sanguine Earthfury Gauntlets"
     ]
   },
   {
@@ -3799,10 +7723,24 @@
     ]
   },
   {
+    "material": "1202174 Pattern: Sanguine Earthfury Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016840 Sanguine Earthfury Bracers"
+    ]
+  },
+  {
     "material": "6016840 Bloodforged Earthfury Bracers",
     "crafts": 1,
     "examples": [
       "7016840 Sanguine Earthfury Bracers"
+    ]
+  },
+  {
+    "material": "1202175 Pattern: Sanguine Earthfury Vestments",
+    "crafts": 1,
+    "examples": [
+      "7016841 Sanguine Earthfury Vestments"
     ]
   },
   {
@@ -3813,10 +7751,24 @@
     ]
   },
   {
+    "material": "1202176 Pattern: Sanguine Earthfury Helmet",
+    "crafts": 1,
+    "examples": [
+      "7016842 Sanguine Earthfury Helmet"
+    ]
+  },
+  {
     "material": "6016842 Bloodforged Earthfury Helmet",
     "crafts": 1,
     "examples": [
       "7016842 Sanguine Earthfury Helmet"
+    ]
+  },
+  {
+    "material": "1202177 Pattern: Sanguine Earthfury Legguards",
+    "crafts": 1,
+    "examples": [
+      "7016843 Sanguine Earthfury Legguards"
     ]
   },
   {
@@ -3827,10 +7779,24 @@
     ]
   },
   {
+    "material": "1202178 Pattern: Sanguine Earthfury Epaulets",
+    "crafts": 1,
+    "examples": [
+      "7016844 Sanguine Earthfury Epaulets"
+    ]
+  },
+  {
     "material": "6016844 Bloodforged Earthfury Epaulets",
     "crafts": 1,
     "examples": [
       "7016844 Sanguine Earthfury Epaulets"
+    ]
+  },
+  {
+    "material": "1202179 Pattern: Sanguine Giantstalker's Breastplate",
+    "crafts": 1,
+    "examples": [
+      "7016845 Sanguine Giantstalker's Breastplate"
     ]
   },
   {
@@ -3841,10 +7807,24 @@
     ]
   },
   {
+    "material": "1202180 Pattern: Sanguine Giantstalker's Helmet",
+    "crafts": 1,
+    "examples": [
+      "7016846 Sanguine Giantstalker's Helmet"
+    ]
+  },
+  {
     "material": "6016846 Bloodforged Giantstalker's Helmet",
     "crafts": 1,
     "examples": [
       "7016846 Sanguine Giantstalker's Helmet"
+    ]
+  },
+  {
+    "material": "1202181 Pattern: Sanguine Giantstalker's Leggings",
+    "crafts": 1,
+    "examples": [
+      "7016847 Sanguine Giantstalker's Leggings"
     ]
   },
   {
@@ -3855,10 +7835,24 @@
     ]
   },
   {
+    "material": "1202182 Pattern: Sanguine Giantstalker's Epaulets",
+    "crafts": 1,
+    "examples": [
+      "7016848 Sanguine Giantstalker's Epaulets"
+    ]
+  },
+  {
     "material": "6016848 Bloodforged Giantstalker's Epaulets",
     "crafts": 1,
     "examples": [
       "7016848 Sanguine Giantstalker's Epaulets"
+    ]
+  },
+  {
+    "material": "1202183 Pattern: Sanguine Giantstalker's Boots",
+    "crafts": 1,
+    "examples": [
+      "7016849 Sanguine Giantstalker's Boots"
     ]
   },
   {
@@ -3869,10 +7863,24 @@
     ]
   },
   {
+    "material": "1202184 Pattern: Sanguine Giantstalker's Bracers",
+    "crafts": 1,
+    "examples": [
+      "7016850 Sanguine Giantstalker's Bracers"
+    ]
+  },
+  {
     "material": "6016850 Bloodforged Giantstalker's Bracers",
     "crafts": 1,
     "examples": [
       "7016850 Sanguine Giantstalker's Bracers"
+    ]
+  },
+  {
+    "material": "1202185 Pattern: Sanguine Giantstalker's Belt",
+    "crafts": 1,
+    "examples": [
+      "7016851 Sanguine Giantstalker's Belt"
     ]
   },
   {
@@ -3883,10 +7891,24 @@
     ]
   },
   {
+    "material": "1202186 Pattern: Sanguine Giantstalker's Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016852 Sanguine Giantstalker's Gloves"
+    ]
+  },
+  {
     "material": "6016852 Bloodforged Giantstalker's Gloves",
     "crafts": 1,
     "examples": [
       "7016852 Sanguine Giantstalker's Gloves"
+    ]
+  },
+  {
+    "material": "1202229 Pattern: Sanguine Arcanist Crown",
+    "crafts": 1,
+    "examples": [
+      "7016795 Sanguine Arcanist Crown"
     ]
   },
   {
@@ -3897,10 +7919,24 @@
     ]
   },
   {
+    "material": "1202230 Pattern: Sanguine Arcanist Leggings",
+    "crafts": 1,
+    "examples": [
+      "7016796 Sanguine Arcanist Leggings"
+    ]
+  },
+  {
     "material": "6016796 Bloodforged Arcanist Leggings",
     "crafts": 1,
     "examples": [
       "7016796 Sanguine Arcanist Leggings"
+    ]
+  },
+  {
+    "material": "1202231 Pattern: Sanguine Arcanist Mantle",
+    "crafts": 1,
+    "examples": [
+      "7016797 Sanguine Arcanist Mantle"
     ]
   },
   {
@@ -3911,10 +7947,24 @@
     ]
   },
   {
+    "material": "1202232 Pattern: Sanguine Arcanist Robes",
+    "crafts": 1,
+    "examples": [
+      "7016798 Sanguine Arcanist Robes"
+    ]
+  },
+  {
     "material": "6016798 Bloodforged Arcanist Robes",
     "crafts": 1,
     "examples": [
       "7016798 Sanguine Arcanist Robes"
+    ]
+  },
+  {
+    "material": "1202233 Pattern: Sanguine Arcanist Bindings",
+    "crafts": 1,
+    "examples": [
+      "7016799 Sanguine Arcanist Bindings"
     ]
   },
   {
@@ -3925,10 +7975,24 @@
     ]
   },
   {
+    "material": "1202234 Pattern: Sanguine Arcanist Boots",
+    "crafts": 1,
+    "examples": [
+      "7016800 Sanguine Arcanist Boots"
+    ]
+  },
+  {
     "material": "6016800 Bloodforged Arcanist Boots",
     "crafts": 1,
     "examples": [
       "7016800 Sanguine Arcanist Boots"
+    ]
+  },
+  {
+    "material": "1202235 Pattern: Sanguine Arcanist Gloves",
+    "crafts": 1,
+    "examples": [
+      "7016801 Sanguine Arcanist Gloves"
     ]
   },
   {
@@ -3939,10 +8003,24 @@
     ]
   },
   {
+    "material": "1202236 Pattern: Sanguine Arcanist Belt",
+    "crafts": 1,
+    "examples": [
+      "7016802 Sanguine Arcanist Belt"
+    ]
+  },
+  {
     "material": "6016802 Bloodforged Arcanist Belt",
     "crafts": 1,
     "examples": [
       "7016802 Sanguine Arcanist Belt"
+    ]
+  },
+  {
+    "material": "1202237 Pattern: Sanguine Boots of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016811 Sanguine Boots of Prophecy"
     ]
   },
   {
@@ -3953,10 +8031,24 @@
     ]
   },
   {
+    "material": "1202238 Pattern: Sanguine Gloves of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016812 Sanguine Gloves of Prophecy"
+    ]
+  },
+  {
     "material": "6016812 Bloodforged Gloves of Prophecy",
     "crafts": 1,
     "examples": [
       "7016812 Sanguine Gloves of Prophecy"
+    ]
+  },
+  {
+    "material": "1202239 Pattern: Sanguine Circlet of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016813 Sanguine Circlet of Prophecy"
     ]
   },
   {
@@ -3967,10 +8059,24 @@
     ]
   },
   {
+    "material": "1202240 Pattern: Sanguine Pants of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016814 Sanguine Pants of Prophecy"
+    ]
+  },
+  {
     "material": "6016814 Bloodforged Pants of Prophecy",
     "crafts": 1,
     "examples": [
       "7016814 Sanguine Pants of Prophecy"
+    ]
+  },
+  {
+    "material": "1202241 Pattern: Sanguine Robes of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016815 Sanguine Robes of Prophecy"
     ]
   },
   {
@@ -3981,6 +8087,13 @@
     ]
   },
   {
+    "material": "1202242 Pattern: Sanguine Mantle of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016816 Sanguine Pauldrons of Prophecy"
+    ]
+  },
+  {
     "material": "6016816 Bloodforged Pauldrons of Prophecy",
     "crafts": 1,
     "examples": [
@@ -3988,10 +8101,24 @@
     ]
   },
   {
+    "material": "1202243 Pattern: Sanguine Girdle of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016817 Sanguine Girdle of Prophecy"
+    ]
+  },
+  {
     "material": "6016817 Bloodforged Girdle of Prophecy",
     "crafts": 1,
     "examples": [
       "7016817 Sanguine Girdle of Prophecy"
+    ]
+  },
+  {
+    "material": "1202244 Pattern: Sanguine Vambraces of Prophecy",
+    "crafts": 1,
+    "examples": [
+      "7016819 Sanguine Vambraces of Prophecy"
     ]
   },
   {
@@ -4177,6 +8304,11 @@
     "examples": []
   },
   {
+    "material": "78343 Formula: Enchant Gloves - Herbalism",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "38801 Scroll of Enchant Gloves - Herbalism",
     "crafts": 1,
     "examples": []
@@ -4343,6 +8475,11 @@
   },
   {
     "material": "38834 Scroll of Enchant Gloves - Advanced Herbalism",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "71714 Formula: Enchant Cloak - Lesser Agility",
     "crafts": 1,
     "examples": []
   },
@@ -4667,12 +8804,27 @@
     "examples": []
   },
   {
+    "material": "53140 Formula: Enchant Cloak - Dragon Fire",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "53141 Scroll of Enchant Cloak - Dragon Fire",
     "crafts": 1,
     "examples": []
   },
   {
+    "material": "53142 Formula: Enchant Cloak - Draconic Might",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "53143 Scroll of Enchant Cloak - Draconic Might",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "53144 Formula: Enchant Cloak - Blazing",
     "crafts": 1,
     "examples": []
   },
@@ -4687,12 +8839,22 @@
     "examples": []
   },
   {
+    "material": "46518 Formula: Enchant Gloves - Minor Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "46508 Scroll of Enchant Gloves - Minor Blasting",
     "crafts": 1,
     "examples": []
   },
   {
     "material": "38938 Scroll of Enchant Bracer - Assault",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46516 Formula: Enchant Gloves - Minor Expertise",
     "crafts": 1,
     "examples": []
   },
@@ -4717,6 +8879,11 @@
     "examples": []
   },
   {
+    "material": "46515 Formula: Enchant Bracer - Minor Expertise",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "46506 Scroll of Enchant Bracer - Minor Expertise",
     "crafts": 1,
     "examples": []
@@ -4737,12 +8904,27 @@
     "examples": []
   },
   {
+    "material": "46513 Formula: Enchant Bracer - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "201966 Scroll of Enchant Bracer - Spell Penetration",
     "crafts": 1,
     "examples": []
   },
   {
+    "material": "46512 Formula: Enchant Bracer - Serration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "201967 Scroll of Enchant Bracer - Serration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "46511 Formula: Enchant Bracer - Swiftness",
     "crafts": 1,
     "examples": []
   },
@@ -4757,7 +8939,17 @@
     "examples": []
   },
   {
+    "material": "12483 Formula: Enchant Boots - Prismatic Step",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423160 Scroll of Enchant Boots - Prismatic Step",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12484 Formula: Enchant Boots - Greater Intellect",
     "crafts": 1,
     "examples": []
   },
@@ -4767,7 +8959,17 @@
     "examples": []
   },
   {
+    "material": "12485 Formula: Enchant Boots - Greater Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423162 Scroll of Enchant Boots - Superior Strength",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12486 Formula: Enchant Boots - Greater Spirit",
     "crafts": 1,
     "examples": []
   },
@@ -4777,7 +8979,17 @@
     "examples": []
   },
   {
+    "material": "12499 Formula: Enchant Bracer - Superior Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423164 Scroll of Enchant Bracer - Superior Agility",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12490 Formula: Enchant Gloves - Lesser Blasting",
     "crafts": 1,
     "examples": []
   },
@@ -4787,7 +8999,17 @@
     "examples": []
   },
   {
+    "material": "12491 Formula: Enchant Gloves - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423166 Scroll of Enchant Gloves - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12492 Formula: Enchant Gloves - Armor Penetration",
     "crafts": 1,
     "examples": []
   },
@@ -4797,7 +9019,17 @@
     "examples": []
   },
   {
+    "material": "12493 Formula: Enchant Shield - Expertise Rating",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423168 Scroll of Enchant Shield - Expertise Rating",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12494 Formula: Enchant Shield - Superior Stamina",
     "crafts": 1,
     "examples": []
   },
@@ -4807,7 +9039,17 @@
     "examples": []
   },
   {
+    "material": "12495 Formula: Enchant Shield - Spell Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423170 Scroll of Enchant Shield - Spell Power",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12496 Formula: Enchant Shield - Defense",
     "crafts": 1,
     "examples": []
   },
@@ -4817,7 +9059,17 @@
     "examples": []
   },
   {
+    "material": "12497 Formula: Enchant Shield - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423172 Scroll of Enchant Shield - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12498 Formula: Enchant Shield - Armor Penetration",
     "crafts": 1,
     "examples": []
   },
@@ -4827,7 +9079,17 @@
     "examples": []
   },
   {
+    "material": "12487 Formula: Enchant Boots - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423174 Scroll of Enchant Boots - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12488 Formula: Enchant Boots - Expertise Rating",
     "crafts": 1,
     "examples": []
   },
@@ -4837,7 +9099,17 @@
     "examples": []
   },
   {
+    "material": "12489 Formula: Enchant Boots - Lesser Haste",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423176 Scroll of Enchant Boots - Lesser Haste",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12500 Formula: Enchant Bracer - Haste",
     "crafts": 1,
     "examples": []
   },
@@ -4847,12 +9119,27 @@
     "examples": []
   },
   {
+    "material": "12501 Formula: Enchant Bracer - Lesser Blasting",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423178 Scroll of Enchant Bracer - Lesser Blasting",
     "crafts": 1,
     "examples": []
   },
   {
+    "material": "12509 Formula: Enchant Bracer - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
     "material": "423179 Scroll of Enchant Bracer - Spell Penetration",
+    "crafts": 1,
+    "examples": []
+  },
+  {
+    "material": "12510 Formula: Enchant Bracer - Accuracy",
     "crafts": 1,
     "examples": []
   },
