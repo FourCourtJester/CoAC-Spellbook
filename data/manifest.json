@@ -1,23 +1,24 @@
 {
   "schemaVersion": 7,
-  "dataVersion": "bd0dd1c59a42cbde",
-  "release": "2026-12-27+1",
+  "dataVersion": "05d998d8916ea5ca",
+  "release": "2026-12-29+1",
   "phase": 2,
   "source": {
     "archive": "coa-world-20260912.zip",
     "sha256": "06a3a4d331c61cff569391369427308b70c3a5d9cdf790c44f78bbae72d8afe3",
     "sourceRevision": "8fefb6f0ae253c25014da13eab04ba2e3d0685c0",
-    "serverCommit": "48e4e4711d55ee528abe68f2ccbed8b14350d206",
-    "serverTag": "live-2026-12-27",
+    "serverCommit": "cbd0ee0ffb148e27ebe6fa2ffeedd003fa5975d8",
+    "serverTag": "live-2026-12-29",
     "updatesApplied": true
   },
   "files": {
     "items": "items.json",
     "spells": "spells.json",
-    "auras": "auras.json"
+    "auras": "auras.json",
+    "preview": "preview.json"
   },
   "counts": {
-    "items": 13354,
+    "items": 13038,
     "enchants": 191,
     "consumables": 182
   }
