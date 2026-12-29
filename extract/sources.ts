@@ -965,7 +965,14 @@ export async function collectSources(
     log(`Matched ${matched} of ${recipes.length} recipes to gear`)
   }
 
-  for (const [id, list] of sources) sources.set(id, pruneNoiseDrops(list))
+  // Quest items keep their rare drops: a quest opens with the earliest place its items come from,
+  // and that can be a rare one. Pristine Black Diamond drops at under 1% all over level 60 zones and
+  // at more in Zul'Gurub, and the quests for Skyfury Helm need one.
+  const QUEST_ITEM = 12
+  const dropNoise = () => {
+    for (const [id, list] of sources) if (itemClass.get(id) !== QUEST_ITEM) sources.set(id, pruneNoiseDrops(list))
+  }
+  dropNoise()
 
   // --- Dungeon loot variants ---
   // coa_dungeon_loot_variant names each dungeon item's Heroic and Mythic versions. For most
@@ -1170,7 +1177,7 @@ export async function collectSources(
     if (added === 0) break
   }
 
-  for (const [id, list] of sources) sources.set(id, pruneNoiseDrops(list))
+  dropNoise()
   // Retired items have no real source, whatever the tables still say.
   for (const id of deprecated) sources.delete(id)
   return { sources, quests, upgrades }

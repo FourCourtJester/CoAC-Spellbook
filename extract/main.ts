@@ -2,17 +2,21 @@
  * Extracts item data into data/.
  *
  *   npm run data:extract -- [--phase N] [--config config/content.json] [--out data]
- *                           [--world work/cache/world] [--package-only]
+ *                           [--world work/cache/world] [--package-only] [--no-preview]
+ *
+ * With a previewPhase in the config, it first extracts the items at that phase into work/preview
+ * (this script again, with --items-only), and writes what the phase adds to data/preview.json.
  *
  * By default it reads the table dumps written by `npm run data:build-db`, which include every SQL
  * update and module the server applies. With --package-only it reads the world package zip
  * directly instead: no MySQL needed, but the data then lacks those updates.
  */
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { SCHEMA_VERSION, STAT_KEYS, type Consumable, type Enchant, type Item, type ItemDataFile } from '../schema/schema.ts'
+import { SCHEMA_VERSION, STAT_KEYS, type Consumable, type Enchant, type Item, type ItemDataFile, type PreviewDataFile } from '../schema/schema.ts'
 import {
   type ContentConfig,
   itemLevelPhaseLookup,
@@ -41,6 +45,7 @@ import { readScriptSources, scriptSpells } from './scriptSpells.ts'
 import { liveTagAt, previousManifest, releaseFor } from './release.ts'
 import { auraLinks, readTalentPoints, readTalents } from './talents.ts'
 import { createPhaseResolver } from './phases.ts'
+import { buildPreview } from './preview.ts'
 import { scriptInstances } from './placement.ts'
 import { collapseSources, collectSources, type RawSource } from './sources.ts'
 import { blockedCrafts } from './blockedCrafts.ts'
@@ -64,10 +69,29 @@ const { values: args } = parseArgs({
     phase: { type: 'string' },
     out: { type: 'string', default: 'data' },
     dbc: { type: 'string', default: 'work/dbc' },
+    'no-preview': { type: 'boolean', default: false },
+    /** Writes items.json alone, with no preview, spells, auras or reports: the preview's own run. */
+    'items-only': { type: 'boolean', default: false },
   },
 })
 
-const log = (msg: string) => console.log(`[extract] ${msg}`)
+const itemsOnly = args['items-only']!
+const log = (msg: string) => console.log(`[${itemsOnly ? 'preview' : 'extract'}] ${msg}`)
+const PREVIEW_DIR = 'work/preview'
+
+/** Extracts the items as they are in a coming phase, in a process of its own. */
+function extractAtPhase(phase: number): ItemDataFile {
+  const passed = [
+    '--server', args.server!, '--world', args.world!, '--config', args.config!, '--dbc', args.dbc!,
+    ...(args['package-only'] ? ['--package-only'] : []),
+  ]
+  execFileSync(
+    process.execPath,
+    ['--import', 'tsx', 'extract/main.ts', ...passed, '--phase', String(phase), '--out', PREVIEW_DIR, '--items-only'],
+    { stdio: 'inherit' },
+  )
+  return JSON.parse(readFileSync(join(PREVIEW_DIR, 'items.json'), 'utf8')) as ItemDataFile
+}
 
 async function sha256File(path: string): Promise<string> {
   const hash = createHash('sha256')
@@ -141,6 +165,11 @@ async function main() {
   const baseline = JSON.parse(readFileSync(join(pkgDir, 'baseline.json'), 'utf8')) as Baseline
   const config = loadContentConfig(args.config!)
   if (args.phase !== undefined) config.currentPhase = Number(args.phase)
+  const previewPhase = config.previewPhase
+  const next =
+    previewPhase !== undefined && previewPhase > config.currentPhase && !itemsOnly && !args['no-preview']
+      ? extractAtPhase(previewPhase)
+      : undefined
   const releaseStages = readReleaseStages(args.server!)
   applyReleaseStages(config, releaseStages)
   excludeUnreleasedLoot(config, releaseStages)
@@ -209,6 +238,8 @@ async function main() {
   const { sourcePhase } = createPhaseResolver(rawSources, quests, phaseOf, {
     overrides: sourcePhaseOverrides(config),
     difficultyPhases: config.difficultyPhases,
+    mapDifficultyPhases: config.mapDifficultyPhases,
+    factionPhases: config.factionPhases,
     levelPhase,
     firstPhase: Math.min(...config.phases.map((p) => p.phase)),
   })
@@ -389,7 +420,7 @@ async function main() {
   }
   // Every buff and debuff the classes put on units, with the server's stacking rules, for Vanguard.
   const scriptRefs = client ? scriptSpells(readScriptSources(args.server!), (id) => client.hasSpell(id)) : []
-  const auraFile = client
+  const auraFile = client && !itemsOnly
     ? readRaidAuras(client, classTables, spellServer, talents, characters.classes, level, { dataVersion: '' }, scriptRefs)
     : undefined
   if (auraFile) {
@@ -637,7 +668,7 @@ async function main() {
   // spells.json, for simulators: every spell the talents, racials, gear, enchants and consumables
   // lead to. Written only with the client's Spell.dbc.
   let spellFile: ReturnType<typeof buildSpellExport> | undefined
-  if (client) {
+  if (client && !itemsOnly) {
     const start = new Set<number>(Object.keys(tables.spells).map(Number))
     for (const cls of characters.classes) for (const t of cls.talents ?? []) for (const r of t.ranks) start.add(r.spell)
     for (const id of racialSpells(client, characters.races.map((r) => r.id))) start.add(id)
@@ -687,10 +718,24 @@ async function main() {
   }
 
   const maps = config.maps.filter((m) => m.phase <= config.currentPhase)
+  const preview = next &&
+    buildPreview(
+      { maps, items, ...tables, ...(client && { procs }), itemRefs, factions, enchants, consumables },
+      next,
+      next.phase,
+      config.phases.find((p) => p.phase === next.phase)?.name ?? `Phase ${next.phase}`,
+    )
+  if (preview) {
+    log(
+      `Preview of phase ${preview.phase} (${preview.name}): ${preview.items.length} items, ${preview.enchants.length} enchants, ` +
+        `${preview.consumables.length} consumables, ${Object.keys(preview.upgrades).length} new upgrades of live items`,
+    )
+  }
   const dataVersion = createHash('sha256')
     .update(JSON.stringify({ SCHEMA_VERSION, phase: config.currentPhase, maps, items, tables, procs, itemRefs, factions, characters, enchants, consumables }))
     .update(spellFile ? JSON.stringify({ spells: spellFile.spells, server: spellFile.server }) : '')
     .update(auraFile ? JSON.stringify({ groups: auraFile.groups, auras: auraFile.auras, clashes: auraFile.clashes }) : '')
+    .update(preview ? JSON.stringify({ preview }) : '')
     .digest('hex')
     .slice(0, 16)
   const serverTag = serverCommit && liveTagAt(args.server!, serverCommit)
@@ -733,6 +778,16 @@ async function main() {
   mkdirSync(args.out!, { recursive: true })
   const itemsJson = JSON.stringify(file)
   writeFileSync(join(args.out!, 'items.json'), itemsJson)
+  if (itemsOnly) return
+  const previewPath = join(args.out!, 'preview.json')
+  const previewFile: PreviewDataFile | undefined = preview && {
+    schemaVersion: SCHEMA_VERSION,
+    dataVersion,
+    ...(release && { release }),
+    ...preview,
+  }
+  if (previewFile) writeFileSync(previewPath, JSON.stringify(previewFile))
+  else rmSync(previewPath, { force: true })
   const spellsJson = spellFile && JSON.stringify(spellFile)
   if (spellsJson) writeFileSync(join(args.out!, 'spells.json'), spellsJson)
   const aurasJson = auraFile && JSON.stringify(auraFile)
@@ -746,7 +801,7 @@ async function main() {
         ...(release && { release }),
         phase: config.currentPhase,
         source: file.source,
-        files: { items: 'items.json', ...(spellsJson && { spells: 'spells.json' }), ...(aurasJson && { auras: 'auras.json' }) },
+        files: { items: 'items.json', ...(spellsJson && { spells: 'spells.json' }), ...(aurasJson && { auras: 'auras.json' }), ...(preview && { preview: 'preview.json' }) },
         counts: { items: items.length, enchants: enchants.length, consumables: consumables.length },
       },
       null,

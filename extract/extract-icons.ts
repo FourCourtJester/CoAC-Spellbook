@@ -12,7 +12,7 @@
 import './dbc/production.ts'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import type { ItemDataFile } from '../schema/schema.ts'
+import type { ItemDataFile, PreviewDataFile } from '../schema/schema.ts'
 import type { SpellDataFile } from '../schema/spellSchema.ts'
 import { openClient } from './dbc/clientArchives.ts'
 import { looksUnquoted, toLocalPath } from './dbc/paths.ts'
@@ -27,6 +27,7 @@ const { values: args, positionals } = parseArgs({
     client: { type: 'string' },
     data: { type: 'string', default: 'data/items.json' },
     spells: { type: 'string', default: 'data/spells.json' },
+    preview: { type: 'string', default: 'data/preview.json' },
     out: { type: 'string', default: 'icons' },
     backgrounds: { type: 'string', default: 'talent-backgrounds' },
     // Saves every texture named for a role to reports/role-textures, to choose role icons from.
@@ -46,7 +47,9 @@ async function main() {
   const file = JSON.parse(readFileSync(args.data!, 'utf8')) as ItemDataFile
   // The spell export is written only with the client's DBC files; without it, its icons are left out.
   const spells = existsSync(args.spells!) ? (JSON.parse(readFileSync(args.spells!, 'utf8')) as SpellDataFile) : undefined
-  const names = iconNames(file, spells)
+  // A coming phase's items need their icons too.
+  const preview = existsSync(args.preview!) ? (JSON.parse(readFileSync(args.preview!, 'utf8')) as PreviewDataFile) : undefined
+  const names = iconNames(file, spells, preview)
   console.log(`Extracting ${names.length} icons into ${args.out}`)
 
   const client = await openClient(toLocalPath(given))

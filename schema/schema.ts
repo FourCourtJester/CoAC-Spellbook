@@ -419,6 +419,43 @@ export interface ItemDataFile {
 }
 
 /**
+ * `preview.json`: what the next phase adds, for planners to show ahead of time, marked as not live
+ * yet. The manifest lists it as `files.preview` only while there is something to preview; once the
+ * phase opens, its items move to `items.json`. Nothing in `items.json` refers to it.
+ *
+ * It holds only what `items.json` doesn't: lay `spells`, `itemSets`, `itemRefs` and the other
+ * tables over that file's to read the items.
+ */
+export interface PreviewDataFile {
+  /** The same as `items.json`'s: its records have the same shapes. */
+  schemaVersion: number
+  dataVersion: string
+  release?: string
+  /** The coming phase, on the same scale as `ItemDataFile.phase` (always higher than it). */
+  phase: number
+  /** The coming phase's name ("Zul'Gurub"). */
+  name: string
+  /** Maps that open with the phase. */
+  maps: MapInfo[]
+  /** Items that become obtainable with the phase. None of them is in `items.json`. */
+  items: Item[]
+  enchants: Enchant[]
+  consumables: Consumable[]
+  /** Live items that upgrade into a preview item once the phase opens: live item ID to preview item ID. */
+  upgrades: Record<number, number>
+  /** Sources that live items gain with the phase, by item ID, on top of the ones they have. */
+  sources: Record<number, ItemSource[]>
+  spells: Record<number, string>
+  procs?: Record<number, AuraProc>
+  enchantments: Record<number, EnchantmentData>
+  randomEnchants: Record<number, RandomEnchantOption[]>
+  randomSuffixes: Record<number, RandomEnchantOption[]>
+  itemSets: Record<number, ItemSetData>
+  itemRefs: ItemDataFile['itemRefs']
+  factions: Record<number, string>
+}
+
+/**
  * How a consumable stacks, as the server's spell groups say: one battle and one guardian elixir, or
  * a flask in place of both; one Well Fed; one oil or stone on each weapon.
  */

@@ -19,6 +19,11 @@ export interface VendorList {
 export interface ContentConfig {
   /** Highest phase to include. */
   currentPhase: number
+  /**
+   * A coming phase to preview: what it adds goes to preview.json, apart from the live data. Omit it
+   * for no preview; ignored once currentPhase reaches it.
+   */
+  previewPhase?: number
   /** Phase of maps not listed in `maps`. */
   defaultPhase: number
   /** What to do with sources whose location is unknown (unspawned creatures, item-started quests). */
@@ -43,6 +48,13 @@ export interface ContentConfig {
    * from the later of its map's phase and its difficulty's phase.
    */
   difficultyPhases: Record<string, number>
+  /**
+   * Difficulties that open later on one map than elsewhere: map ID, then difficulty, to its phase
+   * (Zul'Gurub opens on Normal alone).
+   */
+  mapDifficultyPhases: Record<string, Record<string, number>>
+  /** Reputations earned only from a phase's content: faction ID to that phase. Quests asking for a rank wait for it. */
+  factionPhases: Record<string, number>
   /** Phase of PvP gear (items that need an honor rank). Omit to treat PvP gear like any other. */
   pvpPhase?: number
   /**
@@ -98,6 +110,7 @@ export function loadContentConfig(path: string): ContentConfig {
   const raw = JSON.parse(readFileSync(path, 'utf8')) as Partial<ContentConfig>
   const config: ContentConfig = {
     currentPhase: raw.currentPhase ?? 1,
+    ...(raw.previewPhase !== undefined && { previewPhase: raw.previewPhase }),
     defaultPhase: raw.defaultPhase ?? 99,
     unplacedSources: raw.unplacedSources ?? 'exclude',
     minQuality: raw.minQuality ?? 0,
@@ -105,6 +118,8 @@ export function loadContentConfig(path: string): ContentConfig {
     maps: raw.maps ?? [],
     sourcePhases: withoutComments(raw.sourcePhases ?? {}),
     difficultyPhases: withoutComments(raw.difficultyPhases ?? {}),
+    mapDifficultyPhases: withoutComments(raw.mapDifficultyPhases ?? {}),
+    factionPhases: withoutComments(raw.factionPhases ?? {}),
     pvpPhase: raw.pvpPhase,
     pvpStats: raw.pvpStats ?? [],
     crafting: raw.crafting && { ...raw.crafting, skills: withoutComments(raw.crafting.skills) },

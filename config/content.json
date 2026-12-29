@@ -1,6 +1,8 @@
 {
   "$comment": "Controls which content the extraction includes. Phases are the server's release stages (Ascension.CallboardCache.ReleaseStage, 0-8): set currentPhase to the live stage. An item is included when one of its sources is available in a phase <= currentPhase: its map's phase, raised by its difficulty, its quest chain, its recipe or container, and within the level and item level caps. The stage of each raid and world boss map, and of Heroic and Mythic difficulty, is read from the server source on every update (src/server/coa/AscensionRaidReleasePolicy.h) and overrides the values here. Maps not listed use defaultPhase. Override currentPhase for one run with: npm run data:extract -- --phase N",
   "currentPhase": 2,
+  "$previewComment": "A coming phase whose additions go to data/preview.json, for planners to show ahead of time as not live yet. Remove it for no preview; it is ignored once currentPhase reaches it.",
+  "previewPhase": 3,
   "defaultPhase": 99,
   "unplacedSources": "exclude",
   "minQuality": 2,
@@ -8,7 +10,7 @@
     { "phase": 0, "name": "Normal dungeons, the open world, vanilla crafting to 300", "levelCap": 60, "itemLevelCap": { "default": 65, "epic": 61 } },
     { "phase": 1, "name": "Heroic dungeons (including CoAC's custom dungeons), Mark of Triumph vendors" },
     { "phase": 2, "name": "Mythic dungeons, Setis and Azuregos", "itemLevelCap": { "default": 65, "epic": 64 } },
-    { "phase": 3, "name": "Zul'Gurub" },
+    { "phase": 3, "name": "Zul'Gurub", "itemLevelCap": { "default": 65, "epic": 65 } },
     { "phase": 4, "name": "Molten Core, Lord Kazzak, the Will of Soggoth, Kaldros, Korrim Snowgrave, Atal'zul" },
     { "phase": 5, "name": "Onyxia's Lair" },
     { "phase": 6, "name": "Blackwing Lair" },
@@ -17,6 +19,15 @@
     { "phase": 90, "name": "Coming soon: content the server doesn't stage yet (the Emerald Dragons)" },
     { "phase": 99, "name": "Not available: Outland, Northrend, the battleground maps" }
   ],
+  "mapDifficultyPhases": {
+    "$comment": "Difficulties that open later on one map than elsewhere: map ID, then difficulty (1 Heroic, 2 Mythic, 3 Ascended), to its phase. Zul'Gurub (309): only Normal is announced. The server data already has Heroic, Mythic and Ascended loot for it, so remove the entry when they open.",
+    "309": { "1": 90, "2": 90, "3": 90 }
+  },
+  "factionPhases": {
+    "$comment": "Reputations that can only be earned in a later phase, by faction, so quests that ask for a rank with them wait for it. Zandalar Tribe (270) comes from Zul'Gurub's mobs and its coins and bijous (3), Brood of Nozdormu (910) from the Temple of Ahn'Qiraj (7).",
+    "270": 3,
+    "910": 7
+  },
   "difficultyPhases": {
     "$comment": "Lowest phase per difficulty: 1 Heroic, 2 Mythic, 3 Ascended. A drop is available from the later of its map's phase and this. Read from the server source on every update (Heroic: StageHeroicDungeons, Mythic and above: StageMythicDungeons).",
     "1": 1,
@@ -49,7 +60,7 @@
     { "entries": [91000005, 91000008], "name": "Tier 2 token exchange (Major Mattingly, Overlord Runthak)", "npcs": [14394, 14392], "phase": 6 }
   ],
   "sourcePhases": {
-    "$comment": "The open-world spawns of the world bosses follow their encounter's stage: Azuregos (6109) and Setis (14471) with Mythic dungeons (2), Lord Kazzak (12397) with Molten Core (4). The four Emerald Dragons aren't staged by the server yet (90). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub (3). The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas, 8). Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj (7). Quest 5265 (The Argent Hold) isn't in CoAC's level 60 content.",
+    "$comment": "The open-world spawns of the world bosses follow their encounter's stage: Azuregos (6109) and Setis (14471) with Mythic dungeons (2), Lord Kazzak (12397) with Molten Core (4). The four Emerald Dragons aren't staged by the server yet (90). Rin'wosho the Trader (Zandalar rewards) waits for Zul'Gurub (3). The Argent Quartermaster and Outfitter only appear during the Scourge Invasion (Naxxramas, 8). Quest 8201 (A Collection of Heads) takes the heads of Zul'Gurub's bosses (3); the collection it asks for has no source in the data. Quest 8745 (Treasure of the Timeless One) is Ahn'Qiraj (7). Quest 5265 (The Argent Hold) isn't in CoAC's level 60 content.",
     "quest:5265": 99,
     "drop:6109": 2,
     "drop:14471": 2,
@@ -61,6 +72,7 @@
     "vendor:14921": 3,
     "vendor:16786": 8,
     "vendor:16787": 8,
+    "quest:8201": 3,
     "quest:8745": 7
   },
   "maps": [
@@ -162,9 +174,10 @@
     "15305": [1]
   },
   "$creatureMapsNames": "643 Sneed (Deadmines), 8443 Avatar of Hakkar (Sunken Temple), 7796 Nekrum Gutchewer and 7789 Sandfury Cretin (Zul'Farrak), 9476 Watchman Doomgrip and 16059 Theldren (Blackrock Depths), 10268 Gizrul the Slavener and 10680 Summoned Blackhand Dreadweaver (Blackrock Spire), 10439 Ramstein the Gorger and 10813 Balnazzar (Stratholme), 14516 Death Knight Darkreaver (Scholomance), 11502 Ragnaros (Molten Core). The Abyssal Council, called at the Wind Stones in Silithus (go_wind_stone in zone_silithus.cpp): the templars 15209 Crimson, 15211 Azure, 15212 Hoary and 15307 Earthen, the dukes 15206 Cynders, 15207 Fathoms, 15208 Shards and 15220 Zephyrs, and the lords 15203 Prince Skaldrenox, 15204 High Marshal Whirlaxis, 15205 Baron Kazum and 15305 Lord Skwol. Their crests, signets and scepters also buy the chests of spoils from Bor Wildmane.",
-  "uncappedSources": ["quest:8574", "vendor:11557", "vendor:115175", "vendor:11536", "vendor:12944", "object:340043", "object:96236", "object:254233", "drop:6109", "drop:14471", "drop:12397", "drop:15203", "drop:15204", "drop:15205", "drop:15305", "container:978059", "container:1615011"],
-  "$uncappedSourcesComment": "Sources whose gear is above the item level cap and still live. quest:8574 is Stalwart's Battlegear in Silithus (Deeprock and Rockfury Bracers, epic item level 62). vendor:11557 is Meilosh, the Timbermaw quartermaster (67 blues at Revered, 71 epics at Exalted; checked in game), and the other reputation quartermasters sell the same way: vendor:115175 Halrin Kenari (Cenarion Circle), vendor:11536 Quartermaster Miranda Breechlock (Argent Dawn), vendor:12944 Lokhtos Darkbargainer (Thorium Brotherhood). Three Worldforged pickups hold epics above the cap (checked in game: a player has the staff): object:340043 Morvanth's Chest in Western Plaguelands (Staff of the Twisted Spirit, item level 63), object:96236 Plagued Bow in Eastern Plaguelands (Blight Bomber, 63), object:254233 Crimson Dragonscale in the Wetlands (65). The world bosses drop their own gear (item level 66 to 71) wherever they're fought: their encounter maps are in uncappedMaps, and their open-world spawns are listed here (drop:6109 Azuregos, drop:14471 Setis, drop:12397 Lord Kazzak), as are the Treasures of Azeroth chests (container:978059, container:1615011) that roll their items. The four Abyssal lords of Silithus (drop:15203 Prince Skaldrenox, drop:15204 High Marshal Whirlaxis, drop:15205 Baron Kazum, drop:15305 Lord Skwol) drop rares of item level 68 and epics of 65 (checked in game: Skwol dropped Abyssal Plate Epaulets at 68). Vendor lists use their own itemLevelCap: false.",
-  "uncappedMaps": [880, 881, 882, 883, 884, 889, 890],
+  "uncappedSources": ["quest:8574", "vendor:11557", "vendor:115175", "vendor:11536", "vendor:12944", "object:340043", "object:96236", "object:254233", "drop:6109", "drop:14471", "drop:12397", "drop:15203", "drop:15204", "drop:15205", "drop:15305", "container:978059", "container:1615011", "vendor:14921", "quest:8043", "quest:8044", "quest:8047", "quest:8048", "quest:8051", "quest:8052", "quest:8103", "quest:8104", "quest:8108", "quest:8109", "quest:8112", "quest:8113", "quest:8118", "quest:8119", "quest:8143", "quest:8144", "quest:8147", "quest:8148", "quest:8183", "quest:8201"],
+  "$uncappedSourcesComment": "Sources whose gear is above the item level cap and still live. quest:8574 is Stalwart's Battlegear in Silithus (Deeprock and Rockfury Bracers, epic item level 62). vendor:11557 is Meilosh, the Timbermaw quartermaster (67 blues at Revered, 71 epics at Exalted; checked in game), and the other reputation quartermasters sell the same way: vendor:115175 Halrin Kenari (Cenarion Circle), vendor:11536 Quartermaster Miranda Breechlock (Argent Dawn), vendor:12944 Lokhtos Darkbargainer (Thorium Brotherhood). Three Worldforged pickups hold epics above the cap (checked in game: a player has the staff): object:340043 Morvanth's Chest in Western Plaguelands (Staff of the Twisted Spirit, item level 63), object:96236 Plagued Bow in Eastern Plaguelands (Blight Bomber, 63), object:254233 Crimson Dragonscale in the Wetlands (65). The world bosses drop their own gear (item level 66 to 71) wherever they're fought: their encounter maps are in uncappedMaps, and their open-world spawns are listed here (drop:6109 Azuregos, drop:14471 Setis, drop:12397 Lord Kazzak), as are the Treasures of Azeroth chests (container:978059, container:1615011) that roll their items. The four Abyssal lords of Silithus (drop:15203 Prince Skaldrenox, drop:15204 High Marshal Whirlaxis, drop:15205 Baron Kazum, drop:15305 Lord Skwol) drop rares of item level 68 and epics of 65 (checked in game: Skwol dropped Abyssal Plate Epaulets at 68). Vendor lists use their own itemLevelCap: false. Zul'Gurub's rewards outside the raid: vendor:14921 is Rin'wosho the Trader (27 items, item level 69 at Honored and Revered, 72 at Exalted), quests 8043 to 8148 the Revered and Exalted Zandalar necklaces, 8183 The Heart of Hakkar (trinkets) and 8201 A Collection of Heads (belts).",
+  "$uncappedMapsComment": "Maps whose own drops keep their item level whatever the phase's cap: Zul'Gurub (309), since the server doesn't limit a released raid's gear by the cap, and the world boss encounters (880 to 890).",
+  "uncappedMaps": [309, 880, 881, 882, 883, 884, 889, 890],
   "includeItems": [],
   "excludeItems": []
 }
