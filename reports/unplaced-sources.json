@@ -1,72 +1,8 @@
 [
   {
-    "source": "vendor:9490541",
-    "name": "",
-    "gearItems": 147,
-    "itemLevels": [
-      35,
-      63
-    ],
-    "examples": [
-      "15200 Senior Sergeant's Insignia",
-      "16335 Senior Sergeant's Insignia",
-      "16341 Sergeant's Cloak",
-      "16486 First Sergeant's Silk Cuffs",
-      "16497 First Sergeant's Leather Armguards"
-    ]
-  },
-  {
-    "source": "vendor:9480541",
-    "name": "",
-    "gearItems": 147,
-    "itemLevels": [
-      35,
-      63
-    ],
-    "examples": [
-      "16342 Sergeant's Cape",
-      "18440 Sergeant's Cape",
-      "18441 Sergeant's Cape",
-      "18442 Master Sergeant's Insignia",
-      "18443 Master Sergeant's Insignia"
-    ]
-  },
-  {
-    "source": "vendor:48051",
-    "name": "Lieutenant Thorne",
-    "gearItems": 131,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "861890 Corporal's Felshroud Headdress",
-      "861891 Corporal's Felshroud Gloves",
-      "861892 Corporal's Felshroud Robe",
-      "861893 Corporal's Felshroud Shoulders",
-      "861894 Corporal's Felshroud Leggings"
-    ]
-  },
-  {
-    "source": "vendor:49050",
-    "name": "Captain Korgash",
-    "gearItems": 131,
-    "itemLevels": [
-      57,
-      57
-    ],
-    "examples": [
-      "862052 Grunt's Felshroud Headdress",
-      "862053 Grunt's Felshroud Gloves",
-      "862054 Grunt's Felshroud Robe",
-      "862055 Grunt's Felshroud Shoulders",
-      "862056 Grunt's Felshroud Leggings"
-    ]
-  },
-  {
     "source": "vendor:12781",
     "name": "Master Sergeant Biggins",
-    "gearItems": 81,
+    "gearItems": 64,
     "itemLevels": [
       20,
       63
@@ -82,9 +18,9 @@
   {
     "source": "vendor:12785",
     "name": "Sergeant Major Clate",
-    "gearItems": 56,
+    "gearItems": 55,
     "itemLevels": [
-      20,
+      25,
       63
     ],
     "examples": [
@@ -98,9 +34,9 @@
   {
     "source": "vendor:12795",
     "name": "First Sergeant Hola'mahi",
-    "gearItems": 49,
+    "gearItems": 48,
     "itemLevels": [
-      20,
+      23,
       63
     ],
     "examples": [
@@ -109,134 +45,6 @@
       "9113 Legionnaire's Lamellar Breastplate",
       "9114 Champion's Lamellar Headguard",
       "9115 Legionnaire's Lamellar Leggings"
-    ]
-  },
-  {
-    "source": "vendor:48052",
-    "name": "Lieutenant Thorne",
-    "gearItems": 32,
-    "itemLevels": [
-      20,
-      60
-    ],
-    "examples": [
-      "861986 Challenger's Amulet of Acumen",
-      "861987 Challenger's Amulet of Alacrity",
-      "861988 Challenger's Amulet of Bravery",
-      "861989 Challenger's Amulet of Brawn",
-      "861990 Challenger's Amulet of Subjugation"
-    ]
-  },
-  {
-    "source": "vendor:49051",
-    "name": "Captain Korgash",
-    "gearItems": 32,
-    "itemLevels": [
-      20,
-      60
-    ],
-    "examples": [
-      "861986 Challenger's Amulet of Acumen",
-      "861987 Challenger's Amulet of Alacrity",
-      "861988 Challenger's Amulet of Bravery",
-      "861989 Challenger's Amulet of Brawn",
-      "861990 Challenger's Amulet of Subjugation"
-    ]
-  },
-  {
-    "source": "vendor:9480542",
-    "name": "",
-    "gearItems": 32,
-    "itemLevels": [
-      20,
-      60
-    ],
-    "examples": [
-      "861986 Challenger's Amulet of Acumen",
-      "861987 Challenger's Amulet of Alacrity",
-      "861988 Challenger's Amulet of Bravery",
-      "861989 Challenger's Amulet of Brawn",
-      "861990 Challenger's Amulet of Subjugation"
-    ]
-  },
-  {
-    "source": "vendor:9490542",
-    "name": "",
-    "gearItems": 32,
-    "itemLevels": [
-      20,
-      60
-    ],
-    "examples": [
-      "861986 Challenger's Amulet of Acumen",
-      "861987 Challenger's Amulet of Alacrity",
-      "861988 Challenger's Amulet of Bravery",
-      "861989 Challenger's Amulet of Brawn",
-      "861990 Challenger's Amulet of Subjugation"
-    ]
-  },
-  {
-    "source": "vendor:12793",
-    "name": "Brave Stonehide",
-    "gearItems": 26,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "15200 Senior Sergeant's Insignia",
-      "16335 Senior Sergeant's Insignia",
-      "16341 Sergeant's Cloak",
-      "16486 First Sergeant's Silk Cuffs",
-      "16497 First Sergeant's Leather Armguards"
-    ]
-  },
-  {
-    "source": "vendor:9490535",
-    "name": "",
-    "gearItems": 25,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "15200 Senior Sergeant's Insignia",
-      "16335 Senior Sergeant's Insignia",
-      "16341 Sergeant's Cloak",
-      "16486 First Sergeant's Silk Cuffs",
-      "16497 First Sergeant's Leather Armguards"
-    ]
-  },
-  {
-    "source": "vendor:9480535",
-    "name": "",
-    "gearItems": 25,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "16342 Sergeant's Cape",
-      "18440 Sergeant's Cape",
-      "18441 Sergeant's Cape",
-      "18442 Master Sergeant's Insignia",
-      "18443 Master Sergeant's Insignia"
-    ]
-  },
-  {
-    "source": "vendor:12799",
-    "name": "Sergeant Ba'sha",
-    "gearItems": 24,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "15200 Senior Sergeant's Insignia",
-      "16335 Senior Sergeant's Insignia",
-      "16341 Sergeant's Cloak",
-      "16486 First Sergeant's Silk Cuffs",
-      "16497 First Sergeant's Leather Armguards"
     ]
   },
   {
@@ -272,19 +80,51 @@
     ]
   },
   {
-    "source": "vendor:12805",
-    "name": "Officer Areyn",
+    "source": "vendor:12793",
+    "name": "Brave Stonehide",
     "gearItems": 9,
     "itemLevels": [
-      35,
-      63
+      20,
+      60
     ],
     "examples": [
-      "16342 Sergeant's Cape",
-      "18440 Sergeant's Cape",
-      "18441 Sergeant's Cape",
-      "18442 Master Sergeant's Insignia",
-      "18443 Master Sergeant's Insignia"
+      "18834 Insignia of the Horde",
+      "18845 Insignia of the Horde",
+      "18846 Insignia of the Horde",
+      "18849 Insignia of the Horde",
+      "18850 Insignia of the Horde"
+    ]
+  },
+  {
+    "source": "vendor:9490535",
+    "name": "",
+    "gearItems": 9,
+    "itemLevels": [
+      20,
+      60
+    ],
+    "examples": [
+      "18834 Insignia of the Horde",
+      "18845 Insignia of the Horde",
+      "18846 Insignia of the Horde",
+      "18849 Insignia of the Horde",
+      "18850 Insignia of the Horde"
+    ]
+  },
+  {
+    "source": "vendor:9480535",
+    "name": "",
+    "gearItems": 9,
+    "itemLevels": [
+      20,
+      60
+    ],
+    "examples": [
+      "18854 Insignia of the Alliance",
+      "18856 Insignia of the Alliance",
+      "18857 Insignia of the Alliance",
+      "18858 Insignia of the Alliance",
+      "18859 Insignia of the Alliance"
     ]
   },
   {
@@ -301,6 +141,22 @@
       "97281 Prestigious Faceguard of Winged Triumph",
       "97282 Prestigious Greaves of Winged Triumph",
       "97283 Prestigious Mantle of Winged Triumph"
+    ]
+  },
+  {
+    "source": "vendor:12799",
+    "name": "Sergeant Ba'sha",
+    "gearItems": 8,
+    "itemLevels": [
+      20,
+      60
+    ],
+    "examples": [
+      "18834 Insignia of the Horde",
+      "18845 Insignia of the Horde",
+      "18846 Insignia of the Horde",
+      "18849 Insignia of the Horde",
+      "18850 Insignia of the Horde"
     ]
   },
   {
@@ -3934,6 +3790,18 @@
     ]
   },
   {
+    "source": "vendor:12805",
+    "name": "Officer Areyn",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "18857 Insignia of the Alliance"
+    ]
+  },
+  {
     "source": "quest:7704",
     "name": "Look at the Size of It!",
     "gearItems": 1,
@@ -5635,42 +5503,6 @@
     ],
     "examples": [
       "875729 Tome of Hex of Weakness"
-    ]
-  },
-  {
-    "source": "vendor:9490534",
-    "name": "",
-    "gearItems": 1,
-    "itemLevels": [
-      60,
-      60
-    ],
-    "examples": [
-      "1118852 Insignia of the Horde"
-    ]
-  },
-  {
-    "source": "vendor:9490548",
-    "name": "",
-    "gearItems": 1,
-    "itemLevels": [
-      60,
-      60
-    ],
-    "examples": [
-      "1118852 Insignia of the Horde"
-    ]
-  },
-  {
-    "source": "vendor:9480534",
-    "name": "",
-    "gearItems": 1,
-    "itemLevels": [
-      60,
-      60
-    ],
-    "examples": [
-      "1118864 Insignia of the Alliance"
     ]
   },
   {
