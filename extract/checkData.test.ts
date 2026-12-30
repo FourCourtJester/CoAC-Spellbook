@@ -57,6 +57,37 @@ describe('checkData', () => {
     expect(errors).toEqual([expect.stringContaining('auras.json: dataVersion')])
   })
 
+  describe('with a preview', () => {
+    const withPreview = (change: (preview: Record<string, unknown>) => void = () => {}) =>
+      fixture((f) => {
+        ;(f['manifest.json']!.files as Record<string, string>).preview = 'preview.json'
+        f['items.json']!.phase = 2
+        const preview = {
+          schemaVersion: SCHEMA_VERSION, dataVersion, release: '2026-12-20+1', phase: 3,
+          items: [{ id: 3, name: 'Idol', icon: 'INV_Sword_01' }], enchants: [], consumables: [],
+        }
+        change(preview)
+        f['preview.json'] = preview
+      })
+
+    it('passes one that adds to the live data', () => {
+      expect(withPreview()).toEqual({ errors: [], warnings: [] })
+    })
+
+    it('catches an item that is live already, and a phase that is', () => {
+      const { errors } = withPreview((p) => {
+        p.phase = 2
+        p.items = [{ id: 1, name: 'Sword' }]
+      })
+      expect(errors).toEqual([expect.stringContaining('phase 2 is live'), expect.stringContaining('1 items are live already: 1')])
+    })
+
+    it('catches one left behind that the manifest no longer lists', () => {
+      const { errors } = fixture((f) => (f['preview.json'] = { items: [] }))
+      expect(errors).toEqual([expect.stringContaining("doesn't list it")])
+    })
+  })
+
   it('catches a listed file that is missing, and wrong counts', () => {
     const { errors } = fixture((f) => {
       const manifest = f['manifest.json']!

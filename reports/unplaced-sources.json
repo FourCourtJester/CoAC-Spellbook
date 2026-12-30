@@ -2,7 +2,7 @@
   {
     "source": "vendor:12781",
     "name": "Master Sergeant Biggins",
-    "gearItems": 80,
+    "gearItems": 64,
     "itemLevels": [
       20,
       63
@@ -48,70 +48,6 @@
     ]
   },
   {
-    "source": "vendor:12793",
-    "name": "Brave Stonehide",
-    "gearItems": 25,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "15200 Senior Sergeant's Insignia",
-      "16335 Senior Sergeant's Insignia",
-      "16341 Sergeant's Cloak",
-      "16486 First Sergeant's Silk Cuffs",
-      "16497 First Sergeant's Leather Armguards"
-    ]
-  },
-  {
-    "source": "vendor:9490535",
-    "name": "",
-    "gearItems": 25,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "15200 Senior Sergeant's Insignia",
-      "16335 Senior Sergeant's Insignia",
-      "16341 Sergeant's Cloak",
-      "16486 First Sergeant's Silk Cuffs",
-      "16497 First Sergeant's Leather Armguards"
-    ]
-  },
-  {
-    "source": "vendor:9480535",
-    "name": "",
-    "gearItems": 25,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "16342 Sergeant's Cape",
-      "18440 Sergeant's Cape",
-      "18441 Sergeant's Cape",
-      "18442 Master Sergeant's Insignia",
-      "18443 Master Sergeant's Insignia"
-    ]
-  },
-  {
-    "source": "vendor:12799",
-    "name": "Sergeant Ba'sha",
-    "gearItems": 24,
-    "itemLevels": [
-      20,
-      63
-    ],
-    "examples": [
-      "15200 Senior Sergeant's Insignia",
-      "16335 Senior Sergeant's Insignia",
-      "16341 Sergeant's Cloak",
-      "16486 First Sergeant's Silk Cuffs",
-      "16497 First Sergeant's Leather Armguards"
-    ]
-  },
-  {
     "source": "vendor:179541",
     "name": "Harrison Jones",
     "gearItems": 16,
@@ -144,19 +80,51 @@
     ]
   },
   {
-    "source": "vendor:12805",
-    "name": "Officer Areyn",
+    "source": "vendor:12793",
+    "name": "Brave Stonehide",
     "gearItems": 9,
     "itemLevels": [
-      35,
-      63
+      20,
+      60
     ],
     "examples": [
-      "16342 Sergeant's Cape",
-      "18440 Sergeant's Cape",
-      "18441 Sergeant's Cape",
-      "18442 Master Sergeant's Insignia",
-      "18443 Master Sergeant's Insignia"
+      "18834 Insignia of the Horde",
+      "18845 Insignia of the Horde",
+      "18846 Insignia of the Horde",
+      "18849 Insignia of the Horde",
+      "18850 Insignia of the Horde"
+    ]
+  },
+  {
+    "source": "vendor:9490535",
+    "name": "",
+    "gearItems": 9,
+    "itemLevels": [
+      20,
+      60
+    ],
+    "examples": [
+      "18834 Insignia of the Horde",
+      "18845 Insignia of the Horde",
+      "18846 Insignia of the Horde",
+      "18849 Insignia of the Horde",
+      "18850 Insignia of the Horde"
+    ]
+  },
+  {
+    "source": "vendor:9480535",
+    "name": "",
+    "gearItems": 9,
+    "itemLevels": [
+      20,
+      60
+    ],
+    "examples": [
+      "18854 Insignia of the Alliance",
+      "18856 Insignia of the Alliance",
+      "18857 Insignia of the Alliance",
+      "18858 Insignia of the Alliance",
+      "18859 Insignia of the Alliance"
     ]
   },
   {
@@ -173,6 +141,22 @@
       "97281 Prestigious Faceguard of Winged Triumph",
       "97282 Prestigious Greaves of Winged Triumph",
       "97283 Prestigious Mantle of Winged Triumph"
+    ]
+  },
+  {
+    "source": "vendor:12799",
+    "name": "Sergeant Ba'sha",
+    "gearItems": 8,
+    "itemLevels": [
+      20,
+      60
+    ],
+    "examples": [
+      "18834 Insignia of the Horde",
+      "18845 Insignia of the Horde",
+      "18846 Insignia of the Horde",
+      "18849 Insignia of the Horde",
+      "18850 Insignia of the Horde"
     ]
   },
   {
@@ -3803,6 +3787,18 @@
     ],
     "examples": [
       "18713 Rhok'delar, Longbow of the Ancient Keepers"
+    ]
+  },
+  {
+    "source": "vendor:12805",
+    "name": "Officer Areyn",
+    "gearItems": 1,
+    "itemLevels": [
+      60,
+      60
+    ],
+    "examples": [
+      "18857 Insignia of the Alliance"
     ]
   },
   {

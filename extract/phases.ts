@@ -15,8 +15,10 @@ import type { QuestInfo, RawSource } from './sources.ts'
  *   (its rewards) once the items it asks for are available too, and never if it asks for loot
  *   that nothing gives (as with crafting materials and vendor tokens). An item the quest hands out on
  *   accepting it only waits for the quest to be picked up.
+ * - A quest that asks for a reputation waits for the phase it can be earned in (`factionPhases`).
  * - An upgrade waits for the raid whose boss opens it (`gateMaps`).
- * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`).
+ * - A drop at a higher difficulty is raised to that difficulty's phase (`difficultyPhases`),
+ *   or to the one it opens in on that map (`mapDifficultyPhases`).
  * - `overrides` pins specific sources by "type:id", for example "vendor:12785".
  *
  * Infinity means the source cannot be placed: no known location and nothing to infer one from.
@@ -34,6 +36,10 @@ export function createPhaseResolver(
   options: {
     overrides?: Record<string, number>
     difficultyPhases?: Record<string, number>
+    /** Difficulties that open later on one map: map ID, then difficulty, to its phase. */
+    mapDifficultyPhases?: Record<string, Record<string, number>>
+    /** Reputations that can only be earned from a phase on: faction, to its phase. */
+    factionPhases?: Record<string, number>
     /** The phase whose level cap first allows a level (quests above the cap wait for a later one). */
     levelPhase?: (level: number) => number
     /** The earliest phase: of things available from the start (trainer crafts). Default 1. */
@@ -95,6 +101,7 @@ export function createPhaseResolver(
     const placeable = starters.some((i) => sources.has(i)) || info.requires.some(known) || info.prerequisites.length > 0
     let phase = base(info.maps, placeable)
     if (info.level && options.levelPhase) phase = Math.max(phase, options.levelPhase(info.level))
+    if (info.reputation) phase = Math.max(phase, options.factionPhases?.[String(info.reputation.faction)] ?? 0)
     for (const item of starters) if (sources.has(item)) phase = Math.max(phase, itemPhase(item))
     for (const prev of prerequisites.get(quest) ?? []) phase = Math.max(phase, questPhase(prev))
     return phase
@@ -120,6 +127,12 @@ export function createPhaseResolver(
     // Disenchanting works on gear that is always at hand.
     const placeable = requires.length > 0 || src.type === 'crafted' || src.via === 'disenchanting'
     let phase = raiseByItems(base(src.maps, placeable), requires)
+    if (src.difficulty && src.maps.length) {
+      phase = Math.max(
+        phase,
+        Math.min(...src.maps.map((m) => Math.max(mapPhase(m), options.mapDifficultyPhases?.[m]?.[String(src.difficulty)] ?? 0))),
+      )
+    }
     // A craft a quest teaches waits for the quest, and an upgrade for the raid that opens it.
     if (src.quest !== undefined) phase = Math.max(phase, questPhase(src.quest))
     if (src.gateMaps) phase = Math.max(phase, base(src.gateMaps, false))

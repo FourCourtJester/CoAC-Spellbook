@@ -55,6 +55,35 @@ describe('createPhaseResolver', () => {
     expect(createPhaseResolver(sources, quests, mapPhase, { overrides: { 'drop:1': 1 } }).itemPhase(REWARD)).toBe(1)
   })
 
+  it('keeps a difficulty back on the maps where it opens later', () => {
+    const drop = (map: number, difficulty?: 1 | 2 | 3): RawSource => ({
+      type: 'drop', id: 1, name: '', maps: [map], ...(difficulty && { difficulty }),
+    })
+    const s = new Map<number, RawSource[]>([
+      [1, [drop(309)]],
+      [2, [drop(309, 1)]],
+      [3, [drop(0, 1)]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, new Map(), (m) => (m === 309 ? 3 : 1), {
+      difficultyPhases: { '1': 1 },
+      mapDifficultyPhases: { '309': { '1': 90 } },
+    })
+    expect([1, 2, 3].map(itemPhase)).toEqual([3, 90, 1])
+  })
+
+  it('holds a quest back until its reputation can be earned', () => {
+    const quest = (faction: number): QuestInfo => ({ maps: [0], requires: [], prerequisites: [], reputation: { faction, rank: 5 } })
+    const s = new Map<number, RawSource[]>([
+      [1, [{ type: 'quest', id: 10, name: '', maps: [0] }]],
+      [2, [{ type: 'quest', id: 11, name: '', maps: [0] }]],
+    ])
+    const { itemPhase } = createPhaseResolver(s, new Map([[10, quest(270)], [11, quest(529)]]), () => 0, {
+      firstPhase: 0,
+      factionPhases: { '270': 3 },
+    })
+    expect([1, 2].map(itemPhase)).toEqual([3, 0])
+  })
+
   it('raises drops to their difficulty phase', () => {
     const s = new Map<number, RawSource[]>([
       [1, [{ type: 'drop', id: 1, name: '', maps: [0], difficulty: 2 }]],

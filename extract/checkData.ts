@@ -19,6 +19,7 @@ const FILE_SCHEMAS: Record<string, number> = {
   items: SCHEMA_VERSION,
   spells: SPELL_SCHEMA_VERSION,
   auras: AURA_SCHEMA_VERSION,
+  preview: SCHEMA_VERSION,
 }
 
 /** Files that must never be committed (see CLAUDE.md): local settings, client files, probe output. */
@@ -56,6 +57,8 @@ export function checkData(dataDir: string, iconDir: string): CheckResult {
   if (typeof dataVersion !== 'string' || !/^[0-9a-f]{16}$/.test(dataVersion))
     errors.push(`${manifestPath}: dataVersion ${JSON.stringify(dataVersion)} isn't 16 hex digits`)
 
+  let live: Json | undefined
+  let preview: Json | undefined
   const files = (manifest.files ?? {}) as Record<string, string>
   if (!files.items) errors.push(`${manifestPath}: lists no items file`)
   for (const [key, name] of Object.entries(files)) {
@@ -74,8 +77,15 @@ export function checkData(dataDir: string, iconDir: string): CheckResult {
       errors.push(`${path}: dataVersion ${String(file.dataVersion)}, but the manifest has ${String(dataVersion)}`)
     if (file.release !== manifest.release)
       errors.push(`${path}: release ${String(file.release)}, but the manifest has ${String(manifest.release)}`)
-    if (key === 'items') checkItems(path, file, manifest, iconDir, errors, warnings)
+    if (key === 'items') {
+      live = file
+      checkItems(path, file, manifest, iconDir, errors, warnings)
+    }
+    if (key === 'preview') preview = file
   }
+  if (!files.preview && existsSync(join(dataDir, 'preview.json')))
+    errors.push(`${manifestPath}: preview.json is there, but the manifest doesn't list it`)
+  if (live && preview) checkPreview(join(dataDir, files.preview!), preview, live, iconDir, errors, warnings)
   return { errors, warnings }
 }
 
@@ -92,10 +102,31 @@ function checkItems(path: string, file: Json, manifest: Json, iconDir: string, e
     if (counts[key] !== length) errors.push(`manifest counts ${String(counts[key])} ${key}, but ${path} has ${String(length)}`)
   }
 
+  checkItemList(path, items as Json[], iconDir, errors, warnings)
+}
+
+/** The coming phase's file: a later phase than the live one, sharing no item, enchant or consumable with it. */
+function checkPreview(path: string, preview: Json, live: Json, iconDir: string, errors: string[], warnings: string[]) {
+  if (!(Number(preview.phase) > Number(live.phase)))
+    errors.push(`${path}: previews phase ${String(preview.phase)}, but phase ${String(live.phase)} is live`)
+  for (const key of ['items', 'enchants', 'consumables']) {
+    const list = preview[key]
+    if (!Array.isArray(list)) {
+      errors.push(`${path}: ${key} isn't a list`)
+      continue
+    }
+    const liveIds = new Set(((live[key] ?? []) as Json[]).map((x) => x.id))
+    const both = (list as Json[]).filter((x) => liveIds.has(x.id)).map((x) => String(x.id))
+    if (both.length) errors.push(`${path}: ${both.length} ${key} are live already: ${both.slice(0, 10).join(', ')}`)
+    if (key === 'items') checkItemList(path, list as Json[], iconDir, errors, warnings)
+  }
+}
+
+function checkItemList(path: string, items: Json[], iconDir: string, errors: string[], warnings: string[]) {
   const ids = new Set<number>()
   const icons = existsSync(iconDir) ? new Set(readdirSync(iconDir)) : new Set<string>()
   const missingIcons = new Set<string>()
-  for (const item of items as Json[]) {
+  for (const item of items) {
     if (typeof item.id !== 'number' || typeof item.name !== 'string') {
       errors.push(`${path}: an item without a numeric id and a name: ${JSON.stringify(item).slice(0, 80)}`)
       continue

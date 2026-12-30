@@ -47,6 +47,7 @@ export function iconPath(name: string): string {
 export function iconNames(
   file: Pick<ItemDataFile, 'items' | 'itemRefs' | 'characters' | 'enchants' | 'consumables'>,
   spells?: Pick<SpellDataFile, 'spells'>,
+  preview?: Pick<ItemDataFile, 'items' | 'itemRefs' | 'enchants' | 'consumables'>,
 ): string[] {
   const names = new Map<string, string>()
   const add = (icon: string | undefined) => {
@@ -55,16 +56,18 @@ export function iconNames(
   add(FALLBACK_ICON)
   for (const name of PAPERDOLL_ICONS) add(name)
   add(ENCHANTING_ICON)
-  for (const item of file.items) add(item.icon)
-  for (const ref of Object.values(file.itemRefs ?? {})) add(ref.icon)
+  for (const part of preview ? [file, preview] : [file]) {
+    for (const item of part.items) add(item.icon)
+    for (const ref of Object.values(part.itemRefs ?? {})) add(ref.icon)
+    for (const enchant of part.enchants ?? []) add(enchant.icon)
+    for (const consumable of part.consumables ?? []) add(consumable.icon)
+  }
   for (const cls of file.characters?.classes ?? []) {
     add(cls.icon)
     for (const spec of cls.specs ?? []) add(spec.icon)
     for (const talent of cls.talents ?? []) add(talent.icon)
   }
   for (const race of file.characters?.races ?? []) add(race.icon)
-  for (const enchant of file.enchants ?? []) add(enchant.icon)
-  for (const consumable of file.consumables ?? []) add(consumable.icon)
   for (const name of Object.values(CONSUMABLE_SLOT_ICONS)) add(name)
   for (const spell of Object.values(spells?.spells ?? {})) add(spell.icon)
   return [...names.values()].sort()

@@ -9,7 +9,7 @@ server or client changes. There are two inputs:
 | Client data (spells, enchantments, item sets, crafting) | DBC files you extract from your CoAC client | After a client patch |
 
 Both end up in `data/`: `items.json` (the planner's), `spells.json` (simulators') and `auras.json`
-(raid planners').
+(raid planners'), and, while a coming phase is being previewed, `preview.json`.
 
 ## One-time setup
 
@@ -265,8 +265,10 @@ will change:
   `"itemLevelCap": false` (see `vendorLists` below), nor sources listed in `uncappedSources`
   (`"quest:8574"`, written like `sourcePhases`): use it when the game hands out gear above the cap
   on purpose, as the Silithus quest Stalwart's Battlegear does (epic bracers, item level 62), nor
-  loot on the maps in `uncappedMaps` (the world boss encounters, 880 to 890, whose bosses drop their
-  own gear at item level 66 to 71; their open-world spawns are in `uncappedSources`). Both carry forward to later phases, so
+  loot on the maps in `uncappedMaps` (Zul'Gurub, 309, since the server doesn't cap a released raid's
+  gear, and the world boss encounters, 880 to 890, whose bosses drop their own gear at item level 66
+  to 71; their open-world spawns are in `uncappedSources`, with Zul'Gurub's
+  rewards given outside the raid). Both carry forward to later phases, so
   **give a phase its own caps when the server opens it**: without that, Mythic epics stay held to 61. A hint for
   the epic cap: the server's own table for its random world loot (`Bloodforged.EpicMaxItemLevelByStage`)
   is 61, 61, 64, 65, then 70 for stages 0 to 4 and up. To keep a single item above a cap, add its ID
@@ -279,7 +281,14 @@ will change:
   dungeons (Vaults of the Inquisition, Road to De Other Side), whose bosses list only the normal
   item, from the server's `coa_dungeon_loot_variant` table: the version drops where the normal item
   does, at its difficulty.
-- **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 2`
+- **`mapDifficultyPhases`**: holds a difficulty back on one map: map ID, then difficulty, to its
+  phase. Zul'Gurub's Heroic, Mythic and Ascended loot is in the server data already, but only Normal
+  is announced, so 309 has all three at 90. Remove the entry when they open.
+- **`factionPhases`**: the phase a reputation can first be earned in, by faction ID, so quests that
+  ask for a rank with it wait: Zandalar Tribe (270) for Zul'Gurub, Brood of Nozdormu (910) for
+  Ahn'Qiraj. Leave out the reputations that can be earned from the start.
+- **`previewPhase`**: a coming phase to show ahead of time; see "Previewing the next phase" below.
+- **`sourcePhases`**: pins one source, written `"type:id"`: for example `"vendor:14921": 3`
   (a vendor), `"drop:6109": 3` (a creature's loot), `"quest:8745": 7` (a quest).
 - **`creatureMaps`**: where a creature is, for bosses summoned mid-encounter that have no spawn
   (Sneed in the Deadmines, the Avatar of Hakkar in Sunken Temple): creature entry to maps. Without
@@ -290,7 +299,8 @@ Drop chances follow the server's loot rolls: a row's own chance, or for a groupe
 an even share of its group. **A drop of 1% or less is left out when the same item drops somewhere
 else at more than 1%**: stray loot rows have the Stockades' prisoners "drop" many dungeon bosses'
 items at 0.01% to 1%, which would make them read as random drops across a dozen zones. Items that
-only ever drop rarely, like world drops, keep every source.
+only ever drop rarely, like world drops, keep every source, and so do quest items: a quest opens with
+the earliest place its items come from, however rare.
 - **`vendorLists`**: vendor lists that NPCs open through a menu (Mark of Triumph, token exchanges),
   with a name, the NPCs that open them, and a phase. `"itemLevelCap": false` lets a list sell gear
   above the loot cap: the Mark of Triumph Exchange's epics and Terrance Denman's rings (an ordinary
@@ -312,13 +322,32 @@ only ever drop rarely, like world drops, keep every source.
   Without an entry, a material only that craft makes counts as unobtainable.
 - **`includeItems`** and **`excludeItems`**: item IDs to always include or always leave out.
 
-To preview a phase without editing the file:
+To try a phase without editing the file:
 
 ```bash
 npm run data:extract -- --phase 2
 ```
 
 That writes `data/` too, so run plain `npm run data:extract` again before committing.
+
+### Previewing the next phase
+
+With `previewPhase` set above `currentPhase`, the extract also reads the items as they'll be in that
+phase and writes what it adds to `data/preview.json` (`PreviewDataFile` in `schema/schema.ts`):
+
+- the new items, enchants and consumables, in the same shapes as `items.json`'s;
+- `upgrades` and `sources`: what live items gain (an upgrade into a preview item, a new place to get
+  them), kept apart so the live items don't change;
+- the spell texts, sets, enchantments and names those need that `items.json` lacks.
+
+`items.json`, `spells.json` and `auras.json` never mention any of it, so a site shows nothing early
+unless it reads `preview.json`, which the manifest lists as `files.preview`. The preview counts
+towards `dataVersion`, so a change to it gets its own tag. Preview items' spells aren't in
+`spells.json`: simulators get those when the phase opens.
+
+**When the phase opens**, raise `currentPhase` to it: the items move into `items.json`, and
+`preview.json` goes away (or set `previewPhase` to the one after). `npm run data:extract --
+--no-preview` skips it.
 
 ### How crafts and vendor items are phased
 
