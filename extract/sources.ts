@@ -1147,7 +1147,8 @@ export async function collectSources(
   }
 
   // --- Containers ---
-  // Items inside containers inherit the maps of every source of the container. Repeat a few times
+  // Items inside containers inherit the maps of every source of the container, and its difficulty
+  // when it only comes from one (Hakkar's Heroic cache is its own item). Repeat a few times
   // so nested containers (a box inside a bag) resolve.
   log('Resolving containers')
   const done = new Set<string>()
@@ -1168,6 +1169,7 @@ export async function collectSources(
           id: container,
           name: containerNames.get(container) ?? '',
           maps,
+          ...sharedDifficulty(containerSources),
           ...(chance !== undefined && { chance }),
           requires: [container],
         })
@@ -1183,9 +1185,16 @@ export async function collectSources(
   return { sources, quests, upgrades }
 }
 
+/** The difficulty all of these sources have, if they have the same one. */
+function sharedDifficulty(sources: RawSource[]): { difficulty?: number } {
+  const difficulty = sources[0]?.difficulty
+  return difficulty && sources.every((s) => s.difficulty === difficulty) ? { difficulty } : {}
+}
+
 /**
  * Collapses sources for output. Sources of one type beyond `limit` (typical for world drops and
- * items sold by many vendors) become a single entry with a count and the union of their maps.
+ * items sold by many vendors) become a single entry with a count and the union of their maps, and
+ * their difficulty when they all share one (a raid set piece several Heroic bosses drop).
  */
 export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
   const byType = new Map<SourceType, RawSource[]>()
@@ -1209,7 +1218,7 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
       // Keep a price when every collapsed source charges the same (vendors in several cities).
       const costs = new Set(deduped.map((s) => JSON.stringify(s.cost ?? null)))
       const cost = costs.size === 1 ? deduped[0]!.cost : undefined
-      out.push({ type, maps, count: deduped.length, ...(cost && { cost }) })
+      out.push({ type, maps, count: deduped.length, ...sharedDifficulty(deduped), ...(cost && { cost }) })
     }
   }
   return out

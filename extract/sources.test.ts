@@ -18,6 +18,14 @@ describe('collapseSources', () => {
       vendor,
     ])
   })
+
+  it('keeps the difficulty of collapsed drops that all share it', () => {
+    const on = (difficulty: number | undefined) => (id: number) => ({ ...drop(id, [309]), ...(difficulty && { difficulty }) })
+    const ids = [1, 2, 3, 4, 5, 6]
+    expect(collapseSources(ids.map(on(1)))).toEqual([{ type: 'drop', maps: [309], count: 6, difficulty: 1 }])
+    expect(collapseSources([...ids.map(on(1)), on(2)(7)])).toEqual([{ type: 'drop', maps: [309], count: 7 }])
+    expect(collapseSources([...ids.map(on(1)), on(undefined)(7)])).toEqual([{ type: 'drop', maps: [309], count: 7 }])
+  })
 })
 
 
@@ -35,6 +43,29 @@ function tables(data: Record<string, Row[]>): TableSource {
 }
 
 describe('collectSources', () => {
+  it("gives what's in a boss's cache the difficulty the cache drops on", async () => {
+    const loot = { Reference: 0, Chance: 100, GroupId: 0 }
+    const archive = tables({
+      creature_template: [
+        { entry: 14834, name: 'Hakkar', lootid: 14834, difficulty_entry_1: 114834 },
+        { entry: 114834, name: 'Hakkar (1)', lootid: 114834 },
+      ],
+      creature: [{ guid: 1, id: 14834, map: 309 }],
+      creature_loot_template: [
+        { Entry: 14834, Item: 10, ...loot },
+        { Entry: 114834, Item: 11, ...loot },
+      ],
+      item_loot_template: [
+        { Entry: 10, Item: 20, ...loot },
+        { Entry: 11, Item: 21, ...loot },
+      ],
+    })
+    const { sources } = await collectSources(archive, { log: () => {} })
+    expect(sources.get(20)).toMatchObject([{ type: 'container', id: 10, maps: [309] }])
+    expect(sources.get(20)![0]).not.toHaveProperty('difficulty')
+    expect(sources.get(21)).toMatchObject([{ type: 'container', id: 11, maps: [309], difficulty: 1 }])
+  })
+
   it('gives every item a "Use:" spell makes its source, not just the last', async () => {
     // Refining Wintersteel also makes a Bronze Mark of War.
     const archive = tables({
