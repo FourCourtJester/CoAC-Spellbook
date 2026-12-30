@@ -282,8 +282,7 @@ will change:
   item, from the server's `coa_dungeon_loot_variant` table: the version drops where the normal item
   does, at its difficulty.
 - **`mapDifficultyPhases`**: holds a difficulty back on one map: map ID, then difficulty, to its
-  phase. Zul'Gurub's Heroic, Mythic and Ascended loot is in the server data already, but only Normal
-  is announced, so 309 has all three at 90. Remove the entry when they open.
+  phase (90 for announced but undated). Empty now: Zul'Gurub's four difficulties open together.
 - **`factionPhases`**: the phase a reputation can first be earned in, by faction ID, so quests that
   ask for a rank with it wait: Zandalar Tribe (270) for Zul'Gurub, Brood of Nozdormu (910) for
   Ahn'Qiraj. Leave out the reputations that can be earned from the start.

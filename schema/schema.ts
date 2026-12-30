@@ -186,7 +186,10 @@ export interface ItemSource {
   maps: number[]
   /** Drop chance in percent, when known and the same for every collapsed source. */
   chance?: number
-  /** Difficulty for drops: 1 Heroic, 2 Mythic, 3 Ascended. Omitted for Normal. */
+  /**
+   * Difficulty for drops, and for containers that only drop on one: 1 Heroic, 2 Mythic, 3 Ascended.
+   * Omitted for Normal, and for a collapsed entry (`count`) whose sources are of several.
+   */
   difficulty?: number
   /** For crafted items: the profession and the skill rank the recipe needs. */
   profession?: string

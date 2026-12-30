@@ -20,8 +20,7 @@
     { "phase": 99, "name": "Not available: Outland, Northrend, the battleground maps" }
   ],
   "mapDifficultyPhases": {
-    "$comment": "Difficulties that open later on one map than elsewhere: map ID, then difficulty (1 Heroic, 2 Mythic, 3 Ascended), to its phase. Zul'Gurub (309): only Normal is announced. The server data already has Heroic, Mythic and Ascended loot for it, so remove the entry when they open.",
-    "309": { "1": 90, "2": 90, "3": 90 }
+    "$comment": "Difficulties that open later on one map than elsewhere: map ID, then difficulty (1 Heroic, 2 Mythic, 3 Ascended), to its phase. None now: all four of Zul'Gurub's difficulties open together."
   },
   "factionPhases": {
     "$comment": "Reputations that can only be earned in a later phase, by faction, so quests that ask for a rank with them wait for it. Zandalar Tribe (270) comes from Zul'Gurub's mobs and its coins and bijous (3), Brood of Nozdormu (910) from the Temple of Ahn'Qiraj (7).",
