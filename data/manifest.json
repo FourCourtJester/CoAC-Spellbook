@@ -1,14 +1,14 @@
 {
   "schemaVersion": 7,
-  "dataVersion": "3be5b6ad11c310b3",
-  "release": "2026-12-29+5",
+  "dataVersion": "7bd832491d63cf23",
+  "release": "2026-12-31+1",
   "phase": 2,
   "source": {
     "archive": "coa-world-20260912.zip",
     "sha256": "06a3a4d331c61cff569391369427308b70c3a5d9cdf790c44f78bbae72d8afe3",
     "sourceRevision": "8fefb6f0ae253c25014da13eab04ba2e3d0685c0",
-    "serverCommit": "cbd0ee0ffb148e27ebe6fa2ffeedd003fa5975d8",
-    "serverTag": "live-2026-12-29",
+    "serverCommit": "dcee54d68d87989960439d0cd29cdc22c38762e6",
+    "serverTag": "live-2026-12-31",
     "updatesApplied": true
   },
   "files": {
@@ -18,7 +18,7 @@
     "preview": "preview.json"
   },
   "counts": {
-    "items": 13398,
+    "items": 13399,
     "enchants": 196,
     "consumables": 186
   }
