@@ -27,6 +27,8 @@ export interface RawSource {
   maps: number[]
   chance?: number
   difficulty?: number
+  /** The in-game event the source is only there during (Winter Veil). */
+  event?: string
   profession?: string
   skillRank?: number
   reagents?: { id: number; count: number }[]
@@ -361,6 +363,8 @@ export interface ExtraSource {
   type: 'object' | 'drop'
   name: string
   maps?: number[]
+  /** The in-game event it's only there during. */
+  event?: string
 }
 
 export interface CollectOptions {
@@ -403,7 +407,7 @@ export async function collectSources(
   }
 
   for (const extra of options.extraSources ?? []) {
-    add(extra.item, { type: extra.type, id: 0, name: extra.name, maps: extra.maps ?? [] })
+    add(extra.item, { type: extra.type, id: 0, name: extra.name, maps: extra.maps ?? [], ...(extra.event && { event: extra.event }) })
   }
 
   log('Loading loot tables')
@@ -1148,7 +1152,7 @@ export async function collectSources(
 
   // --- Containers ---
   // Items inside containers inherit the maps of every source of the container, and its difficulty
-  // when it only comes from one (Hakkar's Heroic cache is its own item). Repeat a few times
+  // or event when it only comes from one (Hakkar's Heroic cache is its own item). Repeat a few times
   // so nested containers (a box inside a bag) resolve.
   log('Resolving containers')
   const done = new Set<string>()
@@ -1169,7 +1173,7 @@ export async function collectSources(
           id: container,
           name: containerNames.get(container) ?? '',
           maps,
-          ...sharedDifficulty(containerSources),
+          ...sharedByAll(containerSources),
           ...(chance !== undefined && { chance }),
           requires: [container],
         })
@@ -1185,16 +1189,19 @@ export async function collectSources(
   return { sources, quests, upgrades }
 }
 
-/** The difficulty all of these sources have, if they have the same one. */
-function sharedDifficulty(sources: RawSource[]): { difficulty?: number } {
-  const difficulty = sources[0]?.difficulty
-  return difficulty && sources.every((s) => s.difficulty === difficulty) ? { difficulty } : {}
+/** The difficulty and the event all of these sources have, where they have the same one. */
+function sharedByAll(sources: RawSource[]): { difficulty?: number; event?: string } {
+  const { difficulty, event } = sources[0] ?? {}
+  return {
+    ...(difficulty && sources.every((s) => s.difficulty === difficulty) && { difficulty }),
+    ...(event && sources.every((s) => s.event === event) && { event }),
+  }
 }
 
 /**
  * Collapses sources for output. Sources of one type beyond `limit` (typical for world drops and
  * items sold by many vendors) become a single entry with a count and the union of their maps, and
- * their difficulty when they all share one (a raid set piece several Heroic bosses drop).
+ * their difficulty or event when they all share one (a raid set piece several Heroic bosses drop).
  */
 export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
   const byType = new Map<SourceType, RawSource[]>()
@@ -1218,7 +1225,7 @@ export function collapseSources(raw: RawSource[], limit = 5): ItemSource[] {
       // Keep a price when every collapsed source charges the same (vendors in several cities).
       const costs = new Set(deduped.map((s) => JSON.stringify(s.cost ?? null)))
       const cost = costs.size === 1 ? deduped[0]!.cost : undefined
-      out.push({ type, maps, count: deduped.length, ...sharedDifficulty(deduped), ...(cost && { cost }) })
+      out.push({ type, maps, count: deduped.length, ...sharedByAll(deduped), ...(cost && { cost }) })
     }
   }
   return out

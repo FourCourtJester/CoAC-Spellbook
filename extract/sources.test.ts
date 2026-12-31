@@ -179,6 +179,23 @@ describe('collectSources', () => {
     expect(sources.get(5)).toEqual([{ type: 'object', id: 0, name: 'Mining in High-Risk zones', maps: [0, 1] }])
   })
 
+  it('gives what is in a container a script hands out its place and event', async () => {
+    // Greench's Returned Present: the boss's script gives it, only during Winter Veil.
+    const loot = { Reference: 0, Chance: 20, GroupId: 0, MinCount: 1, MaxCount: 1 }
+    const archive = tables({
+      item_loot_template: [
+        { ...loot, Entry: 9426001, Item: 9580112 },
+        { ...loot, Entry: 9426001, Item: 1, Reference: 9426000 },
+      ],
+      reference_loot_template: [{ ...loot, Entry: 9426000, Item: 30 }],
+    })
+    const present = { item: 9426001, type: 'drop' as const, name: 'The Abominable Greench', maps: [1], event: 'Winter Veil' }
+    const { sources } = await collectSources(archive, { log: () => {}, extraSources: [present], excludeReferences: [9426000] })
+    expect(sources.get(9580112)).toMatchObject([{ type: 'container', id: 9426001, maps: [1], event: 'Winter Veil' }])
+    // The present also gives random Mythic dungeon epics, which are listed by their dungeons.
+    expect(sources.has(30)).toBe(false)
+  })
+
   it("drops the items a vendor's list holds that the config says it doesn't sell", async () => {
     // Lhara's list holds Knothide Leather, an Outland material, beside her classic stock.
     const archive = tables({
