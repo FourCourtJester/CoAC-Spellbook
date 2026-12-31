@@ -389,6 +389,11 @@ crafts (a Warlock's Firestone) are in the trainer tables too, but make items any
 CoAC has no Warlocks, so they stay out. The Weapon Crafts need Crude Leather, which a Ranger gets
 from skinning a beast with Bushcraft (a script): it's in `extraSources`.
 
+Containers a script hands out go in `extraSources` too, so what's inside gets a source: Greench's
+Returned Present, from Winterspring's Winter Veil world boss. `event` there marks a source that's
+only up during an in-game event. The items carry it on their source and stay in the data after the
+event ends, since players keep them.
+
 ### Upgrades (Worldforged ranks and crafted tiers)
 
 Both kinds of upgrade are real items in the database, so they're listed as items with an

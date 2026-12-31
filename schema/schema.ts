@@ -191,6 +191,11 @@ export interface ItemSource {
    * Omitted for Normal, and for a collapsed entry (`count`) whose sources are of several.
    */
   difficulty?: number
+  /**
+   * The in-game event a drop or container is only there during ("Winter Veil"). The item stays in the
+   * data after the event ends. Set for the event sources the config names, not for every one.
+   */
+  event?: string
   /** For crafted items: the profession and the skill rank the recipe needs. */
   profession?: string
   skillRank?: number
