@@ -24,7 +24,12 @@ function serverRow(set: Record<number, number | string>): Row {
   return row
 }
 
-/** Spirit Render as the client has it, a spell with a variable in its text, and one left alone. */
+const PLACEHOLDER = 'UPDATE YOUR CLIENT!'
+
+/**
+ * Spirit Render as the client has it, a spell with a variable in its text, and one left alone. The
+ * text at offset 0 is the placeholder, as in CoA's Spell.dbc, whose own blanks point elsewhere.
+ */
 function client(): ClientData {
   const dir = mkdtempSync(join(tmpdir(), 'client-'))
   const write = (name: string, buf: Buffer) => writeFileSync(join(dir, `${name}.dbc`), buf)
@@ -32,9 +37,9 @@ function client(): ClientData {
     'Spell',
     makeDbc(SPELL_FIELD_COUNT, [
       { 0: 570338, 71: 6, 77: floatBits(-0.5), 80: -22, 95: 123, 110: 126, 136: 'Spirit Render', 153: 'Rank 1', 170: 'Spell penetration by $s1.', 187: 'Piercing.' },
-      { 0: 804001, 71: 6, 80: 9, 95: 23, 136: 'Soul Link', 170: 'Links you for $<amount>.', 187: 'Linked.', 232: 7 },
-      { 0: 100, 71: 6, 80: 4, 136: 'Charge', 170: 'Charges for $s1.', 187: 'Charging.' },
-    ]),
+      { 0: 804001, 71: 6, 80: 9, 95: 23, 136: 'Soul Link', 153: '', 170: 'Links you for $<amount>.', 187: 'Linked.', 232: 7 },
+      { 0: 100, 71: 6, 80: 4, 136: 'Charge', 153: '', 170: 'Charges for $s1.', 187: 'Charging.' },
+    ], PLACEHOLDER),
   )
   write('SpellDescriptionVariables', makeDbc(2, [{ 0: 7, 1: '$amount=${$m1*2}' }]))
   for (const [name, fields] of [['SpellItemEnchantment', 38], ['ItemRandomProperties', 24], ['ItemSet', 53], ['SkillLineAbility', 14]] as const) {
@@ -48,7 +53,7 @@ describe('applyServerSpells', () => {
     const c = client()
     expect(c.exportSpell(570338)!.text).toBe('Spell penetration by 51.')
     const counts = c.applyServerSpells(
-      [serverRow({ 0: 570338, 71: 6, 80: 24, 95: 163, 110: 127, 136: 'Soul Render', 137: 'UPDATE YOUR CLIENT!', 229: 0.25 })],
+      [serverRow({ 0: 570338, 71: 6, 80: 24, 95: 163, 110: 127, 136: 'Soul Render', 137: PLACEHOLDER, 229: 0.25 })],
       [{ ID: 570338, Description: 'Critical strike damage bonus by $s1%.', ToolTip: null }],
     )
     expect(counts).toEqual({ replaced: 1, added: 0, texts: 1 })
@@ -80,6 +85,16 @@ describe('applyServerSpells', () => {
       effectRealPointsPerLevel: [-0.5, 0, 0],
       effectBasePoints: [-21, 0, 0],
     })
+  })
+
+  it("leaves a text the server has empty out, not the client's placeholder", () => {
+    const c = client()
+    c.applyServerSpells([serverRow({ 0: 570340, 71: 6, 136: 'Spirit Render' })], [{ ID: 100, Description: '', ToolTip: 'Rushing.' }])
+    const added = c.exportSpell(570340)!
+    expect([added.rank, added.description, added.toolTip]).toEqual([undefined, undefined, undefined])
+    const texted = c.exportSpell(100)!
+    expect([texted.description, texted.toolTip]).toEqual([undefined, 'Rushing.'])
+    expect(JSON.stringify([added, texted])).not.toContain(PLACEHOLDER)
   })
 
   it("keeps the client's texts, and what they need, where the server's row has none", () => {

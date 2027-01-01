@@ -1,7 +1,8 @@
 /**
  * The checks CI runs on the committed data: the files the manifest lists are there, every file
  * carries the schema version this checkout's schema/ describes and the manifest's dataVersion, the
- * manifest's counts are right, and no local or client file is tracked.
+ * manifest's counts are right, no text is the client's placeholder, and no local or client file is
+ * tracked.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -31,6 +32,9 @@ const FORBIDDEN: [RegExp, string][] = [
   [/(^|\/)role-textures\//, 'dumped client UI'],
   [/^data\/.*\.(zip|sql)$/, 'a server archive or dump'],
 ]
+
+/** What the client's Spell.dbc holds where it has no text. Only spell 1 is really called this. */
+const PLACEHOLDER = 'UPDATE YOUR CLIENT!'
 
 type Json = Record<string, unknown>
 
@@ -77,6 +81,7 @@ export function checkData(dataDir: string, iconDir: string): CheckResult {
       errors.push(`${path}: dataVersion ${String(file.dataVersion)}, but the manifest has ${String(dataVersion)}`)
     if (file.release !== manifest.release)
       errors.push(`${path}: release ${String(file.release)}, but the manifest has ${String(manifest.release)}`)
+    checkPlaceholder(path, file, errors)
     if (key === 'items') {
       live = file
       checkItems(path, file, manifest, iconDir, errors, warnings)
@@ -87,6 +92,16 @@ export function checkData(dataDir: string, iconDir: string): CheckResult {
     errors.push(`${manifestPath}: preview.json is there, but the manifest doesn't list it`)
   if (live && preview) checkPreview(join(dataDir, files.preview!), preview, live, iconDir, errors, warnings)
   return { errors, warnings }
+}
+
+/** No text the sites show may be the client's placeholder: it means a text was read from nowhere. */
+function checkPlaceholder(path: string, file: Json, errors: string[]) {
+  const { spells, ...rest } = file
+  const found = Object.entries((spells ?? {}) as Record<string, Json | string>)
+    .filter(([, s]) => (typeof s === 'string' || s.spellName !== PLACEHOLDER) && JSON.stringify(s).includes(PLACEHOLDER))
+    .map(([id]) => id)
+  if (found.length) errors.push(`${path}: ${found.length} spells say "${PLACEHOLDER}": ${found.slice(0, 10).join(', ')}`)
+  if (JSON.stringify(rest).includes(PLACEHOLDER)) errors.push(`${path}: a text says "${PLACEHOLDER}"`)
 }
 
 function checkItems(path: string, file: Json, manifest: Json, iconDir: string, errors: string[], warnings: string[]) {

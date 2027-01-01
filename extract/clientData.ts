@@ -343,7 +343,10 @@ export class ClientData {
         // 1065350000, for 1), so the client's stays.
         else if (Math.abs(value) < 1e6) fields.set(field, floatBits(value))
       })
-      for (const [field, name] of SPELL_TEXT_COLUMNS) if (row[name]) fields.set(field, String(row[name]))
+      // A new spell's empty texts are set too: there's no client text to keep.
+      for (const [field, name] of SPELL_TEXT_COLUMNS) {
+        if (row[name] || clientRow === undefined) fields.set(field, String(row[name] ?? ''))
+      }
       changes.set(id, fields)
     }
     for (const row of descriptions) {

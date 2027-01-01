@@ -78,7 +78,8 @@ export class DbcFile {
 
   /**
    * A copy with some rows changed: by ID (field 0), the fields to set, a number as the field's 32
-   * bits and a string as text. An ID the file lacks gets a new row, zero in the fields not given.
+   * bits and a string as text. An ID the file lacks gets a new row, zero in the fields not given: give
+   * its text fields too, as offset 0 isn't the empty string in every file.
    */
   withRows(changes: ReadonlyMap<number, ReadonlyMap<number, number | string>>): DbcFile {
     const index = this.index()
@@ -91,10 +92,9 @@ export class DbcFile {
     })
     const strings = this.buf.subarray(this.stringsStart)
     const newStrings: Buffer[] = []
-    const offsets = new Map<string, number>([['', 0]])
-    // Offset 0 is the empty string in every client file, but a file with no strings has no block.
-    if (!strings.length) newStrings.push(Buffer.alloc(1))
-    let end = strings.length || 1
+    // Empty text gets a string of its own: CoA's Spell.dbc has "UPDATE YOUR CLIENT!" at offset 0.
+    const offsets = new Map<string, number>()
+    let end = strings.length
     const textAt = (text: string): number => {
       let at = offsets.get(text)
       if (at === undefined) {

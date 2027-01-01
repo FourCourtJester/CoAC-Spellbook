@@ -1,12 +1,14 @@
 /** Test helpers: client DBC files built in memory. */
 
-/** A DBC file of `fields` columns: numbers as they are, strings into the string block. */
-export function makeDbc(fields: number, rows: Record<number, number | string>[]): Buffer {
-  const strings = ['']
-  let size = 1
-  const offsets = new Map<string, number>()
+/**
+ * A DBC file of `fields` columns: numbers as they are, strings into the string block. `first` is the
+ * text at offset 0, which fields not given point to; '' stays the empty string either way.
+ */
+export function makeDbc(fields: number, rows: Record<number, number | string>[], first = ''): Buffer {
+  const strings = [first]
+  let size = Buffer.byteLength(first) + 1
+  const offsets = new Map<string, number>([[first, 0]])
   const offset = (s: string) => {
-    if (!s) return 0
     if (!offsets.has(s)) {
       offsets.set(s, size)
       strings.push(s)
