@@ -401,6 +401,9 @@ describe('auras only a script casts', () => {
     expect(aura(800186)?.effects[2]).toMatchObject({ index: 2, aura: 118, value: 25, category: 'healing' })
     expect(patchEffects(803524, [{ index: 0, aura: 42 }, { index: 1, aura: 138 }])).toEqual([{ index: 0, aura: 42 }])
     expect(patchEffects(1, [{ index: 0, aura: 42 }])).toEqual([{ index: 0, aura: 42 }])
+    // Bolstered Form's armor is less damage taken, of every school; Skulltaker leaves no debuff.
+    expect(patchEffects(680337, [{ index: 0, aura: 101, misc: 1, value: 30 }])).toEqual([{ index: 0, aura: 87, misc: 127, value: -25 }])
+    expect(patchEffects(803900, [{ index: 0, aura: 0 }, { index: 1, aura: 271 }])).toEqual([{ index: 0, aura: 0 }])
   })
 })
 

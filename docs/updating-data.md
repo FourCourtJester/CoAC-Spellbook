@@ -641,7 +641,10 @@ players as they log in. `ClientData.applyServerSpells` does the same before anyt
 so it reaches every file, item texts and talents included: a `spell_dbc` row replaces the client's
 row, or adds a spell the client lacks, keeping the client's name, rank and texts where the row has
 none; then `coa_client_spell_description` gives the description, and the buff text unless it's
-empty. Until `SPELL_SCHEMA_VERSION` 2, `spells` was the client's rows alone.
+empty. What the server's C++ changes when it loads a spell isn't in `spells` (Bolstered Form
+still reads +30% armor there): talents' effects and auras.json have those, from the tables in
+`extract/talents.ts` (`CONTRACTS`, `SCRIPTED_AMOUNTS`) and `extract/raidAuras.ts`, kept by hand.
+Until `SPELL_SCHEMA_VERSION` 2, `spells` was the client's rows alone.
 
 **Modifier targets.** `spellAffects` holds CoAC's SpellAffect.dbc rows whose `modifier` is a
 spell in the file, as `{ modifier, affected }`. When one of the modifier's effects is a spell
