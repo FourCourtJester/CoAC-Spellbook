@@ -724,8 +724,8 @@ client data, so `npm run update -- --no-client` doesn't write it.
   replacement (`taught`, `replacement`), cast by another spell (`proc`, `triggered`, `linked`, with
   `from`), or named by the class's C++ scripts on the server (`script`, only for spells in a spell
   group). A script provider beside another way its class gets the aura is how that way works
-  (Frenzy's script beside the Frenzy talent): it's folded into those providers, its files in their
-  `scripts`. A script that casts the aura only while the player has a talent or spell names it in
+  (Frenzy's script beside the Frenzy talent, or Divine Fury's talent, whose debuff that script casts):
+  it's folded into those providers, its files in their `scripts`. A script that casts the aura only while the player has a talent or spell names it in
   `SCRIPT_GATES` (Devotion of Khaz'goroth, Weaver Form, Vizier Form, Holy Water Tonic), so its
   provider has that talent and spec, or that class spell's level, with the gate in `from`. An aura a
   script keeps on those around the player, or around what a spell summons (a Pestilence on enemies, a

@@ -1283,8 +1283,9 @@ export function readRaidAuras(
 /**
  * Providers with each one from a class script (`scripts`: the script itself, or what it casts in
  * turn) folded into the others of its class: an ungated one into every one of them, a gated one into
- * those of its talent. Its files join theirs. Those left that differ only in their files and level
- * become one.
+ * those of its talent. A script only naming the spell also goes into what casts it from the same file
+ * (SCRIPT_CASTS: Divine Fury's talent). Its files join theirs. Those left that differ only in their
+ * files and level become one.
  */
 export function foldScripts(providers: AuraProvider[]): AuraProvider[] {
   const out = providers.map((p) => ({ ...p }))
@@ -1294,7 +1295,9 @@ export function foldScripts(providers: AuraProvider[]): AuraProvider[] {
   }
   const bare = ({ scripts: _s, level: _l, ...rest }: AuraProvider) => JSON.stringify(rest)
   for (const p of scripted) {
-    const others = out.filter((q) => q.classId === p.classId && !scripted.has(q))
+    const names = p.via === 'script' && p.from === undefined
+    const casts = (q: AuraProvider) => names && q.via !== 'script' && q.scripts!.some((f) => p.scripts!.includes(f))
+    const others = out.filter((q) => q !== p && q.classId === p.classId && (!scripted.has(q) || casts(q)))
     const into = p.talent !== undefined || p.specs ? others.filter((q) => p.talent !== undefined && q.talent === p.talent) : others
     const twin = into.length ? undefined : out.find((q) => q !== p && scripted.has(q) && bare(q) === bare(p))
     if (!into.length && !twin) continue
