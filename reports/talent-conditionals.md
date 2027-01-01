@@ -819,8 +819,8 @@ Worth a look:
 
 | Talent | Ranks | Kind | Top rank |
 | --- | --- | --- | --- |
-| Bolstered Form | 1 | Cast | +30% armor, +30 parry |
-| Essence Binder | 1 | Proc | +15% strength |
+| Bolstered Form | 1 | Cast | +25 parry |
+| Essence Binder | 1 | Proc | +15% strength, +3% health |
 | Hard Bargain | 1 | Proc | +30 hasteMelee |
 
 Worth a look:
