@@ -1,6 +1,6 @@
 /**
  * data/spells.json for simulators (Hourglass): every spell the gear, talents, racials,
- * enchants and consumables lead to, as Spell.dbc has them, with the server's rows for them.
+ * enchants and consumables lead to, as Spell.dbc has them with the server's changes, and the server's rows for them.
  * See docs/updating-data.md.
  */
 import type { ClassTables, ExportedSpell, ScriptSpell, ServerRow, SpellAffect, SpellDataFile } from '../schema/spellSchema.ts'
@@ -19,6 +19,7 @@ export interface SpellServerTables {
   groupMembers?: Row[]
   groupRules?: Row[]
   overrides?: Row[]
+  descriptions?: Row[]
   ranks?: Row[]
   customAttributes?: Row[]
 }
@@ -33,6 +34,7 @@ const TABLES: Record<keyof SpellServerTables, string> = {
   groupMembers: 'spell_group',
   groupRules: 'spell_group_stack_rules',
   overrides: 'spell_dbc',
+  descriptions: 'coa_client_spell_description',
   ranks: 'spell_ranks',
   customAttributes: 'spell_custom_attr',
 }
@@ -73,8 +75,9 @@ function overrideRow(row: Row): ServerRow {
  * The spells `start` leads to, by their own fields (trigger spells, required and excluded auras)
  * spell_linked_spell both ways and spell_pet_auras, with the server rows that apply to them. A negative spell ID in
  * a server table stands for every rank of the spell (spell_ranks), so a row is kept when any rank
- * is in the export. The server's class tables (classTables.ts) are copied whole, and the scripts' spells (scriptSpells.ts) and SpellAffect.dbc's rows for those in the export. `lookup` gives a spell's client row; a spell the client lacks (one spell_dbc
- * adds) is followed through the server tables only.
+ * is in the export. The server's class tables (classTables.ts) are copied whole, and the scripts' spells (scriptSpells.ts) and SpellAffect.dbc's rows for those in the export. `lookup` gives a spell's row, the
+ * client's with the server's changes (ClientData.applyServerSpells); a spell it lacks is followed
+ * through the server tables only.
  */
 export function buildSpellExport(
   start: Iterable<number>,

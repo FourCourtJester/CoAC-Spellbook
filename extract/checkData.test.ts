@@ -52,6 +52,16 @@ describe('checkData', () => {
     expect(errors).toEqual([expect.stringContaining('spells.json: schemaVersion')])
   })
 
+  it("catches the client's placeholder in a text, but not the spell called that", () => {
+    const text = 'UPDATE YOUR CLIENT!'
+    expect(fixture((f) => (f['spells.json']!.spells = { 1: { spellName: text, text } })).errors).toEqual([])
+    const { errors } = fixture((f) => {
+      f['spells.json']!.spells = { 5: { spellName: 'Cuckoo', toolTip: text }, 6: { spellName: 'Rend' } }
+      f['auras.json']!.auras = [{ id: 5, text }]
+    })
+    expect(errors).toEqual([expect.stringContaining('1 spells say'), expect.stringContaining('auras.json: a text says')])
+  })
+
   it('catches files from different runs', () => {
     const { errors } = fixture((f) => (f['auras.json']!.dataVersion = 'fedcba9876543210'))
     expect(errors).toEqual([expect.stringContaining('auras.json: dataVersion')])

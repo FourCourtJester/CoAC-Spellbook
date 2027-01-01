@@ -123,6 +123,11 @@ field('spellDifficultyId')
 /** Spell.dbc's field count in 3.3.5. */
 export const SPELL_FIELD_COUNT = column
 
+/** The columns holding floats; the rest hold integers, or text. */
+export const SPELL_FLOAT_FIELDS: ReadonlySet<number> = new Set(
+  FIELDS.filter(([, , , kind]) => kind === 'f').flatMap(([, at, count]) => Array.from({ length: count }, (_, i) => at + i)),
+)
+
 /** The shortest decimal that reads back as the same 32-bit float (0.1333 rather than 0.13330000638961792). */
 export function float32(v: number): number {
   for (let digits = 1; digits < 9; digits++) {

@@ -627,14 +627,21 @@ out. It then adds every spell those lead to:
 - `spell_pet_auras`, from `spell` to the `aura` it puts on the caster's pet (Wildwalker's Bestial
   Wrath, 803347, gives the pet 803349).
 
-**Each spell.** Spell.dbc's row under the server's `SpellEntry` names (DBCStructure.h), first
-letter lowered, from `extract/spellEntry.ts`. Effect fields are arrays of 3,
+**Each spell.** Spell.dbc's row, with the server's changes (below), under the server's `SpellEntry`
+names (DBCStructure.h), first letter lowered, from `extract/spellEntry.ts`. Effect fields are arrays of 3,
 `spellFamilyFlags` three 32-bit numbers, and `effectSpellClassMask` one such array per effect.
 English strings only, and fields at zero are left out. Alongside the indices, `castTime`
 (SpellCastTimes.dbc), `duration` (SpellDuration.dbc), `range` (SpellRange.dbc) and `radius`
 (SpellRadius.dbc) are looked up when those files are there, `icon` is the icon's name from
 SpellIcon.dbc (its PNG is `icons/<name in lower case>.png`, written by the icon step), and
 `text` is the planner's tooltip.
+
+**The server's changes.** The client's files can be behind the server, which corrects spells for
+players as they log in. `ClientData.applyServerSpells` does the same before anything reads a spell,
+so it reaches every file, item texts and talents included: a `spell_dbc` row replaces the client's
+row, or adds a spell the client lacks, keeping the client's name, rank and texts where the row has
+none; then `coa_client_spell_description` gives the description, and the buff text unless it's
+empty. Until `SPELL_SCHEMA_VERSION` 2, `spells` was the client's rows alone.
 
 **Modifier targets.** `spellAffects` holds CoAC's SpellAffect.dbc rows whose `modifier` is a
 spell in the file, as `{ modifier, affected }`. When one of the modifier's effects is a spell
@@ -657,7 +664,7 @@ of its spell is in the file.
 | `linked` | `spell_linked_spell` (either side) |
 | `petAuras` | `spell_pet_auras` (either side): `pet` 0 is any pet |
 | `groups` | `{ members, rules }`: every row of each `spell_group` with a spell here (and the groups it names with a negative ID), and their `spell_group_stack_rules` |
-| `overrides` | `spell_dbc`, columns at zero or empty left out, and of the text columns only `_Lang_enUS` |
+| `overrides` | `spell_dbc`, already in `spells`: columns at zero or empty left out, and of the text columns only `_Lang_enUS` |
 | `ranks` | `spell_ranks`, so negative IDs can be read |
 | `customAttributes` | `spell_custom_attr`: `attributes` is a mask of the server's `SPELL_ATTR0_CU_*` flags (`SpellInfo.h`). SpellMgr sets more in code, which aren't here |
 
@@ -717,8 +724,8 @@ client data, so `npm run update -- --no-client` doesn't write it.
   replacement (`taught`, `replacement`), cast by another spell (`proc`, `triggered`, `linked`, with
   `from`), or named by the class's C++ scripts on the server (`script`, only for spells in a spell
   group). A script provider beside another way its class gets the aura is how that way works
-  (Frenzy's script beside the Frenzy talent): it's folded into those providers, its files in their
-  `scripts`. A script that casts the aura only while the player has a talent or spell names it in
+  (Frenzy's script beside the Frenzy talent, or Divine Fury's talent, whose debuff that script casts):
+  it's folded into those providers, its files in their `scripts`. A script that casts the aura only while the player has a talent or spell names it in
   `SCRIPT_GATES` (Devotion of Khaz'goroth, Weaver Form, Vizier Form, Holy Water Tonic), so its
   provider has that talent and spec, or that class spell's level, with the gate in `from`. An aura a
   script keeps on those around the player, or around what a spell summons (a Pestilence on enemies, a

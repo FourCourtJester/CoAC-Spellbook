@@ -76,6 +76,45 @@ export class DbcFile {
     return value
   }
 
+  /**
+   * A copy with some rows changed: by ID (field 0), the fields to set, a number as the field's 32
+   * bits and a string as text. An ID the file lacks gets a new row, zero in the fields not given: give
+   * its text fields too, as offset 0 isn't the empty string in every file.
+   */
+  withRows(changes: ReadonlyMap<number, ReadonlyMap<number, number | string>>): DbcFile {
+    const index = this.index()
+    const added = [...changes.keys()].filter((id) => !index.has(id))
+    const rowsEnd = 20 + this.records * this.recordSize
+    const rows = Buffer.concat([this.buf.subarray(0, rowsEnd), Buffer.alloc(added.length * this.recordSize)])
+    added.forEach((id, i) => {
+      index.set(id, this.records + i)
+      rows.writeUInt32LE(id, rowsEnd + i * this.recordSize)
+    })
+    const strings = this.buf.subarray(this.stringsStart)
+    const newStrings: Buffer[] = []
+    // Empty text gets a string of its own: CoA's Spell.dbc has "UPDATE YOUR CLIENT!" at offset 0.
+    const offsets = new Map<string, number>()
+    let end = strings.length
+    const textAt = (text: string): number => {
+      let at = offsets.get(text)
+      if (at === undefined) {
+        const bytes = Buffer.from(text + '\0')
+        offsets.set(text, (at = end))
+        newStrings.push(bytes)
+        end += bytes.length
+      }
+      return at
+    }
+    for (const [id, fields] of changes) {
+      for (const [field, value] of fields) {
+        rows.writeUInt32LE(typeof value === 'string' ? textAt(value) : value >>> 0, this.offset(index.get(id)!, field))
+      }
+    }
+    rows.writeUInt32LE(this.records + added.length, 4)
+    rows.writeUInt32LE(end, 16)
+    return new DbcFile(Buffer.concat([rows, strings, ...newStrings]))
+  }
+
   /** Maps the ID in field 0 to its row number. */
   index(): Map<number, number> {
     const out = new Map<number, number>()

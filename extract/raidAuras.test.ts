@@ -339,6 +339,18 @@ describe('raid auras', () => {
     expect(foldScripts([script, twin])).toEqual([{ ...script, scripts: ['AscensionBarbarian.cpp', 'AscensionBarbarianTalents.cpp'], level: 20 }])
   })
 
+  it('folds a class script into the talent whose debuff the same script casts', () => {
+    const script = { classId: 2, className: 'Barbarian', via: 'script' as const, scripts: ['AscensionBarbarian.cpp'] }
+    const cast = { ...script, talent: 7, talentName: 'Frenzy', specs: [3], via: 'triggered' as const, from: 99 }
+    expect(foldScripts([script, cast])).toEqual([cast])
+    expect(foldScripts([cast, script])).toEqual([cast])
+    // Another file, or another class, is its own way to get it.
+    const elsewhere = { ...script, scripts: ['AscensionBarbarianEvents.cpp'] }
+    expect(foldScripts([elsewhere, cast])).toEqual([elsewhere, cast])
+    const ranger = { ...script, classId: 4, className: 'Ranger' }
+    expect(foldScripts([ranger, cast])).toEqual([ranger, cast])
+  })
+
   it('folds a gated script only into its talent', () => {
     const talent = { classId: 2, className: 'Barbarian', talent: 7, talentName: 'Frenzy', via: 'talent' as const }
     const otherTalent = { ...talent, talent: 8, talentName: 'Rage' }

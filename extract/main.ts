@@ -210,6 +210,13 @@ async function main() {
   if (client) log(`Reading client data from ${args.dbc}`)
   else log(`No client data (${loaded}): no spell text, set bonuses or random enchant rolls; crafting by recipe name`)
 
+  // Before anything reads a spell: the server's own rows and texts replace the client's.
+  const spellServer = client ? await readSpellServerTables(archive) : {}
+  if (client) {
+    const { replaced, added, texts } = client.applyServerSpells(spellServer.overrides, spellServer.descriptions)
+    log(`Server spell changes: ${replaced} spells replaced, ${added} added, ${texts} descriptions`)
+  }
+
   const scriptsDir = join(args.server!, 'src/server/scripts')
   let scriptInstance = new Map<string, string>()
   if (existsSync(scriptsDir)) {
@@ -371,7 +378,6 @@ async function main() {
   }
   // Which buffs stack (consumables), and the server's spell tables for spells.json.
   const spellGroups = await readSpellGroups(archive)
-  const spellServer = client ? await readSpellServerTables(archive) : {}
   const level = capPhase?.levelCap ?? 60
   const effectTypes = client ? (spell: number) => client.spellEffects(spell).map((e) => e.effect) : undefined
   const baselineProficiencies = readBaselineProficiencies(args.server!)
