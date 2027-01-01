@@ -56,7 +56,9 @@ export const EXTRACT_TABLES = [
   // The auras spells put on the caster's pet (Wildwalker's Bestial Wrath), for the spell export.
   'spell_pet_auras',
   'spell_group_stack_rules',
+  // The server's changes to the client's spells: whole rows, and the texts it sends to players.
   'spell_dbc',
+  'coa_client_spell_description',
   'spell_ranks',
   // The server's custom spell attributes (SPELL_ATTR0_CU_*), for the spell export.
   'spell_custom_attr',

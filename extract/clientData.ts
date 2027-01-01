@@ -11,7 +11,8 @@ import { RESISTANCES, STAT_KEYS, type Resistance, type StatKey } from '../schema
 import { SECTION_BREAK, stripSpellTags } from '../schema/gameText.ts'
 import type { ExportedSpell, SpellAffect } from '../schema/spellSchema.ts'
 import { DbcFile } from './dbc.ts'
-import { float32, readSpellEntry } from './spellEntry.ts'
+import type { Row } from './dumpArchive.ts'
+import { float32, readSpellEntry, SPELL_FLOAT_FIELDS } from './spellEntry.ts'
 
 const SPELL = {
   attributes: 4,
@@ -72,6 +73,17 @@ const SPELL = {
     [128, 129, 130],
   ],
 } as const
+/** Spell.dbc's text fields (16 languages and a mask each), and the English ones by spell_dbc's names. */
+const SPELL_TEXT_START = 136
+const SPELL_TEXT_END = 204
+const SPELL_TEXT_COLUMNS: [field: number, name: string][] = [
+  [SPELL.name, 'Name_Lang_enUS'],
+  [153, 'NameSubtext_Lang_enUS'],
+  [SPELL.description, 'Description_Lang_enUS'],
+  [SPELL.toolTip, 'AuraDescription_Lang_enUS'],
+]
+/** A float as the 32 bits a DBC stores it as. */
+const floatBits = (v: number) => new Uint32Array(new Float32Array([v]).buffer)[0]!
 /** How far from a whole number a level-scaled value can be from float error and still count as it. */
 const FLOAT_SLACK = 0.005
 /**
@@ -170,8 +182,9 @@ export interface ItemSetInfo {
 }
 
 export class ClientData {
-  private readonly spell: DbcFile
-  private readonly spellIndex: Map<number, number>
+  /** Spell.dbc, with the server's changes once applyServerSpells has run. */
+  private spell: DbcFile
+  private spellIndex: Map<number, number>
   private readonly enchant: DbcFile
   private readonly enchantIndex: Map<number, number>
   private readonly randomProperty: DbcFile
@@ -298,6 +311,56 @@ export class ClientData {
     const missing = needed.filter((n) => !existsSync(join(dir, `${n}.dbc`)))
     if (missing.length) return `missing ${missing.map((n) => `${n}.dbc`).join(', ')} in ${dir}`
     return new ClientData(dir, options)
+  }
+
+  /**
+   * Changes the spells to what the server runs and sends to players, as the client's files can be
+   * behind: each spell_dbc row replaces the client's (or adds a spell it lacks), keeping the
+   * client's name, rank and texts where the row's are empty, then coa_client_spell_description's
+   * texts go on top, an empty tooltip changing nothing (AscensionCompat.cpp, BuildSpellPatchRows).
+   * Run it before reading any spell. Returns how many spells it replaced, added, and gave a text.
+   */
+  applyServerSpells(overrides: Row[] = [], descriptions: Row[] = []): { replaced: number; added: number; texts: number } {
+    const changes = new Map<number, Map<number, number | string>>()
+    const counts = { replaced: 0, added: 0, texts: 0 }
+    for (const row of overrides) {
+      // The table's columns are Spell.dbc's fields, in order.
+      const columns = Object.keys(row)
+      if (columns.length !== this.spell.fields || SPELL_TEXT_COLUMNS.some(([field, name]) => columns[field] !== name)) {
+        throw new Error("spell_dbc's columns are no longer Spell.dbc's fields in order: see applyServerSpells")
+      }
+      const id = Number(row.ID)
+      const clientRow = this.spellIndex.get(id)
+      counts[clientRow === undefined ? 'added' : 'replaced']++
+      const fields = new Map<number, number | string>()
+      columns.forEach((column, field) => {
+        if (field >= SPELL_TEXT_START && field < SPELL_TEXT_END) return
+        const value = Number(row[column]) || 0
+        // The client's own text stays readable: no spell_dbc row names its description variables.
+        if (field === SPELL.descriptionVariables && !value) return
+        if (!SPELL_FLOAT_FIELDS.has(field)) fields.set(field, value)
+        // No spell has a decimal in the millions: it's a float's bits stored as a number (Bless's
+        // 1065350000, for 1), so the client's stays.
+        else if (Math.abs(value) < 1e6) fields.set(field, floatBits(value))
+      })
+      for (const [field, name] of SPELL_TEXT_COLUMNS) if (row[name]) fields.set(field, String(row[name]))
+      changes.set(id, fields)
+    }
+    for (const row of descriptions) {
+      const id = Number(row.ID)
+      if (!this.spellIndex.has(id) && !changes.has(id)) continue
+      let fields = changes.get(id)
+      if (!fields) changes.set(id, (fields = new Map()))
+      fields.set(SPELL.description, String(row.Description ?? ''))
+      if (row.ToolTip) fields.set(SPELL.toolTip, String(row.ToolTip))
+      counts.texts++
+    }
+    if (changes.size) {
+      this.spell = this.spell.withRows(changes)
+      this.spellIndex = this.spell.index()
+      this.textCache.clear()
+    }
+    return counts
   }
 
   hasSpell(id: number): boolean {

@@ -1,15 +1,19 @@
 /**
- * data/spells.json: the spells a simulator needs, from the client's Spell.dbc and the
- * server's spell tables. Written by the data update next to items.json, with the same dataVersion.
+ * data/spells.json: the spells a simulator needs, from the client's Spell.dbc with the server's
+ * changes to it, and the server's spell tables. Written by the data update next to items.json, with the same dataVersion.
  * The planner doesn't read it; Hourglass does. See docs/updating-data.md.
  */
 
-export const SPELL_SCHEMA_VERSION = 1
+/**
+ * 2: `spells` has the server's rows (spell_dbc) and texts (coa_client_spell_description) in place
+ * of the client's, and the spells only the server has. In 1 they were the client's alone.
+ */
+export const SPELL_SCHEMA_VERSION = 2
 
 type Three = [number, number, number]
 
 /**
- * A Spell.dbc row under the server's SpellEntry names (DBCStructure.h), first letter lowered.
+ * A Spell.dbc row, as the server has it, under the server's SpellEntry names (DBCStructure.h), first letter lowered.
  * Fields at zero and empty strings are left out, so every field is optional.
  */
 export interface SpellEntry {
@@ -284,7 +288,7 @@ export interface SpellDataFile {
     petAuras?: ServerRow[]
     /** spell_group (members) and spell_group_stack_rules (rules) for groups with a spell here. */
     groups?: { members: ServerRow[]; rules: ServerRow[] }
-    /** spell_dbc: server rows that add to or replace client spells. */
+    /** spell_dbc: server rows that add to or replace client spells. `spells` already has them. */
     overrides?: ServerRow[]
     /** spell_ranks: rank chains, which a negative spell ID in the tables above stands for. */
     ranks?: ServerRow[]
