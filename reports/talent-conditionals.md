@@ -5,7 +5,7 @@ Conditionals (cast, proc at its most stacks, in a form) or keeps their debuff up
 top rank, by class and tree. "Worth a look" lists talents whose text reads like a temporary
 effect but which were found to do nothing conditional.
 
-165 conditional talents; 133 worth a look.
+165 conditional talents; 134 worth a look.
 
 ## Barbarian
 
@@ -827,6 +827,7 @@ Worth a look:
 
 - Soulsight (34521): Increases critical strike chance of all party and raid members by 3%. Does not stack with similar effects. In addition, dealing direct damage now has a 15% chance to generate a Soul Fragment.
 - Spirit Realm (34516): Your Deathwind now also increases your healing taken and parry chance by 10% while you stand within its radius.
+- Dark Soul (9272): Level 40 Passive Increases your Stamina equal to your Armor penetration rating, excluding the bonus from Spectre Strength. Armor of Living Souls Your overheals bind stray soul-fragments to your frame, thickening your lifeblood with every strike. 30% of the overhealing from your own Reaper abilities and your Spectral Warden is added to your maximum health for 25 sec. Each gain has its own duration. This bonus health cannot exceed your Armor penetration percentage of your maximum health, and does not increase healing based on maximum or missing health.
 
 ## Primalist
 
