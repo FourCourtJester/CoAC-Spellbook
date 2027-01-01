@@ -127,6 +127,8 @@ const SCRIPTED = new Set([560634, 92104])
  * (AscensionPrimalistTalents.cpp, primalist_focus_stats) adds the Stamina percent on Strength too.
  */
 const FOCUS = new Set([680936, 681477])
+/** MOD_ARMOR_PENETRATION_PCT's MiscValueB for a percent of the rating (AscensionArmorPenetration::PercentOfRating). */
+const ARMOR_PENETRATION_OF_RATING = 1
 /**
  * Spells the server's contracts rewrite when it loads them (src/server/coa/*Contracts.cpp), by
  * effect: Aggramar's Rage's crit becomes Holy spell crit (AscensionTemplarContracts.cpp), Malice's
@@ -134,6 +136,12 @@ const FOCUS = new Set([680936, 681477])
  * effect of 0 removes it; an index the spell doesn't have is added (an aura, unless it says).
  */
 const CONTRACTS: Record<number, Record<number, Contract>> = {
+  // Spectre Strength raises armor penetration rating; Bolstered Form is 25% less damage taken and 25%
+  // parry, not armor; Essence Binder raises maximum health too (AscensionReaperSpellContracts.cpp).
+  804671: { 1: { miscB: ARMOR_PENETRATION_OF_RATING } },
+  807886: { 1: { miscB: ARMOR_PENETRATION_OF_RATING } },
+  680337: { 0: { aura: 87, misc: 127, value: -25 }, 2: { misc: 0, value: 25 } },
+  800436: { 1: { aura: 133, value: 3 } },
   560650: { 0: { aura: 71, misc: 2 } },
   561346: { 0: { aura: 71, misc: 2 } },
   707535: { 0: { aura: 174, miscB: 1 } },
@@ -180,6 +188,9 @@ const SCRIPTED_AMOUNTS: Record<number, TalentEffect[]> = {
   806264: [{ target: 'attackPower', value: 250, from: 'critSpellRating' }],
   // Hellfire Resolve: Strength of half the block rating, through 573075 (AscensionXoroth.cpp).
   573035: [{ target: 'strength', value: 50, from: 'blockRating' }],
+  // Dark Soul: Stamina equal to armor penetration rating without Spectre Strength's part, through
+  // 707091 (AscensionReaperDarkSoul.cpp).
+  706784: [{ target: 'stamina', value: 100, from: 'armorPenetrationRating' }],
   // Magic Shell (AscensionVenomancer.cpp): 15% to every attribute in Beetle Form, and hit rating of
   // 3% of all five attributes together.
   705970: [
@@ -363,8 +374,8 @@ export function effectToStats(aura: number, misc: number, value: number, req: Re
     case 123: // MOD_TARGET_RESISTANCE: spell penetration lowers the target's resistance
       out = misc & MAGIC && value < 0 ? [fx('spellPenetration', -value)] : []
       break
-    case 280: // MOD_ARMOR_PENETRATION_PCT
-      out = [fx('armorPenetration')]
+    case 280: // MOD_ARMOR_PENETRATION_PCT: of the target's armor, or of the rating when MiscValueB says so
+      out = miscB === ARMOR_PENETRATION_OF_RATING ? [fx('armorPenetrationRating', value, true)] : [fx('armorPenetration')]
       break
     case 158: // MOD_SHIELD_BLOCKVALUE
       out = [fx('blockValue')]

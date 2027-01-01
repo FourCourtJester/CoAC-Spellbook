@@ -360,6 +360,26 @@ describe("what the server really gives the character", () => {
     expect(rankEffects(client, 300945)).toEqual([])
   })
 
+  it("reads the Reaper's Domination talents as the server changes them", () => {
+    const client = make({
+      807886: [fx(6, 137, 0, 10), fx(6, 280, 0, 10)],
+      680337: [fx(6, 101, 1, 30), fx(3, 0, 0, 0), fx(6, 47, 127, 30)],
+      706784: [fx(6, 4, 0, 0)],
+      560919: [{ ...fx(6, 42, 0, 0), triggerSpell: 800436 }],
+      800436: [fx(6, 137, 0, 15), fx(6, 34, 0, 0)],
+    })
+    Object.assign(client, { spellStacks: () => 1 })
+    // Spectre Strength's armor penetration is a percent of the rating, not of the target's armor.
+    expect(rankEffects(client, 807886)).toEqual([
+      { target: 'strength', value: 10, percent: true },
+      { target: 'armorPenetrationRating', value: 10, percent: true },
+    ])
+    // Bolstered Form's armor is less damage taken, which isn't a stat.
+    expect(rankEffects(client, 680337).map((e) => [e.target, e.value])).toEqual([['parry', 25]])
+    expect(rankEffects(client, 706784)).toEqual([{ target: 'stamina', value: 100, from: 'armorPenetrationRating' }])
+    expect(rankEffects(client, 560919)).toContainEqual(expect.objectContaining({ target: 'health', value: 3, percent: true }))
+  })
+
   it('counts Magic Shell as the server works it out: attributes in Beetle Form, hit rating from all five', () => {
     const client = make({ 705970: [fx(6, 107, 12, 15), fx(6, 220, 224, 3), fx(6, 220, 224, 3, 1)] })
     const effects = rankEffects(client, 705970)

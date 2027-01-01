@@ -70,14 +70,16 @@ export const SCRIPT_GATES: Record<number, number> = {
 
 /**
  * Other changes the server makes to an aura's effects when it loads the spell, by spell and effect
- * index: the aura type or value it becomes, or null for an effect it removes. Sacred Grove's
+ * index: the aura type, misc or value it becomes, or null for an effect it removes. Sacred Grove's
  * blessing raises healing taken (AscensionPrimalistSacredGrove.cpp); Hero's March on the raid keeps
  * only its proc, not the Guardian's haste (AscensionGuardianCompletion.cpp); Lethargy lowers hit
  * chance (AscensionVenomancerContracts.cpp); Fetid Mark casts nothing, its script reads its stacks
- * (AscensionNecromancerContracts.cpp); and no rank of Assault leaves its debuff
- * (AscensionRangerDamage.cpp, ApplyAssaultLegacyTriggerContract).
+ * (AscensionNecromancerContracts.cpp); no rank of Assault leaves its debuff
+ * (AscensionRangerDamage.cpp, ApplyAssaultLegacyTriggerContract), nor of Skulltaker
+ * (AscensionXorothContracts.cpp); and the Reaper's Bolstered Form lowers damage taken, not armor, and
+ * Essence Binder's debuff lowers attack power (AscensionReaperSpellContracts.cpp).
  */
-export const SERVER_EFFECT_PATCHES: Record<number, Record<number, { aura?: number; value?: number } | null>> = {
+export const SERVER_EFFECT_PATCHES: Record<number, Record<number, { aura?: number; misc?: number; value?: number } | null>> = {
   800186: { 2: { aura: 118 } },
   803524: { 1: null },
   804979: { 0: { aura: 333, value: -3 }, 1: null },
@@ -90,6 +92,17 @@ export const SERVER_EFFECT_PATCHES: Record<number, Record<number, { aura?: numbe
   503103: { 1: null },
   503104: { 1: null },
   503105: { 1: null },
+  800168: { 1: null },
+  802416: { 1: null },
+  802417: { 1: null },
+  802418: { 1: null },
+  802419: { 1: null },
+  802420: { 1: null },
+  802421: { 1: null },
+  803899: { 1: null },
+  803900: { 1: null },
+  680337: { 0: { aura: 87, misc: 127, value: -25 }, 2: { misc: 0, value: 25 } },
+  800437: { 0: { aura: 166, misc: 0, value: -10 } },
 }
 
 /**
@@ -715,7 +728,7 @@ export function patchValues<T extends { aura: number; value: number }>(spell: nu
 }
 
 /** The effects with the server's other load-time changes (SERVER_EFFECT_PATCHES). */
-export function patchEffects<T extends { index: number; aura: number; value?: number }>(spell: number, list: T[]): T[] {
+export function patchEffects<T extends { index: number; aura: number; misc?: number; value?: number }>(spell: number, list: T[]): T[] {
   const patch = SERVER_EFFECT_PATCHES[spell]
   if (!patch) return list
   return list.filter((e) => patch[e.index] !== null).map((e) => ({ ...e, ...patch[e.index] }))

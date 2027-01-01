@@ -722,7 +722,10 @@ export type TalentTarget =
   | 'expertise'
   | 'defense'
   | `${Resistance}Resistance`
-  /** A combat rating, in rating points (hitRating, critMeleeRating...). */
+  /**
+   * A combat rating, in rating points (hitRating, critMeleeRating...). With `percent`, it raises the
+   * rating itself: Spectre Strength's 10% makes 200 armor penetration rating 220.
+   */
   | StatKey
   /** A stat effect the planner doesn't model: listed, never counted. */
   | 'other'
@@ -731,7 +734,9 @@ export type TalentTarget =
  * A stat another one is worked out from: a primary stat, or a total the server reads (scripts or
  * auras taking a share of it). `intellectMana` is the mana Intellect gives; `armor` the character's
  * armor; `attackPower` its melee attack power; `dodgeParryRating` its dodge and parry ratings added
- * up; `critSpellRating` its spell crit rating; `blockRating` its block rating.
+ * up; `critSpellRating` its spell crit rating; `blockRating` its block rating;
+ * `armorPenetrationRating` its armor penetration rating before any percent raising that rating
+ * (Spectre Strength's).
  */
 export type StatSource =
   | keyof PrimaryStats
@@ -741,6 +746,7 @@ export type StatSource =
   | 'dodgeParryRating'
   | 'critSpellRating'
   | 'blockRating'
+  | 'armorPenetrationRating'
 
 export interface TalentEffect {
   target: TalentTarget
